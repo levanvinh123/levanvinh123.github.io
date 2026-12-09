@@ -201,55 +201,136 @@ function initLightbox() {
   });
 }
 
-// Small-builds buttons: fill each button's background strip from its own panel, so adding a
-// photo to a panel is the only edit needed. Photos are listed twice, so sliding the strip by
-// half its width loops without a jump. The Code button scrolls the panel's code instead.
-// The strips only move while the buttons are on screen (and never with reduced motion: site.css).
-function initPicker() {
-  document.querySelectorAll(".picker").forEach((picker) => {
-    picker.querySelectorAll(".pick").forEach((pick) => {
-      const panel = document.getElementById(pick.getAttribute("aria-controls"));
-      const strip = pick.querySelector(".pick__strip");
-      if (!panel || !strip) return;
-      const count = pick.querySelector("[data-count]");
-      if (count) count.textContent = panel.querySelectorAll(".pic, .code-item").length;
+// Small-builds slideshow. Slides move with the ease-in-out curve in home.css, hold for
+// --hold, then move on; after the last slide a copy of the first one lets the loop keep
+// sliding forward instead of rewinding. Buttons jump to a group, arrows/keys/swipes step by hand.
+// It waits while off screen, while the pointer or focus is on it, and in a hidden tab;
+// with reduced motion it never moves on its own.
+function initReel() {
+  document.querySelectorAll("[data-reel]").forEach((reel) => {
+    const track = reel.querySelector(".reel__track");
+    const frames = [...track.querySelectorAll(":scope > .frame")];
+    if (!frames.length) return;
+    const buttons = [...reel.querySelectorAll("[data-go]")];
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hold = parseFloat(getComputedStyle(reel).getPropertyValue("--hold")) * 1000 || 4500;
 
-      const sources = [...panel.querySelectorAll(".pic img, .pic video")]
-        .map((media) => media.getAttribute(media.tagName === "IMG" ? "src" : "poster"))
-        .filter(Boolean);
-      const track = document.createElement("span");
-      track.className = "pick__track";
-      if (sources.length) {
-        for (let copy = 0; copy < 2; copy++) {
-          sources.forEach((src) => {
-            const img = document.createElement("img");
-            img.src = src;
-            img.alt = "";
-            img.loading = "lazy";
-            img.decoding = "async";
-            track.append(img);
-          });
-        }
-        track.style.setProperty("--dur", `${sources.length * 7}s`);
-      } else {
-        const code = document.createElement("pre");
-        code.textContent = [...panel.querySelectorAll("pre code")].map((c) => c.textContent).join("\n\n");
-        track.classList.add("pick__track--code");
-        track.append(code, code.cloneNode(true));
-        track.style.setProperty("--dur", "90s");
-      }
-      strip.append(track);
+    const copy = frames[0].cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.inert = true;
+    copy.querySelectorAll("[data-zoom]").forEach((el) => el.removeAttribute("data-zoom"));
+    track.append(copy);
+
+    const dotBox = reel.querySelector(".reel__dots");
+    const dots = frames.map((frame, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "reel__dot";
+      dot.dataset.group = frame.dataset.group;
+      if (i && frames[i - 1].dataset.group !== frame.dataset.group) dot.classList.add("is-first");
+      dot.tabIndex = -1;
+      dot.addEventListener("click", () => go(i));
+      dotBox?.append(dot);
+      return dot;
     });
-    new IntersectionObserver((entries) =>
-      entries.forEach((entry) => picker.classList.toggle("is-moving", entry.isIntersecting))
-    ).observe(picker);
+
+    let index = 0;
+    let timer = 0;
+    let onScreen = false;
+    let held = false;
+
+    const place = (i, animate) => {
+      track.style.transition = animate && !reduce ? "" : "none";
+      track.style.transform = `translateX(${-i * 100}%)`;
+      if (!animate) void track.offsetWidth; // apply the jump before the next slide animates
+    };
+    const show = () => {
+      const current = index % frames.length;
+      frames.forEach((frame, i) => {
+        const on = i === current;
+        frame.inert = !on;
+        frame.setAttribute("aria-hidden", String(!on));
+        frame.querySelectorAll("video").forEach((video) => (on && onScreen ? video.play().catch(() => {}) : video.pause()));
+      });
+      // load this slide's and the next slide's photos now, so they are ready when they slide in
+      [frames[current], frames[(current + 1) % frames.length]].forEach((frame) =>
+        frame.querySelectorAll("img[loading='lazy']").forEach((img) => (img.loading = "eager"))
+      );
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.go === frames[current].dataset.group)));
+      dots.forEach((dot, i) => {
+        dot.classList.remove("is-on");
+        if (i === current) {
+          void dot.offsetWidth; // restart the fill animation
+          dot.classList.add("is-on");
+        }
+      });
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      const running = onScreen && !held && !reduce && !document.hidden;
+      reel.classList.toggle("is-paused", !running);
+      if (running) timer = setTimeout(() => go(index + 1), hold);
+    };
+    function go(i) {
+      if (index === frames.length) place(0, false), (index = 0); // still on the copy: settle first
+      if (i < 0) {
+        place(frames.length, false); // the copy looks like slide 1, so step back from it
+        i = frames.length - 1;
+      }
+      index = Math.min(i, frames.length);
+      place(index, true);
+      show();
+      schedule();
+    }
+    track.addEventListener("transitionend", (event) => {
+      if (event.target === track && index === frames.length) {
+        index = 0;
+        place(0, false);
+      }
+    });
+
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => go(frames.findIndex((f) => f.dataset.group === b.dataset.go)))
+    );
+    reel.querySelector(".reel__arrow--prev")?.addEventListener("click", () => go(index - 1));
+    reel.querySelector(".reel__arrow--next")?.addEventListener("click", () => go(index + 1));
+    reel.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") go(index - 1);
+      if (event.key === "ArrowRight") go(index + 1);
+    });
+
+    // swipe on touch screens
+    let startX = null;
+    const stage = reel.querySelector(".reel__stage");
+    stage.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") startX = e.clientX; });
+    stage.addEventListener("pointerup", (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+    });
+
+    const hold_ = (on) => { held = on; schedule(); };
+    stage.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && setHeld(true));
+    stage.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && setHeld(false));
+    reel.addEventListener("focusin", () => setHeld(true));
+    reel.addEventListener("focusout", (e) => !reel.contains(e.relatedTarget) && setHeld(false));
+    document.addEventListener("visibilitychange", schedule);
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      show();
+      schedule();
+    }, { threshold: 0.35 }).observe(stage);
+
+    place(0, false);
+    show();
   });
 }
 
 initHeader();
 initThemeToggle();
 initHeroSlides();
-initPicker();
+initReel();
 initTabs();
 initNav();
 initAutoplayVideos();

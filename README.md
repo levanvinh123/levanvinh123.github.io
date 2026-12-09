@@ -11,12 +11,12 @@ python -m http.server 8123
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home: photo hero with a "Right now" strip, three featured full-screen projects, more projects (cards), the team vehicle simulation, small builds (three big buttons with sliding photo strips over photo clusters and code excerpts), background, about and interests |
+| `index.html` | Home: photo hero with a "Right now" strip, three featured full-screen projects, more projects (cards), the team vehicle simulation, small builds (a slideshow of Built, CAD and Code slides with section buttons and arrows), background, about and interests |
 | `projects/*.html` | One build log per project, all on the same skeleton (hero, facts column, numbered sections, pager) |
 | `assets/css/site.css` | Colours, type, header, footer, buttons, lightbox: used by every page |
 | `assets/css/home.css` | Home page only |
 | `assets/css/project.css` | Project pages only |
-| `assets/js/site.js` | Light/dark switch, hero slideshow, small-builds buttons (fills their sliding strips and counts from the panels), tabs, phone menu, chapter index, video play/pause, lightbox. The site still works without it |
+| `assets/js/site.js` | Light/dark switch, hero slideshow, small-builds slideshow, tabs, phone menu, chapter index, video play/pause, lightbox. The site still works without it |
 | `assets/img`, `assets/video` | Web versions of the photos and clips, made by `tools/build_media.py` |
 | `tools/build_media.py` | Resizes photos to WebP (and strips GPS metadata), re-encodes clips, makes poster frames. Builds only missing files; `--all` rebuilds everything |
 | `tools/site.py` | `new <slug> "Title"` scaffolds a project page and its card; `sync` copies the header, footer and lightbox from `index.html` into every project page and redoes the previous/next links |
@@ -38,10 +38,12 @@ python -m http.server 8123
 
 ## Adding a small build
 
-Copy one `<figure class="pic">` line into the CAD or Built panel on `index.html` and change the
-file name, the few-word label and the alt text. Photos keep their own shape, so there are no
-size classes. The button's sliding strip and its count pick it up on their own. Code goes in the Code
-panel as a `.code-item`.
+Small builds is one slideshow (`.reel` on `index.html`). Each slide is a `.frame` with
+`data-group="built"`, `"cad"` or `"code"` and a `data-title`. A frame holds one to four
+`<figure class="pic">` photos or clips (the layout follows how many), or one `.code-item`.
+Add a photo to an existing frame, or copy a whole frame next to the others in its group.
+The buttons, progress bars, order (Built, CAD, Code) and looping all come from the frames.
+Use `frame--fit` for CAD screenshots: they show at their own size and are never stretched.
 
 ## Editing the header or footer
 
