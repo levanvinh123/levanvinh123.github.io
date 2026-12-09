@@ -10,7 +10,8 @@ To add a photo: add a line to PHOTOS, run the script, then use the file in a pag
 What it does to every photo:
 - applies the phone's rotation flag, then drops all metadata (phone photos carry GPS)
 - writes two WebP sizes: <name>-1600.webp and <name>-800.webp for srcset
-Videos are re-encoded to H.264 (long side 1280 px) without sound, and a poster frame is saved.
+Videos are re-encoded to H.264 (long side 1280 px, or as VIDEO_SETTINGS says) without sound,
+and a poster frame is saved.
 """
 
 from __future__ import annotations
@@ -77,6 +78,7 @@ PHOTOS = {
 
 # Plots with fine lines: kept sharper than photos. Made by tools/sim_plots.py from the team's sim results.
 CHARTS = {
+    SOURCE / "Lab/full system assembly drawing.png": "lab-assembly-drawing",
     SOURCE / "Sim plots/sim-track.png": "sim-track",
     SOURCE / "Sim plots/sim-driver.png": "sim-driver",
     SOURCE / "Sim plots/sim-motor.png": "sim-motor",
@@ -89,7 +91,8 @@ CHART_QUALITY = 90
 
 # source file name -> (output base name, seconds into the clip for the poster)
 VIDEOS = {
-    "Drone flight.mp4": ("drone-flight", 2.0),
+    "Drone V1/Drone flight (original).mp4": ("drone-flight", 2.0),  # phone original, not the 2 Mbps re-share
+    "Drone V1/V1 frame flex.mp4": ("drone-v1-flex", 1.5),
     "Instron testing for battery basket.mp4": ("instron-test", 3.0),
     "Horizontal bandsaw.mp4": ("shop-bandsaw", 2.0),
     "Funny.mp4": ("bluetooth-car", 1.0),
@@ -102,6 +105,13 @@ VIDEOS = {
     "Lab/labview setting.mp4": ("lab-labview", 2.0),
     "Shop/mill training.mp4": ("shop-mill", 9.0),
 }
+
+# per-clip settings: a sharper encode for clips where detail matters, and trims (seconds)
+VIDEO_SETTINGS = {
+    "drone-flight": {"long": 1920, "crf": 22},
+    "drone-v1-flex": {"long": 1280, "crf": 23, "start": 18.0, "length": 6.0},
+}
+DEFAULT_LONG, DEFAULT_CRF = 1280, 26
 
 # HLG phone video (bt2020 / arib-std-b67) looks washed out in browsers; map it to SDR bt709.
 HDR_TO_SDR = (
@@ -136,13 +146,16 @@ def is_hdr(ffmpeg: str, src: Path) -> bool:
 
 
 def build_video(ffmpeg: str, src: Path, name: str, poster_at: float) -> None:
-    # long side at most 1280 px, so portrait phone clips are not upscaled
-    scale = "scale='if(gte(iw,ih),min(1280,iw),-2)':'if(gte(iw,ih),-2,min(1280,ih))'"
+    opts = VIDEO_SETTINGS.get(name, {})
+    long_side, crf = opts.get("long", DEFAULT_LONG), opts.get("crf", DEFAULT_CRF)
+    trim = (["-ss", str(opts["start"])] if "start" in opts else []) + (["-t", str(opts["length"])] if "length" in opts else [])
+    # long side capped, so portrait phone clips are not upscaled
+    scale = f"scale='if(gte(iw,ih),min({long_side},iw),-2)':'if(gte(iw,ih),-2,min({long_side},ih))'"
     vf = f"{HDR_TO_SDR},{scale}" if is_hdr(ffmpeg, src) else f"{scale},format=yuv420p"
     out = VIDEO_OUT / f"{name}.mp4"
     subprocess.run(
-        [ffmpeg, "-v", "error", "-y", "-i", str(src), "-vf", vf, "-an", "-r", "30",
-         "-c:v", "libx264", "-crf", "26", "-preset", "slow", "-movflags", "+faststart",
+        [ffmpeg, "-v", "error", "-y", *trim, "-i", str(src), "-vf", vf, "-an", "-r", "30",
+         "-c:v", "libx264", "-crf", str(crf), "-preset", "slow", "-movflags", "+faststart",
          "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", str(out)],
         check=True,
     )

@@ -84,7 +84,7 @@
       <article class="prose">
         <section id="parts">
           <h2><span class="mono">01</span>Salvaged parts</h2>
-          <p>V1 is a 10-inch drone I designed in SolidWorks and built mostly from salvaged parts. Since their history was unknown, I <strong>checked each component on its own</strong> before it went into the build.</p>
+          <p>V1 is a 10-inch drone I built mostly from salvaged parts, including two old frames joined into one. Since the parts' history was unknown, I <strong>checked each component on its own</strong> before it went into the build.</p>
           <figure class="figure figure--pair">
             <img src="../assets/img/drone-v1-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom
                  alt="Drone V1 on a table: carbon and G10 frame plates, arms, motors and an XT60 power lead.">
@@ -96,22 +96,32 @@
 
         <section id="flight">
           <h2><span class="mono">02</span>First flights</h2>
-          <p>After PID tuning, V1 flew steadily in manual mode at about 25&nbsp;m.</p>
+          <p>After PID tuning, V1 flew in manual mode at about 25&nbsp;m.</p>
           <div class="result">
             <span class="result__value">25 m</span>
-            <p>stable manual flight on V1 after PID tuning.</p>
+            <p>manual flight on V1 after PID tuning.</p>
           </div>
         </section>
 
         <section id="level">
           <h2><span class="mono">03</span>Why V1 couldn't level</h2>
-          <p>V1 could not hold <strong>angle mode</strong>, the mode where the flight controller keeps the drone level on its own. Two things caused it: the frame was too flexible, and the layout was poor.</p>
-          <p>A frame that bends passes that motion and vibration to the flight controller's sensors, so its idea of "level" can't be trusted.</p>
+          <p>V1 could not hold <strong>angle mode</strong>, the mode where the flight controller keeps the drone level on its own. The causes were mechanical:</p>
+          <ul>
+            <li><strong>A flexible frame.</strong> It was two old frames joined together, made of materials that didn't suit each other. Pressing on the top plate moves the whole frame (below).</li>
+            <li><strong>A poorly mounted flight controller.</strong> It sat a little off center, and I couldn't fix it to the frame securely with tape, so I zip-tied it. That passed the frame's vibration straight to its sensors.</li>
+          </ul>
+          <p>Self-leveling relies on the accelerometer, and an accelerometer can't tell tilt apart from vibration or flex. Every time the motors sped up or slowed down, the arms flexed, and that motion mixed into the readings and worked against the PID tuning. Manual mode still worked because there I do the leveling myself.</p>
+          <figure class="figure">
+            <video muted loop playsinline preload="none" data-autoplay poster="../assets/video/drone-v1-flex-poster.webp" aria-label="A finger pressing on V1's top plate; the frame moves under it.">
+              <source src="../assets/video/drone-v1-flex.mp4" type="video/mp4">
+            </video>
+            <figcaption class="mono">Pressing on V1's top plate: the frame gives under one finger.</figcaption>
+          </figure>
         </section>
 
         <section id="v2">
           <h2><span class="mono">04</span>V2</h2>
-          <p>For V2, I'm redesigning the frame and layout to address the self-leveling problem. The frame is printed and I'm installing the electronics. I also plan to add <strong>GPS and a compass</strong> for position holding.</p>
+          <p>For V2, I designed the frame myself and printed it in PLA, instead of joining frames made for other drones. It's one piece with no joints between mismatched parts, so it's much stiffer than V1. The frame is printed and I'm installing the electronics. I also plan to add <strong>GPS and a compass</strong> for position holding.</p>
           <figure class="figure figure--pair">
             <img src="../assets/img/drone-v2-layout-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom
                  alt="A 2200 mAh battery, ESC and flight controller laid out on a desk next to a tape measure.">
