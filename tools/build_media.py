@@ -104,12 +104,16 @@ VIDEOS = {
     "Lab/lab scene.mp4": ("lab-sampling", 1.0),
     "Lab/labview setting.mp4": ("lab-labview", 2.0),
     "Shop/mill training.mp4": ("shop-mill", 9.0),
+    "IR remote/reading the fan remote codes.mp4": ("ir-codes", 5.0),
+    "IR remote/board switching the fan.mp4": ("ir-fan", 2.0),
 }
 
 # per-clip settings: a sharper encode for clips where detail matters, and trims (seconds)
 VIDEO_SETTINGS = {
     "drone-flight": {"long": 1920, "crf": 22},
     "drone-v1-flex": {"long": 1280, "crf": 23, "start": 18.0, "length": 6.0},
+    "ir-codes": {"start": 4.0, "length": 12.0},
+    "ir-fan": {"start": 6.5, "length": 10.0},
 }
 DEFAULT_LONG, DEFAULT_CRF = 1280, 26
 

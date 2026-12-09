@@ -11,7 +11,7 @@ python -m http.server 8123
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home: photo hero with a "Right now" strip, three featured full-screen projects, more projects (cards), the team vehicle simulation, small builds (a slideshow of Built, CAD and Code slides with section buttons and arrows), background, about and interests |
+| `index.html` | Home: photo hero with a "Right now" strip, three featured full-screen projects, more projects (cards), the team vehicle simulation, side projects (a filmstrip of Built, CAD and Code slides with section buttons), background (the apprenticeship and FTC), about and interests |
 | `projects/*.html` | One build log per project, all on the same skeleton (hero, facts column, numbered sections, pager) |
 | `assets/css/site.css` | Colours, type, header, footer, buttons, lightbox: used by every page |
 | `assets/css/home.css` | Home page only |
@@ -38,7 +38,7 @@ python -m http.server 8123
 
 ## Adding a small build
 
-Small builds is one filmstrip (`.reel` on `index.html`) that drifts slowly left and loops.
+Side projects is one filmstrip (`.reel` on `index.html`) that drifts slowly left and loops.
 Each `.frame` in the markup is one project: `data-group="built"`, `"cad"` or `"code"`, a
 `data-title`, a `.frame__title`, and its photos or clips as
 `<figure class="pic" data-w="…" data-h="…">` (the picture's real width and height, so site.js can

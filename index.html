@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/site.css?v=959eb571">
-  <link rel="stylesheet" href="assets/css/home.css?v=6a2e1a1e">
-  <script src="assets/js/site.js?v=7f18afba" defer></script>
+  <link rel="stylesheet" href="assets/css/home.css?v=72d50f5e">
+  <script src="assets/js/site.js?v=ff32190b" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
       <div class="header-tools">
         <nav class="nav" id="nav" aria-label="Main">
           <a href="#lv-battery">Projects</a>
-          <a href="#builds">Small builds</a>
+          <a href="#builds">Side projects</a>
           <a href="#about">About</a>
           <a class="button" href="assets/VinhLe-Resume.pdf">Résumé</a>
         </nav>
@@ -231,19 +231,19 @@
       </div>
     </section>
 
-    <!-- Small builds: CAD, physical builds and code, in tabs -->
+    <!-- Side projects: physical builds, CAD and code -->
     <section class="section section--alt" id="builds" aria-labelledby="builds-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="builds-title">Small builds</h2>
-          <p>Smaller builds, CAD work and code I've written to save time. These don't need a page of their own.</p>
+          <h2 id="builds-title">Side projects</h2>
+          <p>Things I've built, modeled and coded on my own time, from a drone to tools that save me hours. None of them needs a page of its own.</p>
         </div>
       </div>
 
-      <!-- Small builds slideshow. Each .frame is one slide: up to four .pic photos or clips, or one
+      <!-- Side projects slideshow. Each .frame is one slide: up to four .pic photos or clips, or one
            .code-item. data-group (built, cad, code) ties it to its button. To add a build, copy a
            frame (or add a .pic to one) inside its group; site.js does the rest. -->
-      <div class="reel" data-reel aria-roledescription="carousel" aria-label="Small builds">
+      <div class="reel" data-reel aria-roledescription="carousel" aria-label="Side projects">
         <div class="wrap reel__bar">
           <div class="reel__groups">
             <button type="button" data-go="built" aria-pressed="true">Built</button>
@@ -254,28 +254,31 @@
         </div>
         <div class="reel__stage">
           <div class="reel__track">
+          <div class="frame" data-group="built" data-title="Drone" data-n="3" role="group" aria-roledescription="slide" aria-label="Drone">
+            <figure class="pic" data-w="1920" data-h="1080"><video muted loop playsinline preload="none" poster="assets/video/drone-flight-poster.webp" aria-label="Drone V1 hovering above campus buildings."><source src="assets/video/drone-flight.mp4" type="video/mp4"></video><figcaption>V1 in the air</figcaption></figure>
+            <figure class="pic" data-w="1600" data-h="2133"><img src="assets/img/drone-v2-front-1600.webp" srcset="assets/img/drone-v2-front-800.webp 800w, assets/img/drone-v2-front-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Drone V2 on a table: black printed X-frame, two-blade props and an XT60 lead."><figcaption>Printed X-frame</figcaption></figure>
+            <figure class="pic" data-w="720" data-h="1280"><video muted loop playsinline preload="none" poster="assets/video/drone-v2-bench-poster.webp" aria-label="Close-up of wiring inside the center bay of the black drone frame."><source src="assets/video/drone-v2-bench.mp4" type="video/mp4"></video><figcaption>Wiring the center bay</figcaption></figure>
+            <p class="frame__title"><span class="mono">BUILT</span>Drone</p>
+          </div>
+          <div class="frame" data-group="built" data-title="Hand generator" data-n="1" role="group" aria-roledescription="slide" aria-label="Hand generator">
+            <figure class="pic" data-w="1280" data-h="720"><video muted loop playsinline preload="none" poster="assets/video/coil-led-poster.webp" aria-label="Turning a rod between two stacked copper coils; an LED wired to the coils lights up."><source src="assets/video/coil-led.mp4" type="video/mp4"></video><figcaption>Turn it and the LED lights</figcaption></figure>
+            <p class="frame__title"><span class="mono">BUILT</span>Hand generator</p>
+          </div>
           <div class="frame" data-group="built" data-title="IR fan remote" data-n="3" role="group" aria-roledescription="slide" aria-label="IR fan remote">
-            <figure class="pic" data-w="1600" data-h="900"><img src="assets/img/ir-parts-1600.webp" srcset="assets/img/ir-parts-800.webp 800w, assets/img/ir-parts-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Flat-lay of the parts: breadboard, two 18650 cells in a holder, an Arduino Nano, an IR module and a joystick."><figcaption>The parts</figcaption></figure>
-            <figure class="pic" data-w="1600" data-h="900"><img src="assets/img/ir-capture-1600.webp" srcset="assets/img/ir-capture-800.webp 800w, assets/img/ir-capture-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Pointing the fan remote at the IR receiver on the desk while the laptop prints the captured signal."><figcaption>Reading the fan remote</figcaption></figure>
+            <figure class="pic" data-w="1280" data-h="720"><video muted loop playsinline preload="none" poster="assets/video/ir-codes-poster.webp" aria-label="Pressing the fan remote at an IR receiver on a breadboard while the laptop prints the codes it reads."><source src="assets/video/ir-codes.mp4" type="video/mp4"></video><figcaption>Reading the remote's codes</figcaption></figure>
+            <figure class="pic" data-w="1280" data-h="720"><video muted loop playsinline preload="none" poster="assets/video/ir-fan-poster.webp" aria-label="Holding the breadboard remote up to a wall fan and switching the fan on and off."><source src="assets/video/ir-fan.mp4" type="video/mp4"></video><figcaption>Switching the fan</figcaption></figure>
             <figure class="pic" data-w="1600" data-h="900"><img src="assets/img/ir-build-1600.webp" srcset="assets/img/ir-build-800.webp 800w, assets/img/ir-build-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="The finished breadboard: Arduino Nano, IR transmitter and joystick, wired up."><figcaption>On the breadboard</figcaption></figure>
             <p class="frame__title"><span class="mono">BUILT</span>IR fan remote</p>
           </div>
-          <div class="frame" data-group="built" data-title="Drone V2" data-n="3" role="group" aria-roledescription="slide" aria-label="Drone V2">
-            <figure class="pic" data-w="1600" data-h="2133"><img src="assets/img/drone-v2-front-1600.webp" srcset="assets/img/drone-v2-front-800.webp 800w, assets/img/drone-v2-front-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Drone V2 on a table: black printed X-frame, two-blade props and an XT60 lead."><figcaption>Printed X-frame</figcaption></figure>
-            <figure class="pic" data-w="720" data-h="1280"><video muted loop playsinline preload="none" poster="assets/video/drone-v2-bench-poster.webp" aria-label="Close-up of wiring inside the center bay of the black drone frame."><source src="assets/video/drone-v2-bench.mp4" type="video/mp4"></video><figcaption>Wiring the center bay</figcaption></figure>
-            <figure class="pic" data-w="1600" data-h="2133"><img src="assets/img/drone-v2-layout-1600.webp" srcset="assets/img/drone-v2-layout-800.webp 800w, assets/img/drone-v2-layout-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="A 2200 mAh battery, ESC and flight controller laid out next to a tape measure."><figcaption>Measuring wire runs</figcaption></figure>
-            <p class="frame__title"><span class="mono">BUILT</span>Drone V2</p>
-          </div>
-          <div class="frame" data-group="built" data-title="Earlier electronics" data-n="3" role="group" aria-roledescription="slide" aria-label="Earlier electronics">
-            <figure class="pic" data-w="1600" data-h="2133"><img src="assets/img/drone-v1-1600.webp" srcset="assets/img/drone-v1-800.webp 800w, assets/img/drone-v1-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Drone V1 on a table with carbon and G10 plates and an XT60 lead."><figcaption>Drone V1</figcaption></figure>
-            <figure class="pic" data-w="1280" data-h="720"><video muted loop playsinline preload="none" poster="assets/video/coil-led-poster.webp" aria-label="Two copper coils stacked on foam; an LED wired to the top coil lights up."><source src="assets/video/coil-led.mp4" type="video/mp4"></video><figcaption>Two coils, one LED</figcaption></figure>
+          <div class="frame" data-group="built" data-title="Bluetooth car" data-n="1" role="group" aria-roledescription="slide" aria-label="Bluetooth car">
             <figure class="pic" data-w="1280" data-h="720"><video muted loop playsinline preload="none" poster="assets/video/bluetooth-car-poster.webp" aria-label="The Arduino car driving across a tiled floor, steered from a phone."><source src="assets/video/bluetooth-car.mp4" type="video/mp4"></video><figcaption>Bluetooth car</figcaption></figure>
-            <p class="frame__title"><span class="mono">BUILT</span>Earlier electronics</p>
+            <p class="frame__title"><span class="mono">BUILT</span>Bluetooth car</p>
           </div>
-          <div class="frame" data-group="built" data-title="Machine shop" data-n="3" role="group" aria-roledescription="slide" aria-label="Machine shop">
+          <div class="frame" data-group="built" data-title="Machine shop" data-n="4" role="group" aria-roledescription="slide" aria-label="Machine shop">
             <figure class="pic" data-w="1280" data-h="720"><video muted loop playsinline preload="none" poster="assets/video/shop-mill-poster.webp" aria-label="Manual milling machine with a vise on the table and a digital readout."><source src="assets/video/shop-mill.mp4" type="video/mp4"></video><figcaption>Mill</figcaption></figure>
-            <figure class="pic" data-w="1600" data-h="1200"><img src="assets/img/shop-mill-1600.webp" srcset="assets/img/shop-mill-800.webp 800w, assets/img/shop-mill-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Manual mill with a Kurt vise, the digital readout and a training sheet."><figcaption>Milling training</figcaption></figure>
             <figure class="pic" data-w="720" data-h="1280"><video muted loop playsinline preload="none" poster="assets/video/shop-lathe-poster.webp" aria-label="Running a manual lathe in the machine shop."><source src="assets/video/shop-lathe.mp4" type="video/mp4"></video><figcaption>Lathe</figcaption></figure>
+            <figure class="pic" data-w="1600" data-h="1200"><img src="assets/img/shop-welding-1600.webp" srcset="assets/img/shop-welding-800.webp 800w, assets/img/shop-welding-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Me in a welding helmet and jacket at a fixture table with a practice weld."><figcaption>Welding</figcaption></figure>
+            <figure class="pic" data-w="1600" data-h="1200"><img src="assets/img/shop-mill-1600.webp" srcset="assets/img/shop-mill-800.webp 800w, assets/img/shop-mill-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Manual mill with a Kurt vise, the digital readout and a training sheet."><figcaption>Milling training</figcaption></figure>
             <p class="frame__title"><span class="mono">BUILT</span>Machine shop</p>
           </div>
           <div class="frame" data-group="built" data-title="Shop parts" data-n="4" role="group" aria-roledescription="slide" aria-label="Shop parts">
@@ -431,30 +434,25 @@
       </div>
     </section>
 
-    <!-- Background -->
+    <!-- Background: where the hands-on skills came from -->
     <section class="section" id="background" aria-labelledby="background-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="background-title">Hands-on experience</h2>
+          <h2 id="background-title">Before Iowa State</h2>
         </div>
-        <div class="tiles">
-          <article class="tile">
-            <div class="tile__media"><img src="assets/img/mechanic-repair-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="A sport bike stripped down to its throttle bodies and wiring during a repair."></div>
-            <p class="meta mono">Da Nang · Apr–Jul 2026</p>
+        <div class="tiles tiles--pair">
+          <article class="tile tile--lead">
+            <div class="tile__media"><img src="assets/img/mechanic-repair-1600.webp" srcset="assets/img/mechanic-repair-800.webp 800w, assets/img/mechanic-repair-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 60vw" width="1600" height="1200" loading="lazy" decoding="async" data-zoom alt="A sport bike stripped down to its throttle bodies and wiring during a repair."></div>
+            <p class="meta mono">Thoi Tan Motorcycle Repair · Da Nang · Apr–Jul 2026</p>
             <h3>Motorbike mechanic apprentice</h3>
-            <p>I worked thirty hours a week at a motorbike repair shop over the summer. By the end, I was diagnosing and fixing around ten scooters a week on my own, including engines, CVTs, fuel systems, electrical systems and brakes.</p>
+            <p>The summer before university, I worked thirty hours a week at a motorbike repair shop. By the end, I was diagnosing and fixing around ten scooters a week on my own, tracing each fault back to its cause in the engine, oil, fuel, electrical, transmission or brake system. I also rebuilt whole engines and tuned carburetors.</p>
+            <p>It's where I got used to taking a machine apart, finding what's actually wrong and putting it back together so it works.</p>
           </article>
           <article class="tile">
-            <div class="tile__media"><img src="assets/img/ftc-robot-800.webp" width="800" height="1288" loading="lazy" decoding="async" style="object-position: 50% 45%" alt="The team's red FTC robot on the workshop floor."></div>
+            <div class="tile__media"><img src="assets/img/ftc-robot-800.webp" width="800" height="1288" loading="lazy" decoding="async" data-zoom style="object-position: 50% 45%" alt="The team's red FTC robot on the workshop floor."></div>
             <p class="meta mono">Le Quy Don High School · 2023–2026</p>
             <h3>FIRST Tech Challenge</h3>
-            <p>Our team placed 2nd nationally. I designed the intake, the part that picks game pieces up off the floor.</p>
-          </article>
-          <article class="tile">
-            <div class="tile__media"><img src="assets/img/shop-welding-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Me in a welding helmet and jacket at a fixture table with a practice weld."></div>
-            <p class="meta mono">Iowa State · 2026</p>
-            <h3>Machine-shop training</h3>
-            <p>Training in metal and wood machining, welding and sheet metal, so I can make more of the parts I design myself.</p>
+            <p>My team, NMA ThunderClaw, finished 2nd at the 2026 Vietnam Championship as the finalist alliance captain. I designed the intake, the part that picks game pieces up off the floor.</p>
           </article>
         </div>
       </div>

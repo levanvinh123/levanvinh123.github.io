@@ -47,7 +47,7 @@ function initHeroSlides() {
   }, 5000);
 }
 
-// Tabs (Small builds): click or arrow keys switch panels.
+// Tabs (Side projects): click or arrow keys switch panels.
 function initTabs() {
   document.querySelectorAll('[role="tablist"]').forEach((list) => {
     const tabs = [...list.querySelectorAll('[role="tab"]')];
@@ -201,7 +201,7 @@ function initLightbox() {
   });
 }
 
-// Small builds: one long filmstrip that drifts slowly to the left and loops. Every picture is
+// Side projects: one long filmstrip that drifts slowly to the left and loops. Every picture is
 // shown whole, in its own shape, at the strip's height. The Built / CAD / Code buttons glide to
 // a group and light up for the group on screen; the arrows glide one project at a time.
 // The strip keeps moving, except while the mouse is over a code window, so it can be read.
