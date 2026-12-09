@@ -201,230 +201,217 @@ function initLightbox() {
   });
 }
 
-// Small-builds slideshow. Slides move with the ease-in-out curve in home.css, hold for
-// --hold, then move on; after the last slide a copy of the first one lets the loop keep
-// sliding forward instead of rewinding. Buttons jump to a group, arrows/keys/swipes step by hand.
-// It waits while off screen, while the pointer or focus is on it, and in a hidden tab;
-// with reduced motion it never moves on its own.
+// Small builds: one long filmstrip that drifts slowly to the left and loops. Every picture is
+// shown whole, in its own shape, at the strip's height. The Built / CAD / Code buttons glide to
+// a group and light up for the group on screen; the arrows glide one project at a time.
+// The strip keeps moving, except while the mouse is over a code window, so it can be read.
 function initReel() {
   document.querySelectorAll("[data-reel]").forEach((reel) => {
     const track = reel.querySelector(".reel__track");
     const stage = reel.querySelector(".reel__stage");
-    const dotBox = reel.querySelector(".reel__dots");
     const buttons = [...reel.querySelectorAll("[data-go]")];
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const hold = parseFloat(getComputedStyle(reel).getPropertyValue("--hold")) * 1000 || 4500;
-    const GAP = 8; // between pictures, as in home.css
-    const SHRINK = 0.7; // a picture may shrink to 70% of the slide's height to share a slide
+    const SPEED = 65; // px per second (one loop is a few minutes)
+    const GLIDE = 1100; // ms for a button or arrow move
 
-    // What index.html lists: each slide is one project's pictures, or one code window.
-    const sets = [...track.querySelectorAll(":scope > .frame")].map((frame) => ({
-      group: frame.dataset.group,
-      label: frame.dataset.title,
-      title: frame.querySelector(".frame__title"),
-      code: frame.classList.contains("frame--code") ? frame : null,
-      pics: [...frame.querySelectorAll(".pic")].map((el) => ({
-        el,
-        w: +el.dataset.w || 16,
-        h: +el.dataset.h || 9,
-      })),
-    }));
+    // index.html lists one .frame per project; turn each into a strip "set"
+    const sets = [...track.querySelectorAll(":scope > .frame")].map((frame) => {
+      const set = document.createElement("div");
+      set.dataset.group = frame.dataset.group;
+      set.setAttribute("role", "group");
+      set.setAttribute("aria-label", frame.dataset.title);
+      const code = frame.querySelector(".code-item");
+      if (code) {
+        set.className = "strip__set strip__set--code";
+        set.append(code);
+      } else {
+        set.className = "strip__set";
+        const title = frame.querySelector(".frame__title");
+        if (title) set.append(title);
+        frame.querySelectorAll(".pic").forEach((pic) => set.append(pic));
+      }
+      return set;
+    });
     if (!sets.length) return;
 
-    let frames = [];
-    let dots = [];
-    let index = 0;
-    let timer = 0;
-    let onScreen = false;
-    let built = "";
-
-    // Lay a project's pictures side by side in their own shape (stacked on a tall, narrow
-    // screen). The next picture starts a new slide when it would not fit, so a project with
-    // mismatched pictures gets two slides instead of being squeezed into one.
-    const split = (pics, W, H, row) => {
-      const length = (p) => (row ? (H * p.w) / p.h : (W * p.h) / p.w); // along the row or column
-      const room = row ? W : H;
-      const slides = [];
-      let current = [];
-      let used = 0;
-      for (const p of pics) {
-        const add = length(p) + (current.length ? GAP : 0);
-        if (current.length && (used + add) * SHRINK > room) {
-          slides.push(current);
-          current = [];
-          used = 0;
-        }
-        used += length(p) + (current.length ? GAP : 0);
-        current.push(p);
-      }
-      if (current.length) slides.push(current);
-      return slides;
-    };
-    const size = (pics, W, H, row) => {
-      const gaps = GAP * (pics.length - 1);
-      if (row) {
-        const sum = pics.reduce((s, p) => s + p.w / p.h, 0);
-        let h = Math.min(H, (W - gaps) / sum, ...pics.map((p) => p.h)); // never past their own size
-        pics.forEach((p) => Object.assign(p.el.style, { width: `${(h * p.w) / p.h}px`, height: `${h}px` }));
-      } else {
-        const sum = pics.reduce((s, p) => s + p.h / p.w, 0);
-        let w = Math.min(W, (H - gaps) / sum, ...pics.map((p) => p.w));
-        pics.forEach((p) => Object.assign(p.el.style, { width: `${w}px`, height: `${(w * p.h) / p.w}px` }));
-      }
-    };
-
-    const build = () => {
-      const W = stage.clientWidth - 2 * GAP;
-      const H = stage.clientHeight;
-      const row = W >= H;
-      const key = `${W}x${H}`;
-      if (key === built) return;
-      built = key;
-      const showing = frames[index % frames.length]?.querySelector(".pic, .code-item");
-
-      frames = [];
-      for (const set of sets) {
-        if (set.code) {
-          frames.push(set.code);
-          continue;
-        }
-        split(set.pics, W, H, row).forEach((pics, n) => {
-          const frame = document.createElement("div");
-          frame.className = "frame";
-          frame.dataset.group = set.group;
-          frame.setAttribute("role", "group");
-          frame.setAttribute("aria-roledescription", "slide");
-          frame.setAttribute("aria-label", set.label);
-          const box = document.createElement("div");
-          box.className = row ? "frame__set" : "frame__set frame__set--col";
-          if (set.title) box.append(n ? set.title.cloneNode(true) : set.title);
-          pics.forEach((p) => box.append(p.el));
-          size(pics, W, H, row);
-          frame.append(box);
-          frames.push(frame);
-        });
-      }
-
-      // a copy of slide 1 at the end, so the show can keep sliding forward and wrap unseen
-      const copy = frames[0].cloneNode(true);
+    // a second copy follows the first, so the strip can loop without a visible jump
+    const originals = sets.flatMap((set) => [...set.querySelectorAll("img[data-zoom]")]);
+    const copies = sets.map((set) => {
+      const copy = set.cloneNode(true);
       copy.setAttribute("aria-hidden", "true");
       copy.inert = true;
-      copy.querySelectorAll("[data-zoom]").forEach((el) => el.removeAttribute("data-zoom"));
-      track.replaceChildren(...frames, copy);
-
-      dots = frames.map((frame, i) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "reel__dot";
-        dot.tabIndex = -1;
-        dot.setAttribute("aria-label", `Slide ${i + 1}`);
-        if (i && frames[i - 1].dataset.group !== frame.dataset.group) dot.classList.add("is-first");
-        dot.addEventListener("click", () => go(i));
-        return dot;
-      });
-      dotBox?.replaceChildren(...dots);
-
-      const at = frames.findIndex((frame) => showing && frame.contains(showing));
-      index = Math.max(at, 0);
-      place(index, false);
-      show();
-      schedule();
-    };
-
-    const place = (i, animate) => {
-      track.style.transition = animate ? "" : "none";
-      track.style.transform = `translateX(${-i * 100}%)`;
-      if (!animate) void track.offsetWidth; // apply the jump before the next slide animates
-    };
-    const show = () => {
-      const current = index % frames.length;
-      frames.forEach((frame, i) => {
-        const on = i === current;
-        frame.inert = !on;
-        frame.setAttribute("aria-hidden", String(!on));
-        frame.querySelectorAll("video").forEach((video) => (on && onScreen ? video.play().catch(() => {}) : video.pause()));
-      });
-      // load this slide's and the next slide's pictures now, so they are ready when they slide in
-      [frames[current], frames[(current + 1) % frames.length]].forEach((frame) =>
-        frame.querySelectorAll("img[loading='lazy']").forEach((img) => (img.loading = "eager"))
-      );
-      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.go === frames[current].dataset.group)));
-      dots.forEach((dot, i) => {
-        dot.classList.remove("is-on");
-        if (i === current) {
-          void dot.offsetWidth; // restart the fill animation
-          dot.classList.add("is-on");
-        }
-      });
-    };
-    // Slides move on by themselves while the section is on screen; they wait while the page is
-    // in a background tab, or while someone is using the keyboard inside the slideshow.
-    let keyboard = false;
-    const schedule = () => {
-      clearTimeout(timer);
-      const running = onScreen && !keyboard && !document.hidden;
-      reel.classList.toggle("is-paused", !running);
-      if (running) timer = setTimeout(() => go(index + 1), hold);
-    };
-    function go(i) {
-      if (index === frames.length) place(0, false), (index = 0); // still on the copy: settle first
-      if (i < 0) {
-        place(frames.length, false); // the copy looks like slide 1, so step back from it
-        i = frames.length - 1;
-      }
-      index = Math.min(i, frames.length);
-      place(index, !reduce);
-      if (reduce && index === frames.length) index = 0, place(0, false);
-      show();
-      schedule();
-    }
-    track.addEventListener("transitionend", (event) => {
-      if (event.target === track && index === frames.length) {
-        index = 0;
-        place(0, false);
-      }
+      return copy;
     });
-
-    buttons.forEach((b) =>
-      b.addEventListener("click", () => go(frames.findIndex((f) => f.dataset.group === b.dataset.go)))
+    track.replaceChildren(...sets, ...copies);
+    // clicking a photo in the copy opens the same photo in the lightbox
+    copies.forEach((copy) =>
+      copy.querySelectorAll("img[data-zoom]").forEach((img) => {
+        const twin = originals.find((o) => o.getAttribute("src") === img.getAttribute("src"));
+        img.removeAttribute("data-zoom");
+        copy.inert = false; // allow the click, but keep it out of tab order and screen readers
+        img.tabIndex = -1;
+        img.style.cursor = "zoom-in";
+        img.addEventListener("click", () => twin?.click());
+      })
     );
-    reel.querySelector(".reel__arrow--prev")?.addEventListener("click", () => go(index - 1));
-    reel.querySelector(".reel__arrow--next")?.addEventListener("click", () => go(index + 1));
-    reel.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft") go(index - 1);
-      if (event.key === "ArrowRight") go(index + 1);
-    });
-    stage.addEventListener("focusin", (e) => {
-      keyboard = e.target.matches(":focus-visible");
-      schedule();
-    });
-    stage.addEventListener("focusout", (e) => {
-      if (!stage.contains(e.relatedTarget)) (keyboard = false), schedule();
+    copies.forEach((copy) => copy.querySelectorAll("a, button, [tabindex]").forEach((el) => (el.tabIndex = -1)));
+
+    // size every picture: the strip's height, its own shape, never wider than most of the screen
+    let loop = 1; // length of one copy, in px
+    let ranges = []; // where each set starts and ends inside one copy
+    const layout = () => {
+      const W = stage.clientWidth;
+      const H = stage.clientHeight;
+      // on a phone a wide photo may run past the screen edge; it drifts by anyway
+      const widest = W < 700 ? W * 1.3 : W * 0.88;
+      track.querySelectorAll(".pic").forEach((pic) => {
+        const w = +pic.dataset.w || 16;
+        const h = +pic.dataset.h || 9;
+        const height = Math.min(H, h, (widest * h) / w);
+        const width = (height * w) / h;
+        pic.style.width = `${width}px`;
+        pic.style.height = `${height}px`;
+        pic.querySelector("img")?.setAttribute("sizes", `${Math.ceil(width)}px`);
+      });
+      track.querySelectorAll(".strip__set--code").forEach((set) => (set.style.width = `${Math.min(W * 0.92, 1180)}px`));
+      loop = copies[0].offsetLeft - sets[0].offsetLeft;
+      ranges = sets.map((set) => ({ group: set.dataset.group, start: set.offsetLeft - sets[0].offsetLeft, end: set.offsetLeft - sets[0].offsetLeft + set.offsetWidth }));
+    };
+
+    let x = 0; // how far the strip has moved, in px (wraps at one copy)
+    let speed = reduce ? 0 : SPEED;
+    let glide = null; // { from, to, start } while a button or arrow move runs
+    let reading = false; // mouse over a code window
+    let onScreen = false;
+    let last = 0;
+    let frame = 0;
+    let shownGroup = "";
+    const wrap = (v) => ((v % loop) + loop) % loop;
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    const paint = () => {
+      x = wrap(x);
+      track.style.transform = `translate3d(${-x}px, 0, 0)`;
+      // the group under the left third of the stage lights its button
+      const probe = wrap(x + stage.clientWidth * 0.3);
+      const group = (ranges.find((r) => probe >= r.start && probe < r.end + 28) || ranges[0]).group;
+      if (group !== shownGroup) {
+        shownGroup = group;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.go === group)));
+      }
+      reel.style.setProperty("--progress", (x / loop).toFixed(4));
+    };
+    const tick = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      if (glide) {
+        const t = Math.min((now - glide.start) / GLIDE, 1);
+        x = glide.from + (glide.to - glide.from) * ease(t);
+        if (t === 1) glide = null;
+      } else {
+        const target = reduce || reading ? 0 : SPEED;
+        speed += (target - speed) * Math.min(dt * 3, 1); // ease into and out of a pause
+        x += speed * dt;
+      }
+      paint();
+      frame = requestAnimationFrame(tick);
+    };
+    const run = () => {
+      cancelAnimationFrame(frame);
+      if (onScreen && !document.hidden) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+
+    // glide to a spot that is `distance` px away (shortest way round the loop)
+    const glideTo = (start) => {
+      let distance = wrap(start - x);
+      if (distance > loop / 2) distance -= loop;
+      if (reduce) {
+        x += distance;
+        paint();
+        return;
+      }
+      glide = { from: x, to: x + distance, start: performance.now() };
+    };
+    const edge = () => stage.clientWidth * 0.06; // leave a little room on the left
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        const r = ranges.find((r) => r.group === b.dataset.go);
+        if (r) glideTo(r.start - edge());
+      })
+    );
+    const step = (dir) => {
+      const here = wrap(x + edge());
+      const starts = ranges.map((r) => r.start);
+      let next;
+      if (dir > 0) next = starts.find((s) => s > here + 20) ?? starts[0] + loop;
+      else next = [...starts].reverse().find((s) => s < here - 20) ?? starts[starts.length - 1] - loop;
+      glideTo(next - edge());
+    };
+    reel.querySelector(".reel__arrow--prev")?.addEventListener("click", () => step(-1));
+    reel.querySelector(".reel__arrow--next")?.addEventListener("click", () => step(1));
+    reel.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
     });
 
-    // swipe on touch screens
-    let startX = null;
-    stage.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") startX = e.clientX; });
-    stage.addEventListener("pointerup", (e) => {
-      if (startX === null) return;
-      const dx = e.clientX - startX;
-      startX = null;
-      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
-    });
+    // pause while reading code
+    track.addEventListener("pointerover", (e) => (reading = e.pointerType === "mouse" && !!e.target.closest(".strip__set--code")));
+    stage.addEventListener("pointerleave", () => (reading = false));
 
-    document.addEventListener("visibilitychange", schedule);
+    // drag with a finger
+    let drag = null;
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse") return;
+      drag = { x: e.clientX, from: x };
+      glide = null;
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      x = drag.from - (e.clientX - drag.x);
+      speed = 0;
+      paint();
+    });
+    const endDrag = () => (drag = null);
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+
+    // play the clips that are on screen, pause the rest
+    const videos = [...track.querySelectorAll("video")];
+    setInterval(() => {
+      if (!onScreen) return;
+      const box = stage.getBoundingClientRect();
+      videos.forEach((video) => {
+        const r = video.getBoundingClientRect();
+        const visible = r.right > box.left && r.left < box.right;
+        if (visible && video.paused) video.play().catch(() => {});
+        if (!visible && !video.paused) video.pause();
+      });
+    }, 400);
+
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) track.querySelectorAll("img[loading='lazy']").forEach((img) => (img.loading = "eager"));
+      else videos.forEach((v) => v.pause());
+      run();
+    }, { rootMargin: "300px 0px" }).observe(stage);
+    document.addEventListener("visibilitychange", run);
+
     let resizing = 0;
     window.addEventListener("resize", () => {
       clearTimeout(resizing);
-      resizing = setTimeout(build, 200);
+      resizing = setTimeout(() => {
+        const at = x / loop;
+        layout();
+        x = at * loop;
+        paint();
+      }, 150);
     });
-    new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      show();
-      schedule();
-    }, { threshold: 0.35 }).observe(stage);
 
-    build();
+    layout();
+    paint();
   });
 }
 

@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="../assets/css/site.css?v=959eb571">
   <link rel="stylesheet" href="../assets/css/project.css?v=76f15e77">
-  <script src="../assets/js/site.js?v=4586a9d3" defer></script>
+  <script src="../assets/js/site.js?v=7f18afba" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,14 +56,14 @@
         <a class="back mono" href="../#lv-battery">← Back to all projects</a>
         <p class="mono">Iowa State Formula SAE</p>
         <h1>Low-voltage battery pack</h1>
-        <p class="project-hero__lead">A pack made for the car, replacing a power-tool battery that couldn't last through testing.</p>
+        <p class="project-hero__lead">I'm designing a low-voltage pack for the car to replace a power-tool battery that couldn't last through testing.</p>
       </div>
     </section>
 
     <div class="wrap project-layout">
       <aside>
         <dl class="facts">
-          <div><dt class="label">Role</dt><dd>Owner of design and build</dd></div>
+          <div><dt class="label">Role</dt><dd>Design and build</dd></div>
           <div><dt class="label">Team</dt><dd>Powertrain, LV systems</dd></div>
           <div><dt class="label">When</dt><dd>Sep 2026 – now</dd></div>
           <div><dt class="label">Tools</dt><dd>SolidWorks, Altium Designer</dd></div>
@@ -84,15 +84,15 @@
       <article class="prose">
         <section id="problem">
           <h2><span class="mono">01</span>The problem</h2>
-          <p>The low-voltage system runs the car's electronics. It ran from a power-tool pack of about 22&nbsp;Wh, which wasn't enough: during testing the team had to bring external batteries to keep the LV side alive.</p>
-          <p>I took on the design and build of a pack made for the car.</p>
+          <p>The low-voltage system powers the car's electronics. The previous power-tool pack held about 22 Wh, which wasn't enough for testing, so the team had to bring external batteries to keep the LV system running.</p>
+          <p>I took on designing and building a replacement pack for the car.</p>
         </section>
 
         <section id="sizing">
           <h2><span class="mono">02</span>Sizing the pack</h2>
-          <p>Two numbers set the design. The LV loads draw <strong>15–20&nbsp;A continuous and about 35&nbsp;A peak</strong> at roughly 11&nbsp;V. Energy matters just as much: running out of LV power ends a test, and space in the car is tight, so the pack has to hold a lot in a small box.</p>
+          <p>The pack has to meet both current and energy requirements. The LV loads draw <strong>15–20&nbsp;A continuous and about 35&nbsp;A peak</strong> at roughly 11&nbsp;V. Running out of LV power stops testing, and space in the car is limited, so the pack also needs enough energy in a compact enclosure.</p>
           <p>A 3S3P lithium-ion layout gives about 11&nbsp;V nominal, and the three cells in parallel share the peak current.</p>
-          <p>My first pass, for the preliminary design review, started from 100&nbsp;W for 30 minutes, so at least 50&nbsp;Wh. Three cells in series give 10.8&nbsp;V nominal, so about 9.3&nbsp;A. With two in parallel, the safe capacity only came to about 43&nbsp;Wh, not enough. Three in parallel cleared 73&nbsp;Wh, which is why it's 3S3P. The current pack keeps the layout and moves to Samsung 50S 21700 cells.</p>
+          <p>For the preliminary design review, I started with a requirement of 100 W for 30 minutes, or at least 50 Wh. Three cells in series give 10.8 V nominal, so the current would be about 9.3 A. With two in parallel, the safe capacity was only about 43 Wh, which wasn't enough. Three in parallel cleared 73 Wh, which is why I chose 3S3P. The current pack keeps that layout but uses Samsung 50S 21700 cells.</p>
           <div class="result">
             <span class="result__value">~162 Wh</span>
             <p>against about 22&nbsp;Wh from the tool pack it replaces.</p>
@@ -101,42 +101,42 @@
 
         <section id="designs">
           <h2><span class="mono">03</span>Four designs</h2>
-          <p>Most of the work went into how the cells connect and where the fuses go. Each design fixed what the one before it got wrong, so here's each one with what I changed and what still wasn't right.</p>
+          <p>Most of the work went into connecting the cells and deciding where the fuses should go. I went through four designs to work through the problems I found.</p>
           <ol class="iterations">
             <li class="iter">
-              <img src="../assets/img/lv-design-1-800.webp" loading="lazy" decoding="async" data-zoom alt="First design: red cells in a grey printed case with a red toggle-latch clamp, lid open.">
+              <img src="../assets/img/lv-design-1-800.webp" loading="lazy" decoding="async" data-zoom alt="First design: red cells in a gray printed case with a red toggle-latch clamp, lid open.">
               <div class="iter__text">
                 <p class="iter__tag mono">Design 1 · PDR</p>
-                <h3>A box that works on paper</h3>
-                <p>Panasonic 18650 cells (we still had them in stock) in 3×3 spacers, nickel-plated steel strip, and eight 20&nbsp;A fuses spread across the parallel connections so the current shares evenly. The case is printed in fire-retardant PC with a hinged lid and a toggle-latch clamp. 102×104×86&nbsp;mm, close to 1.5&nbsp;kg.</p>
-                <p class="iter__next"><span class="mono">What went wrong</span>It was honestly pretty primitive. The fuses and their wires took a lot of height, the clamp I wanted with a lock hole didn't exist online, and the wires weren't even modeled yet.</p>
+                <h3>Initial layout</h3>
+                <p>Panasonic 18650 cells (we still had them in stock) in 3×3 spacers, nickel-plated steel strip, and eight 20&nbsp;A fuses spread across the parallel connections to share the current evenly. The case design uses fire-retardant PC, a hinged lid and a toggle-latch clamp. 102×104×86&nbsp;mm, close to 1.5&nbsp;kg.</p>
+                <p class="iter__next"><span class="mono">What needed work</span>It was honestly pretty basic. The fuses and their wires took up a lot of height, I couldn't find the clamp I wanted with a lock hole, and I hadn't modeled the wires yet.</p>
               </div>
             </li>
             <li class="iter">
               <img src="../assets/img/lv-design-2-800.webp" loading="lazy" decoding="async" data-zoom alt="Second design: top view of a busbar plate with narrow fusible necks between the cells.">
               <div class="iter__text">
                 <p class="iter__tag mono">Design 2 · busbar</p>
-                <h3>Make the busbar the fuse</h3>
-                <p>Instead of separate fuses, each cell connects to a busbar through a thin neck that melts on a current spike. I worked out the neck width from how fast it heats up (the calculation is below). Dropping the fuses cut more than 10&nbsp;mm of height, and the wire path got cleaner too.</p>
-                <p class="iter__next"><span class="mono">What went wrong</span>The neck came out at 0.85×0.2&nbsp;mm. That's too small to make reliably, and I hadn't thought the spacers through carefully either.</p>
+                <h3>Fusible links in the busbar</h3>
+                <p>Instead of separate fuses, each cell connects to a busbar through a thin neck designed to melt under excess current. I calculated the neck width from how quickly it heats up (shown below). Removing the separate fuses cut more than 10&nbsp;mm of height and simplified the wire routing.</p>
+                <p class="iter__next"><span class="mono">What needed work</span>The neck came out at 0.85×0.2&nbsp;mm, which was too small to make reliably. I also hadn't thought the spacers through carefully enough.</p>
               </div>
             </li>
             <li class="iter">
               <img src="../assets/img/lv-design-3-800.webp" loading="lazy" decoding="async" data-zoom alt="Third design: nine red cells in black spacers with green insulator rings.">
               <div class="iter__text">
                 <p class="iter__tag mono">Design 3 · spacers</p>
-                <h3>Buy what's proven</h3>
-                <p>Standard spacers instead of printed ones, since they're more reliable and cheaper. I also compared strip materials and went with pure nickel over nickel-plated steel: lower resistance, less likely to crack under vibration, and our spot welder can handle it. 7–8&nbsp;mm wide, 0.3&nbsp;mm thick, welded along the bottom.</p>
-                <p class="iter__next"><span class="mono">What went wrong</span>The cells were connected well now, but there was still no clean place for the fuses.</p>
+                <h3>Standard cell spacers</h3>
+                <p>I switched from printed spacers to standard ones because they were more reliable and cheaper. I also compared strip materials and chose pure nickel over nickel-plated steel for its lower resistance and better resistance to cracking under vibration. Our spot welder can handle it too. 7–8&nbsp;mm wide, 0.3&nbsp;mm thick, welded along the bottom.</p>
+                <p class="iter__next"><span class="mono">What needed work</span>The cell connections had improved, but I still hadn't found a good place for the fuses.</p>
               </div>
             </li>
             <li class="iter">
               <img src="../assets/img/lv-design-4-800.webp" loading="lazy" decoding="async" data-zoom alt="Fourth design: a green fuse PCB laid over the cells inside the case.">
               <div class="iter__text">
                 <p class="iter__tag mono">Design 4 · fuse PCB</p>
-                <h3>Put the fuses on a board</h3>
-                <p>A small PCB on top carries nine 10&nbsp;A fast-acting SMD fuses, one per cell. Each cell gets a nickel tab with a pre-soldered wire that goes through the board. Balance leads leave on a JST-XH and power on an XT60. 90×82×71.5&nbsp;mm.</p>
-                <p class="iter__next"><span class="mono">Where it went</span>This is the layout the current pack keeps, now with Samsung 50S 21700 cells and a mount under the LV electronics box.</p>
+                <h3>A board for the fuses</h3>
+                <p>A small PCB on top carries nine 10&nbsp;A fast-acting SMD fuses, one per cell. Each cell has a nickel tab with a pre-soldered wire that goes through the board. Balance leads connect through a JST-XH and power through an XT60. 90×82×71.5&nbsp;mm.</p>
+                <p class="iter__next"><span class="mono">Current design</span>The current pack keeps this layout, now with Samsung 50S 21700 cells and a mount under the LV electronics box.</p>
               </div>
             </li>
           </ol>
@@ -153,7 +153,7 @@
 
         <section id="fuses">
           <h2><span class="mono">04</span>Fuse board</h2>
-          <p>I laid out a two-layer fuse board in Altium Designer. Each of the nine cells connects through its own 10&nbsp;A fast-acting SMD fuse, F1 to F9. The copper is 2&nbsp;oz with wide traces so it stays cool, and the board also carries the balance connections and the positive output.</p>
+          <p>I laid out a two-layer fuse board in Altium Designer. Each of the nine cells connects through its own 10&nbsp;A fast-acting SMD fuse, F1 to F9. The board uses 2 oz copper and wide traces to limit heating, and also carries the balance connections and the positive output.</p>
           <figure class="figure figure--trio">
             <img src="../assets/img/lv-fuse-board-800.webp" width="472" height="802" loading="lazy" decoding="async" data-zoom
                  alt="3D view of the fuse board: nine fuses F1 to F9, cell pads B1+ to B9+, a balance connector and the POS+ output.">
@@ -167,19 +167,19 @@
 
         <section id="enclosure">
           <h2><span class="mono">05</span>Enclosure and mount</h2>
-          <p>To meet the rules, the enclosure is designed in a <strong>UL&nbsp;94&nbsp;V-0</strong> rated, fire-resistant material. It hangs under the serviceable LV electronics enclosure and comes off with a quick-release snap-fit, which came out of my <a href="snap-fit.html">snap-fit study</a>.</p>
+          <p>To meet the rules, I designed the enclosure for a <strong>UL&nbsp;94&nbsp;V-0</strong> rated, fire-resistant material. It mounts under the serviceable LV electronics enclosure, with a quick-release snap-fit developed through my <a href="snap-fit.html">snap-fit study</a>.</p>
           <p>The design went through several versions. The first concept was little more than a box around the cells. The current one adds the lid flange, the fuse board, the output connector and the mount.</p>
           <figure class="figure">
             <img src="../assets/img/lv-battery-v1-1600.webp" srcset="../assets/img/lv-battery-v1-800.webp 800w, ../assets/img/lv-battery-v1-1600.webp 1600w"
                  sizes="(max-width: 900px) 100vw, 60vw" width="1600" height="944" loading="lazy" decoding="async" data-zoom
-                 alt="SolidWorks window showing the first concept: three red cells inside a plain grey box.">
+                 alt="SolidWorks window showing the first concept: three red cells inside a plain gray box.">
             <figcaption class="mono">Concept V1 in SolidWorks.</figcaption>
           </figure>
           <figure class="figure">
             <img src="../assets/img/lv-pack-solidworks-1600.webp" srcset="../assets/img/lv-pack-solidworks-800.webp 800w, ../assets/img/lv-pack-solidworks-1600.webp 1600w"
                  sizes="(max-width: 900px) 100vw, 60vw" width="1537" height="865" loading="lazy" decoding="async" data-zoom
-                 alt="SolidWorks window with the current assembly: the black pack under a grey mount, with the feature tree listing Samsung 50S 21700 cells, spacers, a TPU gasket and threaded heat-set inserts.">
-            <figcaption class="mono">The current assembly: the pack under its grey mount. The tree lists the Samsung 50S 21700 cells, spacers, a TPU gasket and threaded heat-set inserts.</figcaption>
+                 alt="SolidWorks window with the current assembly: the black pack under a gray mount, with the feature tree listing Samsung 50S 21700 cells, spacers, a TPU gasket and threaded heat-set inserts.">
+            <figcaption class="mono">The current assembly: the pack under its gray mount. The tree lists the Samsung 50S 21700 cells, spacers, a TPU gasket and threaded heat-set inserts.</figcaption>
           </figure>
           <p>Next: print the enclosure and build the pack.</p>
         </section>

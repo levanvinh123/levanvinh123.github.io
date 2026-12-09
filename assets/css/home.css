@@ -288,10 +288,10 @@
 
 @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
 
-/* 5. Small builds: one wide slideshow -------------------------------------
-   Slides ease in and out (slow start, fast middle, slow stop), hold, then move on:
-   Built, then CAD, then Code, and round again. The buttons jump to a group and
-   show which one is on screen; the faint arrows step by hand. Driven by site.js. */
+/* 5. Small builds: one long filmstrip ---------------------------------------
+   Every picture whole, at the strip's height, drifting slowly left and looping. The
+   buttons glide to Built, CAD or Code and light up for the group on screen; the faint
+   arrows glide one project at a time. Driven by site.js (initReel). */
 .reel { --hold: 4.5s; margin-top: 8px; }
 .reel__bar {
   display: flex;
@@ -318,51 +318,28 @@
 .reel__groups button:hover { border-color: var(--ink); transform: translateY(-2px); }
 .reel__groups button:active { transform: translateY(1px); }
 .reel__groups button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.reel__dots { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
-.reel__dot {
-  position: relative;
-  width: 18px;
-  height: 4px;
-  padding: 0;
-  border: 0;
-  border-radius: 2px;
-  overflow: hidden;
-  background: var(--line);
-  cursor: pointer;
-}
-.reel__dot.is-first { margin-left: 10px; } /* small gap between groups */
-.reel__dot:first-child { margin-left: 0; }
-.reel__dot.is-on { width: 34px; }
-.reel__dot.is-on::after { /* fills while the slide holds */
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  transform-origin: left;
-  animation: dot-fill var(--hold) linear forwards;
-}
-.reel.is-paused .reel__dot.is-on::after { animation-play-state: paused; }
-@keyframes dot-fill { from { transform: scaleX(0); } }
+/* how far round the strip is: fills as it drifts (site.js sets --progress) */
+.reel__progress { position: relative; width: 160px; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.reel__progress span { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(var(--progress, 0)); }
 
-.reel__stage { position: relative; overflow: hidden; height: clamp(360px, 66vh, 640px); }
+.reel__stage {
+  position: relative;
+  overflow: hidden;
+  height: clamp(360px, 66vh, 640px);
+  touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+}
 .reel__track {
   display: flex;
+  align-items: center;
+  gap: 28px; /* between projects */
+  width: max-content;
   height: 100%;
-  transition: transform 1.25s cubic-bezier(0.65, 0, 0.35, 1);
+  padding-left: 28px;
   will-change: transform;
 }
-.frame {
-  position: relative;
-  flex: 0 0 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-/* site.js puts a slide's pictures in a row (a column on a tall, narrow screen) and gives each
-   one a width and height in its own shape: nothing is cropped or stretched */
-.frame__set { position: relative; display: flex; gap: 8px; }
-.frame__set--col { flex-direction: column; }
+.strip__set { position: relative; flex: none; display: flex; align-items: center; gap: 8px; }
 
 .pic { position: relative; flex: none; margin: 0; overflow: hidden; border-radius: 8px; background: #1b1d20; }
 .pic img,
@@ -393,6 +370,7 @@
   display: flex;
   gap: 10px;
   align-items: baseline;
+  margin: 0;
   padding: 7px 14px;
   border-radius: 6px;
   background: rgb(12 13 15 / 0.72);
@@ -403,17 +381,12 @@
 }
 .frame__title .mono { color: rgb(255 255 255 / 0.7); font-size: 0.72rem; letter-spacing: 0.08em; }
 
-/* a code slide: the text and the code window side by side, inside the page width */
-.frame--code { display: block; padding: 0; overflow: hidden; }
-.frame--code .code-item {
-  width: min(100% - 2 * var(--gutter, 24px), var(--max, 1200px));
-  height: 100%;
-  margin: 0 auto;
-  overflow: hidden;
-}
-.frame--code .codewin { max-height: 100%; overflow: hidden; display: flex; flex-direction: column; }
-.frame--code .codewin__body { min-height: 0; overflow: auto; }
-.frame--code .code-item > img { max-height: 100%; object-fit: contain; }
+/* a code panel in the strip: text and the code window side by side */
+.strip__set--code { height: 100%; }
+.strip__set--code .code-item { width: 100%; height: 100%; overflow: hidden; }
+.strip__set--code .codewin { max-height: 100%; overflow: hidden; display: flex; flex-direction: column; }
+.strip__set--code .codewin__body { min-height: 0; overflow: auto; }
+.strip__set--code .code-item > img { max-height: 100%; object-fit: contain; }
 
 /* the arrows: quiet until you reach for them */
 .reel__arrow {
@@ -444,11 +417,9 @@
 @media (max-width: 640px) {
   .reel__groups { width: 100%; }
   .reel__groups button { flex: 1; padding: 0 10px; }
-  .reel__dot { width: 10px; }
-  .reel__dot.is-on { width: 22px; }
-  .reel__dot.is-first { margin-left: 6px; }
-  .reel__stage { height: 72vh; }
-  .frame--code .code-item { grid-template-columns: 1fr; overflow: auto; }
+  .reel__stage { height: 48vh; }
+  .strip__set--code .code-item { grid-template-columns: 1fr; overflow: auto; }
+  .reel__progress { width: 100%; }
   .reel__arrow { width: 38px; height: 38px; margin-top: -19px; }
   .reel__arrow--prev { left: 8px; }
   .reel__arrow--next { right: 8px; }

@@ -38,13 +38,12 @@ python -m http.server 8123
 
 ## Adding a small build
 
-Small builds is one slideshow (`.reel` on `index.html`). Each `.frame` there is one project:
-`data-group="built"`, `"cad"` or `"code"`, a `data-title`, a `.frame__title`, and its photos or
-clips as `<figure class="pic" data-w="…" data-h="…">` (the picture's real width and height).
-site.js shows every picture whole, in its own shape, side by side (stacked on phones), and gives
-a project a second slide when its pictures don't fit on one. Copy a frame next to the others in
-its group; the buttons, progress bars, order (Built, CAD, Code) and looping follow by themselves.
-A code slide is a `.frame--code` holding one `.code-item`.
+Small builds is one filmstrip (`.reel` on `index.html`) that drifts slowly left and loops.
+Each `.frame` in the markup is one project: `data-group="built"`, `"cad"` or `"code"`, a
+`data-title`, a `.frame__title`, and its photos or clips as
+`<figure class="pic" data-w="…" data-h="…">` (the picture's real width and height, so site.js can
+show it whole in its own shape). A code panel is a frame holding one `.code-item`. Put a new
+frame next to the others in its group; the buttons, progress bar and looping follow by themselves.
 
 After changing any CSS or JS, run `python tools/site.py sync`: it stamps the links with a version
 so visitors get the new file at once instead of a cached copy.
