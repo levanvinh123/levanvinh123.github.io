@@ -38,12 +38,16 @@ python -m http.server 8123
 
 ## Adding a small build
 
-Small builds is one slideshow (`.reel` on `index.html`). Each slide is a `.frame` with
-`data-group="built"`, `"cad"` or `"code"` and a `data-title`. A frame holds one to four
-`<figure class="pic">` photos or clips (the layout follows how many), or one `.code-item`.
-Add a photo to an existing frame, or copy a whole frame next to the others in its group.
-The buttons, progress bars, order (Built, CAD, Code) and looping all come from the frames.
-Use `frame--fit` for CAD screenshots: they show at their own size and are never stretched.
+Small builds is one slideshow (`.reel` on `index.html`). Each `.frame` there is one project:
+`data-group="built"`, `"cad"` or `"code"`, a `data-title`, a `.frame__title`, and its photos or
+clips as `<figure class="pic" data-w="…" data-h="…">` (the picture's real width and height).
+site.js shows every picture whole, in its own shape, side by side (stacked on phones), and gives
+a project a second slide when its pictures don't fit on one. Copy a frame next to the others in
+its group; the buttons, progress bars, order (Built, CAD, Code) and looping follow by themselves.
+A code slide is a `.frame--code` holding one `.code-item`.
+
+After changing any CSS or JS, run `python tools/site.py sync`: it stamps the links with a version
+so visitors get the new file at once instead of a cached copy.
 
 ## Editing the header or footer
 

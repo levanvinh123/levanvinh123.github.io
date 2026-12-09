@@ -4,7 +4,8 @@
                                                 add its card to "More projects", then sync
     python tools/site.py sync                   copy the header, footer and lightbox from
                                                 index.html into every project page, and redo
-                                                every page's previous/next links
+                                                every page's previous/next links, and stamp
+                                                the CSS and JS links with a version
 
 index.html is the single source of truth:
 - the header, footer and lightbox are written once there;
@@ -70,7 +71,30 @@ def pager(prev: str, nxt: str) -> str:
     )
 
 
+def stamp() -> None:
+    """Add ?v=<content hash> to the CSS and JS links, so browsers fetch a changed file at once
+    instead of using their cached copy (GitHub Pages lets browsers keep files for 10 minutes)."""
+    import hashlib
+    root = INDEX.parent
+    pages = [INDEX, root / "tools" / "project_template.html", *sorted(PROJECTS.glob("*.html"))]
+    for path in pages:
+        if not path.exists():
+            continue
+        page = read(path)
+
+        def versioned(m: re.Match) -> str:
+            file = root / "assets" / m.group(2)
+            digest = hashlib.md5(file.read_bytes()).hexdigest()[:8] if file.exists() else None
+            return f"{m.group(1)}assets/{m.group(2)}" + (f"?v={digest}" if digest else "")
+
+        new_page = re.sub(r'((?:\.\./)?)assets/((?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?', versioned, page)
+        if new_page != page:
+            write(path, new_page)
+            print(f"stamped  {path.relative_to(root).as_posix()}")
+
+
 def sync() -> None:
+    stamp()
     index = read(INDEX)
     shared = {name: for_project_page(rx.search(index).group(0)) for name, rx in BLOCKS.items()}
     order = project_order(index)

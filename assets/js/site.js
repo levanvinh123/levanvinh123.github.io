@@ -209,38 +209,130 @@ function initLightbox() {
 function initReel() {
   document.querySelectorAll("[data-reel]").forEach((reel) => {
     const track = reel.querySelector(".reel__track");
-    const frames = [...track.querySelectorAll(":scope > .frame")];
-    if (!frames.length) return;
+    const stage = reel.querySelector(".reel__stage");
+    const dotBox = reel.querySelector(".reel__dots");
     const buttons = [...reel.querySelectorAll("[data-go]")];
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hold = parseFloat(getComputedStyle(reel).getPropertyValue("--hold")) * 1000 || 4500;
+    const GAP = 8; // between pictures, as in home.css
+    const SHRINK = 0.7; // a picture may shrink to 70% of the slide's height to share a slide
 
-    const copy = frames[0].cloneNode(true);
-    copy.setAttribute("aria-hidden", "true");
-    copy.inert = true;
-    copy.querySelectorAll("[data-zoom]").forEach((el) => el.removeAttribute("data-zoom"));
-    track.append(copy);
+    // What index.html lists: each slide is one project's pictures, or one code window.
+    const sets = [...track.querySelectorAll(":scope > .frame")].map((frame) => ({
+      group: frame.dataset.group,
+      label: frame.dataset.title,
+      title: frame.querySelector(".frame__title"),
+      code: frame.classList.contains("frame--code") ? frame : null,
+      pics: [...frame.querySelectorAll(".pic")].map((el) => ({
+        el,
+        w: +el.dataset.w || 16,
+        h: +el.dataset.h || 9,
+      })),
+    }));
+    if (!sets.length) return;
 
-    const dotBox = reel.querySelector(".reel__dots");
-    const dots = frames.map((frame, i) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "reel__dot";
-      dot.dataset.group = frame.dataset.group;
-      if (i && frames[i - 1].dataset.group !== frame.dataset.group) dot.classList.add("is-first");
-      dot.tabIndex = -1;
-      dot.addEventListener("click", () => go(i));
-      dotBox?.append(dot);
-      return dot;
-    });
-
+    let frames = [];
+    let dots = [];
     let index = 0;
     let timer = 0;
     let onScreen = false;
-    let held = false;
+    let built = "";
+
+    // Lay a project's pictures side by side in their own shape (stacked on a tall, narrow
+    // screen). The next picture starts a new slide when it would not fit, so a project with
+    // mismatched pictures gets two slides instead of being squeezed into one.
+    const split = (pics, W, H, row) => {
+      const length = (p) => (row ? (H * p.w) / p.h : (W * p.h) / p.w); // along the row or column
+      const room = row ? W : H;
+      const slides = [];
+      let current = [];
+      let used = 0;
+      for (const p of pics) {
+        const add = length(p) + (current.length ? GAP : 0);
+        if (current.length && (used + add) * SHRINK > room) {
+          slides.push(current);
+          current = [];
+          used = 0;
+        }
+        used += length(p) + (current.length ? GAP : 0);
+        current.push(p);
+      }
+      if (current.length) slides.push(current);
+      return slides;
+    };
+    const size = (pics, W, H, row) => {
+      const gaps = GAP * (pics.length - 1);
+      if (row) {
+        const sum = pics.reduce((s, p) => s + p.w / p.h, 0);
+        let h = Math.min(H, (W - gaps) / sum, ...pics.map((p) => p.h)); // never past their own size
+        pics.forEach((p) => Object.assign(p.el.style, { width: `${(h * p.w) / p.h}px`, height: `${h}px` }));
+      } else {
+        const sum = pics.reduce((s, p) => s + p.h / p.w, 0);
+        let w = Math.min(W, (H - gaps) / sum, ...pics.map((p) => p.w));
+        pics.forEach((p) => Object.assign(p.el.style, { width: `${w}px`, height: `${(w * p.h) / p.w}px` }));
+      }
+    };
+
+    const build = () => {
+      const W = stage.clientWidth - 2 * GAP;
+      const H = stage.clientHeight;
+      const row = W >= H;
+      const key = `${W}x${H}`;
+      if (key === built) return;
+      built = key;
+      const showing = frames[index % frames.length]?.querySelector(".pic, .code-item");
+
+      frames = [];
+      for (const set of sets) {
+        if (set.code) {
+          frames.push(set.code);
+          continue;
+        }
+        split(set.pics, W, H, row).forEach((pics, n) => {
+          const frame = document.createElement("div");
+          frame.className = "frame";
+          frame.dataset.group = set.group;
+          frame.setAttribute("role", "group");
+          frame.setAttribute("aria-roledescription", "slide");
+          frame.setAttribute("aria-label", set.label);
+          const box = document.createElement("div");
+          box.className = row ? "frame__set" : "frame__set frame__set--col";
+          if (set.title) box.append(n ? set.title.cloneNode(true) : set.title);
+          pics.forEach((p) => box.append(p.el));
+          size(pics, W, H, row);
+          frame.append(box);
+          frames.push(frame);
+        });
+      }
+
+      // a copy of slide 1 at the end, so the show can keep sliding forward and wrap unseen
+      const copy = frames[0].cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      copy.querySelectorAll("[data-zoom]").forEach((el) => el.removeAttribute("data-zoom"));
+      track.replaceChildren(...frames, copy);
+
+      dots = frames.map((frame, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "reel__dot";
+        dot.tabIndex = -1;
+        dot.setAttribute("aria-label", `Slide ${i + 1}`);
+        if (i && frames[i - 1].dataset.group !== frame.dataset.group) dot.classList.add("is-first");
+        dot.addEventListener("click", () => go(i));
+        return dot;
+      });
+      dotBox?.replaceChildren(...dots);
+
+      const at = frames.findIndex((frame) => showing && frame.contains(showing));
+      index = Math.max(at, 0);
+      place(index, false);
+      show();
+      schedule();
+    };
 
     const place = (i, animate) => {
-      track.style.transition = animate && !reduce ? "" : "none";
+      track.style.transition = animate ? "" : "none";
       track.style.transform = `translateX(${-i * 100}%)`;
       if (!animate) void track.offsetWidth; // apply the jump before the next slide animates
     };
@@ -252,7 +344,7 @@ function initReel() {
         frame.setAttribute("aria-hidden", String(!on));
         frame.querySelectorAll("video").forEach((video) => (on && onScreen ? video.play().catch(() => {}) : video.pause()));
       });
-      // load this slide's and the next slide's photos now, so they are ready when they slide in
+      // load this slide's and the next slide's pictures now, so they are ready when they slide in
       [frames[current], frames[(current + 1) % frames.length]].forEach((frame) =>
         frame.querySelectorAll("img[loading='lazy']").forEach((img) => (img.loading = "eager"))
       );
@@ -265,9 +357,12 @@ function initReel() {
         }
       });
     };
+    // Slides move on by themselves while the section is on screen; they wait while the page is
+    // in a background tab, or while someone is using the keyboard inside the slideshow.
+    let keyboard = false;
     const schedule = () => {
       clearTimeout(timer);
-      const running = onScreen && !held && !reduce && !document.hidden;
+      const running = onScreen && !keyboard && !document.hidden;
       reel.classList.toggle("is-paused", !running);
       if (running) timer = setTimeout(() => go(index + 1), hold);
     };
@@ -278,7 +373,8 @@ function initReel() {
         i = frames.length - 1;
       }
       index = Math.min(i, frames.length);
-      place(index, true);
+      place(index, !reduce);
+      if (reduce && index === frames.length) index = 0, place(0, false);
       show();
       schedule();
     }
@@ -298,10 +394,16 @@ function initReel() {
       if (event.key === "ArrowLeft") go(index - 1);
       if (event.key === "ArrowRight") go(index + 1);
     });
+    stage.addEventListener("focusin", (e) => {
+      keyboard = e.target.matches(":focus-visible");
+      schedule();
+    });
+    stage.addEventListener("focusout", (e) => {
+      if (!stage.contains(e.relatedTarget)) (keyboard = false), schedule();
+    });
 
     // swipe on touch screens
     let startX = null;
-    const stage = reel.querySelector(".reel__stage");
     stage.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") startX = e.clientX; });
     stage.addEventListener("pointerup", (e) => {
       if (startX === null) return;
@@ -310,20 +412,19 @@ function initReel() {
       if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
     });
 
-    const hold_ = (on) => { held = on; schedule(); };
-    stage.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && setHeld(true));
-    stage.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && setHeld(false));
-    reel.addEventListener("focusin", () => setHeld(true));
-    reel.addEventListener("focusout", (e) => !reel.contains(e.relatedTarget) && setHeld(false));
     document.addEventListener("visibilitychange", schedule);
+    let resizing = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizing);
+      resizing = setTimeout(build, 200);
+    });
     new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
       show();
       schedule();
     }, { threshold: 0.35 }).observe(stage);
 
-    place(0, false);
-    show();
+    build();
   });
 }
 
