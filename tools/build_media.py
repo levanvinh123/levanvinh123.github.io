@@ -1,7 +1,8 @@
 """Turn the original photos and clips into web-sized files for the site.
 
 Run from the site folder:
-    python tools/build_media.py
+    python tools/build_media.py          builds only what is missing
+    python tools/build_media.py --all    rebuilds everything
 
 Originals stay where they are (read-only). Output goes to assets/img and assets/video.
 To add a photo: add a line to PHOTOS, run the script, then use the file in a page.
@@ -9,7 +10,7 @@ To add a photo: add a line to PHOTOS, run the script, then use the file in a pag
 What it does to every photo:
 - applies the phone's rotation flag, then drops all metadata (phone photos carry GPS)
 - writes two WebP sizes: <name>-1600.webp and <name>-800.webp for srcset
-Videos are re-encoded to 1280 px H.264 without sound, and a poster frame is saved.
+Videos are re-encoded to H.264 (long side 1280 px) without sound, and a poster frame is saved.
 """
 
 from __future__ import annotations
@@ -45,18 +46,27 @@ PHOTOS = {
     "Welding.jpg": "shop-welding",
     "Speaker.png": "speaker-cad",
     "Video editing tool.png": "workbench",
+    # December 2026 uploads
+    "Dec 2026 uploads/Turned aluminium part.jpg": "shop-turned-part",
+    "Dec 2026 uploads/Snap-fit iterations on spool.jpg": "snap-fit-iterations",
+    "Dec 2026 uploads/Weld beads.jpg": "shop-welds",
+    "Dec 2026 uploads/Sheet metal parts.jpg": "shop-sheet-parts",
+    "Dec 2026 uploads/NI thermocouple DAQ.jpg": "cone-daq",
+    "Dec 2026 uploads/LabVIEW thermocouple panel.jpg": "cone-labview",
+    "Dec 2026 uploads/Drone V2 electronics layout.jpg": "drone-v2-layout",
+    "Dec 2026 uploads/Drone V2 front.jpg": "drone-v2-front",
+    "Dec 2026 uploads/LV pack in SolidWorks.png": "lv-pack-solidworks",
+    "Dec 2026 uploads/Tower speaker CAD.png": "cad-speaker-tower",
+    "Dec 2026 uploads/Speaker cube CAD.png": "cad-speaker-cube",
+    "Dec 2026 uploads/Device enclosure CAD.png": "cad-device",
 }
 
-# Plots and screenshots with fine lines: kept sharper than photos.
-# Full paths, because they live in the code folders rather than the photo folder.
-CODE = Path(r"C:\Vinh\CODING\PYTHON")
+# Plots with fine lines: kept sharper than photos. Made by tools/sim_plots.py from the team's sim results.
 CHARTS = {
-    CODE / "Powertrain_Sim/simulation/cell_count_study.png": "sim-cell-count",
-    CODE / "Powertrain_Sim/simulation/study_results.png": "sim-max-power",
-    CODE / "Powertrain_Sim/simulation/power_impact_study.png": "sim-front-hub",
-    CODE / "Powertrain_Sim/simulation/emrax208_efficiency_visual.png": "sim-emrax-map",
-    CODE / "ME1700/CAM project/cam_model_vs_measured.png": "cam-model-vs-measured",
-    CODE / "ME1700/CAM project/CMM Cam.png": "cam-cmm-trace",
+    SOURCE / "Sim plots/sim-track.png": "sim-track",
+    SOURCE / "Sim plots/sim-driver.png": "sim-driver",
+    SOURCE / "Sim plots/sim-motor.png": "sim-motor",
+    SOURCE / "Sim plots/sim-energy.png": "sim-energy",
 }
 CHART_QUALITY = 90
 
@@ -66,6 +76,10 @@ VIDEOS = {
     "Instron testing for battery basket.mp4": ("instron-test", 3.0),
     "Horizontal bandsaw.mp4": ("shop-bandsaw", 2.0),
     "Funny.mp4": ("bluetooth-car", 1.0),
+    "Dec 2026 uploads/Snap-fit flex test.mp4": ("snap-fit-test", 7.2),
+    "Dec 2026 uploads/Lathe.mp4": ("shop-lathe", 1.0),
+    "Dec 2026 uploads/Drone V2 wiring on bench.mp4": ("drone-v2-bench", 2.5),
+    "Dec 2026 uploads/Coil LED.mp4": ("coil-led", 4.25),
 }
 
 # HLG phone video (bt2020 / arib-std-b67) looks washed out in browsers; map it to SDR bt709.
@@ -92,7 +106,7 @@ def build_photo(src: Path, name: str, quality: int = WEBP_QUALITY) -> None:
         copy = img.copy()
         copy.thumbnail((width, width * 2), Image.LANCZOS)  # limit by width only
         copy.save(out, "WEBP", quality=quality, method=6)  # no exif= argument, so no metadata
-    print(f"photo  {src.name:42} -> {name} ({img.width}x{img.height})")
+    print(f"photo  {src.name[:42]:42} -> {name} ({img.width}x{img.height})")
 
 
 def is_hdr(ffmpeg: str, src: Path) -> bool:
@@ -101,7 +115,8 @@ def is_hdr(ffmpeg: str, src: Path) -> bool:
 
 
 def build_video(ffmpeg: str, src: Path, name: str, poster_at: float) -> None:
-    scale = "scale=1280:-2"
+    # long side at most 1280 px, so portrait phone clips are not upscaled
+    scale = "scale='if(gte(iw,ih),min(1280,iw),-2)':'if(gte(iw,ih),-2,min(1280,ih))'"
     vf = f"{HDR_TO_SDR},{scale}" if is_hdr(ffmpeg, src) else f"{scale},format=yuv420p"
     out = VIDEO_OUT / f"{name}.mp4"
     subprocess.run(
@@ -129,13 +144,17 @@ def main() -> int:
     if missing:
         print("missing originals:", *missing, sep="\n  ")
         return 1
+    redo = "--all" in sys.argv  # by default only build what doesn't exist yet
     for src_name, name in PHOTOS.items():
-        build_photo(SOURCE / src_name, name)
+        if redo or not (IMG_OUT / f"{name}-800.webp").exists():
+            build_photo(SOURCE / src_name, name)
     for src, name in CHARTS.items():
-        build_photo(src, name, CHART_QUALITY)
+        if redo or not (IMG_OUT / f"{name}-800.webp").exists():
+            build_photo(src, name, CHART_QUALITY)
     ffmpeg = find_ffmpeg()
     for src_name, (name, poster_at) in VIDEOS.items():
-        build_video(ffmpeg, SOURCE / src_name, name, poster_at)
+        if redo or not (VIDEO_OUT / f"{name}.mp4").exists():
+            build_video(ffmpeg, SOURCE / src_name, name, poster_at)
     return 0
 
 

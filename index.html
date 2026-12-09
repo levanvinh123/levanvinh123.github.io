@@ -152,12 +152,12 @@
       </article>
     </div>
 
-    <!-- More projects: smaller, or shared with a team or class -->
+    <!-- More projects -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="projects-title">More projects</h2>
-          <p>Smaller pieces of work, some of them mine from start to finish and some where I did one part of a team or class project.</p>
+          <p>Two smaller pieces of work for the Formula SAE team, both of them designed, made and tested by me.</p>
         </div>
         <div class="cards">
           <article class="card glow" data-hover-play>
@@ -174,44 +174,57 @@
             </div>
           </article>
 
-          <article class="card glow">
+          <article class="card glow" data-hover-play>
             <div class="card__media">
-              <img src="assets/img/snap-fit-800.webp" width="800" height="600" loading="lazy" decoding="async"
-                   alt="An orange PLA cantilever snap-fit test piece held between two fingers.">
+              <video muted loop playsinline preload="none" poster="assets/video/snap-fit-test-poster.webp" aria-label="Flexing a printed orange snap-fit latch by hand.">
+                <source src="assets/video/snap-fit-test.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="card__body">
-              <p class="meta mono">For the LV battery mount · 2026</p>
+              <p class="meta mono">For the LV battery mount · Fall 2026</p>
               <h3><a class="card__link" href="projects/snap-fit.html">Snap-fit joint study</a></h3>
               <p>Six printed cantilever snap-fits, changing thickness and height-to-width ratio each time, until I had one latch that locks and one that releases by hand.</p>
               <div class="tags"><span class="tag">SolidWorks</span><span class="tag">3D printing</span><span class="tag">Iteration</span></div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
 
-          <article class="card glow">
-            <div class="card__media card__media--contain">
-              <img src="assets/img/cam-model-vs-measured-1600.webp" width="1600" height="900" loading="lazy" decoding="async" data-zoom
-                   alt="Plot of cam follower displacement against cam angle: the ideal Python model and the points measured on the fixture.">
-            </div>
-            <div class="card__body">
-              <p class="meta mono">ME 1700 group project · Fall 2026</p>
-              <h3>Cam follower: model vs. measured</h3>
-              <p>We modeled a rise-dwell-fall cam in Python and compared it with follower displacement measured on a fixture and on a CMM. On both ramps the measured points sit above the ideal straight-line model.</p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">Measurement</span><span class="tag">Class project</span></div>
-            </div>
-          </article>
+    <!-- Vehicle simulation: the team's code, shown part by part -->
+    <section class="section section--night sim" id="simulation" aria-labelledby="sim-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label">Iowa State Formula SAE · team code</p>
+          <h2 id="sim-title">Vehicle simulation</h2>
+          <p>The team's Python simulator drives a virtual version of our EV around the endurance course, so we can test choices like cell count or power limits before building anything. It's a team project and most of it isn't mine: I debugged it and split it into separate modules, including the rear-wing DRS cases. Below are the team's results, redrawn to show what each part does.</p>
+        </div>
 
-          <article class="card glow">
-            <div class="card__media card__media--contain">
-              <img src="assets/img/sim-cell-count-1600.webp" width="1200" height="600" loading="lazy" decoding="async" data-zoom
-                   alt="Team simulation study: session time, energy used and battery temperature against the number of cells in series.">
-            </div>
-            <div class="card__body">
-              <p class="meta mono">Iowa State Formula SAE · team code</p>
-              <h3>Vehicle simulation</h3>
-              <p>The team's Python sim of the EV powertrain. My part was debugging it and splitting it into modules, including the rear-wing DRS cases. The plot is one of the team's studies, trading cell count against lap time and energy.</p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">Debugging</span><span class="tag">Team project</span></div>
-            </div>
-          </article>
+        <ol class="sim-flow mono" aria-label="How the simulation is split into modules">
+          <li><strong>Driver</strong><span>steering and speed control</span></li>
+          <li><strong>Powertrain</strong><span>rules, torque split, traction</span></li>
+          <li><strong>Battery</strong><span>voltage, heat, energy used</span></li>
+          <li><strong>Motor &amp; inverter</strong><span>shaft power and losses</span></li>
+          <li><strong>Vehicle dynamics</strong><span>grip, drag, motion</span></li>
+        </ol>
+
+        <div class="sim-grid">
+          <figure class="sim-panel sim-panel--wide glow">
+            <img src="assets/img/sim-track-1600.webp" width="1419" height="287" loading="lazy" decoding="async" data-zoom alt="One endurance lap drawn as a loop, coloured from blue at about 47 km/h to red at about 87 km/h.">
+            <figcaption><span class="mono">01 · Track</span>One 1.2&nbsp;km endurance lap, coloured by the simulated car's speed. It takes about 67 seconds.</figcaption>
+          </figure>
+          <figure class="sim-panel glow">
+            <img src="assets/img/sim-driver-1600.webp" width="1085" height="649" loading="lazy" decoding="async" data-zoom alt="Speed over one lap: a dashed target line and an orange line for the simulated car, which stays below it.">
+            <figcaption><span class="mono">02 · Driver</span>The dashed line is the speed each corner allows, worked out from the track's curvature. A Stanley steering controller and a PID speed loop try to follow it.</figcaption>
+          </figure>
+          <figure class="sim-panel glow">
+            <img src="assets/img/sim-motor-1600.webp" width="1038" height="713" loading="lazy" decoding="async" data-zoom alt="Efficiency map of the Emrax 208 motor against speed and torque, peaking around 96 percent, with the 80 kW limit drawn as a dashed curve.">
+            <figcaption><span class="mono">03 · Motor</span>Efficiency map of the Emrax 208. The sim looks up each speed and torque here to find how much power turns into heat.</figcaption>
+          </figure>
+          <figure class="sim-panel sim-panel--wide glow">
+            <img src="assets/img/sim-energy-1600.webp" width="1310" height="552" loading="lazy" decoding="async" data-zoom alt="Bar chart of where the battery energy went: aero drag 43 percent, kinetic energy 25, heat losses 19, low-voltage system 7, rolling resistance 6.">
+            <figcaption><span class="mono">04 · Energy</span>Where the battery's energy goes over a simulated endurance run. Almost half of it is pushing air.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -225,16 +238,32 @@
         </div>
 
         <div class="tabs" role="tablist" aria-label="Small builds">
-          <button role="tab" id="tab-cad" aria-controls="panel-cad" aria-selected="true">CAD<span class="count">3</span></button>
-          <button role="tab" id="tab-built" aria-controls="panel-built" aria-selected="false" tabindex="-1">Built<span class="count">5</span></button>
-          <button role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1">Code<span class="count">4</span></button>
+          <button role="tab" id="tab-cad" aria-controls="panel-cad" aria-selected="true">CAD<span class="count">7</span></button>
+          <button role="tab" id="tab-built" aria-controls="panel-built" aria-selected="false" tabindex="-1">Built<span class="count">11</span></button>
+          <button role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1">Code<span class="count">3</span></button>
         </div>
 
         <div class="panel" id="panel-cad" role="tabpanel" aria-labelledby="tab-cad">
           <div class="gallery">
+            <figure class="shot glow shot--wide">
+              <div class="shot__media"><img src="assets/img/lv-pack-solidworks-800.webp" width="800" height="450" loading="lazy" decoding="async" data-zoom alt="SolidWorks window with the battery pack assembly: black pack under a grey mount, feature tree on the left."></div>
+              <figcaption><strong>LV pack assembly</strong>The pack under its grey mount, with the cells, gasket and heat-set inserts listed in the tree.</figcaption>
+            </figure>
             <figure class="shot glow">
               <div class="shot__media shot__media--contain"><img src="assets/img/speaker-cad-800.webp" width="800" height="692" loading="lazy" decoding="async" data-zoom alt="Transparent CAD view of a speaker enclosure with two drivers, a control board, a USB-C port and a button."></div>
-              <figcaption><strong>Speaker enclosure</strong>Two drivers, a control board, USB-C and a button packed into one box.</figcaption>
+              <figcaption><strong>Speaker, inside</strong>Two drivers, a control board, USB-C and a button packed into one box.</figcaption>
+            </figure>
+            <figure class="shot glow">
+              <div class="shot__media shot__media--contain"><img src="assets/img/cad-speaker-cube-800.webp" width="662" height="590" loading="lazy" decoding="async" data-zoom alt="CAD render of a grey cube speaker with a driver on the side and orange trim."></div>
+              <figcaption><strong>Speaker, outside</strong>The same box closed up, with the orange gasket lines.</figcaption>
+            </figure>
+            <figure class="shot glow">
+              <div class="shot__media shot__media--contain"><img src="assets/img/cad-speaker-tower-800.webp" width="697" height="780" loading="lazy" decoding="async" data-zoom alt="CAD render of a tall speaker made of stacked grey modules with diamond mesh panels."></div>
+              <figcaption><strong>Tower speaker</strong>Stacked modules with mesh panels and the driver at the bottom.</figcaption>
+            </figure>
+            <figure class="shot glow">
+              <div class="shot__media shot__media--contain"><img src="assets/img/cad-device-800.webp" width="661" height="717" loading="lazy" decoding="async" data-zoom alt="CAD render of a two-tone countertop device with a small display and a round pad on its base."></div>
+              <figcaption><strong>Countertop enclosure</strong>Two-tone housing with a display and a base pad.</figcaption>
             </figure>
             <figure class="shot glow">
               <div class="shot__media"><img src="assets/img/lv-battery-v1-800.webp" width="800" height="472" loading="lazy" decoding="async" data-zoom alt="SolidWorks window showing the first battery pack concept: three red cells in a plain grey box."></div>
@@ -250,53 +279,127 @@
         <div class="panel" id="panel-built" role="tabpanel" aria-labelledby="tab-built" hidden>
           <div class="gallery">
             <figure class="shot glow">
+              <div class="shot__media"><img src="assets/img/drone-v2-front-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="Drone V2 on a table: black printed X-frame, two-blade props and an XT60 lead."></div>
+              <figcaption><strong>Drone V2</strong>Printed X-frame, 10-inch props, everything packed into the center bay.</figcaption>
+            </figure>
+            <figure class="shot glow" data-hover-play>
+              <div class="shot__media"><video muted loop playsinline preload="none" poster="assets/video/drone-v2-bench-poster.webp" aria-label="Close-up of wiring inside the center bay of the black drone frame."><source src="assets/video/drone-v2-bench.mp4" type="video/mp4"></video></div>
+              <figcaption><strong>Drone V2 wiring</strong>Flight controller and leads going into the frame's center bay.<span class="play-hint mono">Hover to play</span></figcaption>
+            </figure>
+            <figure class="shot glow">
+              <div class="shot__media"><img src="assets/img/drone-v2-layout-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="A 2200 mAh battery, ESC and flight controller laid out next to a tape measure."></div>
+              <figcaption><strong>Measuring wire runs</strong>Battery, ESC and flight controller laid out with a tape before cutting anything.</figcaption>
+            </figure>
+            <figure class="shot glow">
               <div class="shot__media"><img src="assets/img/drone-v1-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="Drone V1 on a table with carbon and G10 plates and an XT60 lead."></div>
               <figcaption><strong>Drone V1</strong>Salvaged parts on carbon and G10 plates.</figcaption>
             </figure>
-            <figure class="shot glow">
-              <div class="shot__media"><img src="assets/img/drone-v2-frame-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="The printed black X-frame for drone V2, held in one hand."></div>
-              <figcaption><strong>Drone V2 frame</strong>Printed X-frame, straight off the printer.</figcaption>
-            </figure>
-            <figure class="shot glow">
-              <div class="shot__media"><img src="assets/img/instron-plates-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="Aluminium plates on a fixture table, marked EV PT and 7075."></div>
-              <figcaption><strong>Test plates</strong>Before they went into the testing machine.</figcaption>
+            <figure class="shot glow" data-hover-play>
+              <div class="shot__media"><video muted loop playsinline preload="none" poster="assets/video/coil-led-poster.webp" aria-label="Two copper coils stacked on foam; an LED wired to the top coil lights up."><source src="assets/video/coil-led.mp4" type="video/mp4"></video></div>
+              <figcaption><strong>Two coils, one LED</strong>The LED on the top coil lights up from the bottom coil, with no wire between them.<span class="play-hint mono">Hover to play</span></figcaption>
             </figure>
             <figure class="shot glow" data-hover-play>
               <div class="shot__media"><video muted loop playsinline preload="none" poster="assets/video/bluetooth-car-poster.webp" aria-label="The Arduino car driving across a tiled floor, steered from a phone."><source src="assets/video/bluetooth-car.mp4" type="video/mp4"></video></div>
-              <figcaption><strong>Bluetooth Arduino car</strong>Driven from a phone app. Hover to play.</figcaption>
+              <figcaption><strong>Bluetooth Arduino car</strong>Driven from a phone app.<span class="play-hint mono">Hover to play</span></figcaption>
+            </figure>
+            <figure class="shot glow" data-hover-play>
+              <div class="shot__media"><video muted loop playsinline preload="none" poster="assets/video/shop-lathe-poster.webp" aria-label="Running a manual lathe in the machine shop."><source src="assets/video/shop-lathe.mp4" type="video/mp4"></video></div>
+              <figcaption><strong>Lathe</strong>Turning aluminum in machine-shop training.<span class="play-hint mono">Hover to play</span></figcaption>
+            </figure>
+            <figure class="shot glow">
+              <div class="shot__media"><img src="assets/img/shop-turned-part-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="A small stepped aluminum bushing held between two fingers."></div>
+              <figcaption><strong>Turned part</strong>A stepped aluminum bushing off the lathe.</figcaption>
+            </figure>
+            <figure class="shot glow">
+              <div class="shot__media"><img src="assets/img/shop-welds-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="Steel plate with several weld beads and a welded T-joint on a fixture table."></div>
+              <figcaption><strong>Welds</strong>Practice beads and a T-joint from welding training.</figcaption>
+            </figure>
+            <figure class="shot glow">
+              <div class="shot__media"><img src="assets/img/shop-sheet-parts-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="Flat aluminum parts, including one with a large round cut-out, on a perforated fixture table."></div>
+              <figcaption><strong>Cut aluminum parts</strong>Parts laid out on the fixture table before finishing.</figcaption>
             </figure>
             <figure class="shot glow" data-hover-play>
               <div class="shot__media"><video muted loop playsinline preload="none" poster="assets/video/shop-bandsaw-poster.webp" aria-label="A semi-automatic horizontal bandsaw cutting stock."><source src="assets/video/shop-bandsaw.mp4" type="video/mp4"></video></div>
-              <figcaption><strong>Machine shop</strong>Cutting stock on the horizontal bandsaw. Hover to play.</figcaption>
+              <figcaption><strong>Bandsaw</strong>Cutting stock on the semi-automatic horizontal bandsaw.<span class="play-hint mono">Hover to play</span></figcaption>
             </figure>
           </div>
         </div>
 
         <div class="panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
           <div class="code-list">
-            <article class="code-item code-item--wide glow">
-              <img src="assets/img/workbench-1600.webp" srcset="assets/img/workbench-800.webp 800w, assets/img/workbench-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 55vw"
-                   width="1600" height="721" loading="lazy" decoding="async" data-zoom alt="Workbench interface: a sidebar of media sections and a flow chart from source media to final export.">
-              <div>
+            <article class="code-item glow">
+              <div class="code-item__text">
                 <p class="meta mono">Python, TypeScript · 2026</p>
                 <h3>Workbench</h3>
-                <p>I make videos about my builds, and editing was eating the time I wanted for building. Workbench turns footage, voice takes and music into an editable Kdenlive timeline, so I only have to finish it by hand.</p>
+                <p>I make videos about my builds, and editing was eating the time I wanted for building. So I set up an AI-assisted pipeline: it logs the footage, transcribes my voice and hands back an editable Kdenlive project that I finish by hand. Workbench is the local web app on top of it, where I rate music, check each step and review the cut.</p>
               </div>
+              <img src="assets/img/workbench-1600.webp" srcset="assets/img/workbench-800.webp 800w, assets/img/workbench-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw"
+                   width="1600" height="721" loading="lazy" decoding="async" data-zoom alt="Workbench interface: a sidebar of media sections and a flow chart from source media to final export.">
             </article>
             <article class="code-item glow">
-              <p class="meta mono">Python · Windows</p>
-              <h3>Capture tool</h3>
-              <p>Press a hotkey and it grabs the selected text, reads the window title to tell where it came from (an AI chat, an email, a doc) and files it into the right folder of my notes. Packaged as a small .exe so it runs in the background.</p>
+              <div class="code-item__text">
+                <p class="meta mono">Python · Windows</p>
+                <h3>Capture tool</h3>
+                <p>Press F8 and it copies the selected text, reads the title of the window it came from and appends it to the right note, sorted into AI chats, emails, writing or everything else. A small green popup confirms how many characters it saved. It's packaged with PyInstaller, so it runs as a background .exe.</p>
+              </div>
+              <figure class="codewin" aria-label="Excerpt of sorter.py from the capture tool">
+                <div class="codewin__bar"><span class="codewin__dots" aria-hidden="true"></span><span class="mono">sorter.py</span></div>
+                <div class="codewin__body">
+                  <ul class="codewin__tree mono" aria-label="Files"><li>CT.py</li><li>get_info.py</li><li class="is-open">sorter.py</li><li>popup.py</li><li>logger.py</li><li>CT.spec</li></ul>
+                  <pre class="codewin__code"><code><span class="v">EMAIL_KEYWORDS</span> = (<span class="s">"gmail"</span>, <span class="s">"outlook"</span>)
+<span class="v">WRITING_KEYWORDS</span> = (<span class="s">"notion"</span>, <span class="s">"obsidian"</span>, <span class="s">"microsoft word"</span>, <span class="s">"google docs"</span>)
+<span class="v">AI_KEYWORDS</span> = (<span class="s">"claude"</span>, <span class="s">"chatgpt"</span>, <span class="s">"gemini"</span>, <span class="s">"grok"</span>, <span class="s">"deepseek"</span>, <span class="s">"kimi"</span>, <span class="s">"perplexity"</span>)
+
+<span class="v">RULES</span> = (
+    (<span class="s">"email"</span>,   <span class="v">EMAIL_FOLDER</span>,   <span class="v">EMAIL_KEYWORDS</span>),
+    (<span class="s">"AI chat"</span>, <span class="v">AI_FOLDER</span>,      <span class="v">AI_KEYWORDS</span>),
+    (<span class="s">"writing"</span>, <span class="v">WRITING_FOLDER</span>, <span class="v">WRITING_KEYWORDS</span>),
+)
+
+<span class="k">def</span> <span class="f">classify</span>(title: str) -&gt; tuple:
+    lowered = (title <span class="k">or</span> <span class="s">""</span>).lower()
+    <span class="k">for</span> kind, folder, keywords <span class="k">in</span> <span class="v">RULES</span>:
+        <span class="k">if</span> <span class="k">any</span>(k <span class="k">in</span> lowered <span class="k">for</span> k <span class="k">in</span> keywords):
+            <span class="k">return</span> folder, kind
+    <span class="k">return</span> <span class="v">GENERAL_FOLDER</span>, <span class="s">"general"</span></code></pre>
+                </div>
+              </figure>
             </article>
             <article class="code-item glow">
-              <p class="meta mono">JavaScript · Chrome extension</p>
-              <h3>Scroll-Lock for AI chats</h3>
-              <p>ChatGPT, Gemini and Claude jump to the bottom while they answer, which loses your place when you're reading. This is about 50 lines that block the page's scroll calls after the first one. Open source, so you can read exactly what it injects.</p>
-            </article>
-            <article class="code-item glow">
-              <p class="meta mono">Arduino · C++</p>
-              <h3>IR remote</h3>
-              <p>A custom infrared remote built on an Arduino.</p>
+              <div class="code-item__text">
+                <p class="meta mono">JavaScript · Chrome extension</p>
+                <h3>Scroll-Lock for AI chats</h3>
+                <p>ChatGPT, Gemini, Claude and Grok keep jumping to the bottom while they write, which loses your place if you're still reading. This extension lets the page scroll for the first few seconds after it loads, so you land on the newest message, then ignores every scroll the page asks for. There's no popup, no storage and no background script, and I kept it open source because anything that injects code into a page should be readable.</p>
+              </div>
+              <figure class="codewin" aria-label="Excerpt of content.js from the Scroll-Lock extension">
+                <div class="codewin__bar"><span class="codewin__dots" aria-hidden="true"></span><span class="mono">content.js</span></div>
+                <div class="codewin__body">
+                  <ul class="codewin__tree mono" aria-label="Files"><li>manifest.json</li><li class="is-open">content.js</li><li>README.md</li><li>PRIVACY_POLICY.md</li><li>images/</li></ul>
+                  <pre class="codewin__code"><code><span class="k">function</span> <span class="f">blockScrollMethod</span>(owner, methodName) {
+  <span class="k">const</span> originalMethod = owner[methodName];
+  <span class="k">if</span> (!originalMethod || originalMethod.__isOverridden) <span class="k">return</span>;
+
+  Object.defineProperty(owner, methodName, {
+    value: <span class="k">function</span>(...args) {
+      <span class="c">// first few seconds after load: let it scroll to the newest message</span>
+      <span class="k">if</span> (isGracePeriodActive) {
+        <span class="k">return</span> originalMethod.apply(<span class="k">this</span>, args);
+      }
+      <span class="c">// Otherwise, block it entirely</span>
+      <span class="k">return</span>;
+    },
+    writable: <span class="k">false</span>,
+    configurable: <span class="k">false</span>
+  });
+  owner[methodName].__isOverridden = <span class="k">true</span>;
+}
+
+<span class="k">const</span> targets = [
+  { obj: Element.prototype, methods: [<span class="s">'scrollIntoView'</span>, <span class="s">'scrollTo'</span>, <span class="s">'scrollBy'</span>, <span class="s">'scroll'</span>] },
+  { obj: window, methods: [<span class="s">'scrollTo'</span>, <span class="s">'scrollBy'</span>, <span class="s">'scroll'</span>] }
+];</code></pre>
+                </div>
+              </figure>
             </article>
           </div>
         </div>

@@ -1,7 +1,7 @@
 /* ==========================================================================
    site.css — shared by every page
    1. Theme tokens (light + dark)   2. Base   3. Helpers   4. Header
-   5. Buttons, links, status, hover glow   6. Lightbox   7. Footer
+   5. Buttons, links, status, hover glow   6. Lightbox   7. Footer   8. Word hover
    Page styles live in home.css and project.css.
    ========================================================================== */
 
@@ -388,6 +388,16 @@ a:hover { color: var(--accent-ink); }
   padding-top: 20px;
   border-top: 1px solid rgb(255 255 255 / 0.12);
   color: var(--on-night-muted);
+}
+
+/* 8. Word hover: site.js wraps the words of body text in .w on devices with a mouse.
+   A word lights up like selected text, then fades back slowly, leaving a short trail. */
+.w { border-radius: 3px; transition: background-color 0.9s ease, color 0.9s ease, box-shadow 0.9s ease; }
+.w:hover {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--accent), 0 0 16px color-mix(in srgb, var(--accent) 60%, transparent);
+  transition-duration: 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {

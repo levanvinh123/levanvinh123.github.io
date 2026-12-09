@@ -201,8 +201,48 @@ function initLightbox() {
   });
 }
 
+// Word hover: on devices with a mouse, wrap each word of body text in <span class="w">
+// so it can light up under the pointer (styles in site.css, section 8).
+// Links, buttons and code are left alone; they have their own hover.
+function initWordHover() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const skip = "a, button, pre, code, .codewin, .tabs, .w";
+  // Text sitting directly in a grid or flex box would turn into one item per word, so leave it.
+  const isLayoutBox = (el) => /flex|grid/.test(getComputedStyle(el).display);
+  const roots = document.querySelectorAll(
+    "main p, main h1, main h2, main h3, main li, main dt, main dd, main figcaption, .site-footer h2, .site-footer p"
+  );
+  roots.forEach((root) => {
+    if (root.closest(skip)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) =>
+        node.parentElement.closest(skip) || !node.nodeValue.trim() || isLayoutBox(node.parentElement)
+          ? NodeFilter.FILTER_REJECT
+          : NodeFilter.FILTER_ACCEPT,
+    });
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+    textNodes.forEach((node) => {
+      const pieces = document.createDocumentFragment();
+      node.nodeValue.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          pieces.append(part);
+        } else {
+          const word = document.createElement("span");
+          word.className = "w";
+          word.textContent = part;
+          pieces.append(word);
+        }
+      });
+      node.replaceWith(pieces);
+    });
+  });
+}
+
 initHeader();
 initThemeToggle();
+initWordHover();
 initHeroSlides();
 initTabs();
 initNav();

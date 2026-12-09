@@ -1,7 +1,7 @@
 /* ==========================================================================
    home.css — index.html only
    1. Hero   2. Featured chapters + rail   3. Section shells   4. Project cards
-   5. Small builds (tabs, galleries, code list)   6. Background tiles   7. About
+   5. Small builds (tabs, galleries, code windows)   5b. Simulation   6. Background tiles   7. About
    ========================================================================== */
 
 /* 1. Hero: full screen, photos crossfading behind the name ----------------- */
@@ -331,24 +331,134 @@
 .shot figcaption { padding: 12px 14px 14px; font-size: 0.95rem; color: var(--ink-2); line-height: 1.45; }
 .shot figcaption strong { display: block; color: var(--ink); font-weight: 600; }
 
-.code-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.shot--wide { grid-column: span 2; }
+.shot--wide .shot__media { aspect-ratio: 16 / 9; }
+.play-hint { display: block; margin-top: 6px; color: var(--muted); font-size: 0.75rem; }
+@media (max-width: 560px) { .shot--wide { grid-column: auto; } }
+
+/* code: text on the left, the real code (or a screenshot) on the right */
+.code-list { display: grid; gap: 20px; }
 .code-item {
   display: grid;
-  gap: 8px;
-  align-content: start;
-  padding: 22px 24px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+  padding: clamp(20px, 3vw, 32px);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
 }
-.code-item h3 { font-size: var(--step-1); }
+.code-item__text { display: grid; gap: 10px; align-content: start; }
+.code-item h3 { font-size: var(--step-2); }
 .code-item p { color: var(--ink-2); }
-.code-item--wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: center; }
-.code-item--wide img { border-radius: 6px; border: 1px solid var(--line); }
-@media (max-width: 760px) {
-  .code-list { grid-template-columns: 1fr; }
-  .code-item--wide { grid-template-columns: 1fr; }
+.code-item > img { border-radius: 8px; border: 1px solid var(--line); }
+@media (max-width: 900px) { .code-item { grid-template-columns: 1fr; } }
+
+/* editor-style window around real code excerpts; always dark, like an editor */
+.codewin {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #16181c;
+  color: #d7dae0;
+  border: 1px solid #2b2e34;
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.6);
 }
+.codewin__bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #1e2126;
+  border-bottom: 1px solid #2b2e34;
+  color: #9aa0a8;
+}
+.codewin__dots { width: 46px; height: 12px; background:
+  radial-gradient(circle 6px at 6px 6px, #ff5f57 98%, transparent) ,
+  radial-gradient(circle 6px at 23px 6px, #febc2e 98%, transparent),
+  radial-gradient(circle 6px at 40px 6px, #28c840 98%, transparent); }
+.codewin__body { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.codewin__tree {
+  margin: 0;
+  padding: 12px 0;
+  list-style: none;
+  border-right: 1px solid #2b2e34;
+  color: #8b919a;
+  font-size: 0.75rem;
+}
+.codewin__tree li { padding: 3px 16px; white-space: nowrap; }
+.codewin__tree li.is-open { color: #f2f0eb; background: #262a31; box-shadow: inset 2px 0 0 #f26a22; }
+.codewin__code {
+  margin: 0;
+  padding: 14px 18px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+.codewin .k { color: #ff9259; }
+.codewin .s { color: #9ece6a; }
+.codewin .c { color: #6b7280; font-style: italic; }
+.codewin .n { color: #e0af68; }
+.codewin .f { color: #7dcfff; }
+.codewin .v { color: #e9c46a; }
+@media (max-width: 560px) { .codewin__tree { display: none; } .codewin__body { grid-template-columns: 1fr; } }
+
+/* 5b. Vehicle simulation: dark section with the team's results, part by part */
+.section--night { background: var(--night); color: var(--on-night); --ink: var(--on-night); --ink-2: var(--on-night-muted); --muted: #8f9295; --line: #2a2c30; --surface: #16171a; --paper-2: #1c1d20; --accent-ink: #ff9259; }
+.sim-flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 clamp(28px, 4vw, 44px);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.sim-flow li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  transition: border-color 0.2s, box-shadow 0.3s, color 0.2s;
+}
+.sim-flow li strong { font-family: var(--font-sans); font-size: 0.95rem; color: var(--on-night); font-weight: 600; }
+.sim-flow li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translate(50%, -50%);
+  color: #f26a22;
+  font-size: 0.85rem;
+}
+.sim-flow li:hover { border-color: #f26a22; box-shadow: 0 0 22px -6px rgb(242 106 34 / 0.6); color: var(--on-night); }
+@media (max-width: 900px) {
+  .sim-flow { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sim-flow li::after { display: none; }
+}
+
+.sim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.sim-panel {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  align-content: start;
+  background: #101113;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.sim-panel--wide { grid-column: 1 / -1; }
+.sim-panel img { width: 100%; height: auto; }
+.sim-panel figcaption { padding: 14px 18px 18px; color: var(--on-night-muted); border-top: 1px solid var(--line); }
+.sim-panel figcaption .mono { display: block; margin-bottom: 4px; color: #f26a22; }
+@media (max-width: 760px) { .sim-grid { grid-template-columns: 1fr; } }
 
 /* 6. Background tiles ------------------------------------------------------ */
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); }
@@ -387,3 +497,4 @@
 
 @media (max-width: 900px) { .about__grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .skills div { grid-template-columns: 1fr; gap: 4px; } }
+

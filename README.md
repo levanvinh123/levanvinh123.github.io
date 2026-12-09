@@ -11,14 +11,15 @@ python -m http.server 8123
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home: photo hero with a "Right now" strip, three featured full-screen projects, more projects (cards), small builds (CAD / Built / Code tabs), background, about and interests |
+| `index.html` | Home: photo hero with a "Right now" strip, three featured full-screen projects, more projects (cards), the team vehicle simulation, small builds (CAD / Built / Code tabs, with real code excerpts), background, about and interests |
 | `projects/*.html` | One build log per project, all on the same skeleton (hero, facts column, numbered sections, pager) |
 | `assets/css/site.css` | Colours, type, header, footer, buttons, lightbox: used by every page |
 | `assets/css/home.css` | Home page only |
 | `assets/css/project.css` | Project pages only |
-| `assets/js/site.js` | Light/dark switch, hero slideshow, tabs, phone menu, chapter index, video play/pause, lightbox. The site still works without it |
+| `assets/js/site.js` | Light/dark switch, word hover highlight, hero slideshow, tabs, phone menu, chapter index, video play/pause, lightbox. The site still works without it |
 | `assets/img`, `assets/video` | Web versions of the photos and clips, made by `tools/build_media.py` |
-| `tools/build_media.py` | Resizes photos to WebP (and strips GPS metadata), re-encodes clips, makes poster frames |
+| `tools/build_media.py` | Resizes photos to WebP (and strips GPS metadata), re-encodes clips, makes poster frames. Builds only missing files; `--all` rebuilds everything |
+| `tools/sim_plots.py` | Redraws four results of the FSAE team's powertrain sim in the site's style (the sim itself is the team's and is not in this repo) |
 | `assets/VinhLe-Resume.pdf` | The résumé; every "Résumé" link points to it. Replace the file to update it |
 | `.github/workflows/static.yml` | Publishes the site to GitHub Pages on every push to `main` |
 
