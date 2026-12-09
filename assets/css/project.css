@@ -1,0 +1,182 @@
+/* ==========================================================================
+   project.css — every page in /projects
+   1. Hero   2. Facts + body layout   3. Prose and figures   4. Pager
+   ========================================================================== */
+
+/* 1. Hero: the same photo as the project's chapter on the home page -------- */
+.project-hero {
+  position: relative;
+  min-height: min(78svh, 760px);
+  display: flex;
+  align-items: flex-end;
+  color: var(--on-night);
+  background: var(--night);
+  isolation: isolate;
+  overflow: hidden;
+}
+.project-hero__media { position: absolute; inset: 0; z-index: -2; }
+.project-hero__media img,
+.project-hero__media video { width: 100%; height: 100%; object-fit: cover; }
+.project-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgb(12 12 14 / 0.9) 0%, rgb(12 12 14 / 0.45) 45%, rgb(12 12 14 / 0.1) 80%),
+    linear-gradient(to right, rgb(12 12 14 / 0.5), transparent 65%);
+}
+.project-hero__body { padding: 120px 0 56px; }
+.project-hero .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--on-night-muted);
+  text-decoration: none;
+}
+.project-hero .back:hover { color: var(--on-night); }
+.project-hero h1 { font-size: var(--step-4); max-width: 16ch; margin: 12px 0 20px; }
+.project-hero__lead { font-size: var(--step-1); max-width: 52ch; color: rgb(242 240 235 / 0.88); line-height: 1.5; }
+.project-hero .status { color: var(--on-night); }
+
+/* light variant for CAD renders on a pale background */
+.project-hero--light { background: var(--paper-2); color: var(--ink); }
+.project-hero--light::before { display: none; }
+.project-hero--light .project-hero__media { left: auto; width: 50%; }
+.project-hero--light .project-hero__media img { object-fit: contain; object-position: center; padding: 88px var(--gutter) 32px 0; }
+.project-hero--light .project-hero__body > * { max-width: 46%; }
+.project-hero--light h1 { font-size: clamp(2.4rem, 1.2rem + 3.4vw, 4.25rem); }
+.project-hero--light .back { color: var(--muted); }
+.project-hero--light .back:hover { color: var(--ink); }
+.project-hero--light .project-hero__lead { color: var(--ink-2); }
+.project-hero--light .status { color: var(--ink); }
+@media (max-width: 900px) {
+  .project-hero--light { flex-direction: column; align-items: stretch; }
+  .project-hero--light .project-hero__media { position: relative; height: 44svh; width: auto; }
+  .project-hero--light .project-hero__body > * { max-width: none; }
+  .project-hero--light .project-hero__media img { padding: 72px var(--gutter) 0; object-position: center; }
+  .project-hero--light .project-hero__body { padding-top: 24px; }
+}
+
+/* 2. Facts + body layout --------------------------------------------------- */
+.project-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+  gap: clamp(32px, 6vw, 88px);
+  padding: clamp(56px, 8vw, 96px) 0;
+}
+
+.project-layout > aside {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  align-self: start;
+}
+.facts {
+  margin: 0;
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+.facts div { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts dd { margin: 4px 0 0; font-weight: 500; line-height: 1.4; }
+.facts .status { white-space: normal; align-items: flex-start; }
+.facts .status::before { flex: none; margin-top: 0.45em; }
+
+.toc { margin-top: 28px; }
+.toc ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; }
+.toc a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--muted);
+  text-decoration: none;
+  border-left: 2px solid var(--line);
+  padding-left: 12px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.toc a:hover,
+.toc a[aria-current="true"] { color: var(--ink); border-left-color: var(--accent); }
+
+@media (max-width: 900px) {
+  .project-layout { grid-template-columns: 1fr; }
+  .project-layout > aside { position: static; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .toc { display: none; }
+}
+
+/* 3. Prose and figures ----------------------------------------------------- */
+.prose { max-width: 68ch; }
+.prose section + section { margin-top: clamp(48px, 7vw, 80px); }
+.prose h2 {
+  font-size: var(--step-2);
+  margin-bottom: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+}
+.prose h2 .mono { color: var(--accent-ink); font-weight: 500; }
+.prose p { color: var(--ink-2); }
+.prose p + p,
+.prose p + ul,
+.prose ul + p { margin-top: 16px; }
+.prose ul { padding-left: 1.2em; color: var(--ink-2); }
+.prose li + li { margin-top: 8px; }
+.prose li::marker { color: var(--accent); }
+.prose strong { color: var(--ink); font-weight: 600; }
+
+.figure { margin: 32px 0; }
+.figure img,
+.figure video {
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+.figure figcaption { margin-top: 10px; color: var(--muted); }
+.figure--pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.figure--pair figcaption { grid-column: 1 / -1; margin-top: 0; }
+.figure--contain img { object-fit: contain; max-height: 560px; border: 1px solid var(--line); background: #fff; }
+
+/* a short "result" call-out: the number the test produced */
+.result {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 20px;
+  align-items: baseline;
+  margin: 28px 0;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.result__value { font-size: var(--step-3); font-weight: 800; line-height: 1; color: var(--accent-ink); }
+.result p { margin: 0; }
+
+@media (max-width: 560px) {
+  .figure--pair { grid-template-columns: 1fr; }
+  .result { grid-template-columns: 1fr; }
+}
+
+/* 4. Pager ----------------------------------------------------------------- */
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.pager a {
+  display: grid;
+  gap: 6px;
+  padding: 36px 0;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.pager a:last-child { text-align: right; padding-left: 24px; border-left: 1px solid var(--line); }
+.pager a:first-child { padding-right: 24px; }
+.pager strong { font-size: var(--step-2); line-height: 1.15; transition: text-shadow 0.3s; }
+.pager a:hover strong { color: var(--accent-ink); text-shadow: 0 0 24px color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* photos in the write-up answer the pointer like the cards on the home page */
+.figure img,
+.figure video { transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+.figure img:hover { transform: translateY(-3px); box-shadow: var(--glow); }
+.facts a:hover { color: var(--accent-ink); }
