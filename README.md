@@ -11,14 +11,16 @@ python -m http.server 8123
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home: photo hero with a "Right now" strip, three featured full-screen projects, more projects (cards), the team vehicle simulation, small builds (CAD / Built / Code tabs, with real code excerpts), background, about and interests |
+| `index.html` | Home: photo hero with a "Right now" strip, three featured full-screen projects, more projects (cards), the team vehicle simulation, small builds (three big buttons with sliding photo strips over photo clusters and code excerpts), background, about and interests |
 | `projects/*.html` | One build log per project, all on the same skeleton (hero, facts column, numbered sections, pager) |
 | `assets/css/site.css` | Colours, type, header, footer, buttons, lightbox: used by every page |
 | `assets/css/home.css` | Home page only |
 | `assets/css/project.css` | Project pages only |
-| `assets/js/site.js` | Light/dark switch, word hover highlight, hero slideshow, tabs, phone menu, chapter index, video play/pause, lightbox. The site still works without it |
+| `assets/js/site.js` | Light/dark switch, hero slideshow, small-builds buttons (fills their sliding strips and counts from the panels), tabs, phone menu, chapter index, video play/pause, lightbox. The site still works without it |
 | `assets/img`, `assets/video` | Web versions of the photos and clips, made by `tools/build_media.py` |
 | `tools/build_media.py` | Resizes photos to WebP (and strips GPS metadata), re-encodes clips, makes poster frames. Builds only missing files; `--all` rebuilds everything |
+| `tools/site.py` | `new <slug> "Title"` scaffolds a project page and its card; `sync` copies the header, footer and lightbox from `index.html` into every project page and redoes the previous/next links |
+| `tools/project_template.html` | The empty project page that `site.py new` starts from |
 | `tools/sim_plots.py` | Redraws four results of the FSAE team's powertrain sim in the site's style (the sim itself is the team's and is not in this repo) |
 | `assets/VinhLe-Resume.pdf` | The résumé; every "Résumé" link points to it. Replace the file to update it |
 | `.github/workflows/static.yml` | Publishes the site to GitHub Pages on every push to `main` |
@@ -26,14 +28,24 @@ python -m http.server 8123
 ## Adding a project
 
 1. Put the original photos in the Engineering portfolio folder, add them to `PHOTOS` in
-   `tools/build_media.py` and run `python tools/build_media.py`.
-2. Copy the closest page in `projects/`, change the text, facts and images.
-3. On `index.html`, add it as a `.card` under "More projects", or as a full-screen `.chapter`
-   (plus a line in the `.rail` list) if it is one of the main projects. Update the "Right now"
-   strip in the hero if it is current work.
-4. Fix the previous/next links at the bottom of the neighbouring project pages.
+   `tools/build_media.py` (clips to `VIDEOS`) and run `python tools/build_media.py`.
+2. Run `python tools/site.py new brake-pedal "Brake pedal assembly"`. It makes
+   `projects/brake-pedal.html` from the template, adds a card under "More projects" and fixes
+   every page's previous/next links. Fill in each `TODO`.
+3. For a main project, move it up: add a full-screen `.chapter` on `index.html` (plus a line in
+   the `.rail` list) and run `python tools/site.py sync` again, since the previous/next order
+   follows the order of links on the home page. Update the "Right now" strip if it is current work.
 
-The header and footer are repeated in every page; change all six when you edit them.
+## Adding a small build
+
+Copy one `<figure class="pic">` line into the CAD or Built panel on `index.html` and change the
+file name, the few-word label and the alt text. Photos keep their own shape, so there are no
+size classes. The button's sliding strip and its count pick it up on their own. Code goes in the Code
+panel as a `.code-item`.
+
+## Editing the header or footer
+
+Edit them in `index.html` only, then run `python tools/site.py sync`.
 Colours come from the variables at the top of `site.css`: light values in `:root`, dark ones in
 `:root[data-theme="dark"]`, so new styles should use the variables, not fixed colours.
 

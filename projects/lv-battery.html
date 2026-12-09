@@ -74,6 +74,7 @@
           <ol>
             <li><a href="#problem">The problem</a></li>
             <li><a href="#sizing">Sizing the pack</a></li>
+            <li><a href="#designs">Four designs</a></li>
             <li><a href="#fuses">Fuse board</a></li>
             <li><a href="#enclosure">Enclosure and mount</a></li>
           </ol>
@@ -91,26 +92,58 @@
           <h2><span class="mono">02</span>Sizing the pack</h2>
           <p>Two numbers set the design. The LV loads draw <strong>15–20&nbsp;A continuous and about 35&nbsp;A peak</strong> at roughly 11&nbsp;V. Energy matters just as much: running out of LV power ends a test, and space in the car is tight, so the pack has to hold a lot in a small box.</p>
           <p>A 3S3P lithium-ion layout gives about 11&nbsp;V nominal, and the three cells in parallel share the peak current.</p>
+          <p>My first pass, for the preliminary design review, worked from 100&nbsp;W for 30 minutes, so at least 50&nbsp;Wh. Three cells in series give 10.8&nbsp;V nominal, so about 9.3&nbsp;A. With two cells in parallel the safe capacity came to about 43&nbsp;Wh, which wasn't enough; three in parallel cleared 73&nbsp;Wh. That's where 3S3P comes from. The current pack keeps the layout and moves to Samsung 50S 21700 cells.</p>
           <div class="result">
             <span class="result__value">~162 Wh</span>
             <p>against about 22&nbsp;Wh from the tool pack it replaces.</p>
           </div>
         </section>
 
+        <section id="designs">
+          <h2><span class="mono">03</span>Four designs</h2>
+          <p>Most of the work was in how the cells connect and where the fuses go. Each version fixed a problem the last one had.</p>
+          <ol>
+            <li>18650 cells in 3×3 spacers, nickel strip, eight 20&nbsp;A fuses and a printed case with a toggle-latch lid. About 102×104×86&nbsp;mm and close to 1.5&nbsp;kg.</li>
+            <li>A busbar with thin fusible necks instead of separate fuses, which saved more than 10&nbsp;mm of height. The neck came out at 0.85×0.2&nbsp;mm, too small to make reliably.</li>
+            <li>Standard spacers, cheaper and more reliable than printed ones, and 0.3&nbsp;mm pure-nickel strip spot-welded along the bottom.</li>
+            <li>A fuse PCB on top: each cell's strip is soldered to a wire that goes into the board. Balance leads go out on a JST-XH and power on an XT60. 90×82×71.5&nbsp;mm.</li>
+          </ol>
+          <figure class="figure figure--quad">
+            <img src="../assets/img/lv-design-1-800.webp" width="665" height="715" loading="lazy" decoding="async" data-zoom
+                 alt="First design: red cells in a grey printed case with a red toggle-latch clamp, lid open.">
+            <img src="../assets/img/lv-design-2-800.webp" width="800" height="700" loading="lazy" decoding="async" data-zoom
+                 alt="Second design: top view of a busbar plate with narrow fusible necks between the cells.">
+            <img src="../assets/img/lv-design-3-800.webp" width="754" height="762" loading="lazy" decoding="async" data-zoom
+                 alt="Third design: nine red cells in black spacers with green insulator rings.">
+            <img src="../assets/img/lv-design-4-800.webp" width="600" height="602" loading="lazy" decoding="async" data-zoom
+                 alt="Fourth design: a green fuse PCB laid over the cells inside the case.">
+            <figcaption class="mono">Designs 1 to 4, from the design review.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="../assets/img/lv-fusible-calc-1600.webp" width="1050" height="672" loading="lazy" decoding="async" data-zoom
+                 alt="Hand calculation of the pure-nickel fusible link width: adiabatic heating of the neck, solved for cross-section at 20, 25 and 30 A.">
+            <figcaption class="mono">Sizing the fusible link for design 2: neck width for a 1&nbsp;s clearing time at 20, 25 and 30&nbsp;A.</figcaption>
+          </figure>
+        </section>
+
         <section id="fuses">
-          <h2><span class="mono">03</span>Fuse board</h2>
-          <p>I laid out a two-layer fuse board in Altium Designer for the pack's low-voltage power distribution. Each of the nine cells connects through its own fuse, F1 to F9, and the board also carries the balance connections and the positive output.</p>
-          <figure class="figure figure--contain">
-            <img src="../assets/img/lv-fuse-board-1600.webp" width="472" height="802" loading="lazy" decoding="async" data-zoom
+          <h2><span class="mono">04</span>Fuse board</h2>
+          <p>I laid out a two-layer fuse board in Altium Designer. Each of the nine cells connects through its own 10&nbsp;A fast-acting SMD fuse, F1 to F9. The copper is 2&nbsp;oz with wide traces so it stays cool, and the board also carries the balance connections and the positive output.</p>
+          <figure class="figure figure--trio">
+            <img src="../assets/img/lv-fuse-board-800.webp" width="472" height="802" loading="lazy" decoding="async" data-zoom
                  alt="3D view of the fuse board: nine fuses F1 to F9, cell pads B1+ to B9+, a balance connector and the POS+ output.">
-            <figcaption class="mono">Fuse board in Altium: one fuse per cell, balance header on the left edge.</figcaption>
+            <img src="../assets/img/lv-fuse-board-2d-800.webp" width="371" height="710" loading="lazy" decoding="async" data-zoom
+                 alt="2D layout of the fuse board: fuses F1 to F9 between cell pads, balance pads and the POS+ output.">
+            <img src="../assets/img/lv-fuse-schematic-800.webp" width="692" height="362" loading="lazy" decoding="async" data-zoom
+                 alt="Schematic of the fuse board: nine fuses between cell terminals B1 to B9, the balance wire and the positive terminal.">
+            <figcaption class="mono">The board in 3D, its layout, and the schematic.</figcaption>
           </figure>
         </section>
 
         <section id="enclosure">
-          <h2><span class="mono">04</span>Enclosure and mount</h2>
+          <h2><span class="mono">05</span>Enclosure and mount</h2>
           <p>To meet the rules, the enclosure is designed in a <strong>UL&nbsp;94&nbsp;V-0</strong> rated, fire-resistant material. It hangs under the serviceable LV electronics enclosure and comes off with a quick-release snap-fit, which came out of my <a href="snap-fit.html">snap-fit study</a>.</p>
-          <p>The design went through several versions. The first concept was little more than a box around the cells; the current one adds the lid flange, the fuse board, the output connector and the mount.</p>
+          <p>The design went through several versions. The first concept was little more than a box around the cells. The current one adds the lid flange, the fuse board, the output connector and the mount.</p>
           <figure class="figure">
             <img src="../assets/img/lv-battery-v1-1600.webp" srcset="../assets/img/lv-battery-v1-800.webp 800w, ../assets/img/lv-battery-v1-1600.webp 1600w"
                  sizes="(max-width: 900px) 100vw, 60vw" width="1600" height="944" loading="lazy" decoding="async" data-zoom
@@ -130,7 +163,7 @@
 
     <nav class="wrap pager" aria-label="More projects">
       <a href="snap-fit.html"><span class="label">← Previous</span><strong>Snap-fit joint study</strong></a>
-      <a href="cone-calorimeter.html"><span class="label">Next →</span><strong>Cone calorimeter testing</strong></a>
+      <a href="cone-calorimeter.html"><span class="label">Next →</span><strong>Fire and emissions testing</strong></a>
     </nav>
   </main>
 
@@ -151,13 +184,13 @@
     </div>
   </footer>
 
-  <dialog class="lightbox" aria-label="Enlarged photo">
+  <dialog class="lightbox" aria-label="Enlarged image">
     <img src="" alt="">
     <div class="lightbox__bar">
       <p class="mono" data-lightbox-caption></p>
       <div class="lightbox__buttons">
-        <button type="button" data-lightbox="prev" aria-label="Previous photo">←</button>
-        <button type="button" data-lightbox="next" aria-label="Next photo">→</button>
+        <button type="button" data-lightbox="prev" aria-label="Previous image">←</button>
+        <button type="button" data-lightbox="next" aria-label="Next image">→</button>
         <button type="button" data-lightbox="close" aria-label="Close">✕</button>
       </div>
     </div>

@@ -1,0 +1,132 @@
+"""Small helpers that keep the site's repeated parts in step, so adding a project is quick.
+
+    python tools/site.py new <slug> "<Title>"   make projects/<slug>.html from the template,
+                                                add its card to "More projects", then sync
+    python tools/site.py sync                   copy the header, footer and lightbox from
+                                                index.html into every project page, and redo
+                                                every page's previous/next links
+
+index.html is the single source of truth:
+- the header, footer and lightbox are written once there;
+- the order in which index.html links to projects/<slug>.html (featured chapters first,
+  then cards) is the order of the previous/next links, wrapping around at the ends.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+INDEX = ROOT / "index.html"
+PROJECTS = ROOT / "projects"
+TEMPLATE = Path(__file__).resolve().parent / "project_template.html"
+CARDS_END = "<!-- new project cards go above this line -->"
+
+BLOCKS = {
+    "header": re.compile(r"  <header class=\"site-header.*?</header>\n", re.S),
+    "footer": re.compile(r"  <footer class=\"site-footer\".*?</footer>\n", re.S),
+    "lightbox": re.compile(r"  <dialog class=\"lightbox\".*?</dialog>\n", re.S),
+}
+PAGER = re.compile(r"    <nav class=\"wrap pager\".*?</nav>\n", re.S)
+
+
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+def write(path: Path, text: str) -> None:
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def for_project_page(block: str) -> str:
+    """Rewrite a block of index.html for a page one folder down."""
+    block = block.replace(" site-header--over-hero", "")
+    block = block.replace('href="./"', 'href="../"')
+    block = block.replace('href="#', 'href="../#')
+    return re.sub(r'(href|src)="assets/', r'\1="../assets/', block)
+
+
+def project_order(index: str) -> list[str]:
+    order: list[str] = []
+    for slug in re.findall(r'href="projects/([\w-]+)\.html"', index):
+        if slug not in order:
+            order.append(slug)
+    return order
+
+
+def title_of(slug: str) -> str:
+    match = re.search(r"<h1>(.*?)</h1>", read(PROJECTS / f"{slug}.html"), re.S)
+    return match.group(1).strip() if match else slug
+
+
+def pager(prev: str, nxt: str) -> str:
+    return (
+        '    <nav class="wrap pager" aria-label="More projects">\n'
+        f'      <a href="{prev}.html"><span class="label">← Previous</span><strong>{title_of(prev)}</strong></a>\n'
+        f'      <a href="{nxt}.html"><span class="label">Next →</span><strong>{title_of(nxt)}</strong></a>\n'
+        "    </nav>\n"
+    )
+
+
+def sync() -> None:
+    index = read(INDEX)
+    shared = {name: for_project_page(rx.search(index).group(0)) for name, rx in BLOCKS.items()}
+    order = project_order(index)
+    missing = [s for s in order if not (PROJECTS / f"{s}.html").exists()]
+    if missing:
+        sys.exit(f"index.html links to missing pages: {', '.join(missing)}")
+
+    for i, slug in enumerate(order):
+        path = PROJECTS / f"{slug}.html"
+        page = read(path)
+        for name, rx in BLOCKS.items():
+            page = rx.sub(lambda _m, n=name: shared[n], page, count=1)
+        page = PAGER.sub(lambda _m: pager(order[i - 1], order[(i + 1) % len(order)]), page, count=1)
+        if page != read(path):
+            write(path, page)
+            print(f"updated  projects/{slug}.html")
+    unlinked = sorted(p.stem for p in PROJECTS.glob("*.html") if p.stem not in order)
+    if unlinked:
+        print("not linked from index.html (left alone):", ", ".join(unlinked))
+
+
+def new(slug: str, title: str) -> None:
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+        sys.exit("slug: lowercase words joined by hyphens, like 'brake-pedal'")
+    path = PROJECTS / f"{slug}.html"
+    if path.exists():
+        sys.exit(f"projects/{slug}.html already exists")
+    write(path, read(TEMPLATE).replace("{{TITLE}}", title).replace("{{SLUG}}", slug))
+
+    index = read(INDEX)
+    if CARDS_END not in index:
+        sys.exit(f"index.html has no '{CARDS_END}' marker")
+    card = f"""<article class="card glow">
+            <div class="card__media">
+              <img src="assets/img/{slug}-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="TODO: what the photo shows">
+            </div>
+            <div class="card__body">
+              <p class="meta mono">TODO: team or context · date</p>
+              <h3><a class="card__link" href="projects/{slug}.html">{title}</a></h3>
+              <p>TODO: two sentences: what it is, and the one result that matters.</p>
+              <div class="tags"><span class="tag">TODO</span></div>
+            </div>
+          </article>
+
+          """
+    write(INDEX, index.replace(CARDS_END, card + CARDS_END, 1))
+    print(f"made     projects/{slug}.html and its card on index.html")
+    sync()
+    print(f"next: add the photo as '{slug}' in tools/build_media.py, then fill in every TODO")
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if args[:1] == ["sync"] and len(args) == 1:
+        sync()
+    elif args[:1] == ["new"] and len(args) == 3:
+        new(args[1], args[2])
+    else:
+        sys.exit(__doc__)

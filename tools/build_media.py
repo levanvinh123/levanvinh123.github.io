@@ -50,7 +50,7 @@ PHOTOS = {
     "Dec 2026 uploads/Turned aluminium part.jpg": "shop-turned-part",
     "Dec 2026 uploads/Snap-fit iterations on spool.jpg": "snap-fit-iterations",
     "Dec 2026 uploads/Weld beads.jpg": "shop-welds",
-    "Dec 2026 uploads/Sheet metal parts.jpg": "shop-sheet-parts",
+    "Dec 2026 uploads/Metal plates cut.jpg": "shop-sheet-parts",
     "Dec 2026 uploads/NI thermocouple DAQ.jpg": "cone-daq",
     "Dec 2026 uploads/LabVIEW thermocouple panel.jpg": "cone-labview",
     "Dec 2026 uploads/Drone V2 electronics layout.jpg": "drone-v2-layout",
@@ -58,7 +58,21 @@ PHOTOS = {
     "Dec 2026 uploads/LV pack in SolidWorks.png": "lv-pack-solidworks",
     "Dec 2026 uploads/Tower speaker CAD.png": "cad-speaker-tower",
     "Dec 2026 uploads/Speaker cube CAD.png": "cad-speaker-cube",
-    "Dec 2026 uploads/Device enclosure CAD.png": "cad-device",
+    "Dec 2026 uploads/Dispenser CAD v2.png": "cad-dispenser",
+    "Dec 2026 uploads/Lab setup assembly CAD.png": "lab-setup-cad",
+    "Dec 2026 uploads/Cam testing (smal l projects).jpg": "cam-fixture",
+    "Lab/NI DAQ with thermocouple.jpg": "lab-daq-wired",
+    "Shop/Milling training.jpg": "shop-mill",
+    # LV battery preliminary design review (slides exported from the PDR deck)
+    "LV PDR/1 first design.jpg": "lv-design-1",
+    "LV PDR/2 fusible link busbar.png": "lv-design-2",
+    "LV PDR/3 spacers and nickel strip.jpg": "lv-design-3",
+    "LV PDR/4 fuse PCB on pack.png": "lv-design-4",
+    # IR fan remote: stills pulled from the Vid 2 footage
+    "IR remote/parts laid out.png": "ir-parts",
+    "IR remote/testing the IR module.png": "ir-module",
+    "IR remote/capturing the fan remote.png": "ir-capture",
+    "IR remote/breadboard build.png": "ir-build",
 }
 
 # Plots with fine lines: kept sharper than photos. Made by tools/sim_plots.py from the team's sim results.
@@ -67,6 +81,9 @@ CHARTS = {
     SOURCE / "Sim plots/sim-driver.png": "sim-driver",
     SOURCE / "Sim plots/sim-motor.png": "sim-motor",
     SOURCE / "Sim plots/sim-energy.png": "sim-energy",
+    SOURCE / "Dec 2026 uploads/Fuse board 2D.png": "lv-fuse-board-2d",
+    SOURCE / "LV PDR/fusible link calculation.png": "lv-fusible-calc",
+    SOURCE / "LV PDR/fuse board schematic.png": "lv-fuse-schematic",
 }
 CHART_QUALITY = 90
 
@@ -79,7 +96,11 @@ VIDEOS = {
     "Dec 2026 uploads/Snap-fit flex test.mp4": ("snap-fit-test", 7.2),
     "Dec 2026 uploads/Lathe.mp4": ("shop-lathe", 1.0),
     "Dec 2026 uploads/Drone V2 wiring on bench.mp4": ("drone-v2-bench", 2.5),
-    "Dec 2026 uploads/Coil LED.mp4": ("coil-led", 4.25),
+    "Dec 2026 uploads/electromagnetic experiment (small projects).mp4": ("coil-led", 4.25),
+    "Dec 2026 uploads/PXL_20261120_212503705_1.mp4": ("plates-press", 6.0),
+    "Lab/lab scene.mp4": ("lab-sampling", 1.0),
+    "Lab/labview setting.mp4": ("lab-labview", 2.0),
+    "Shop/mill training.mp4": ("shop-mill", 9.0),
 }
 
 # HLG phone video (bt2020 / arib-std-b67) looks washed out in browsers; map it to SDR bt709.

@@ -390,14 +390,20 @@ a:hover { color: var(--accent-ink); }
   color: var(--on-night-muted);
 }
 
-/* 8. Word hover: site.js wraps the words of body text in .w on devices with a mouse.
-   A word lights up like selected text, then fades back slowly, leaving a short trail. */
-.w { border-radius: 3px; transition: background-color 0.9s ease, color 0.9s ease, box-shadow 0.9s ease; }
-.w:hover {
-  background: var(--accent);
-  color: #fff;
-  box-shadow: 0 0 0 2px var(--accent), 0 0 16px color-mix(in srgb, var(--accent) 60%, transparent);
-  transition-duration: 0s;
+/* 8. Passage hover: with a mouse, the paragraph under the pointer lights up softly,
+   like a highlighter laid over the whole passage. The glow reaches past the text with
+   box-shadow, so nothing around it moves. */
+@media (hover: hover) and (pointer: fine) {
+  :where(main p:not(.mono, .meta, .label, .chapter__meta, .result__value), main .prose li, .site-footer p) {
+    border-radius: 6px;
+    transition: background-color 0.7s ease, box-shadow 0.7s ease;
+  }
+  :where(main p:not(.mono, .meta, .label, .chapter__meta, .result__value), main .prose li, .site-footer p):hover {
+    --lit: color-mix(in srgb, var(--accent) 14%, transparent);
+    background-color: var(--lit);
+    box-shadow: 0 0 0 7px var(--lit), 0 0 30px 10px color-mix(in srgb, var(--accent) 10%, transparent);
+    transition-duration: 0.15s;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

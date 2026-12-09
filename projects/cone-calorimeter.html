@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cone calorimeter testing · Vinh Le</title>
+  <title>Fire and emissions testing · Vinh Le</title>
   <meta name="description" content="Undergraduate research at Iowa State's Lab for Advanced Protective Technology: cone calorimeter tests, DAQ expansion and exhaust duct hardware.">
-  <meta property="og:title" content="Cone calorimeter testing · Vinh Le">
+  <meta property="og:title" content="Fire and emissions testing · Vinh Le">
   <meta property="og:image" content="https://levanvinh123.github.io/assets/img/lab-cone-1600.webp">
   <meta name="theme-color" content="#f3f1ec">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -56,8 +56,8 @@
       <div class="wrap project-hero__body">
         <a class="back mono" href="../#cone">← Back to all projects</a>
         <p class="mono">ISU Lab for Advanced Protective Technology</p>
-        <h1>Cone calorimeter testing</h1>
-        <p class="project-hero__lead">Running combustion tests on protective fabrics and lithium-ion cells, and building out the rig so each test measures more.</p>
+        <h1>Fire and emissions testing</h1>
+        <p class="project-hero__lead">Research assistant work across the lab's fire-testing setup: cone calorimeter, gas analyzers, diluter and impactor. I run the tests and build out the setup so each one measures more.</p>
       </div>
     </section>
 
@@ -67,12 +67,13 @@
           <div><dt class="label">Role</dt><dd>Undergraduate research assistant</dd></div>
           <div><dt class="label">Group</dt><dd>NexGen PPT, Iowa State</dd></div>
           <div><dt class="label">When</dt><dd>Sep 2026 – now</dd></div>
-          <div><dt class="label">Tools</dt><dd>Cone calorimeter, LabVIEW, NI DAQ, K-type thermocouples, SolidWorks</dd></div>
+          <div><dt class="label">Tools</dt><dd>Cone calorimeter, gas analyzers, diluter, impactor, LabVIEW, NI DAQ, K-type thermocouples, SolidWorks</dd></div>
           <div><dt class="label">Status</dt><dd><span class="status status--live">Ongoing</span></dd></div>
         </dl>
         <nav class="toc" aria-label="On this page">
           <p class="label">On this page</p>
           <ol>
+            <li><a href="#setup">The setup</a></li>
             <li><a href="#tests">Running the tests</a></li>
             <li><a href="#daq">More channels on the DAQ</a></li>
             <li><a href="#duct">Duct frame and sampling line</a></li>
@@ -81,19 +82,33 @@
       </aside>
 
       <article class="prose">
-        <section id="tests">
-          <h2><span class="mono">01</span>Running the tests</h2>
-          <p>A cone calorimeter heats a sample under a cone-shaped radiant heater and measures what leaves the fire through the exhaust. Heat release rate comes from how much oxygen the burning sample consumes.</p>
-          <p>I run these tests on <strong>protective fabrics and lithium-ion cells</strong>, collecting heat release rate, smoke, and O₂, CO, CO₂ and N₂ data. Part of the job is calibration: the gas analyzers and the smoke and laser system have to be calibrated before the numbers mean anything.</p>
+        <section id="setup">
+          <h2><span class="mono">01</span>The setup</h2>
+          <p>The cone calorimeter is the center of it, but not all of it. Smoke from the test goes on to <strong>gas analyzers</strong>, a <strong>diluter</strong> and an <strong>impactor</strong> that collects the particles, and I work across all of them.</p>
           <figure class="figure">
+            <img src="../assets/img/lab-setup-cad-1600.webp" srcset="../assets/img/lab-setup-cad-800.webp 800w, ../assets/img/lab-setup-cad-1600.webp 1600w"
+                 sizes="(max-width: 900px) 100vw, 60vw" width="1502" height="721" loading="lazy" decoding="async" data-zoom
+                 alt="CAD of the full setup on two rolling frames: ducting, blowers, a large transition section, three sample stations, valves and gas cylinders, with a human figure for scale.">
+            <figcaption class="mono">The whole setup in CAD, with a person for scale.</figcaption>
+          </figure>
+          <figure class="figure figure--pair">
+            <video muted loop playsinline preload="none" data-autoplay poster="../assets/video/lab-sampling-poster.webp" aria-label="A sampling pump and tubing on a shelf of the extrusion frame.">
+              <source src="../assets/video/lab-sampling.mp4" type="video/mp4">
+            </video>
             <img src="../assets/img/lab-impactor-1600.webp" width="1080" height="610" loading="lazy" decoding="async" data-zoom
                  alt="Gloved hands holding a filter case next to a lab balance and rows of stainless impactor stages.">
-            <figcaption class="mono">Bench work between tests: impactor stages, filters and the balance.</figcaption>
+            <figcaption class="mono">The sampling pump and lines, and bench work between tests: impactor stages, filters and the balance.</figcaption>
           </figure>
         </section>
 
+        <section id="tests">
+          <h2><span class="mono">02</span>Running the tests</h2>
+          <p>A cone calorimeter heats a sample under a cone-shaped radiant heater and measures what leaves the fire through the exhaust. Heat release rate comes from how much oxygen the burning sample consumes.</p>
+          <p>I run these tests on <strong>protective fabrics and lithium-ion cells</strong>, collecting heat release rate, smoke, and O₂, CO, CO₂ and N₂ data. Part of the job is calibration: the gas analyzers and the smoke and laser system have to be calibrated before the numbers mean anything.</p>
+        </section>
+
         <section id="daq">
-          <h2><span class="mono">02</span>More channels on the DAQ</h2>
+          <h2><span class="mono">03</span>More channels on the DAQ</h2>
           <p>I'm expanding the lab's LabVIEW and NI DAQ setup so it can read more thermocouples and gas analyzers in the same test.</p>
           <figure class="figure figure--pair">
             <img src="../assets/img/cone-daq-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom
@@ -102,10 +117,18 @@
                  alt="Laptop screen with a LabVIEW front panel titled Multi-Channel Thermocouple DAQ: five DAQmx channel selectors, type K, degrees C, 0 to 1000.">
             <figcaption class="mono">The NI thermocouple module on its USB carrier, and the LabVIEW panel I'm setting up for it: five type-K channels, read in °C.</figcaption>
           </figure>
+          <figure class="figure figure--pair">
+            <img src="../assets/img/lab-daq-wired-800.webp" width="800" height="600" loading="lazy" decoding="async" data-zoom
+                 alt="The NI module wired to thermocouple leads on a shelf of the extrusion frame, next to the duct.">
+            <video muted loop playsinline preload="none" data-autoplay poster="../assets/video/lab-labview-poster.webp" aria-label="LabVIEW plotting on a laptop, then the duct and the analyzer desk.">
+              <source src="../assets/video/lab-labview.mp4" type="video/mp4">
+            </video>
+            <figcaption class="mono">The module wired into the setup, and LabVIEW plotting while a test runs.</figcaption>
+          </figure>
         </section>
 
         <section id="duct">
-          <h2><span class="mono">03</span>Duct frame and sampling line</h2>
+          <h2><span class="mono">04</span>Duct frame and sampling line</h2>
           <p>The cone calorimeter's exhaust duct was extended. I designed the <strong>support frame</strong> for the longer duct in SolidWorks.</p>
           <p>Now I'm designing the gas sampling line and the sensor mounts that add measurement points to the setup.</p>
           <figure class="figure">
@@ -141,13 +164,13 @@
     </div>
   </footer>
 
-  <dialog class="lightbox" aria-label="Enlarged photo">
+  <dialog class="lightbox" aria-label="Enlarged image">
     <img src="" alt="">
     <div class="lightbox__bar">
       <p class="mono" data-lightbox-caption></p>
       <div class="lightbox__buttons">
-        <button type="button" data-lightbox="prev" aria-label="Previous photo">←</button>
-        <button type="button" data-lightbox="next" aria-label="Next photo">→</button>
+        <button type="button" data-lightbox="prev" aria-label="Previous image">←</button>
+        <button type="button" data-lightbox="next" aria-label="Next image">→</button>
         <button type="button" data-lightbox="close" aria-label="Close">✕</button>
       </div>
     </div>

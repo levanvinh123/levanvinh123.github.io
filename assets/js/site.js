@@ -169,7 +169,7 @@ function initLightbox() {
     big.alt = img.alt;
     // a figure with one photo uses its caption; a pair shares one, so use each photo's own alt text
     const figure = img.closest("figure");
-    const single = figure && figure.querySelectorAll("img").length === 1;
+    const single = figure && figure.querySelectorAll("img").length === 1 && !figure.classList.contains("pic");
     caption.textContent = single ? figure.querySelector("figcaption")?.textContent || img.alt : img.alt;
   };
 
@@ -201,49 +201,55 @@ function initLightbox() {
   });
 }
 
-// Word hover: on devices with a mouse, wrap each word of body text in <span class="w">
-// so it can light up under the pointer (styles in site.css, section 8).
-// Links, buttons and code are left alone; they have their own hover.
-function initWordHover() {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const skip = "a, button, pre, code, .codewin, .tabs, .w";
-  // Text sitting directly in a grid or flex box would turn into one item per word, so leave it.
-  const isLayoutBox = (el) => /flex|grid/.test(getComputedStyle(el).display);
-  const roots = document.querySelectorAll(
-    "main p, main h1, main h2, main h3, main li, main dt, main dd, main figcaption, .site-footer h2, .site-footer p"
-  );
-  roots.forEach((root) => {
-    if (root.closest(skip)) return;
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: (node) =>
-        node.parentElement.closest(skip) || !node.nodeValue.trim() || isLayoutBox(node.parentElement)
-          ? NodeFilter.FILTER_REJECT
-          : NodeFilter.FILTER_ACCEPT,
-    });
-    const textNodes = [];
-    while (walker.nextNode()) textNodes.push(walker.currentNode);
-    textNodes.forEach((node) => {
-      const pieces = document.createDocumentFragment();
-      node.nodeValue.split(/(\s+)/).forEach((part) => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) {
-          pieces.append(part);
-        } else {
-          const word = document.createElement("span");
-          word.className = "w";
-          word.textContent = part;
-          pieces.append(word);
+// Small-builds buttons: fill each button's background strip from its own panel, so adding a
+// photo to a panel is the only edit needed. Photos are listed twice, so sliding the strip by
+// half its width loops without a jump. The Code button scrolls the panel's code instead.
+// The strips only move while the buttons are on screen (and never with reduced motion: site.css).
+function initPicker() {
+  document.querySelectorAll(".picker").forEach((picker) => {
+    picker.querySelectorAll(".pick").forEach((pick) => {
+      const panel = document.getElementById(pick.getAttribute("aria-controls"));
+      const strip = pick.querySelector(".pick__strip");
+      if (!panel || !strip) return;
+      const count = pick.querySelector("[data-count]");
+      if (count) count.textContent = panel.querySelectorAll(".pic, .code-item").length;
+
+      const sources = [...panel.querySelectorAll(".pic img, .pic video")]
+        .map((media) => media.getAttribute(media.tagName === "IMG" ? "src" : "poster"))
+        .filter(Boolean);
+      const track = document.createElement("span");
+      track.className = "pick__track";
+      if (sources.length) {
+        for (let copy = 0; copy < 2; copy++) {
+          sources.forEach((src) => {
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = "";
+            img.loading = "lazy";
+            img.decoding = "async";
+            track.append(img);
+          });
         }
-      });
-      node.replaceWith(pieces);
+        track.style.setProperty("--dur", `${sources.length * 7}s`);
+      } else {
+        const code = document.createElement("pre");
+        code.textContent = [...panel.querySelectorAll("pre code")].map((c) => c.textContent).join("\n\n");
+        track.classList.add("pick__track--code");
+        track.append(code, code.cloneNode(true));
+        track.style.setProperty("--dur", "90s");
+      }
+      strip.append(track);
     });
+    new IntersectionObserver((entries) =>
+      entries.forEach((entry) => picker.classList.toggle("is-moving", entry.isIntersecting))
+    ).observe(picker);
   });
 }
 
 initHeader();
 initThemeToggle();
-initWordHover();
 initHeroSlides();
+initPicker();
 initTabs();
 initNav();
 initAutoplayVideos();

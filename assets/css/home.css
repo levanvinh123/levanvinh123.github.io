@@ -289,52 +289,143 @@
 @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
 
 /* 5. Small builds ---------------------------------------------------------- */
-.tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 26px; margin-bottom: 28px; }
-.tabs button {
-  min-height: 40px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 20px;
-  background: transparent;
-  color: var(--ink-2);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, box-shadow 0.25s;
+/* Three big buttons. Each one's background is a strip of its own panel's photos
+   sliding slowly sideways (site.js fills it; the Code one scrolls code instead). */
+.picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
 }
-.tabs button:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
-.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
-.tabs button .count { font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.7; margin-left: 4px; }
+.pick {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 2px;
+  min-height: clamp(130px, 15vw, 190px);
+  padding: 18px 20px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: #16171a;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  transition: transform 0.25s var(--ease), box-shadow 0.3s;
+}
+.pick::after { /* darkens the strip so the label stays readable */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(10 11 13 / 0.15), rgb(10 11 13 / 0.82));
+  transition: background 0.3s;
+}
+.pick:hover { transform: translateY(-2px); }
+.pick:active { transform: translateY(0) scale(0.99); }
+.pick[aria-selected="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent), 0 10px 32px -12px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.pick[aria-selected="false"] .pick__strip { filter: grayscale(0.7) brightness(0.7); }
+.pick:hover .pick__strip { filter: none; }
+.pick__label { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem); font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
+.pick__count { font-size: 0.8rem; font-weight: 400; opacity: 0.75; vertical-align: super; }
+.pick__sub { font-size: 0.9rem; color: rgb(255 255 255 / 0.78); }
+.pick__strip { position: absolute; inset: 0; z-index: -2; overflow: hidden; transition: filter 0.4s; }
+.pick__track {
+  display: flex;
+  gap: 4px;
+  height: 100%;
+  width: max-content;
+  animation: strip-slide var(--dur, 80s) linear infinite;
+  animation-play-state: paused;
+}
+.pick__track img { height: 100%; width: auto; max-width: none; object-fit: cover; }
+.picker.is-moving .pick__track { animation-play-state: running; }
+@keyframes strip-slide { to { transform: translateX(-50%); } }
+/* Code: the panel's own code scrolling upward */
+.pick__track--code { display: block; width: 100%; height: auto; animation-name: code-scroll; }
+.pick__track--code pre {
+  margin: 0;
+  padding: 10px 16px;
+  font: 0.7rem/1.5 var(--font-mono);
+  color: #9fd38a;
+  white-space: pre;
+  opacity: 0.75;
+}
+@keyframes code-scroll { to { transform: translateY(-50%); } }
 
 .panel[hidden] { display: none; }
 .panel { animation: panel-in 0.35s var(--ease); }
 @keyframes panel-in { from { opacity: 0; transform: translateY(6px); } }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
-}
-.shot {
-  margin: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+/* Photo cluster: masonry columns, every photo at its own shape, no captions under them.
+   A few words show on hover (always on touch screens); the full description opens in the lightbox. */
+.cluster { columns: 5 210px; column-gap: 6px; }
+#panel-cad .cluster { columns: 4 210px; } /* fewer, bigger renders */
+.pic {
+  position: relative;
+  margin: 0 0 6px;
   overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+  break-inside: avoid;
 }
-.shot__media { aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
-.shot__media img,
-.shot__media video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
-.shot__media--contain img { object-fit: contain; padding: 10px; }
-.shot:hover .shot__media img,
-.shot:hover .shot__media video { transform: scale(1.05); }
-.shot figcaption { padding: 12px 14px 14px; font-size: 0.95rem; color: var(--ink-2); line-height: 1.45; }
-.shot figcaption strong { display: block; color: var(--ink); font-weight: 600; }
+.pic img,
+.pic video { display: block; width: 100%; height: auto; transition: transform 0.5s var(--ease); }
+.pic video { object-fit: cover; }
+.pic:hover img,
+.pic:hover video { transform: scale(1.03); }
+.pic figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 10px 8px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.7));
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+}
+.pic:hover figcaption,
+.pic:focus-within figcaption,
+.pic:focus figcaption { opacity: 1; transform: none; }
+@media (hover: none) { .pic figcaption { opacity: 1; transform: none; } }
+.pic__play { /* small play mark on video tiles; hover (or focus) plays them */
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.pic__play::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  border-left: 8px solid #fff;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.pic:hover .pic__play { opacity: 0; }
 
-.shot--wide { grid-column: span 2; }
-.shot--wide .shot__media { aspect-ratio: 16 / 9; }
-.play-hint { display: block; margin-top: 6px; color: var(--muted); font-size: 0.75rem; }
-@media (max-width: 560px) { .shot--wide { grid-column: auto; } }
+@media (max-width: 640px) {
+  .picker { grid-template-columns: 1fr; gap: 8px; }
+  .pick { min-height: 92px; padding: 14px 16px; }
+  .pick__label { font-size: 1.5rem; }
+  .cluster { columns: 2; }
+}
 
 /* code: text on the left, the real code (or a screenshot) on the right */
 .code-list { display: grid; gap: 20px; }

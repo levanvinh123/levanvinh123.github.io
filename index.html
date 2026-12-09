@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vinh Le · Mechanical engineering, Iowa State</title>
-  <meta name="description" content="Mechanical engineering student at Iowa State. LV battery pack for Formula SAE, cone calorimeter research, and a drone built from salvaged parts.">
+  <meta name="description" content="Mechanical engineering student at Iowa State. LV battery pack for Formula SAE, fire and emissions lab research, and a drone built from salvaged parts.">
   <meta property="og:title" content="Vinh Le · Mechanical engineering, Iowa State">
-  <meta property="og:description" content="What I'm building and testing right now: an FSAE battery pack, cone calorimeter instrumentation and a drone.">
+  <meta property="og:description" content="What I'm building and testing right now: an FSAE battery pack, fire-lab instrumentation and a drone.">
   <meta property="og:image" content="https://levanvinh123.github.io/assets/img/drone-v2-1600.webp">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#101113">
@@ -60,7 +60,7 @@
       </div>
       <div class="wrap hero__body">
         <h1 id="name">Vinh Le</h1>
-        <p class="hero__lead">I'm a mechanical engineering student at Iowa State, and most of my time goes into things I can build and then test. Right now that's the low-voltage battery for our Formula SAE car and cone calorimeter testing at a research lab on campus.</p>
+        <p class="hero__lead">I'm a mechanical engineering student at Iowa State, and most of my time goes into things I can build and then test. Right now that's the low-voltage battery for our Formula SAE car and fire and emissions testing at a research lab on campus.</p>
         <div class="hero__actions">
           <a class="button" href="#lv-battery">See my projects</a>
           <a class="button button--ghost" href="assets/VinhLe-Resume.pdf">Résumé (PDF)</a>
@@ -68,7 +68,7 @@
         <nav class="now" aria-label="What I'm working on now">
           <span class="now__label mono">Right now</span>
           <a href="#lv-battery"><strong>LV battery pack</strong><span class="status status--live">Enclosure designed, printing next</span></a>
-          <a href="#cone"><strong>Cone calorimeter</strong><span class="status status--live">Adding sensors to the DAQ</span></a>
+          <a href="#cone"><strong>Fire and emissions lab</strong><span class="status status--live">Adding sensors to the DAQ</span></a>
           <a href="#drone"><strong>Drone V2</strong><span class="status status--live">GPS and compass going in</span></a>
         </nav>
       </div>
@@ -79,7 +79,7 @@
       <nav class="rail" aria-label="Featured projects">
         <ol>
           <li><a href="#lv-battery"><span class="mono">01</span>LV battery</a></li>
-          <li><a href="#cone"><span class="mono">02</span>Cone calorimeter</a></li>
+          <li><a href="#cone"><span class="mono">02</span>Lab research</a></li>
           <li><a href="#drone"><span class="mono">03</span>Drone</a></li>
         </ol>
       </nav>
@@ -111,17 +111,17 @@
 
       <article class="chapter" id="cone" data-chapter>
         <div class="chapter__media">
-          <img src="assets/img/lab-cone-1600.webp" srcset="assets/img/lab-cone-800.webp 800w, assets/img/lab-cone-1600.webp 1600w" sizes="100vw"
-               width="1600" height="1200" loading="lazy" decoding="async"
-               alt="The lab: cone calorimeter with aluminium-extrusion duct frames, gas analyzers and the DAQ desk.">
+          <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/lab-labview-poster.webp" aria-label="The lab: LabVIEW plotting on a laptop, the exhaust duct on its extrusion frame, and the analyzer desk with gas cylinders.">
+            <source src="assets/video/lab-labview.mp4" type="video/mp4">
+          </video>
         </div>
         <div class="wrap chapter__body">
           <div class="chapter__content">
             <p class="chapter__meta mono"><span>ISU Lab for Advanced Protective Technology · Sep 2026 – now</span><span class="status status--live">Ongoing</span></p>
-            <h2 class="chapter__title">Cone calorimeter testing</h2>
-            <p class="chapter__lead">I run combustion tests on protective fabrics and lithium-ion cells, and I'm extending the setup so each test can measure more than it does now.</p>
+            <h2 class="chapter__title">Fire and emissions testing</h2>
+            <p class="chapter__lead">I'm a research assistant on the lab's fire-testing setup: the cone calorimeter, the gas analyzers, the diluter and the impactor that collects particles from the smoke. I run tests on protective fabrics and lithium-ion cells, and I'm extending the setup so each test measures more.</p>
             <dl class="specs">
-              <div><dt>Gases</dt><dd>O₂ · CO · CO₂ · N₂</dd></div>
+              <div><dt>Measures</dt><dd>Heat, gases, particles</dd></div>
               <div><dt>Data</dt><dd>LabVIEW + NI DAQ</dd></div>
               <div><dt>I designed</dt><dd>Exhaust duct frame</dd></div>
             </dl>
@@ -157,7 +157,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="projects-title">More projects</h2>
-          <p>Two smaller pieces of work for the Formula SAE team, both of them designed, made and tested by me.</p>
+          <p>Smaller pieces of work for the Formula SAE team, designed, made and tested by me.</p>
         </div>
         <div class="cards">
           <article class="card glow" data-hover-play>
@@ -187,6 +187,8 @@
               <div class="tags"><span class="tag">SolidWorks</span><span class="tag">3D printing</span><span class="tag">Iteration</span></div>
             </div>
           </article>
+
+          <!-- new project cards go above this line -->
         </div>
       </div>
     </section>
@@ -237,91 +239,83 @@
           <p>Things that don't need a whole page: CAD I've done, parts I've made, and code I wrote to save myself time.</p>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="Small builds">
-          <button role="tab" id="tab-cad" aria-controls="panel-cad" aria-selected="true">CAD<span class="count">7</span></button>
-          <button role="tab" id="tab-built" aria-controls="panel-built" aria-selected="false" tabindex="-1">Built<span class="count">11</span></button>
-          <button role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1">Code<span class="count">3</span></button>
+        <div class="picker" role="tablist" aria-label="Small builds">
+          <button class="pick" role="tab" id="tab-cad" aria-controls="panel-cad" aria-selected="true">
+            <span class="pick__strip" aria-hidden="true"></span>
+            <span class="pick__label">CAD <span class="pick__count mono" data-count></span></span>
+            <span class="pick__sub">Packs, boards, enclosures</span>
+          </button>
+          <button class="pick" role="tab" id="tab-built" aria-controls="panel-built" aria-selected="false" tabindex="-1">
+            <span class="pick__strip" aria-hidden="true"></span>
+            <span class="pick__label">Built <span class="pick__count mono" data-count></span></span>
+            <span class="pick__sub">Electronics, drones, shop work</span>
+          </button>
+          <button class="pick" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1">
+            <span class="pick__strip" aria-hidden="true"></span>
+            <span class="pick__label">Code <span class="pick__count mono" data-count></span></span>
+            <span class="pick__sub">Tools I use every day</span>
+          </button>
         </div>
 
+        <!-- To add a build: copy one <figure class="pic"> line into the right panel.
+             The button's sliding strip and its count update themselves from the panel. -->
         <div class="panel" id="panel-cad" role="tabpanel" aria-labelledby="tab-cad">
-          <div class="gallery">
-            <figure class="shot glow shot--wide">
-              <div class="shot__media"><img src="assets/img/lv-pack-solidworks-800.webp" width="800" height="450" loading="lazy" decoding="async" data-zoom alt="SolidWorks window with the battery pack assembly: black pack under a grey mount, feature tree on the left."></div>
-              <figcaption><strong>LV pack assembly</strong>The pack under its grey mount, with the cells, gasket and heat-set inserts listed in the tree.</figcaption>
-            </figure>
-            <figure class="shot glow">
-              <div class="shot__media shot__media--contain"><img src="assets/img/speaker-cad-800.webp" width="800" height="692" loading="lazy" decoding="async" data-zoom alt="Transparent CAD view of a speaker enclosure with two drivers, a control board, a USB-C port and a button."></div>
-              <figcaption><strong>Speaker, inside</strong>Two drivers, a control board, USB-C and a button packed into one box.</figcaption>
-            </figure>
-            <figure class="shot glow">
-              <div class="shot__media shot__media--contain"><img src="assets/img/cad-speaker-cube-800.webp" width="662" height="590" loading="lazy" decoding="async" data-zoom alt="CAD render of a grey cube speaker with a driver on the side and orange trim."></div>
-              <figcaption><strong>Speaker, outside</strong>The same box closed up, with the orange gasket lines.</figcaption>
-            </figure>
-            <figure class="shot glow">
-              <div class="shot__media shot__media--contain"><img src="assets/img/cad-speaker-tower-800.webp" width="697" height="780" loading="lazy" decoding="async" data-zoom alt="CAD render of a tall speaker made of stacked grey modules with diamond mesh panels."></div>
-              <figcaption><strong>Tower speaker</strong>Stacked modules with mesh panels and the driver at the bottom.</figcaption>
-            </figure>
-            <figure class="shot glow">
-              <div class="shot__media shot__media--contain"><img src="assets/img/cad-device-800.webp" width="661" height="717" loading="lazy" decoding="async" data-zoom alt="CAD render of a two-tone countertop device with a small display and a round pad on its base."></div>
-              <figcaption><strong>Countertop enclosure</strong>Two-tone housing with a display and a base pad.</figcaption>
-            </figure>
-            <figure class="shot glow">
-              <div class="shot__media"><img src="assets/img/lv-battery-v1-800.webp" width="800" height="472" loading="lazy" decoding="async" data-zoom alt="SolidWorks window showing the first battery pack concept: three red cells in a plain grey box."></div>
-              <figcaption><strong>LV pack, concept V1</strong>The first box around the cells, before the fuse board and the mount.</figcaption>
-            </figure>
-            <figure class="shot glow">
-              <div class="shot__media shot__media--contain"><img src="assets/img/lv-fuse-board-800.webp" width="472" height="802" loading="lazy" decoding="async" data-zoom alt="3D view of the fuse board: nine fuses, cell pads and a balance connector."></div>
-              <figcaption><strong>Fuse board</strong>Two-layer board in Altium, one fuse per cell.</figcaption>
-            </figure>
+          <div class="cluster">
+            <figure class="pic"><img src="assets/img/lv-pack-solidworks-800.webp" width="800" height="450" loading="lazy" decoding="async" data-zoom
+              alt="SolidWorks window with the battery pack assembly: black pack under a grey mount, feature tree on the left."><figcaption>LV pack assembly</figcaption></figure>
+            <figure class="pic"><img src="assets/img/cad-dispenser-800.webp" width="777" height="732" loading="lazy" decoding="async" data-zoom
+              alt="CAD render of a tall dispenser: clear hopper on a black body with a keypad, a small screen and a cup pad under the spout."><figcaption>Dispenser</figcaption></figure>
+            <figure class="pic"><img src="assets/img/speaker-cad-800.webp" width="800" height="692" loading="lazy" decoding="async" data-zoom
+              alt="Transparent CAD view of a speaker enclosure with two drivers, a control board, a USB-C port and a button."><figcaption>Speaker, inside</figcaption></figure>
+            <figure class="pic"><img src="assets/img/cad-speaker-cube-800.webp" width="662" height="590" loading="lazy" decoding="async" data-zoom
+              alt="CAD render of a grey cube speaker with a driver on the side and orange trim."><figcaption>Speaker, outside</figcaption></figure>
+            <figure class="pic"><img src="assets/img/cad-speaker-tower-800.webp" width="697" height="780" loading="lazy" decoding="async" data-zoom
+              alt="CAD render of a tall speaker made of stacked grey modules with diamond mesh panels."><figcaption>Tower speaker</figcaption></figure>
+            <figure class="pic"><img src="assets/img/lv-fuse-board-800.webp" width="472" height="802" loading="lazy" decoding="async" data-zoom
+              alt="3D view of the fuse board: nine fuses, cell pads and a balance connector."><figcaption>Fuse board, 3D</figcaption></figure>
+            <figure class="pic"><img src="assets/img/lv-fuse-board-2d-800.webp" width="371" height="710" loading="lazy" decoding="async" data-zoom
+              alt="2D layout of the fuse board in Altium: fuses F1 to F9 between cell pads B1 to B9, balance pads and the POS+ output."><figcaption>Fuse board, layout</figcaption></figure>
+            <figure class="pic"><img src="assets/img/lv-battery-v1-800.webp" width="800" height="472" loading="lazy" decoding="async" data-zoom
+              alt="SolidWorks window showing the first battery pack concept: three red cells in a plain grey box."><figcaption>LV pack, concept V1</figcaption></figure>
           </div>
         </div>
 
         <div class="panel" id="panel-built" role="tabpanel" aria-labelledby="tab-built" hidden>
-          <div class="gallery">
-            <figure class="shot glow">
-              <div class="shot__media"><img src="assets/img/drone-v2-front-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="Drone V2 on a table: black printed X-frame, two-blade props and an XT60 lead."></div>
-              <figcaption><strong>Drone V2</strong>Printed X-frame, 10-inch props, everything packed into the center bay.</figcaption>
-            </figure>
-            <figure class="shot glow" data-hover-play>
-              <div class="shot__media"><video muted loop playsinline preload="none" poster="assets/video/drone-v2-bench-poster.webp" aria-label="Close-up of wiring inside the center bay of the black drone frame."><source src="assets/video/drone-v2-bench.mp4" type="video/mp4"></video></div>
-              <figcaption><strong>Drone V2 wiring</strong>Flight controller and leads going into the frame's center bay.<span class="play-hint mono">Hover to play</span></figcaption>
-            </figure>
-            <figure class="shot glow">
-              <div class="shot__media"><img src="assets/img/drone-v2-layout-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="A 2200 mAh battery, ESC and flight controller laid out next to a tape measure."></div>
-              <figcaption><strong>Measuring wire runs</strong>Battery, ESC and flight controller laid out with a tape before cutting anything.</figcaption>
-            </figure>
-            <figure class="shot glow">
-              <div class="shot__media"><img src="assets/img/drone-v1-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="Drone V1 on a table with carbon and G10 plates and an XT60 lead."></div>
-              <figcaption><strong>Drone V1</strong>Salvaged parts on carbon and G10 plates.</figcaption>
-            </figure>
-            <figure class="shot glow" data-hover-play>
-              <div class="shot__media"><video muted loop playsinline preload="none" poster="assets/video/coil-led-poster.webp" aria-label="Two copper coils stacked on foam; an LED wired to the top coil lights up."><source src="assets/video/coil-led.mp4" type="video/mp4"></video></div>
-              <figcaption><strong>Two coils, one LED</strong>The LED on the top coil lights up from the bottom coil, with no wire between them.<span class="play-hint mono">Hover to play</span></figcaption>
-            </figure>
-            <figure class="shot glow" data-hover-play>
-              <div class="shot__media"><video muted loop playsinline preload="none" poster="assets/video/bluetooth-car-poster.webp" aria-label="The Arduino car driving across a tiled floor, steered from a phone."><source src="assets/video/bluetooth-car.mp4" type="video/mp4"></video></div>
-              <figcaption><strong>Bluetooth Arduino car</strong>Driven from a phone app.<span class="play-hint mono">Hover to play</span></figcaption>
-            </figure>
-            <figure class="shot glow" data-hover-play>
-              <div class="shot__media"><video muted loop playsinline preload="none" poster="assets/video/shop-lathe-poster.webp" aria-label="Running a manual lathe in the machine shop."><source src="assets/video/shop-lathe.mp4" type="video/mp4"></video></div>
-              <figcaption><strong>Lathe</strong>Turning aluminum in machine-shop training.<span class="play-hint mono">Hover to play</span></figcaption>
-            </figure>
-            <figure class="shot glow">
-              <div class="shot__media"><img src="assets/img/shop-turned-part-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="A small stepped aluminum bushing held between two fingers."></div>
-              <figcaption><strong>Turned part</strong>A stepped aluminum bushing off the lathe.</figcaption>
-            </figure>
-            <figure class="shot glow">
-              <div class="shot__media"><img src="assets/img/shop-welds-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="Steel plate with several weld beads and a welded T-joint on a fixture table."></div>
-              <figcaption><strong>Welds</strong>Practice beads and a T-joint from welding training.</figcaption>
-            </figure>
-            <figure class="shot glow">
-              <div class="shot__media"><img src="assets/img/shop-sheet-parts-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom alt="Flat aluminum parts, including one with a large round cut-out, on a perforated fixture table."></div>
-              <figcaption><strong>Cut aluminum parts</strong>Parts laid out on the fixture table before finishing.</figcaption>
-            </figure>
-            <figure class="shot glow" data-hover-play>
-              <div class="shot__media"><video muted loop playsinline preload="none" poster="assets/video/shop-bandsaw-poster.webp" aria-label="A semi-automatic horizontal bandsaw cutting stock."><source src="assets/video/shop-bandsaw.mp4" type="video/mp4"></video></div>
-              <figcaption><strong>Bandsaw</strong>Cutting stock on the semi-automatic horizontal bandsaw.<span class="play-hint mono">Hover to play</span></figcaption>
-            </figure>
+          <div class="cluster">
+            <figure class="pic"><img src="assets/img/ir-parts-800.webp" width="800" height="450" loading="lazy" decoding="async" data-zoom
+              alt="Flat-lay of the parts: breadboard, two 18650 cells in a holder, an Arduino Nano, an IR module and a joystick."><figcaption>IR fan remote: parts</figcaption></figure>
+            <figure class="pic"><img src="assets/img/ir-capture-800.webp" width="800" height="450" loading="lazy" decoding="async" data-zoom
+              alt="Pointing the fan remote at the IR receiver on the desk while the laptop prints the captured signal."><figcaption>Reading the fan remote</figcaption></figure>
+            <figure class="pic"><img src="assets/img/ir-build-800.webp" width="800" height="450" loading="lazy" decoding="async" data-zoom
+              alt="The finished breadboard: Arduino Nano, IR transmitter and joystick, wired up."><figcaption>IR remote on a breadboard</figcaption></figure>
+            <figure class="pic"><img src="assets/img/drone-v2-front-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom
+              alt="Drone V2 on a table: black printed X-frame, two-blade props and an XT60 lead."><figcaption>Drone V2</figcaption></figure>
+            <figure class="pic" data-hover-play><video style="aspect-ratio: 720 / 1280" muted loop playsinline preload="none" poster="assets/video/drone-v2-bench-poster.webp" aria-label="Close-up of wiring inside the center bay of the black drone frame."><source src="assets/video/drone-v2-bench.mp4" type="video/mp4"></video>
+              <figcaption>Drone V2 wiring</figcaption><span class="pic__play" aria-hidden="true"></span></figure>
+            <figure class="pic"><img src="assets/img/drone-v2-layout-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom
+              alt="A 2200 mAh battery, ESC and flight controller laid out next to a tape measure."><figcaption>Measuring wire runs</figcaption></figure>
+            <figure class="pic"><img src="assets/img/drone-v1-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom
+              alt="Drone V1 on a table with carbon and G10 plates and an XT60 lead."><figcaption>Drone V1</figcaption></figure>
+            <figure class="pic" data-hover-play><video style="aspect-ratio: 1280 / 720" muted loop playsinline preload="none" poster="assets/video/coil-led-poster.webp" aria-label="Two copper coils stacked on foam; an LED wired to the top coil lights up."><source src="assets/video/coil-led.mp4" type="video/mp4"></video>
+              <figcaption>Two coils, one LED</figcaption><span class="pic__play" aria-hidden="true"></span></figure>
+            <figure class="pic" data-hover-play><video style="aspect-ratio: 1280 / 720" muted loop playsinline preload="none" poster="assets/video/bluetooth-car-poster.webp" aria-label="The Arduino car driving across a tiled floor, steered from a phone."><source src="assets/video/bluetooth-car.mp4" type="video/mp4"></video>
+              <figcaption>Bluetooth car</figcaption><span class="pic__play" aria-hidden="true"></span></figure>
+            <figure class="pic"><img src="assets/img/cam-fixture-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom
+              alt="A brown printed cam on an aluminum plate with a follower rod and a height gauge above it."><figcaption>Cam follower rig</figcaption></figure>
+            <figure class="pic" data-hover-play><video style="aspect-ratio: 1280 / 720" muted loop playsinline preload="none" poster="assets/video/shop-mill-poster.webp" aria-label="Manual milling machine with a vise on the table and a digital readout."><source src="assets/video/shop-mill.mp4" type="video/mp4"></video>
+              <figcaption>Mill</figcaption><span class="pic__play" aria-hidden="true"></span></figure>
+            <figure class="pic"><img src="assets/img/shop-mill-800.webp" width="800" height="600" loading="lazy" decoding="async" data-zoom
+              alt="Manual mill with a Kurt vise, the digital readout and a training sheet."><figcaption>Milling training</figcaption></figure>
+            <figure class="pic" data-hover-play><video style="aspect-ratio: 720 / 1280" muted loop playsinline preload="none" poster="assets/video/shop-lathe-poster.webp" aria-label="Running a manual lathe in the machine shop."><source src="assets/video/shop-lathe.mp4" type="video/mp4"></video>
+              <figcaption>Lathe</figcaption><span class="pic__play" aria-hidden="true"></span></figure>
+            <figure class="pic"><img src="assets/img/shop-turned-part-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom
+              alt="A small stepped aluminum bushing held between two fingers."><figcaption>Turned part</figcaption></figure>
+            <figure class="pic"><img src="assets/img/shop-welds-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom
+              alt="Steel plate with several weld beads and a welded T-joint on a fixture table."><figcaption>Welds</figcaption></figure>
+            <figure class="pic"><img src="assets/img/shop-sheet-parts-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom
+              alt="Flat aluminum parts, including one with a large round cut-out, on a perforated fixture table."><figcaption>Cut aluminum parts</figcaption></figure>
+            <figure class="pic" data-hover-play><video style="aspect-ratio: 1280 / 720" muted loop playsinline preload="none" poster="assets/video/shop-bandsaw-poster.webp" aria-label="A semi-automatic horizontal bandsaw cutting stock."><source src="assets/video/shop-bandsaw.mp4" type="video/mp4"></video>
+              <figcaption>Bandsaw</figcaption><span class="pic__play" aria-hidden="true"></span></figure>
           </div>
         </div>
 
@@ -398,6 +392,47 @@
   { obj: Element.prototype, methods: [<span class="s">'scrollIntoView'</span>, <span class="s">'scrollTo'</span>, <span class="s">'scrollBy'</span>, <span class="s">'scroll'</span>] },
   { obj: window, methods: [<span class="s">'scrollTo'</span>, <span class="s">'scrollBy'</span>, <span class="s">'scroll'</span>] }
 ];</code></pre>
+                </div>
+              </figure>
+            </article>
+            <article class="code-item glow">
+              <div class="code-item__text">
+                <p class="meta mono">C++ · Arduino</p>
+                <h3>Joystick motor test</h3>
+                <p>Bench sketches for the drone's motors, driven from a joystick through the ESC. The first maps the stick to throttle on a curve so small moves stay gentle near zero. The second adds throttle one step per push, about 5% each, and caps it while the prop is on the bench. Pressing the stick cuts the motor in both.</p>
+              </div>
+              <figure class="codewin" aria-label="Excerpt of the joystick motor step-test sketch">
+                <div class="codewin__bar"><span class="codewin__dots" aria-hidden="true"></span><span class="mono">joystick_motor_step_test.ino</span></div>
+                <div class="codewin__body">
+                  <ul class="codewin__tree mono" aria-label="Files"><li>joystick_testing.ino</li><li class="is-open">joystick_motor_step_test.ino</li></ul>
+                  <pre class="codewin__code"><code><span class="k">const</span> <span class="k">int</span> <span class="v">STEP_US</span> = <span class="n">50</span>;  <span class="c">// one push = +/- 50 us (about 5% throttle)</span>
+<span class="k">const</span> <span class="k">int</span> <span class="v">MAX_TEST_US</span> = <span class="n">1600</span>;  <span class="c">// safety cap for bench testing, raise on purpose only</span>
+
+<span class="k">void</span> loop() {
+  <span class="k">if</span> (digitalRead(<span class="v">SW_PIN</span>) == <span class="v">LOW</span>) {
+    stopMotor();
+    <span class="k">return</span>;
+  }
+
+  <span class="k">int</span> rawY = analogRead(<span class="v">Y_PIN</span>);
+  <span class="k">int</span> offset = rawY - <span class="v">CENTER</span>;
+  <span class="k">unsigned</span> <span class="k">long</span> now = millis();
+
+  <span class="c">// one step per push, repeating while the stick is held</span>
+  <span class="k">if</span> (abs(offset) &gt; <span class="v">DEADBAND</span> &amp;&amp; now - lastStep &gt;= <span class="v">REPEAT_MS</span>) {
+    <span class="k">if</span> (offset &gt; <span class="n">0</span>) {
+      pulse = (pulse == <span class="v">ESC_STOP</span>) ? <span class="v">ESC_MIN</span> : pulse + <span class="v">STEP_US</span>;
+    } <span class="k">else</span> {
+      pulse = pulse - <span class="v">STEP_US</span>;
+      <span class="k">if</span> (pulse &lt; <span class="v">ESC_MIN</span>) pulse = <span class="v">ESC_STOP</span>;  <span class="c">// stepping below the minimum stops the motor</span>
+    }
+    pulse = constrain(pulse, <span class="v">ESC_STOP</span>, <span class="v">MAX_TEST_US</span>);
+    lastStep = now;
+  }
+  <span class="k">if</span> (abs(offset) &lt;= <span class="v">DEADBAND</span>) lastStep = <span class="n">0</span>;  <span class="c">// released: next push steps right away</span>
+
+  esc.writeMicroseconds(pulse);
+}</code></pre>
                 </div>
               </figure>
             </article>
