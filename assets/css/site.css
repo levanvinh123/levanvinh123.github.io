@@ -27,12 +27,12 @@
   --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
 
-  --step--1: 0.8125rem;
-  --step-0: 1.0625rem;
-  --step-1: 1.25rem;
-  --step-2: clamp(1.4rem, 1.1rem + 1vw, 1.8rem);
-  --step-3: clamp(2rem, 1.3rem + 2.6vw, 3.1rem);
-  --step-4: clamp(2.8rem, 1.4rem + 5.6vw, 6.2rem);
+  --step--1: 0.9rem;
+  --step-0: clamp(1.1rem, 1.02rem + 0.3vw, 1.2rem);
+  --step-1: 1.4rem;
+  --step-2: clamp(1.55rem, 1.2rem + 1.2vw, 2.05rem);
+  --step-3: clamp(2.3rem, 1.5rem + 3vw, 3.6rem);
+  --step-4: clamp(3rem, 1.4rem + 6.4vw, 7rem);
 
   --gutter: clamp(20px, 4vw, 48px);
   --max: 1240px;
@@ -73,7 +73,8 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--step-0);
-  line-height: 1.65;
+  font-weight: 450;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.3s, color 0.3s;
@@ -84,7 +85,7 @@ video { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3, h4 {
   margin: 0;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -117,17 +118,19 @@ a:hover { color: var(--accent-ink); }
   margin-inline: auto;
 }
 
+/* small labels, captions and numbers: bold sans, not monospace (monospace is kept for code) */
 .mono {
-  font-family: var(--font-mono);
   font-size: var(--step--1);
+  font-weight: 650;
   letter-spacing: 0.01em;
 }
+.codewin .mono,
+.codewin__code { font-family: var(--font-mono); font-weight: 400; }
 
 .label {
-  font-family: var(--font-mono);
   font-size: var(--step--1);
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-weight: 750;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -300,8 +303,8 @@ a:hover { color: var(--accent-ink); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
   font-size: var(--step--1);
+  font-weight: 650;
 }
 .status::before {
   content: "";

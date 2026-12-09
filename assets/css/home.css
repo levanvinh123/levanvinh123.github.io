@@ -65,7 +65,7 @@
   margin-top: clamp(40px, 8vh, 88px);
   border-top: 1px solid rgb(255 255 255 / 0.2);
 }
-.now__label { padding: 18px 24px 18px 0; color: var(--on-night-muted); }
+.now__label { padding: 18px 24px 18px 0; color: var(--on-night-muted); font-weight: 750; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.85rem; }
 .now a {
   display: grid;
   gap: 4px;
@@ -76,8 +76,8 @@
   transition: background 0.25s, box-shadow 0.3s;
 }
 .now a:hover { background: rgb(255 255 255 / 0.06); box-shadow: inset 0 2px 0 #f26a22; color: var(--on-night); }
-.now strong { font-weight: 600; }
-.now .status { color: var(--on-night-muted); }
+.now strong { font-size: 1.2rem; font-weight: 750; }
+.now .status { color: rgb(255 255 255 / 0.82); font-size: 0.95rem; }
 .now .status--live::before { background: #f26a22; box-shadow: 0 0 8px #f26a22; }
 
 @media (max-width: 860px) {
@@ -141,7 +141,7 @@
 }
 .specs div { padding: 12px 16px 0 0; }
 .specs div + div { padding-left: 16px; border-left: 1px solid rgb(255 255 255 / 0.22); }
-.specs dt { font-family: var(--font-mono); font-size: var(--step--1); color: var(--on-night-muted); }
+.specs dt { font-size: var(--step--1); font-weight: 650; color: var(--on-night-muted); }
 .specs dd { margin: 4px 0 0; font-size: 1.15rem; font-weight: 600; line-height: 1.25; }
 
 .chapter .button { background: transparent; color: var(--on-night); border-color: rgb(255 255 255 / 0.5); }
@@ -274,8 +274,8 @@
 .card .meta { color: var(--muted); }
 .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .tag {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
   padding: 3px 9px;
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -627,7 +627,7 @@
 
 .skills { margin: 8px 0 0; display: grid; border-top: 1px solid var(--line); }
 .skills div { display: grid; grid-template-columns: 9rem 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.skills dt { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); padding-top: 3px; }
+.skills dt { font-size: var(--step--1); font-weight: 700; color: var(--muted); padding-top: 3px; }
 .skills dd { margin: 0; color: var(--ink-2); }
 
 @media (max-width: 900px) { .about__grid { grid-template-columns: 1fr; } }
