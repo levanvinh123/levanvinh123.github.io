@@ -29,7 +29,7 @@
 
   <header class="site-header">
     <div class="wrap site-header__inner">
-      <a class="wordmark" href="../"><span class="wordmark__dot" aria-hidden="true"></span>Vinh Le</a>
+      <a class="wordmark" href="../">Vinh Le</a>
       <div class="header-tools">
         <nav class="nav" id="nav" aria-label="Main">
           <a href="../#lv-battery">Projects</a>
@@ -92,7 +92,7 @@
           <h2><span class="mono">02</span>Sizing the pack</h2>
           <p>Two numbers set the design. The LV loads draw <strong>15–20&nbsp;A continuous and about 35&nbsp;A peak</strong> at roughly 11&nbsp;V. Energy matters just as much: running out of LV power ends a test, and space in the car is tight, so the pack has to hold a lot in a small box.</p>
           <p>A 3S3P lithium-ion layout gives about 11&nbsp;V nominal, and the three cells in parallel share the peak current.</p>
-          <p>My first pass, for the preliminary design review, worked from 100&nbsp;W for 30 minutes, so at least 50&nbsp;Wh. Three cells in series give 10.8&nbsp;V nominal, so about 9.3&nbsp;A. With two cells in parallel the safe capacity came to about 43&nbsp;Wh, which wasn't enough; three in parallel cleared 73&nbsp;Wh. That's where 3S3P comes from. The current pack keeps the layout and moves to Samsung 50S 21700 cells.</p>
+          <p>My first pass, for the preliminary design review, started from 100&nbsp;W for 30 minutes, so at least 50&nbsp;Wh. Three cells in series give 10.8&nbsp;V nominal, so about 9.3&nbsp;A. With two in parallel, the safe capacity only came to about 43&nbsp;Wh, not enough. Three in parallel cleared 73&nbsp;Wh, which is why it's 3S3P. The current pack keeps the layout and moves to Samsung 50S 21700 cells.</p>
           <div class="result">
             <span class="result__value">~162 Wh</span>
             <p>against about 22&nbsp;Wh from the tool pack it replaces.</p>
@@ -101,24 +101,49 @@
 
         <section id="designs">
           <h2><span class="mono">03</span>Four designs</h2>
-          <p>Most of the work was in how the cells connect and where the fuses go. Each version fixed a problem the last one had.</p>
-          <ol>
-            <li>18650 cells in 3×3 spacers, nickel strip, eight 20&nbsp;A fuses and a printed case with a toggle-latch lid. About 102×104×86&nbsp;mm and close to 1.5&nbsp;kg.</li>
-            <li>A busbar with thin fusible necks instead of separate fuses, which saved more than 10&nbsp;mm of height. The neck came out at 0.85×0.2&nbsp;mm, too small to make reliably.</li>
-            <li>Standard spacers, cheaper and more reliable than printed ones, and 0.3&nbsp;mm pure-nickel strip spot-welded along the bottom.</li>
-            <li>A fuse PCB on top: each cell's strip is soldered to a wire that goes into the board. Balance leads go out on a JST-XH and power on an XT60. 90×82×71.5&nbsp;mm.</li>
+          <p>Most of the work went into how the cells connect and where the fuses go. Each design fixed what the one before it got wrong, so here's each one with what I changed and what still wasn't right.</p>
+          <ol class="iterations">
+            <li class="iter">
+              <img src="../assets/img/lv-design-1-800.webp" loading="lazy" decoding="async" data-zoom alt="First design: red cells in a grey printed case with a red toggle-latch clamp, lid open.">
+              <div class="iter__text">
+                <p class="iter__tag mono">Design 1 · PDR</p>
+                <h3>A box that works on paper</h3>
+                <p>Panasonic 18650 cells (we still had them in stock) in 3×3 spacers, nickel-plated steel strip, and eight 20&nbsp;A fuses spread across the parallel connections so the current shares evenly. The case is printed in fire-retardant PC with a hinged lid and a toggle-latch clamp. 102×104×86&nbsp;mm, close to 1.5&nbsp;kg.</p>
+                <p class="iter__next"><span class="mono">What went wrong</span>It was honestly pretty primitive. The fuses and their wires took a lot of height, the clamp I wanted with a lock hole didn't exist online, and the wires weren't even modeled yet.</p>
+              </div>
+            </li>
+            <li class="iter">
+              <img src="../assets/img/lv-design-2-800.webp" loading="lazy" decoding="async" data-zoom alt="Second design: top view of a busbar plate with narrow fusible necks between the cells.">
+              <div class="iter__text">
+                <p class="iter__tag mono">Design 2 · busbar</p>
+                <h3>Make the busbar the fuse</h3>
+                <p>Instead of separate fuses, each cell connects to a busbar through a thin neck that melts on a current spike. I worked out the neck width from how fast it heats up (the calculation is below). Dropping the fuses cut more than 10&nbsp;mm of height, and the wire path got cleaner too.</p>
+                <p class="iter__next"><span class="mono">What went wrong</span>The neck came out at 0.85×0.2&nbsp;mm. That's too small to make reliably, and I hadn't thought the spacers through carefully either.</p>
+              </div>
+            </li>
+            <li class="iter">
+              <img src="../assets/img/lv-design-3-800.webp" loading="lazy" decoding="async" data-zoom alt="Third design: nine red cells in black spacers with green insulator rings.">
+              <div class="iter__text">
+                <p class="iter__tag mono">Design 3 · spacers</p>
+                <h3>Buy what's proven</h3>
+                <p>Standard spacers instead of printed ones, since they're more reliable and cheaper. I also compared strip materials and went with pure nickel over nickel-plated steel: lower resistance, less likely to crack under vibration, and our spot welder can handle it. 7–8&nbsp;mm wide, 0.3&nbsp;mm thick, welded along the bottom.</p>
+                <p class="iter__next"><span class="mono">What went wrong</span>The cells were connected well now, but there was still no clean place for the fuses.</p>
+              </div>
+            </li>
+            <li class="iter">
+              <img src="../assets/img/lv-design-4-800.webp" loading="lazy" decoding="async" data-zoom alt="Fourth design: a green fuse PCB laid over the cells inside the case.">
+              <div class="iter__text">
+                <p class="iter__tag mono">Design 4 · fuse PCB</p>
+                <h3>Put the fuses on a board</h3>
+                <p>A small PCB on top carries nine 10&nbsp;A fast-acting SMD fuses, one per cell. Each cell gets a nickel tab with a pre-soldered wire that goes through the board. Balance leads leave on a JST-XH and power on an XT60. 90×82×71.5&nbsp;mm.</p>
+                <p class="iter__next"><span class="mono">Where it went</span>This is the layout the current pack keeps, now with Samsung 50S 21700 cells and a mount under the LV electronics box.</p>
+              </div>
+            </li>
           </ol>
-          <figure class="figure figure--quad">
-            <img src="../assets/img/lv-design-1-800.webp" width="665" height="715" loading="lazy" decoding="async" data-zoom
-                 alt="First design: red cells in a grey printed case with a red toggle-latch clamp, lid open.">
-            <img src="../assets/img/lv-design-2-800.webp" width="800" height="700" loading="lazy" decoding="async" data-zoom
-                 alt="Second design: top view of a busbar plate with narrow fusible necks between the cells.">
-            <img src="../assets/img/lv-design-3-800.webp" width="754" height="762" loading="lazy" decoding="async" data-zoom
-                 alt="Third design: nine red cells in black spacers with green insulator rings.">
-            <img src="../assets/img/lv-design-4-800.webp" width="600" height="602" loading="lazy" decoding="async" data-zoom
-                 alt="Fourth design: a green fuse PCB laid over the cells inside the case.">
-            <figcaption class="mono">Designs 1 to 4, from the design review.</figcaption>
-          </figure>
+          <div class="result">
+            <span class="result__value">−42%</span>
+            <p>volume from design 1 to design 4 (102×104×86&nbsp;mm to 90×82×71.5&nbsp;mm), and a fuse on every cell.</p>
+          </div>
           <figure class="figure">
             <img src="../assets/img/lv-fusible-calc-1600.webp" width="1050" height="672" loading="lazy" decoding="async" data-zoom
                  alt="Hand calculation of the pure-nickel fusible link width: adiabatic heating of the neck, solved for cross-section at 20, 25 and 30 A.">

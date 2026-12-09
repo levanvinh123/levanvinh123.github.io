@@ -31,7 +31,7 @@
 
   <header class="site-header site-header--over-hero">
     <div class="wrap site-header__inner">
-      <a class="wordmark" href="./"><span class="wordmark__dot" aria-hidden="true"></span>Vinh Le</a>
+      <a class="wordmark" href="./">Vinh Le</a>
       <div class="header-tools">
         <nav class="nav" id="nav" aria-label="Main">
           <a href="#lv-battery">Projects</a>
@@ -253,7 +253,7 @@
           <button class="pick" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1">
             <span class="pick__strip" aria-hidden="true"></span>
             <span class="pick__label">Code <span class="pick__count mono" data-count></span></span>
-            <span class="pick__sub">Tools I use every day</span>
+            <span class="pick__sub">Tools I wrote to save time</span>
           </button>
         </div>
 
@@ -399,7 +399,7 @@
               <div class="code-item__text">
                 <p class="meta mono">C++ · Arduino</p>
                 <h3>Joystick motor test</h3>
-                <p>Bench sketches for the drone's motors, driven from a joystick through the ESC. The first maps the stick to throttle on a curve so small moves stay gentle near zero. The second adds throttle one step per push, about 5% each, and caps it while the prop is on the bench. Pressing the stick cuts the motor in both.</p>
+                <p>I wanted to test the drone's motors and props without the flight controller in the way, so these run the ESC straight from a joystick. The first maps the stick to throttle on a curve, so small moves stay gentle near zero. The second goes up one step per push, about 5% each, and caps the throttle while the prop is on the bench. Pressing the stick cuts the motor in both, just in case.</p>
               </div>
               <figure class="codewin" aria-label="Excerpt of the joystick motor step-test sketch">
                 <div class="codewin__bar"><span class="codewin__dots" aria-hidden="true"></span><span class="mono">joystick_motor_step_test.ino</span></div>

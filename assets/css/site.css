@@ -165,24 +165,29 @@ a:hover { color: var(--accent-ink); }
 }
 
 .wordmark {
-  font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: -0.01em;
-  text-decoration: none;
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   min-height: 44px;
+  font-size: clamp(1.35rem, 1.1rem + 0.6vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
 }
 .wordmark:hover { color: inherit; }
-.wordmark__dot {
-  width: 10px;
-  height: 10px;
+/* orange underline under the name; it glows on hover */
+.wordmark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  height: 3px;
+  border-radius: 2px;
   background: var(--accent);
-  border-radius: 50%;
   transition: box-shadow 0.25s;
 }
-.wordmark:hover .wordmark__dot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent), 0 0 14px var(--accent); }
+.wordmark:hover::after { box-shadow: 0 0 12px var(--accent); }
 
 .header-tools { display: flex; align-items: center; gap: 6px; }
 
@@ -390,20 +395,18 @@ a:hover { color: var(--accent-ink); }
   color: var(--on-night-muted);
 }
 
-/* 8. Passage hover: with a mouse, the paragraph under the pointer lights up softly,
-   like a highlighter laid over the whole passage. The glow reaches past the text with
-   box-shadow, so nothing around it moves. */
+/* 8. Passage hover: with a mouse, the paragraph under the pointer glows and nudges right,
+   the text itself lighting up rather than a box behind it (the effect from the 2026 site). */
 @media (hover: hover) and (pointer: fine) {
   :where(main p:not(.mono, .meta, .label, .chapter__meta, .result__value), main .prose li, .site-footer p) {
-    border-radius: 6px;
-    transition: background-color 0.7s ease, box-shadow 0.7s ease;
+    transition: text-shadow 0.3s ease, transform 0.3s ease, color 0.3s ease;
   }
   :where(main p:not(.mono, .meta, .label, .chapter__meta, .result__value), main .prose li, .site-footer p):hover {
-    --lit: color-mix(in srgb, var(--accent) 14%, transparent);
-    background-color: var(--lit);
-    box-shadow: 0 0 0 7px var(--lit), 0 0 30px 10px color-mix(in srgb, var(--accent) 10%, transparent);
-    transition-duration: 0.15s;
+    transform: translateX(4px);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px color-mix(in srgb, var(--accent) 25%, transparent);
   }
+  /* on the page background (not over photos), also brighten the text a step */
+  :where(.prose, .section-head, .about__text, .code-item, .card, .site-footer) :where(p, li):not(.mono, .meta, .label):hover { color: var(--ink); }
 }
 
 @media (prefers-reduced-motion: reduce) {
