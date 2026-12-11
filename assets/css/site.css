@@ -253,7 +253,6 @@ a:hover { color: var(--accent-ink); }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 .nav-toggle { display: none; font: inherit; font-size: 0.9rem; width: auto; padding: 0 16px; border-radius: 22px; }
-.nav__contact { display: none; }
 
 @media (max-width: 800px) {
   .nav-toggle { display: inline-grid; }
@@ -276,22 +275,6 @@ a:hover { color: var(--accent-ink); }
   .nav a { padding: 14px 0; font-size: 1.1rem; border-bottom: 1px solid var(--line); color: var(--ink); }
   .nav a:not(.button)::after { display: none; }
   .nav a.button { margin: 16px 0 0; justify-content: center; color: var(--paper); }
-  .nav__contact {
-    display: grid;
-    gap: 4px;
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-  }
-  .nav .nav__contact a {
-    padding: 6px 0;
-    min-height: 36px;
-    font-size: 0.95rem;
-    color: var(--ink-2);
-    border-bottom: 0;
-  }
-  .nav .nav__contact a:hover { color: var(--accent-ink); }
-  .nav__social { display: flex; gap: 20px; }
   .site-header--over-hero:not(.is-scrolled) .nav { --ink: #17191c; --ink-2: #43474d; --line: #d9d5cc; }
   :root[data-theme="dark"] .site-header--over-hero:not(.is-scrolled) .nav { --ink: #edebe6; --ink-2: #c4c5c2; --line: #2d2f33; }
 }
@@ -396,7 +379,9 @@ a:hover { color: var(--accent-ink); }
 .site-footer h2 { font-size: var(--step-3); }
 .site-footer p { color: var(--on-night-muted); margin-top: 14px; max-width: 46ch; }
 .site-footer__mail {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   margin-top: 28px;
   font-size: var(--step-2);
   font-weight: 600;
@@ -407,6 +392,8 @@ a:hover { color: var(--accent-ink); }
   transition: color 0.2s, text-shadow 0.3s;
 }
 .site-footer__mail:hover { color: #ff9259; text-shadow: 0 0 22px rgb(242 106 34 / 0.6); }
+.site-footer__icon { width: 19px; height: 19px; flex: none; }
+.site-footer__icon--mail { width: 26px; height: 26px; color: #f26a22; }
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
@@ -415,7 +402,7 @@ a:hover { color: var(--accent-ink); }
   padding: 0;
   list-style: none;
 }
-.site-footer__links a { color: var(--on-night-muted); min-height: 44px; display: inline-flex; align-items: center; }
+.site-footer__links a { color: var(--on-night-muted); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
 .site-footer__links a:hover { color: #ff9259; }
 .site-footer__base {
   display: flex;
