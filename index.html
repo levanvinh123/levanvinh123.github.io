@@ -22,9 +22,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=959eb571">
-  <link rel="stylesheet" href="assets/css/home.css?v=72d50f5e">
-  <script src="assets/js/site.js?v=ff32190b" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=da1ac31c">
+  <link rel="stylesheet" href="assets/css/home.css?v=779107f3">
+  <script src="assets/js/site.js?v=15eed3fe" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,6 +38,13 @@
           <a href="#builds">Side projects</a>
           <a href="#about">About</a>
           <a class="button" href="assets/VinhLe-Resume.pdf">Résumé</a>
+          <div class="nav__contact">
+            <a href="mailto:vinhle@iastate.edu">vinhle@iastate.edu</a>
+            <div class="nav__social">
+              <a href="https://www.linkedin.com/in/le-van-vinh-6086b9332/">LinkedIn</a>
+              <a href="https://github.com/levanvinh123">GitHub</a>
+            </div>
+          </div>
         </nav>
         <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -231,81 +238,235 @@
       </div>
     </section>
 
-    <!-- Side projects: physical builds, CAD and code -->
+    <!-- Side projects: hardware, CAD and code in one filterable grid -->
     <section class="section section--alt" id="builds" aria-labelledby="builds-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="builds-title">Side projects</h2>
           <p>Things I've built, modeled and coded on my own time, from a drone to tools that save me hours. None of them needs a page of its own.</p>
         </div>
-      </div>
 
-      <!-- Side projects slideshow. Each .frame is one slide: up to four .pic photos or clips, or one
-           .code-item. data-group (built, cad, code) ties it to its button. To add a build, copy a
-           frame (or add a .pic to one) inside its group; site.js does the rest. -->
-      <div class="reel" data-reel aria-roledescription="carousel" aria-label="Side projects">
-        <div class="wrap reel__bar">
-          <div class="reel__groups">
-            <button type="button" data-go="built" aria-pressed="true">Built</button>
-            <button type="button" data-go="cad" aria-pressed="false">CAD</button>
-            <button type="button" data-go="code" aria-pressed="false">Code</button>
+        <div class="builds" data-builds>
+          <div class="builds__bar">
+            <div class="builds__filters" role="group" aria-label="Filter side projects">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="hardware" aria-pressed="false">Hardware &amp; CAD</button>
+              <button type="button" data-filter="code" aria-pressed="false">Code</button>
+            </div>
+            <p class="builds__count mono" aria-live="polite">13 projects</p>
           </div>
-          <div class="reel__progress" aria-hidden="true"><span></span></div>
-        </div>
-        <div class="reel__stage">
-          <div class="reel__track">
-          <div class="frame" data-group="built" data-title="Drone" data-n="3" role="group" aria-roledescription="slide" aria-label="Drone">
-            <figure class="pic" data-w="1920" data-h="1080"><video muted loop playsinline preload="none" poster="assets/video/drone-flight-poster.webp" aria-label="Drone V1 hovering above campus buildings."><source src="assets/video/drone-flight.mp4" type="video/mp4"></video><figcaption>V1 in the air</figcaption></figure>
-            <figure class="pic" data-w="1600" data-h="2133"><img src="assets/img/drone-v2-front-1600.webp" srcset="assets/img/drone-v2-front-800.webp 800w, assets/img/drone-v2-front-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Drone V2 on a table: black printed X-frame, two-blade props and an XT60 lead."><figcaption>Printed X-frame</figcaption></figure>
-            <figure class="pic" data-w="720" data-h="1280"><video muted loop playsinline preload="none" poster="assets/video/drone-v2-bench-poster.webp" aria-label="Close-up of wiring inside the center bay of the black drone frame."><source src="assets/video/drone-v2-bench.mp4" type="video/mp4"></video><figcaption>Wiring the center bay</figcaption></figure>
-            <p class="frame__title"><span class="mono">BUILT</span>Drone</p>
-          </div>
-          <div class="frame" data-group="built" data-title="Hand generator" data-n="1" role="group" aria-roledescription="slide" aria-label="Hand generator">
-            <figure class="pic" data-w="1280" data-h="720"><video muted loop playsinline preload="none" poster="assets/video/coil-led-poster.webp" aria-label="Turning a rod between two stacked copper coils; an LED wired to the coils lights up."><source src="assets/video/coil-led.mp4" type="video/mp4"></video><figcaption>Turn it and the LED lights</figcaption></figure>
-            <p class="frame__title"><span class="mono">BUILT</span>Hand generator</p>
-          </div>
-          <div class="frame" data-group="built" data-title="IR fan remote" data-n="3" role="group" aria-roledescription="slide" aria-label="IR fan remote">
-            <figure class="pic" data-w="1280" data-h="720"><video muted loop playsinline preload="none" poster="assets/video/ir-codes-poster.webp" aria-label="Pressing the fan remote at an IR receiver on a breadboard while the laptop prints the codes it reads."><source src="assets/video/ir-codes.mp4" type="video/mp4"></video><figcaption>Reading the remote's codes</figcaption></figure>
-            <figure class="pic" data-w="1280" data-h="720"><video muted loop playsinline preload="none" poster="assets/video/ir-fan-poster.webp" aria-label="Holding the breadboard remote up to a wall fan and switching the fan on and off."><source src="assets/video/ir-fan.mp4" type="video/mp4"></video><figcaption>Switching the fan</figcaption></figure>
-            <figure class="pic" data-w="1600" data-h="900"><img src="assets/img/ir-build-1600.webp" srcset="assets/img/ir-build-800.webp 800w, assets/img/ir-build-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="The finished breadboard: Arduino Nano, IR transmitter and joystick, wired up."><figcaption>On the breadboard</figcaption></figure>
-            <p class="frame__title"><span class="mono">BUILT</span>IR fan remote</p>
-          </div>
-          <div class="frame" data-group="built" data-title="Bluetooth car" data-n="1" role="group" aria-roledescription="slide" aria-label="Bluetooth car">
-            <figure class="pic" data-w="1280" data-h="720"><video muted loop playsinline preload="none" poster="assets/video/bluetooth-car-poster.webp" aria-label="The Arduino car driving across a tiled floor, steered from a phone."><source src="assets/video/bluetooth-car.mp4" type="video/mp4"></video><figcaption>Bluetooth car</figcaption></figure>
-            <p class="frame__title"><span class="mono">BUILT</span>Bluetooth car</p>
-          </div>
-          <div class="frame" data-group="built" data-title="Machine shop" data-n="4" role="group" aria-roledescription="slide" aria-label="Machine shop">
-            <figure class="pic" data-w="1280" data-h="720"><video muted loop playsinline preload="none" poster="assets/video/shop-mill-poster.webp" aria-label="Manual milling machine with a vise on the table and a digital readout."><source src="assets/video/shop-mill.mp4" type="video/mp4"></video><figcaption>Mill</figcaption></figure>
-            <figure class="pic" data-w="720" data-h="1280"><video muted loop playsinline preload="none" poster="assets/video/shop-lathe-poster.webp" aria-label="Running a manual lathe in the machine shop."><source src="assets/video/shop-lathe.mp4" type="video/mp4"></video><figcaption>Lathe</figcaption></figure>
-            <figure class="pic" data-w="1600" data-h="1200"><img src="assets/img/shop-welding-1600.webp" srcset="assets/img/shop-welding-800.webp 800w, assets/img/shop-welding-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Me in a welding helmet and jacket at a fixture table with a practice weld."><figcaption>Welding</figcaption></figure>
-            <figure class="pic" data-w="1600" data-h="1200"><img src="assets/img/shop-mill-1600.webp" srcset="assets/img/shop-mill-800.webp 800w, assets/img/shop-mill-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Manual mill with a Kurt vise, the digital readout and a training sheet."><figcaption>Milling training</figcaption></figure>
-            <p class="frame__title"><span class="mono">BUILT</span>Machine shop</p>
-          </div>
-          <div class="frame" data-group="built" data-title="Shop parts" data-n="4" role="group" aria-roledescription="slide" aria-label="Shop parts">
-            <figure class="pic" data-w="1600" data-h="2133"><img src="assets/img/shop-turned-part-1600.webp" srcset="assets/img/shop-turned-part-800.webp 800w, assets/img/shop-turned-part-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="A small stepped aluminum bushing held between two fingers."><figcaption>Turned part</figcaption></figure>
-            <figure class="pic" data-w="1600" data-h="2133"><img src="assets/img/shop-welds-1600.webp" srcset="assets/img/shop-welds-800.webp 800w, assets/img/shop-welds-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Steel plate with several weld beads and a welded T-joint on a fixture table."><figcaption>Welds</figcaption></figure>
-            <figure class="pic" data-w="1600" data-h="2133"><img src="assets/img/shop-sheet-parts-1600.webp" srcset="assets/img/shop-sheet-parts-800.webp 800w, assets/img/shop-sheet-parts-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Flat aluminum parts, including one with a large round cut-out, on a perforated fixture table."><figcaption>Cut aluminum parts</figcaption></figure>
-            <figure class="pic" data-w="1280" data-h="720"><video muted loop playsinline preload="none" poster="assets/video/shop-bandsaw-poster.webp" aria-label="A semi-automatic horizontal bandsaw cutting stock."><source src="assets/video/shop-bandsaw.mp4" type="video/mp4"></video><figcaption>Bandsaw</figcaption></figure>
-            <p class="frame__title"><span class="mono">BUILT</span>Shop parts</p>
-          </div>
-          <div class="frame frame--fit" data-group="cad" data-title="LV battery pack" data-n="3" role="group" aria-roledescription="slide" aria-label="LV battery pack">
-            <figure class="pic" data-w="1537" data-h="865"><img src="assets/img/lv-pack-solidworks-1600.webp" srcset="assets/img/lv-pack-solidworks-800.webp 800w, assets/img/lv-pack-solidworks-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="SolidWorks window with the battery pack assembly: black pack under a gray mount, feature tree on the left."><figcaption>Pack assembly</figcaption></figure>
-            <figure class="pic" data-w="472" data-h="802"><img src="assets/img/lv-fuse-board-1600.webp" srcset="assets/img/lv-fuse-board-800.webp 800w, assets/img/lv-fuse-board-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="3D view of the fuse board: nine fuses, cell pads and a balance connector."><figcaption>Fuse board, 3D</figcaption></figure>
-            <figure class="pic" data-w="371" data-h="710"><img src="assets/img/lv-fuse-board-2d-1600.webp" srcset="assets/img/lv-fuse-board-2d-800.webp 800w, assets/img/lv-fuse-board-2d-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="2D layout of the fuse board in Altium: fuses F1 to F9 between cell pads, balance pads and the POS+ output."><figcaption>Fuse board, layout</figcaption></figure>
-            <p class="frame__title"><span class="mono">CAD</span>LV battery pack</p>
-          </div>
-          <div class="frame frame--fit" data-group="cad" data-title="Speakers" data-n="3" role="group" aria-roledescription="slide" aria-label="Speakers">
-            <figure class="pic" data-w="853" data-h="738"><img src="assets/img/speaker-cad-1600.webp" srcset="assets/img/speaker-cad-800.webp 800w, assets/img/speaker-cad-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="Transparent CAD view of a speaker enclosure with two drivers, a control board, a USB-C port and a button."><figcaption>Inside</figcaption></figure>
-            <figure class="pic" data-w="662" data-h="590"><img src="assets/img/cad-speaker-cube-1600.webp" srcset="assets/img/cad-speaker-cube-800.webp 800w, assets/img/cad-speaker-cube-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="CAD render of a gray cube speaker with a driver on the side and orange trim."><figcaption>Outside</figcaption></figure>
-            <figure class="pic" data-w="697" data-h="780"><img src="assets/img/cad-speaker-tower-1600.webp" srcset="assets/img/cad-speaker-tower-800.webp 800w, assets/img/cad-speaker-tower-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="CAD render of a tall speaker made of stacked gray modules with diamond mesh panels."><figcaption>Tower</figcaption></figure>
-            <p class="frame__title"><span class="mono">CAD</span>Speakers</p>
-          </div>
-          <div class="frame frame--fit" data-group="cad" data-title="Dispenser" data-n="1" role="group" aria-roledescription="slide" aria-label="Dispenser">
-            <figure class="pic" data-w="777" data-h="732"><img src="assets/img/cad-dispenser-1600.webp" srcset="assets/img/cad-dispenser-800.webp 800w, assets/img/cad-dispenser-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 60vw" loading="lazy" decoding="async" data-zoom alt="CAD render of a tall dispenser: clear hopper on a black body with a keypad, a small screen and a cup pad under the spout."><figcaption>Dispenser</figcaption></figure>
-            <p class="frame__title"><span class="mono">CAD</span>Dispenser</p>
-          </div>
-          <div class="frame frame--code" data-group="code" data-title="Workbench" role="group" aria-roledescription="slide" aria-label="Workbench">
-            <article class="code-item">
+
+          <div class="builds__grid">
+            <article class="build-card glow" data-group="built" data-build-card>
+              <div class="build-card__stage">
+                <span class="build-card__badge mono">Built</span>
+                <figure class="build-slide" data-cap="V1 in the air">
+                  <video muted loop playsinline preload="none" data-autoplay poster="assets/video/drone-flight-poster.webp" aria-label="Drone V1 hovering above campus buildings."><source src="assets/video/drone-flight.mp4" type="video/mp4"></video>
+                </figure>
+                <figure class="build-slide" data-cap="Printed X-frame" hidden>
+                  <img src="assets/img/drone-v2-front-1600.webp" srcset="assets/img/drone-v2-front-800.webp 800w, assets/img/drone-v2-front-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1600" height="2133" loading="lazy" decoding="async" data-zoom alt="Drone V2 on a table: black printed X-frame, two-blade props and an XT60 lead.">
+                </figure>
+                <figure class="build-slide" data-cap="Wiring the center bay" hidden>
+                  <video muted loop playsinline preload="none" poster="assets/video/drone-v2-bench-poster.webp" aria-label="Close-up of wiring inside the center bay of the black drone frame."><source src="assets/video/drone-v2-bench.mp4" type="video/mp4"></video>
+                </figure>
+              </div>
+              <div class="build-card__body">
+                <div class="build-card__head">
+                  <h3>Drone</h3>
+                  <p class="build-card__cap">V1 in the air</p>
+                </div>
+                <div class="build-card__thumbs" role="group" aria-label="Drone views">
+                  <button type="button" class="is-video" data-slide="0" aria-pressed="true" aria-label="V1 in the air (video)"><img src="assets/video/drone-flight-poster.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" data-slide="1" aria-pressed="false" aria-label="Printed X-frame"><img src="assets/img/drone-v2-front-800.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" class="is-video" data-slide="2" aria-pressed="false" aria-label="Wiring the center bay (video)"><img src="assets/video/drone-v2-bench-poster.webp" alt="" loading="lazy" decoding="async"></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="build-card glow" data-group="built" data-build-card>
+              <div class="build-card__stage">
+                <span class="build-card__badge mono">Built</span>
+                <figure class="build-slide" data-cap="Turn it and the LED lights">
+                  <video muted loop playsinline preload="none" data-autoplay poster="assets/video/coil-led-poster.webp" aria-label="Turning a rod between two stacked copper coils; an LED wired to the coils lights up."><source src="assets/video/coil-led.mp4" type="video/mp4"></video>
+                </figure>
+              </div>
+              <div class="build-card__body">
+                <div class="build-card__head">
+                  <h3>Hand generator</h3>
+                  <p class="build-card__cap">Turn it and the LED lights</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="build-card glow" data-group="built" data-build-card>
+              <div class="build-card__stage">
+                <span class="build-card__badge mono">Built</span>
+                <figure class="build-slide" data-cap="Reading the remote's codes">
+                  <video muted loop playsinline preload="none" data-autoplay poster="assets/video/ir-codes-poster.webp" aria-label="Pressing the fan remote at an IR receiver on a breadboard while the laptop prints the codes it reads."><source src="assets/video/ir-codes.mp4" type="video/mp4"></video>
+                </figure>
+                <figure class="build-slide" data-cap="Switching the fan" hidden>
+                  <video muted loop playsinline preload="none" poster="assets/video/ir-fan-poster.webp" aria-label="Holding the breadboard remote up to a wall fan and switching the fan on and off."><source src="assets/video/ir-fan.mp4" type="video/mp4"></video>
+                </figure>
+                <figure class="build-slide" data-cap="On the breadboard" hidden>
+                  <img src="assets/img/ir-build-1600.webp" srcset="assets/img/ir-build-800.webp 800w, assets/img/ir-build-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1600" height="900" loading="lazy" decoding="async" data-zoom alt="The finished breadboard: Arduino Nano, IR transmitter and joystick, wired up.">
+                </figure>
+              </div>
+              <div class="build-card__body">
+                <div class="build-card__head">
+                  <h3>IR fan remote</h3>
+                  <p class="build-card__cap">Reading the remote's codes</p>
+                </div>
+                <div class="build-card__thumbs" role="group" aria-label="IR fan remote views">
+                  <button type="button" class="is-video" data-slide="0" aria-pressed="true" aria-label="Reading the remote's codes (video)"><img src="assets/video/ir-codes-poster.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" class="is-video" data-slide="1" aria-pressed="false" aria-label="Switching the fan (video)"><img src="assets/video/ir-fan-poster.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" data-slide="2" aria-pressed="false" aria-label="On the breadboard"><img src="assets/img/ir-build-800.webp" alt="" loading="lazy" decoding="async"></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="build-card glow" data-group="built" data-build-card>
+              <div class="build-card__stage">
+                <span class="build-card__badge mono">Built</span>
+                <figure class="build-slide" data-cap="Bluetooth car">
+                  <video muted loop playsinline preload="none" data-autoplay poster="assets/video/bluetooth-car-poster.webp" aria-label="The Arduino car driving across a tiled floor, steered from a phone."><source src="assets/video/bluetooth-car.mp4" type="video/mp4"></video>
+                </figure>
+              </div>
+              <div class="build-card__body">
+                <div class="build-card__head">
+                  <h3>Bluetooth car</h3>
+                  <p class="build-card__cap">Bluetooth car</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="build-card glow" data-group="built" data-build-card>
+              <div class="build-card__stage">
+                <span class="build-card__badge mono">Built</span>
+                <figure class="build-slide" data-cap="Mill">
+                  <video muted loop playsinline preload="none" data-autoplay poster="assets/video/shop-mill-poster.webp" aria-label="Manual milling machine with a vise on the table and a digital readout."><source src="assets/video/shop-mill.mp4" type="video/mp4"></video>
+                </figure>
+                <figure class="build-slide" data-cap="Lathe" hidden>
+                  <video muted loop playsinline preload="none" poster="assets/video/shop-lathe-poster.webp" aria-label="Running a manual lathe in the machine shop."><source src="assets/video/shop-lathe.mp4" type="video/mp4"></video>
+                </figure>
+                <figure class="build-slide" data-cap="Welding" hidden>
+                  <img src="assets/img/shop-welding-1600.webp" srcset="assets/img/shop-welding-800.webp 800w, assets/img/shop-welding-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1600" height="1200" loading="lazy" decoding="async" data-zoom alt="Me in a welding helmet and jacket at a fixture table with a practice weld.">
+                </figure>
+                <figure class="build-slide" data-cap="Milling training" hidden>
+                  <img src="assets/img/shop-mill-1600.webp" srcset="assets/img/shop-mill-800.webp 800w, assets/img/shop-mill-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1600" height="1200" loading="lazy" decoding="async" data-zoom alt="Manual mill with a Kurt vise, the digital readout and a training sheet.">
+                </figure>
+              </div>
+              <div class="build-card__body">
+                <div class="build-card__head">
+                  <h3>Machine shop</h3>
+                  <p class="build-card__cap">Mill</p>
+                </div>
+                <div class="build-card__thumbs" role="group" aria-label="Machine shop views">
+                  <button type="button" class="is-video" data-slide="0" aria-pressed="true" aria-label="Mill (video)"><img src="assets/video/shop-mill-poster.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" class="is-video" data-slide="1" aria-pressed="false" aria-label="Lathe (video)"><img src="assets/video/shop-lathe-poster.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" data-slide="2" aria-pressed="false" aria-label="Welding"><img src="assets/img/shop-welding-800.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" data-slide="3" aria-pressed="false" aria-label="Milling training"><img src="assets/img/shop-mill-800.webp" alt="" loading="lazy" decoding="async"></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="build-card glow" data-group="built" data-build-card>
+              <div class="build-card__stage">
+                <span class="build-card__badge mono">Built</span>
+                <figure class="build-slide" data-cap="Turned part">
+                  <img src="assets/img/shop-turned-part-1600.webp" srcset="assets/img/shop-turned-part-800.webp 800w, assets/img/shop-turned-part-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1600" height="2133" loading="lazy" decoding="async" data-zoom alt="A small stepped aluminum bushing held between two fingers.">
+                </figure>
+                <figure class="build-slide" data-cap="Welds" hidden>
+                  <img src="assets/img/shop-welds-1600.webp" srcset="assets/img/shop-welds-800.webp 800w, assets/img/shop-welds-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1600" height="2133" loading="lazy" decoding="async" data-zoom alt="Steel plate with several weld beads and a welded T-joint on a fixture table.">
+                </figure>
+                <figure class="build-slide" data-cap="Cut aluminum parts" hidden>
+                  <img src="assets/img/shop-sheet-parts-1600.webp" srcset="assets/img/shop-sheet-parts-800.webp 800w, assets/img/shop-sheet-parts-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1600" height="2133" loading="lazy" decoding="async" data-zoom alt="Flat aluminum parts, including one with a large round cut-out, on a perforated fixture table.">
+                </figure>
+                <figure class="build-slide" data-cap="Bandsaw" hidden>
+                  <video muted loop playsinline preload="none" poster="assets/video/shop-bandsaw-poster.webp" aria-label="A semi-automatic horizontal bandsaw cutting stock."><source src="assets/video/shop-bandsaw.mp4" type="video/mp4"></video>
+                </figure>
+              </div>
+              <div class="build-card__body">
+                <div class="build-card__head">
+                  <h3>Shop parts</h3>
+                  <p class="build-card__cap">Turned part</p>
+                </div>
+                <div class="build-card__thumbs" role="group" aria-label="Shop parts views">
+                  <button type="button" data-slide="0" aria-pressed="true" aria-label="Turned part"><img src="assets/img/shop-turned-part-800.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" data-slide="1" aria-pressed="false" aria-label="Welds"><img src="assets/img/shop-welds-800.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" data-slide="2" aria-pressed="false" aria-label="Cut aluminum parts"><img src="assets/img/shop-sheet-parts-800.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" class="is-video" data-slide="3" aria-pressed="false" aria-label="Bandsaw (video)"><img src="assets/video/shop-bandsaw-poster.webp" alt="" loading="lazy" decoding="async"></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="build-card glow" data-group="cad" data-build-card>
+              <div class="build-card__stage build-card__stage--cad">
+                <span class="build-card__badge mono">CAD</span>
+                <figure class="build-slide" data-cap="Pack assembly">
+                  <img src="assets/img/lv-pack-solidworks-1600.webp" srcset="assets/img/lv-pack-solidworks-800.webp 800w, assets/img/lv-pack-solidworks-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1537" height="865" loading="lazy" decoding="async" data-zoom alt="SolidWorks window with the battery pack assembly: black pack under a gray mount, feature tree on the left.">
+                </figure>
+                <figure class="build-slide" data-cap="Fuse board, 3D" hidden>
+                  <img src="assets/img/lv-fuse-board-1600.webp" srcset="assets/img/lv-fuse-board-800.webp 800w, assets/img/lv-fuse-board-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="472" height="802" loading="lazy" decoding="async" data-zoom alt="3D view of the fuse board: nine fuses, cell pads and a balance connector.">
+                </figure>
+                <figure class="build-slide" data-cap="Fuse board, layout" hidden>
+                  <img src="assets/img/lv-fuse-board-2d-1600.webp" srcset="assets/img/lv-fuse-board-2d-800.webp 800w, assets/img/lv-fuse-board-2d-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="371" height="710" loading="lazy" decoding="async" data-zoom alt="2D layout of the fuse board in Altium: fuses F1 to F9 between cell pads, balance pads and the POS+ output.">
+                </figure>
+              </div>
+              <div class="build-card__body">
+                <div class="build-card__head">
+                  <h3>LV battery pack</h3>
+                  <p class="build-card__cap">Pack assembly</p>
+                </div>
+                <div class="build-card__thumbs" role="group" aria-label="LV battery pack CAD views">
+                  <button type="button" data-slide="0" aria-pressed="true" aria-label="Pack assembly"><img src="assets/img/lv-pack-solidworks-800.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" data-slide="1" aria-pressed="false" aria-label="Fuse board, 3D"><img src="assets/img/lv-fuse-board-800.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" data-slide="2" aria-pressed="false" aria-label="Fuse board, layout"><img src="assets/img/lv-fuse-board-2d-800.webp" alt="" loading="lazy" decoding="async"></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="build-card glow" data-group="cad" data-build-card>
+              <div class="build-card__stage build-card__stage--cad">
+                <span class="build-card__badge mono">CAD</span>
+                <figure class="build-slide" data-cap="Inside">
+                  <img src="assets/img/speaker-cad-1600.webp" srcset="assets/img/speaker-cad-800.webp 800w, assets/img/speaker-cad-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="853" height="738" loading="lazy" decoding="async" data-zoom alt="Transparent CAD view of a speaker enclosure with two drivers, a control board, a USB-C port and a button.">
+                </figure>
+                <figure class="build-slide" data-cap="Outside" hidden>
+                  <img src="assets/img/cad-speaker-cube-1600.webp" srcset="assets/img/cad-speaker-cube-800.webp 800w, assets/img/cad-speaker-cube-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="662" height="590" loading="lazy" decoding="async" data-zoom alt="CAD render of a gray cube speaker with a driver on the side and orange trim.">
+                </figure>
+                <figure class="build-slide" data-cap="Tower" hidden>
+                  <img src="assets/img/cad-speaker-tower-1600.webp" srcset="assets/img/cad-speaker-tower-800.webp 800w, assets/img/cad-speaker-tower-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="697" height="780" loading="lazy" decoding="async" data-zoom alt="CAD render of a tall speaker made of stacked gray modules with diamond mesh panels.">
+                </figure>
+              </div>
+              <div class="build-card__body">
+                <div class="build-card__head">
+                  <h3>Speakers</h3>
+                  <p class="build-card__cap">Inside</p>
+                </div>
+                <div class="build-card__thumbs" role="group" aria-label="Speakers CAD views">
+                  <button type="button" data-slide="0" aria-pressed="true" aria-label="Inside"><img src="assets/img/speaker-cad-800.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" data-slide="1" aria-pressed="false" aria-label="Outside"><img src="assets/img/cad-speaker-cube-800.webp" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" data-slide="2" aria-pressed="false" aria-label="Tower"><img src="assets/img/cad-speaker-tower-800.webp" alt="" loading="lazy" decoding="async"></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="build-card glow" data-group="cad" data-build-card>
+              <div class="build-card__stage build-card__stage--cad">
+                <span class="build-card__badge mono">CAD</span>
+                <figure class="build-slide" data-cap="Dispenser">
+                  <img src="assets/img/cad-dispenser-1600.webp" srcset="assets/img/cad-dispenser-800.webp 800w, assets/img/cad-dispenser-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="777" height="732" loading="lazy" decoding="async" data-zoom alt="CAD render of a tall dispenser: clear hopper on a black body with a keypad, a small screen and a cup pad under the spout.">
+                </figure>
+              </div>
+              <div class="build-card__body">
+                <div class="build-card__head">
+                  <h3>Dispenser</h3>
+                  <p class="build-card__cap">CAD concept</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="code-item build-card--code glow" data-group="code" data-build-card>
               <div class="code-item__text">
                 <p class="meta mono">Python, TypeScript · 2026</p>
                 <h3>Workbench</h3>
@@ -314,9 +475,8 @@
               <img src="assets/img/workbench-1600.webp" srcset="assets/img/workbench-800.webp 800w, assets/img/workbench-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw"
                    width="1600" height="721" loading="lazy" decoding="async" data-zoom alt="Workbench interface: a sidebar of media sections and a flow chart from source media to final export.">
             </article>
-          </div>
-          <div class="frame frame--code" data-group="code" data-title="Capture tool" role="group" aria-roledescription="slide" aria-label="Capture tool">
-            <article class="code-item">
+
+            <article class="code-item build-card--code glow" data-group="code" data-build-card>
               <div class="code-item__text">
                 <p class="meta mono">Python · Windows</p>
                 <h3>Capture tool</h3>
@@ -345,9 +505,8 @@
                 </div>
               </figure>
             </article>
-          </div>
-          <div class="frame frame--code" data-group="code" data-title="Scroll-Lock for AI chats" role="group" aria-roledescription="slide" aria-label="Scroll-Lock for AI chats">
-            <article class="code-item">
+
+            <article class="code-item build-card--code glow" data-group="code" data-build-card>
               <div class="code-item__text">
                 <p class="meta mono">JavaScript · Chrome extension</p>
                 <h3>Scroll-Lock for AI chats</h3>
@@ -383,9 +542,8 @@
                 </div>
               </figure>
             </article>
-          </div>
-          <div class="frame frame--code" data-group="code" data-title="Joystick motor test" role="group" aria-roledescription="slide" aria-label="Joystick motor test">
-            <article class="code-item">
+
+            <article class="code-item build-card--code glow" data-group="code" data-build-card>
               <div class="code-item__text">
                 <p class="meta mono">C++ · Arduino</p>
                 <h3>Joystick motor test</h3>
@@ -427,9 +585,6 @@
               </figure>
             </article>
           </div>
-          </div>
-          <button class="reel__arrow reel__arrow--prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="reel__arrow reel__arrow--next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
     </section>
@@ -504,7 +659,7 @@
   </footer>
 
   <dialog class="lightbox" aria-label="Enlarged image">
-    <img src="" alt="">
+    <img alt="">
     <div class="lightbox__bar">
       <p class="mono" data-lightbox-caption></p>
       <div class="lightbox__buttons">

@@ -146,7 +146,10 @@ a:hover { color: var(--accent-ink); }
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s, background-color 0.3s;
 }
-.site-header.is-scrolled { border-bottom-color: var(--line); }
+.site-header.is-scrolled {
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  border-bottom-color: var(--line);
+}
 
 /* over the dark hero the header starts see-through with light text */
 .site-header--over-hero:not(.is-scrolled) {
@@ -154,9 +157,17 @@ a:hover { color: var(--accent-ink); }
   backdrop-filter: none;
   color: var(--on-night);
   --ink: var(--on-night);
-  --ink-2: var(--on-night-muted);
-  --line: rgb(255 255 255 / 0.25);
+  --ink-2: rgb(242 240 235 / 0.92);
+  --line: rgb(255 255 255 / 0.34);
 }
+.site-header--over-hero:not(.is-scrolled) .wordmark,
+.site-header--over-hero:not(.is-scrolled) .nav a:not(.button) {
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.55);
+}
+.site-header--over-hero:not(.is-scrolled) .icon-button {
+  background: rgb(10 11 13 / 0.35);
+}
+.site-header--over-hero .nav a.button { transition: transform 0.15s var(--ease), box-shadow 0.25s; }
 .site-header--over-hero:not(.is-scrolled) .nav a.button { background: var(--on-night); color: #111; border-color: var(--on-night); }
 
 .site-header__inner {
@@ -234,13 +245,15 @@ a:hover { color: var(--accent-ink); }
   cursor: pointer;
   transition: border-color 0.2s, box-shadow 0.25s, transform 0.2s var(--ease);
 }
-.icon-button:hover { border-color: var(--accent); box-shadow: var(--glow); transform: rotate(-12deg); }
+.icon-button:hover { border-color: var(--accent); box-shadow: var(--glow); }
+.theme-toggle:hover { transform: rotate(-12deg); }
 .icon-button svg { width: 18px; height: 18px; }
 .theme-toggle .icon-sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 .nav-toggle { display: none; font: inherit; font-size: 0.9rem; width: auto; padding: 0 16px; border-radius: 22px; }
+.nav__contact { display: none; }
 
 @media (max-width: 800px) {
   .nav-toggle { display: inline-grid; }
@@ -263,8 +276,24 @@ a:hover { color: var(--accent-ink); }
   .nav a { padding: 14px 0; font-size: 1.1rem; border-bottom: 1px solid var(--line); color: var(--ink); }
   .nav a:not(.button)::after { display: none; }
   .nav a.button { margin: 16px 0 0; justify-content: center; color: var(--paper); }
-  .site-header--over-hero:not(.is-scrolled) .nav { --ink: #17191c; }
-  :root[data-theme="dark"] .site-header--over-hero:not(.is-scrolled) .nav { --ink: #edebe6; }
+  .nav__contact {
+    display: grid;
+    gap: 4px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .nav .nav__contact a {
+    padding: 6px 0;
+    min-height: 36px;
+    font-size: 0.95rem;
+    color: var(--ink-2);
+    border-bottom: 0;
+  }
+  .nav .nav__contact a:hover { color: var(--accent-ink); }
+  .nav__social { display: flex; gap: 20px; }
+  .site-header--over-hero:not(.is-scrolled) .nav { --ink: #17191c; --ink-2: #43474d; --line: #d9d5cc; }
+  :root[data-theme="dark"] .site-header--over-hero:not(.is-scrolled) .nav { --ink: #edebe6; --ink-2: #c4c5c2; --line: #2d2f33; }
 }
 
 /* 5. Buttons, links, status, hover glow ------------------------------------ */
@@ -323,6 +352,7 @@ a:hover { color: var(--accent-ink); }
 .glow:focus-within { transform: translateY(-3px); box-shadow: var(--glow); border-color: transparent; }
 
 [data-zoom] { cursor: zoom-in; }
+[data-zoom]:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 
 /* 6. Lightbox -------------------------------------------------------------- */
 .lightbox {
@@ -398,19 +428,7 @@ a:hover { color: var(--accent-ink); }
   color: var(--on-night-muted);
 }
 
-/* 8. Passage hover: with a mouse, the paragraph under the pointer glows and nudges right,
-   the text itself lighting up rather than a box behind it (the effect from the 2026 site). */
-@media (hover: hover) and (pointer: fine) {
-  :where(main p:not(.mono, .meta, .label, .chapter__meta, .result__value), main .prose li, .site-footer p) {
-    transition: text-shadow 0.3s ease, transform 0.3s ease, color 0.3s ease;
-  }
-  :where(main p:not(.mono, .meta, .label, .chapter__meta, .result__value), main .prose li, .site-footer p):hover {
-    transform: translateX(4px);
-    text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px color-mix(in srgb, var(--accent) 25%, transparent);
-  }
-  /* on the page background (not over photos), also brighten the text a step */
-  :where(.prose, .section-head, .about__text, .code-item, .card, .site-footer) :where(p, li):not(.mono, .meta, .label):hover { color: var(--ink); }
-}
+/* 8. Accessibility: reduced-motion preferences */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

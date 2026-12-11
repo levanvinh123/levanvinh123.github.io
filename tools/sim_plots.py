@@ -67,7 +67,7 @@ cf = ax.tricontourf(tri, eff, levels=np.linspace(86, 96.5, 22), cmap=heat, exten
 w = np.linspace(500, 7500, 200); ax.plot(w, 80000 / (w * 2 * np.pi / 60), color=INK, lw=1.6, ls=(0, (5, 4)))
 ax.text(6120, 106, '80 kW limit'.replace(' l', chr(10) + 'l'), color=INK, fontsize=12, linespacing=1.1)
 ax.set_xlim(0, 7500); ax.set_ylim(0, 160)
-ax.set_xlabel("Motor speed (rpm)"); ax.set_ylabel("Torque (NÂ·m)"); style(ax, grid=False)
+ax.set_xlabel("Motor speed (rpm)"); ax.set_ylabel("Torque (N·m)"); style(ax, grid=False)
 cb = fig.colorbar(cf, ax=ax, pad=0.02); cb.outline.set_visible(False); cb.ax.tick_params(colors=MUTED, length=0)
 cb.set_label("Efficiency (%)", color=MUTED); cb.set_ticks([86, 88, 90, 92, 94, 96])
 fig.savefig(os.path.join(out, "sim-motor.png"), bbox_inches="tight", pad_inches=0.3); plt.close(fig)
