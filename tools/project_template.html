@@ -7,22 +7,21 @@
   <meta name="description" content="TODO: one sentence on what the project is.">
   <meta property="og:title" content="{{TITLE}} · Vinh Le">
   <meta property="og:image" content="https://levanvinh123.github.io/assets/img/{{SLUG}}-1600.webp">
-  <meta name="theme-color" content="#f3f1ec">
+  <meta name="theme-color" content="#090a0d">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script>
     // set the theme before anything paints, so there is no flash of the wrong colours
     (() => {
       const saved = localStorage.getItem("theme");
-      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      document.documentElement.dataset.theme = saved || "dark";
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="../assets/css/site.css?v=58010018">
-  <link rel="stylesheet" href="../assets/css/project.css?v=e523d55a">
-  <script src="../assets/js/site.js?v=15eed3fe" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=2dd8d218">
+  <link rel="stylesheet" href="../assets/css/project.css?v=0aee565c">
+  <script src="../assets/js/site.js?v=5949d5a3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

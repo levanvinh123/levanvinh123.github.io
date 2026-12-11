@@ -9,50 +9,54 @@
 /* Light is the default. site.js sets data-theme on <html> from the saved choice
    or the system setting, and the toggle in the header flips it. */
 :root {
-  --paper: #f4f2ee;      /* page background */
-  --paper-2: #e9e6e0;    /* alternate section background */
-  --surface: #fbfaf8;    /* cards */
-  --ink: #17191c;        /* main text */
-  --ink-2: #43474d;      /* body text */
-  --muted: #6c7076;      /* small print */
-  --line: #d9d5cc;
-  --accent: #e0560f;     /* safety orange, from the builds themselves */
-  --accent-ink: #b0430b; /* orange that is readable as text */
-  --night: #101113;      /* photo chapters and footer */
-  --on-night: #f2f0eb;
-  --on-night-muted: #b4b5b2;
-  --glow: 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent),
-          0 14px 36px -14px color-mix(in srgb, var(--accent) 55%, transparent);
+  --paper: #f4f6f9;      /* crisp machined light background */
+  --paper-2: #e9edf3;    /* cool alternate section background */
+  --surface: rgb(255 255 255 / 0.78); /* translucent glass cards */
+  --ink: #0f131a;        /* main text */
+  --ink-2: #3d4554;      /* body text */
+  --muted: #657082;      /* small print */
+  --line: rgb(15 19 26 / 0.12);
+  --grid-line: rgb(15 19 26 / 0.035);
+  --accent: #e8550c;     /* high-contrast safety orange */
+  --accent-ink: #c24204;
+  --night: #090a0d;      /* deep obsidian photo chapters and footer */
+  --on-night: #f3f5f8;
+  --on-night-muted: #9aa3b2;
+  --glass-hi: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  --glow: 0 0 0 1px color-mix(in srgb, var(--accent) 80%, transparent),
+          0 16px 38px -16px color-mix(in srgb, var(--accent) 55%, transparent);
 
   --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
 
-  --step--1: 0.9rem;
-  --step-0: clamp(1.1rem, 1.02rem + 0.3vw, 1.2rem);
-  --step-1: 1.4rem;
-  --step-2: clamp(1.55rem, 1.2rem + 1.2vw, 2.05rem);
-  --step-3: clamp(2.3rem, 1.5rem + 3vw, 3.6rem);
-  --step-4: clamp(3rem, 1.4rem + 6.4vw, 7rem);
+  --step--1: 0.85rem;
+  --step-0: clamp(1.06rem, 1.01rem + 0.25vw, 1.16rem);
+  --step-1: 1.32rem;
+  --step-2: clamp(1.5rem, 1.2rem + 1.15vw, 1.95rem);
+  --step-3: clamp(2.25rem, 1.5rem + 2.9vw, 3.5rem);
+  --step-4: clamp(3rem, 1.4rem + 6.4vw, 6.8rem);
 
   --gutter: clamp(20px, 4vw, 48px);
   --max: 1240px;
   --header-h: 64px;
-  --radius: 6px;
+  --radius: 4px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --paper: #111214;
-  --paper-2: #18191c;
-  --surface: #1c1e21;
-  --ink: #edebe6;
-  --ink-2: #c4c5c2;
-  --muted: #8f9295;
-  --line: #2d2f33;
-  --accent: #f26a22;
-  --accent-ink: #ff9259;
-  --night: #0a0b0c;
+  --paper: #090a0d;
+  --paper-2: #0f1116;
+  --surface: rgb(20 23 30 / 0.68);
+  --ink: #f3f5f8;
+  --ink-2: #b8bec9;
+  --muted: #7c8492;
+  --line: rgb(255 255 255 / 0.11);
+  --grid-line: rgb(255 255 255 / 0.03);
+  --accent: #ff6b1a;
+  --accent-ink: #ff8a47;
+  --night: #060709;
+  --glass-hi: inset 0 1px 0 rgb(255 255 255 / 0.08);
   color-scheme: dark;
 }
 
@@ -118,19 +122,21 @@ a:hover { color: var(--accent-ink); }
   margin-inline: auto;
 }
 
-/* small labels, captions and numbers: bold sans, not monospace (monospace is kept for code) */
+/* technical telemetry/labels: crisp monospace for precision contrast */
 .mono {
-  font-size: var(--step--1);
-  font-weight: 650;
-  letter-spacing: 0.01em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
 }
 .codewin .mono,
 .codewin__code { font-family: var(--font-mono); font-weight: 400; }
 
 .label {
-  font-size: var(--step--1);
-  font-weight: 750;
-  letter-spacing: 0.07em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -141,13 +147,13 @@ a:hover { color: var(--accent-ink); }
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--paper) 74%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s, background-color 0.3s;
 }
 .site-header.is-scrolled {
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
   border-bottom-color: var(--line);
 }
 
@@ -236,11 +242,12 @@ a:hover { color: var(--accent-ink); }
 .icon-button {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--line);
-  border-radius: 50%;
-  background: transparent;
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.04);
+  backdrop-filter: blur(10px);
   color: var(--ink);
   cursor: pointer;
   transition: border-color 0.2s, box-shadow 0.25s, transform 0.2s var(--ease);
@@ -252,7 +259,7 @@ a:hover { color: var(--accent-ink); }
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
-.nav-toggle { display: none; font: inherit; font-size: 0.9rem; width: auto; padding: 0 16px; border-radius: 22px; }
+.nav-toggle { display: none; font: inherit; font-size: 0.88rem; font-weight: 600; width: auto; padding: 0 14px; border-radius: var(--radius); }
 
 @media (max-width: 800px) {
   .nav-toggle { display: inline-grid; }
@@ -284,20 +291,25 @@ a:hover { color: var(--accent-ink); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 42px;
+  padding: 0 18px;
   border: 1px solid var(--ink);
-  border-radius: 22px;
+  border-radius: var(--radius);
   background: var(--ink);
   color: var(--paper);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 0.92rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
   text-decoration: none;
   transition: transform 0.15s var(--ease), background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.25s;
 }
 .button:hover { transform: translateY(-2px); background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: var(--glow); }
 .button:active { transform: translateY(1px); }
-.button--ghost { background: transparent; color: var(--ink); }
+.button--ghost {
+  background: rgb(255 255 255 / 0.05);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+}
 
 .arrow-link {
   display: inline-flex;
@@ -332,7 +344,7 @@ a:hover { color: var(--accent-ink); }
   transition: transform 0.25s var(--ease), box-shadow 0.3s var(--ease), border-color 0.25s;
 }
 .glow:hover,
-.glow:focus-within { transform: translateY(-3px); box-shadow: var(--glow); border-color: transparent; }
+.glow:focus-within { transform: translateY(-2px); box-shadow: var(--glow); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 
 [data-zoom] { cursor: zoom-in; }
 [data-zoom]:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
@@ -397,13 +409,34 @@ a:hover { color: var(--accent-ink); }
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 28px;
-  margin: 28px 0 0;
+  gap: 10px 12px;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
-.site-footer__links a { color: var(--on-night-muted); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
-.site-footer__links a:hover { color: #ff9259; }
+.site-footer__links a {
+  color: var(--on-night);
+  min-height: 42px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.04);
+  backdrop-filter: blur(10px);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s var(--ease), box-shadow 0.25s;
+}
+.site-footer__links a:hover {
+  color: #fff;
+  border-color: var(--accent);
+  background: rgb(255 107 26 / 0.12);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
 .site-footer__base {
   display: flex;
   flex-wrap: wrap;

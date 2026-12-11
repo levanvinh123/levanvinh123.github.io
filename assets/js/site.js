@@ -27,7 +27,7 @@ function initThemeToggle() {
   const syncTheme = () => {
     const isDark = root.dataset.theme === "dark";
     button.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
-    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#101113" : "#f4f2ee");
+    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#090a0d" : "#f4f6f9");
   };
   syncTheme();
   button.addEventListener("click", () => {
