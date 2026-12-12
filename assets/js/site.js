@@ -167,9 +167,14 @@ function initHoverVideos() {
 // Lightbox: click a [data-zoom] image to see it large; arrows step through the page's photos.
 function initLightbox() {
   const dialog = document.querySelector(".lightbox");
-  const images = [...document.querySelectorAll("img[data-zoom]")];
+  const images = [...document.querySelectorAll("img[data-zoom], video[data-zoom]")];
   if (!dialog || !images.length) return;
   const big = dialog.querySelector("img");
+  const expandedVideo = document.createElement("video");
+  expandedVideo.controls = true;
+  expandedVideo.playsInline = true;
+  expandedVideo.hidden = true;
+  big.after(expandedVideo);
   const caption = dialog.querySelector("[data-lightbox-caption]");
   let activeImages = images;
   let index = 0;
@@ -179,13 +184,22 @@ function initLightbox() {
     if (!activeImages.length) return;
     index = (i + activeImages.length) % activeImages.length;
     const img = activeImages[index];
-    big.src = (img.currentSrc || img.src).replace("-800.webp", "-1600.webp");
-    big.alt = img.alt;
+    expandedVideo.pause();
+    expandedVideo.removeAttribute("src");
+    const isVideo = img.tagName === "VIDEO";
+    big.hidden = isVideo;
+    expandedVideo.hidden = !isVideo;
+    if (isVideo) {
+      expandedVideo.src = img.currentSrc || img.querySelector("source").src;
+      expandedVideo.muted = true;
+      expandedVideo.play().catch(() => {});
+    } else big.src = (img.currentSrc || img.src).replace("-800.webp", "-1600.webp");
+    big.alt = img.alt || "";
     // a figure with one photo uses its caption; a pair shares one, so use each photo's own alt text
     const figure = img.closest("figure");
     const slideCap = figure?.dataset.cap;
     const single = figure && figure.querySelectorAll("img").length === 1 && !figure.classList.contains("pic");
-    caption.textContent = slideCap || (single ? figure.querySelector("figcaption")?.textContent || img.alt : img.alt);
+    caption.textContent = img.getAttribute("aria-label") || slideCap || (single ? figure.querySelector("figcaption")?.textContent || img.alt : img.alt);
   };
 
   images.forEach((img) => {
@@ -208,6 +222,8 @@ function initLightbox() {
   });
 
   dialog.addEventListener("close", () => {
+    expandedVideo.pause();
+    expandedVideo.removeAttribute("src");
     big.removeAttribute("src");
     big.alt = "";
     if (lastFocus instanceof HTMLElement) lastFocus.focus();

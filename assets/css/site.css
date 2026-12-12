@@ -454,3 +454,6 @@ a:hover { color: var(--accent-ink); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.lightbox video { width: 100%; max-height: 82vh; object-fit: contain; }
+.lightbox [hidden] { display: none; }
