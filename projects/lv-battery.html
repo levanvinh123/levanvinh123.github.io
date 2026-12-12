@@ -29,8 +29,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=eaa14228" />
-    <script src="../assets/js/site.js?v=c54eab84" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=2ebbf56e" />
+    <script src="../assets/js/site.js?v=d33e98c9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -109,8 +109,8 @@
           </p>
           <h1>Low-voltage battery pack</h1>
           <p class="project-hero__lead">
-            I'm designing a low-voltage pack for the car to replace a power-tool battery that
-            couldn't last through testing.
+            I'm designing a low-voltage battery for our Formula SAE car because the old power-tool
+            pack kept running out during testing.
           </p>
         </div>
       </section>
@@ -173,39 +173,41 @@
           <section id="problem">
             <h2><span class="mono">01</span>The problem</h2>
             <p>
-              The low-voltage system powers the car's electronics. The previous power-tool pack held
-              about 22 Wh, which wasn't enough for testing, so the team had to bring external
-              batteries to keep the LV system running.
+              The car's low-voltage system ran on a power-tool pack with about 22 Wh of energy. It
+              wasn't enough for testing, so the team had to bring external batteries to keep the
+              electronics running.
             </p>
-            <p>I took on designing and building a replacement pack for the car.</p>
+            <p>
+              I took on the replacement pack, including the cell layout, fuse board, enclosure and
+              the mount that lets us remove it for servicing.
+            </p>
           </section>
 
           <section id="sizing">
             <h2><span class="mono">02</span>Sizing the pack</h2>
             <p>
-              The pack has to meet both current and energy requirements. The LV loads (the radiator
-              fans, the electronics boards, pre-charge and the lights) draw
-              <strong>15–20&nbsp;A continuous and about 35&nbsp;A peak</strong> at roughly
-              11&nbsp;V. Running out of LV power stops testing, and space in the car is limited, so
-              the pack also needs enough energy in a compact enclosure.
+              The pack supplies the radiator fans, electronics boards, pre-charge circuit and
+              lights, with expected loads of 15–20 A continuous and about 35 A peak at roughly 11 V.
+              It needs to supply that current and store enough energy for testing while fitting into
+              the space available in the car.
             </p>
             <p>
-              A 3S3P lithium-ion layout gives about 11&nbsp;V nominal, and the three cells in
-              parallel share the peak current.
+              I chose a 3S3P lithium-ion layout, with three series groups and three cells in
+              parallel in each group. That gives about 11 V nominal while sharing current across the
+              parallel cells.
             </p>
             <p>
-              For the preliminary design review, I started with a requirement of 100 W for 30
-              minutes, or at least 50 Wh. Three cells in series give 10.8 V nominal, so the current
-              would be about 9.3 A. With two in parallel, the safe capacity was only about 43 Wh,
-              which wasn't enough. Three in parallel cleared 73 Wh, which is why I chose 3S3P. The
-              current pack keeps that layout but uses Samsung 50S 21700 cells.
+              For the preliminary design review, I started with 100 W for 30 minutes, which needs at
+              least 50 Wh. At 10.8 V nominal, that would draw about 9.3 A. The usable-energy
+              estimate for 3S2P was only about 43 Wh, while 3S3P cleared 73 Wh, so I kept the
+              three-parallel layout. The current design uses Samsung 50S 21700 cells in that
+              arrangement.
             </p>
             <div class="result">
               <span class="result__value">~7.4×</span>
               <p>
-                the stored energy: about 162&nbsp;Wh compared with 22&nbsp;Wh in the old tool pack.
-                This is an energy-capacity comparison; actual runtime will depend on the loads and
-                usable capacity.
+                the stored energy, about 162 Wh compared with 22 Wh in the old tool pack. Actual
+                runtime still depends on the loads and how much of that energy we can use.
               </p>
             </div>
           </section>
@@ -213,8 +215,8 @@
           <section id="designs">
             <h2><span class="mono">03</span>Four designs</h2>
             <p>
-              Most of the work went into connecting the cells and deciding where the fuses should
-              go. I went through four designs to work through the problems I found.
+              I went through four designs, mostly trying to make the cell connections and fuses fit
+              into a smaller pack that we could actually build.
             </p>
             <ol class="iterations">
               <li class="iter">
@@ -229,17 +231,17 @@
                   <p class="iter__tag mono">Design 1 · PDR</p>
                   <h3>Initial layout</h3>
                   <p>
-                    Panasonic 18650 cells (we still had them in stock) in 3×3 spacers, nickel-plated
-                    steel strip, and eight 20&nbsp;A fuses spread across the parallel connections to
-                    share the current evenly. The case design uses fire-retardant PC, a hinged lid
-                    and a toggle-latch clamp. 102×104×86&nbsp;mm, close to 1.5&nbsp;kg.
+                    I started with Panasonic 18650 cells because we had them in stock, using 3×3
+                    spacers, nickel-plated steel strip and eight 20 A fuses distributed across the
+                    parallel connections. The case was designed for fire-retardant PC, with a hinged
+                    lid and a toggle-latch clamp. It measured 102×104×86 mm, with an estimated mass
+                    close to 1.5 kg.
                   </p>
                   <p class="iter__next">
-                    <span class="mono">What needed work</span>It was honestly pretty basic. The
-                    fuses and their wires took up a lot of height, and I hadn't modeled the wires
-                    yet. The clamp was there so the case could be opened and the cells taken out
-                    quickly, but I chose it before I knew how much space and what mounting the car
-                    allowed, so I dropped the idea later.
+                    <span class="iter__next-label">What needed work</span> The fuses and wires took
+                    up too much height, and I hadn't modeled the wires yet. I chose the clamp so we
+                    could open the enclosure and lift the pack out quickly, but I hadn't worked out
+                    the available space and mounting geometry, so that idea was dropped later.
                   </p>
                 </div>
               </li>
@@ -255,19 +257,17 @@
                   <p class="iter__tag mono">Design 2 · busbar</p>
                   <h3>Fusible links in the busbar</h3>
                   <p>
-                    Instead of buying a separate fuse for each cell, each cell connects to a busbar
-                    through a thin neck designed to melt under excess current, which would have made
-                    the pack simpler. I calculated the neck width from how quickly it heats up
-                    (shown below). Removing the separate fuses cut more than 10&nbsp;mm of height
-                    and simplified the wire routing.
+                    I tried connecting each cell to a busbar through a narrow fusible neck, which
+                    would remove the separate fuses and simplify the pack. The heating calculation
+                    below gave a starting neck size, and removing the fuses saved more than 10 mm of
+                    height in the layout.
                   </p>
                   <p class="iter__next">
-                    <span class="mono">What needed work</span>The neck came out at 0.85×0.2&nbsp;mm.
-                    No tool we could get could cut nickel that narrow reliably, and even if it
-                    could, a neck that thin wouldn't be as strong as a PCB. Wire links were another
-                    option, but they would have needed a lot of testing, so the fuses went onto a
-                    PCB instead (design 4). I also hadn't thought the spacers through carefully
-                    enough.
+                    <span class="iter__next-label">What needed work</span> The neck was only
+                    0.85×0.2 mm, and the tools available to us couldn't make that reliably. I was
+                    also concerned about handling such thin nickel without damaging it. Wire links
+                    were another option, but they would need more testing, so I moved the fuses onto
+                    a PCB. I still needed to rethink the spacers as well.
                   </p>
                 </div>
               </li>
@@ -283,15 +283,14 @@
                   <p class="iter__tag mono">Design 3 · spacers</p>
                   <h3>Standard cell spacers</h3>
                   <p>
-                    I switched from printed spacers to standard ones because they were more reliable
-                    and cheaper. I also compared strip materials and chose pure nickel over
-                    nickel-plated steel for its lower resistance and better resistance to cracking
-                    under vibration. Our spot welder can handle it too. 7–8&nbsp;mm wide,
-                    0.3&nbsp;mm thick, welded along the bottom.
+                    I switched to standard cell spacers because they were cheaper and more reliable
+                    than making my own. I also chose pure nickel instead of nickel-plated steel to
+                    reduce resistance, using 7–8 mm wide, 0.3 mm thick strip that our spot welder
+                    could handle.
                   </p>
                   <p class="iter__next">
-                    <span class="mono">What needed work</span>The cell connections had improved, but
-                    I still hadn't found a good place for the fuses.
+                    <span class="iter__next-label">What needed work</span> The cell connections made
+                    more sense, but I still hadn't found a good place for the fuses.
                   </p>
                 </div>
               </li>
@@ -307,14 +306,15 @@
                   <p class="iter__tag mono">Design 4 · fuse PCB</p>
                   <h3>A board for the fuses</h3>
                   <p>
-                    A small PCB on top carries nine 10&nbsp;A fast-acting SMD fuses, one per cell.
-                    Each cell has a nickel tab with a pre-soldered wire that goes through the board.
-                    Balance leads connect through a JST-XH and power through an XT60.
-                    90×82×71.5&nbsp;mm.
+                    I put nine 10 A fast-acting SMD fuses on a small PCB above the cells, with one
+                    fuse for each cell connection. Wires from the nickel tabs pass through the
+                    board, with a JST-XH for the balance leads and an XT60 for the output. That
+                    version measured 90×82×71.5 mm.
                   </p>
                   <p class="iter__next">
-                    <span class="mono">Current design</span>The current pack keeps this layout, now
-                    with Samsung 50S 21700 cells and a mount under the LV electronics box.
+                    <span class="iter__next-label">Current design</span> I kept the fuse-board
+                    arrangement in the current design, with Samsung 50S 21700 cells and a mount
+                    under the LV electronics box.
                   </p>
                 </div>
               </li>
@@ -346,10 +346,9 @@
           <section id="fuses">
             <h2><span class="mono">04</span>Fuse board</h2>
             <p>
-              I laid out a two-layer fuse board in Altium Designer. Each of the nine cells connects
-              through its own 10&nbsp;A fast-acting SMD fuse, F1 to F9. The board uses 2 oz copper
-              and wide traces to limit heating, and also carries the balance connections and the
-              positive output.
+              I laid out the two-layer board in Altium Designer, with nine 10 A fast-acting SMD
+              fuses, F1 to F9. I used 2 oz copper and wide traces to limit heating, and included the
+              balance connections and positive output on the same board.
             </p>
             <figure class="figure figure--trio">
               <img
@@ -386,15 +385,13 @@
           <section id="enclosure">
             <h2><span class="mono">05</span>Enclosure and mount</h2>
             <p>
-              To meet the rules, I designed the enclosure for a
-              <strong>UL&nbsp;94&nbsp;V-0</strong> rated, fire-resistant material. It mounts under
-              the serviceable LV electronics enclosure, with a quick-release snap-fit developed
-              through my <a href="snap-fit.html">snap-fit study</a>.
+              I designed the enclosure for a UL 94 V-0 rated material and a position under the
+              serviceable LV electronics box. The removable mount uses the hook geometry I'm working
+              through in the <a href="snap-fit.html">snap-fit study</a>.
             </p>
             <p>
-              The design went through several versions. The first concept was little more than a box
-              around the cells. The current one adds the lid flange, the fuse board, the output
-              connector and the mount.
+              The first enclosure was mostly a box around the cells. Later versions added the lid
+              flange, space for the fuse board, the output connector and the mounting features.
             </p>
             <figure class="figure">
               <img
@@ -434,25 +431,24 @@
               </figcaption>
             </figure>
             <p>
-              The enclosure and quick-release mount are intended to make the pack more robust in
-              handling and easier to remove for servicing. The TPU gasket is intended to limit
-              splash entry. Those benefits still need physical fit, handling and water-ingress
-              checks; I have not assigned the enclosure an IP rating.
+              I want the enclosure to protect the pack during handling and make it quick to remove,
+              with a TPU gasket to help keep splashes out. I still need to check the physical fit,
+              handling and water entry, so I haven't given it an IP rating.
             </p>
             <p>
-              Printed enclosure and mounting prototypes are shown below. Next: review the fit, then
-              build and validate the electrical pack.
+              The printed enclosure and mount prototypes are below. I'm checking the fit before
+              assembling and validating the electrical pack.
             </p>
           </section>
           <section id="prototypes">
             <h2><span class="mono">06</span>Printed prototypes</h2>
             <p>
-              These prints document the enclosure, internal supports and mounting arrangement
-              alongside the SolidWorks geometry.
+              These are the printed enclosures, internal supports and mounting parts alongside the
+              related SolidWorks models.
             </p>
             <p class="prototype-note">
-              CAD views are geometry references; the exact print-to-revision mapping is still being
-              documented.
+              I'm still matching each print to its exact CAD revision, so the CAD images here are
+              geometry references.
             </p>
             <div class="prototype-comparison">
               <h3>Earlier fit prototype</h3>

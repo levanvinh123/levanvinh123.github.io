@@ -25,8 +25,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=eaa14228" />
-    <script src="../assets/js/site.js?v=c54eab84" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=2ebbf56e" />
+    <script src="../assets/js/site.js?v=d33e98c9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -96,8 +96,8 @@
           </p>
           <h1>Vehicle Simulation Revamp</h1>
           <p class="project-hero__lead">
-            Rebuilding our team’s Python lap and powertrain simulator, with traceable inputs,
-            explicit energy accounting and validation against available evidence.
+            I'm rebuilding our team's Python lap and powertrain simulator, checking its inputs and
+            energy calculations against the data we have.
           </p>
         </div>
       </section>
@@ -137,36 +137,35 @@
           <section id="scope">
             <h2><span class="mono">01</span>Rebuilding a team simulation</h2>
             <p>
-              I started by debugging and modularizing our team's Python vehicle simulator. That grew
-              into a full rebuild of the lap and powertrain simulation, using the existing team work
-              as a starting point and checking assumptions against team documents, component data
-              and logged behavior.
+              I started by debugging our team's Python vehicle simulator and splitting it into
+              modules. That grew into rebuilding the lap and powertrain simulation, checking the
+              existing assumptions against team documents, component data and logs as I went.
             </p>
             <p>
-              I'm using AI-assisted development for the implementation while working through the
-              modeling choices and checks. My aim is to be able to explain where each parameter
-              comes from, how the physics connects, and where the results can and cannot support a
-              design decision. The original simulator is team work; my contribution is the rebuild
-              and its validation.
+              I'm using AI to help with the implementation while working through the modeling
+              choices and checks. I want to understand where each input comes from, how the physics
+              connects and which results are useful for a design decision. The original simulator is
+              the team's work, and my part is the rebuild and the ongoing checks against data.
             </p>
           </section>
           <section id="method">
             <h2><span class="mono">02</span>From a driver model to a speed envelope</h2>
             <p>
-              The rebuild uses a distance-based, quasi-steady-state lap model. At each point on the
-              course, it estimates the available cornering, accelerating and braking capability. A
-              forward pass applies acceleration limits; a backward pass makes sure the car can slow
-              down for the next corner. Integrating the resulting speed profile gives lap time.
+              The new model works along the distance of the course. At each point, it estimates how
+              fast the car can corner, accelerate and brake. A forward pass limits how quickly it
+              gains speed, and a backward pass checks whether it can slow down for the next corner.
+              Adding up the time spent along that speed profile gives a lap-time estimate.
             </p>
             <p>
-              This replaces the earlier steering and PID driver simulation. It separates an ideal
-              car-limit result from a race scenario, where grip use and power management are
-              reduced. It does not recreate every suspension transient or every driver's behavior.
+              That is a quasi-steady-state model, replacing the earlier steering and PID driver
+              simulation. It gives a car-limit estimate and a separate race scenario with lower grip
+              use and managed power, although it doesn't model every suspension movement or driver
+              correction.
             </p>
             <ol class="model-flow">
               <li>
                 <strong>Track and inputs</strong
-                ><span>Curvature, vehicle configuration and source provenance</span>
+                ><span>Track curvature, vehicle setup and input sources</span>
               </li>
               <li>
                 <strong>Grip and speed envelope</strong
@@ -184,98 +183,62 @@
           </section>
           <section id="audit">
             <h2><span class="mono">03</span>What the audit changed</h2>
-            <ul>
-              <li>
-                <strong>Parameter provenance:</strong> configuration entries distinguish measured,
-                calibrated, datasheet, rule, team-document and estimated inputs.
-              </li>
-              <li>
-                <strong>Power accounting:</strong> the rule power limit is applied at the
-                accumulator terminals, with drivetrain losses handled separately.
-              </li>
-              <li>
-                <strong>Low-voltage supply:</strong> DC-DC-on and standalone-LV-pack scenarios
-                replace an unsupported fixed assumption about HV auxiliary draw.
-              </li>
-              <li>
-                <strong>Data quality:</strong> frozen or unusable logging channels are identified
-                rather than treated as measurements. Resistance fitting rejects windows that do not
-                support a meaningful fit.
-              </li>
-              <li>
-                <strong>Track geometry:</strong> scale and curvature smoothing are checked because
-                smoothing away a slalom can make predicted speed unrealistically high.
-              </li>
-            </ul>
             <p>
-              Those changes improve traceability and expose assumptions. They do not, by themselves,
-              prove that the lap-time prediction is accurate.
+              I added a source category to the inputs so I can tell whether a value was measured,
+              fitted, taken from a datasheet or estimated. That matters when comparing two designs,
+              because an uncertain input can have more influence than the change I'm trying to
+              study.
+            </p>
+            <p>
+              I also moved the rule power limit to the accumulator terminals and kept drivetrain
+              losses separate. For the low-voltage loads, I added cases with the DC-DC converter
+              running and with the LV battery supplying the loads alone, since the old fixed
+              auxiliary-power assumption wasn't supported.
+            </p>
+            <p>
+              Some logged channels were frozen or unusable, so I flag those and reject
+              resistance-fitting windows that don't contain enough useful variation. I also check
+              track scale and curvature smoothing, because smoothing out a slalom can make the
+              predicted speed too high.
+            </p>
+            <p>
+              These changes make it easier to find where a result comes from and which assumptions
+              matter. I still need to compare the predictions with measurements before treating the
+              lap time as accurate.
             </p>
           </section>
           <section id="validation">
             <h2><span class="mono">04</span>Checking the model against evidence</h2>
             <p>
-              I separated component checks from whole-car predictions. Held-out log replay gives a
-              useful check on battery voltage, while thermal replay exposes missed temperature
-              peaks. The acceleration and grip comparisons still show optimistic predictions, and
-              the powertrain energy chain remains unresolved.
+              I'm checking the components separately from the whole-car result. Replaying logs that
+              weren't used for fitting gives a useful battery-voltage check, but the thermal model
+              misses some temperature peaks. Acceleration and grip predictions are still optimistic,
+              and I haven't resolved the powertrain energy balance yet.
             </p>
-            <div class="table-scroll">
-              <table class="engineering-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Check</th>
-                    <th scope="col">Current interpretation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Battery voltage replay</th>
-                    <td>
-                      Promising agreement on held-out logs; limited to the conditions those logs
-                      cover.
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Thermal replay</th>
-                    <td>Calibrated model still underpredicts some hottest-cell peaks.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Acceleration and grip</th>
-                    <td>Predictions remain optimistic against the available comparisons.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Powertrain energy</th>
-                    <td>Not validated; available torque and current evidence has limitations.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
             <p>
-              I am keeping those limitations visible rather than tuning physical parameters just to
-              match a lap time. Better speed, torque and course measurements are the next step
-              toward stronger validation.
+              I want to understand those differences before changing physical parameters just to
+              match a lap time. Better speed, torque and course measurements would help with the
+              next checks.
             </p>
           </section>
           <section id="interface">
             <h2><span class="mono">05</span>An interactive tool for design questions</h2>
             <p>
-              The local browser app lets me change assumptions, compare scenarios and inspect the
-              resulting plots. Each run starts with a fresh model and applies parameter overrides in
-              memory, leaving the default configuration unchanged. Graph explanations and parameter
-              descriptions make it easier to understand what a result means before using it to make
-              a decision.
+              The local web app lets me change inputs, compare runs and look through the graphs.
+              Each run applies its changes in memory to a fresh model, so trying a different value
+              leaves the default configuration alone. I also added explanations beside the graphs
+              and parameters to make the results easier to follow.
             </p>
             <p>
-              Current studies cover power limits, final-drive ratio, parameter sensitivity and the
-              low-voltage supply. That last question connects directly to my battery-pack work: the
-              energy required from the LV pack changes when it supplies the loads alone instead of
-              relying on the DC-DC converter.
+              I'm using it to look at power limits, final-drive ratio, sensitivity to uncertain
+              inputs and the low-voltage supply. The last one connects to my battery project because
+              the energy needed from the LV pack changes when it supplies the loads alone instead of
+              using the DC-DC converter.
             </p>
             <p>
-              <strong>Public demo: not available yet.</strong> The app currently runs locally. A
-              public, team-approved version would need a separate deployment with private code and
-              team data protected. This portfolio shares the method and development story.
+              The app currently runs locally, so there isn't a public demo yet. A public version
+              needs a separate deployment approved by the team, with private code and data
+              protected. For now, this page explains the approach and what I'm still checking.
             </p>
           </section>
         </article>

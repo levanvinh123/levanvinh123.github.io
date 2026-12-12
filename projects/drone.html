@@ -29,8 +29,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=eaa14228" />
-    <script src="../assets/js/site.js?v=c54eab84" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=2ebbf56e" />
+    <script src="../assets/js/site.js?v=d33e98c9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -104,8 +104,9 @@
           <p class="mono">Personal project</p>
           <h1>Drone, V1 → V2</h1>
           <p class="project-hero__lead">
-            V1 flew, but only in manual mode. V2 is the redesign that should let it level itself
-            and, later, hold a position.
+            V1 flew in manual mode, but I couldn't get it to level itself reliably. I'm building V2
+            with a frame I designed and printed, then I want to get self-leveling working before
+            adding position holding.
           </p>
         </div>
       </section>
@@ -171,8 +172,8 @@
             <h2><span class="mono">01</span>Salvaged parts</h2>
             <p>
               V1 is a 10-inch drone I built mostly from salvaged parts, including two old frames
-              joined into one. Since the parts' history was unknown, I
-              <strong>checked each component on its own</strong> before it went into the build.
+              joined together. I didn't know the history of the parts, so I checked the components
+              individually before assembling the drone.
             </p>
             <figure class="figure figure--pair">
               <img
@@ -202,19 +203,19 @@
           <section id="motor-test">
             <h2><span class="mono">02</span>Joystick Motor Test</h2>
             <p>
-              Before putting the motors under flight-controller control, I wanted a way to command
-              one ESC directly. An Arduino reads the joystick and sends the ESC a throttle pulse.
-              That keeps the motor check separate from flight-controller setup and PID tuning.
+              Before connecting everything through the flight controller, I wanted a simple way to
+              test one motor and ESC. An Arduino reads the joystick and sends the throttle command
+              directly to the ESC, so I could check that part of the setup on its own.
             </p>
             <p>
-              The original sketch maps the stick position to throttle on a curve, giving finer
-              control near zero. A second, reconstructed sketch uses fixed 50 µs steps instead, with
-              a 1600 µs command limit. Pressing the joystick button sends the stop command.
+              The original sketch maps the joystick to a throttle curve for finer control near zero.
+              There is also a reconstructed step-test version that changes the command in 50 µs
+              steps, up to 1600 µs, and sends the stop command when I press the joystick button.
             </p>
             <p>
-              The step-test sketch is awaiting bench validation; the command limit is a software
-              setting, not a measured thrust or safety rating. Initial checks are made with the
-              propeller removed.
+              I still need to bench-check the reconstructed version, starting with the propeller
+              removed. The 1600 µs limit is just a command limit in the code, so it doesn't tell me
+              the motor's thrust.
             </p>
             <dl class="motor-test-facts">
               <div>
@@ -245,26 +246,26 @@
           <section id="level">
             <h2><span class="mono">04</span>Why V1 couldn't level</h2>
             <p>
-              V1 could not hold <strong>angle mode</strong>, the mode where the flight controller
-              keeps the drone level on its own. The causes were mechanical:
+              I couldn't get V1 to hold angle mode reliably, where the flight controller uses its
+              attitude estimate to bring the drone back toward level. The frame and
+              flight-controller mounting gave me two problems to investigate.
             </p>
-            <ul>
-              <li>
-                <strong>A flexible frame.</strong> It was two old frames joined together, made of
-                materials that didn't suit each other. Pressing on the top plate moves the whole
-                frame (below).
-              </li>
-              <li>
-                <strong>A poorly mounted flight controller.</strong> It sat a little off center, and
-                I couldn't fix it to the frame securely with tape, so I zip-tied it. That passed the
-                frame's vibration straight to its sensors.
-              </li>
-            </ul>
             <p>
-              Self-leveling relies on the accelerometer, and an accelerometer can't tell tilt apart
-              from vibration or flex. Every time the motors sped up or slowed down, the arms flexed,
-              and that motion mixed into the readings and worked against the PID tuning. Manual mode
-              still worked because there I do the leveling myself.
+              I had joined two old frames made from different materials, and the result flexed
+              easily. Pressing the top plate with one finger moved the frame, as the recording below
+              shows.
+            </p>
+            <p>
+              The flight controller was also a little off center. I couldn't secure it well with
+              tape, so I used zip ties, which gave frame vibration a more direct path into the
+              sensors.
+            </p>
+            <p>
+              The accelerometer measures acceleration, including vibration and movement of the
+              frame, so those motions can disturb the gravity estimate used for self-leveling. When
+              the motors sped up or slowed down, the arms flexed as well, which made it harder to
+              separate a mechanical problem from PID tuning. I could still fly in manual mode, but I
+              haven't isolated how much each issue contributed to the angle-mode problem.
             </p>
             <figure class="figure">
               <video
@@ -287,10 +288,11 @@
           <section id="v2">
             <h2><span class="mono">05</span>V2</h2>
             <p>
-              For V2, I designed the frame myself and printed it in PLA, instead of joining frames
-              made for other drones. It's one piece with no joints between mismatched parts, so it's
-              much stiffer than V1. The frame is printed and I'm installing the electronics. I also
-              plan to add <strong>GPS and a compass</strong> for position holding.
+              For V2, I designed the frame myself and printed it in PLA. It's much stiffer than the
+              two old frames joined together, and I could arrange it around my own electronics
+              instead of trying to make mismatched parts fit. The frame is printed and I'm
+              installing the electronics. Once self-leveling works, I want to add GPS and a compass
+              for position holding.
             </p>
             <figure class="figure figure--pair">
               <img

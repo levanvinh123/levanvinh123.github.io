@@ -403,10 +403,20 @@ function initMediaGalleries() {
     }, 8000);
 }
 
-// Study recordings are on demand: nearby posters, one player, no off-screen decoding.
+// Study recordings: center-weighted viewport playback, one player, no off-screen decoding.
 function initStudyVideos() {
   const videos = [...document.querySelectorAll("video[data-study-video]")];
   if (!videos.length) return;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const connection = navigator.connection;
+  const pausedByViewer = new Set();
+  const expectedPause = new Set();
+  const blocked = new Set();
+  let active = null;
+  let manual = null;
+  let frame = 0;
+  let settle = 0;
+
   const preview = new IntersectionObserver(
     (entries) => {
       entries.forEach(({ target, isIntersecting }) => {
@@ -415,25 +425,130 @@ function initStudyVideos() {
         preview.unobserve(target);
       });
     },
-    { rootMargin: "500px 0px" },
+    { rootMargin: "400px 0px" },
   );
-  const visibility = new IntersectionObserver((entries) => {
-    entries.forEach(({ target, isIntersecting }) => {
-      if (!isIntersecting) target.pause();
+
+  function pause(video) {
+    if (!video.paused) {
+      expectedPause.add(video);
+      video.pause();
+    }
+  }
+
+  function visible(video) {
+    const r = video.getBoundingClientRect();
+    const height = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+    const width = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
+    const ratio = r.width && r.height ? (width * height) / (r.width * r.height) : 0;
+    return { ratio, distance: Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) };
+  }
+
+  function choose() {
+    if (document.hidden || document.querySelector("dialog[open]")) return null;
+    if (manual && visible(manual).ratio >= 0.25) return manual;
+    manual = null;
+    if (motion.matches || connection?.saveData) return null;
+    const candidates = videos
+      .map((video) => ({ video, ...visible(video) }))
+      .filter(
+        ({ video, ratio }) => ratio >= 0.55 && !pausedByViewer.has(video) && !blocked.has(video),
+      );
+    candidates.sort((a, b) =>
+      Math.abs(a.distance - b.distance) > 8
+        ? a.distance - b.distance
+        : videos.indexOf(a.video) - videos.indexOf(b.video),
+    );
+    // Keep a side-by-side pair stable until another player is clearly nearer the center.
+    const current = candidates.find(({ video }) => video === active);
+    return current && candidates[0] && current.distance <= candidates[0].distance + 70
+      ? active
+      : candidates[0]?.video || null;
+  }
+
+  function update() {
+    frame = 0;
+    videos.forEach((video) => {
+      if (visible(video).ratio < 0.1) {
+        pausedByViewer.delete(video);
+        blocked.delete(video);
+      }
     });
-  });
+    const next = choose();
+    if (next === active) return;
+    clearTimeout(settle);
+    videos.forEach((video) => {
+      if (video !== next) pause(video);
+    });
+    active = next;
+    if (!next) return;
+    // Briefly wait for scrolling to settle instead of starting every passing clip.
+    settle = setTimeout(() => {
+      if (active !== next || choose() !== next) return;
+      if (next.dataset.poster) next.poster = next.dataset.poster;
+      if (manual !== next) next.muted = true;
+      next.play().catch(() => {
+        // Browser policy can reject autoplay. Native Play remains available.
+        if (active === next) active = null;
+        blocked.add(next);
+      });
+    }, 180);
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
   videos.forEach((video) => {
+    video.muted = true;
+    video.loop = true;
     preview.observe(video);
-    visibility.observe(video);
     video.addEventListener("play", () => {
+      expectedPause.delete(video);
+      pausedByViewer.delete(video);
+      blocked.delete(video);
+      // A play outside our chosen activation is a viewer's explicit selection.
+      if (active !== video) manual = video;
+      active = video;
       videos.forEach((other) => {
-        if (other !== video) other.pause();
+        if (other !== video) pause(other);
       });
     });
+    video.addEventListener("pause", () => {
+      if (expectedPause.delete(video)) return;
+      pausedByViewer.add(video);
+      if (manual === video) manual = null;
+      if (active === video) active = null;
+    });
+    video.addEventListener("volumechange", () => {
+      if (!video.muted && active === video) manual = video;
+    });
   });
+  const observer = new IntersectionObserver(schedule, {
+    threshold: [0, 0.1, 0.25, 0.55, 0.75, 1],
+  });
+  videos.forEach((video) => observer.observe(video));
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule, { passive: true });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) videos.forEach((video) => video.pause());
+    if (document.hidden) {
+      clearTimeout(settle);
+      videos.forEach(pause);
+      active = null;
+    } else schedule();
   });
+  motion.addEventListener("change", () => {
+    if (active && !manual) {
+      pause(active);
+      active = null;
+    }
+    schedule();
+  });
+  connection?.addEventListener("change", () => {
+    if (active && !manual) {
+      pause(active);
+      active = null;
+    }
+    schedule();
+  });
+  schedule();
 }
 
 initHeader();

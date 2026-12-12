@@ -29,8 +29,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=eaa14228" />
-    <script src="../assets/js/site.js?v=c54eab84" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=2ebbf56e" />
+    <script src="../assets/js/site.js?v=d33e98c9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -125,7 +125,7 @@
             </div>
             <div>
               <dt class="label">Tools</dt>
-              <dd>SolidWorks · Bambu P2S</dd>
+              <dd>SolidWorks · 3D printing</dd>
             </div>
             <div>
               <dt class="label">Application</dt>
@@ -139,12 +139,11 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
-              <li><a href="#question">The objective</a></li>
-              <li><a href="#geometry">Geometry comparison</a></li>
+              <li><a href="#question">Why eight versions</a></li>
+              <li><a href="#principles">The beam relationship</a></li>
               <li><a href="#early-tests">Tests 1–4</a></li>
               <li><a href="#thickness-tests">Tests 5–8</a></li>
-              <li><a href="#principles">Handbook equations</a></li>
-              <li><a href="#measurement">Next measurements</a></li>
+              <li><a href="#measurement">Next steps and scaling</a></li>
             </ol>
           </nav>
           <nav class="snap-jump" aria-label="Jump to a test">
@@ -155,507 +154,290 @@
         </aside>
         <article class="prose snap-study">
           <section id="question">
-            <h2><span class="mono">01</span>A latch that holds, but still opens</h2>
+            <h2>Why I made eight versions</h2>
             <p>
-              The LV battery needs to come out for servicing without making every removal a job with
-              tools. I printed eight snap-fit variants to work through the tradeoff: the hooks need
-              to engage securely, flex enough to release, and survive that movement.
+              I wanted to print as many useful prototypes as I could and learn quickly before
+              choosing a snap-fit for the LV battery mount. I made and tested these eight versions
+              over three weekdays while still going to class, so it was a bit cramped, and there
+              were mistakes in the fit and support geometry.
             </p>
             <p>
-              The early tests change several features at once. The later coupons let me compare
-              thickness and taper more deliberately. I recorded the fit and hand-flexing behavior,
-              then checked the model geometry against the cantilever-hook principles in
-              Bonenberger's <cite>The First Snap-Fit Handbook</cite>.
-            </p>
-            <p>
-              These are PLA geometry prototypes. The recordings show how the parts move; they do not
-              yet give insertion force, release force, fatigue life or a load rating for the battery
-              mount.
+              I intentionally made the hook heads large so the cantilever arms would have to bend
+              farther to get past the mating plate. That made the movement easier to see while I
+              worked out a shape that would hold the plates together and still release with a firm
+              pull. The arm joins the supporting plate at its root, and the hook head catches behind
+              the mating edge through its undercut. The middle locating feature keeps the two plates
+              aligned.
             </p>
           </section>
-          <section id="geometry">
-            <h2><span class="mono">02</span>What the dimensions mean</h2>
+          <section id="principles">
+            <h2>The cantilever beam relationship</h2>
             <p>
-              The 2.5, 3.5 and 4.5 mm labels describe the arm thickness
-              <strong>t in the direction of bending</strong>. The width
-              <strong>b out of that plane</strong> is a separate quantity. Section checks give b = 6
-              mm for Test 2 and 5 mm for Tests 3–8.
+              I used Euler-Bernoulli cantilever beam theory to understand why a small thickness
+              change could make the same hook feel quite different. For a uniform arm with a rigid
+              support, the small-deflection approximation is
             </p>
-            <div class="table-scroll">
-              <table class="engineering-table snap-comparison-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Variant</th>
-                    <th scope="col">Thickness t</th>
-                    <th scope="col">Width b</th>
-                    <th scope="col">Geometry</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row"><a href="#test-01">Test 01</a></th>
-                    <td>Not confirmed</td>
-                    <td>Not confirmed</td>
-                    <td>Mesh reference</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><a href="#test-02">Test 02</a></th>
-                    <td>2.5 mm</td>
-                    <td>6 mm</td>
-                    <td>Constant section</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><a href="#test-03">Test 03</a></th>
-                    <td>2.5 mm</td>
-                    <td>5 mm</td>
-                    <td>Constant section</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><a href="#test-04">Test 04</a></th>
-                    <td>2.5 mm</td>
-                    <td>5 mm</td>
-                    <td>Constant section</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><a href="#test-05">Test 05</a></th>
-                    <td>3.5 mm</td>
-                    <td>5 mm</td>
-                    <td>Constant section</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><a href="#test-06">Test 06</a></th>
-                    <td>2.5 mm</td>
-                    <td>5 mm</td>
-                    <td>Constant section</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><a href="#test-07">Test 07</a></th>
-                    <td>4.5 → 2.5 mm</td>
-                    <td>5 mm</td>
-                    <td>Tapered</td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><a href="#test-08">Test 08</a></th>
-                    <td>4.5 mm</td>
-                    <td>5 mm</td>
-                    <td>Mesh reference</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="snap-equations">
+              <p>
+                <span class="snap-expression"
+                  >ε ≈ <span class="snap-fraction"><span>3tδ</span><span>2L²</span></span></span
+                ><span class="snap-expression"
+                  ><span>F<sub>bend</sub></span> ≈
+                  <span class="snap-fraction"><span>Ebt³δ</span><span>4L³</span></span></span
+                >
+              </p>
             </div>
             <p>
-              The values are nominal model or mesh dimensions, not caliper readings from the prints.
-              Tests 2–7 have a 35 mm straight shank before the fillets and a 55 mm overall
-              unfilleted arm profile. The effective bending length still depends on the root and
-              where the mating part contacts the hook.
+              Here t is the arm thickness in the bending direction, b is its width, L is the
+              effective bending length, δ is the sideways movement needed to clear the catch, and E
+              is the material's elastic modulus. At the same deflection, force grows with t³ while
+              nominal root strain grows with t. I use those ratios below to compare Tests 5–8. The
+              forces I felt by hand still need to be measured. This model assumes small elastic
+              deflections, so the oversized hooks, root shape and printed layers also need checking.
             </p>
-            <p>
-              Test 1's editable hook file is not confirmed. Test 8 has an STL, but no matching
-              editable V8 part in the supplied folder. Its 4.5 mm thickness and 5 mm width were
-              checked from mesh sections; unverified feature dimensions are left blank.
+            <p class="reference-note">
+              Reference: Paul R. Bonenberger,
+              <a href="https://doi.org/10.3139/9783446412910"
+                ><cite>The First Snap-Fit Handbook</cite></a
+              >, 2nd ed., §6.9, pp. 202–203, Eq. 6.18 and Eqs. 6.22–6.24 (rigid support, Q = 1). The
+              taper correction comes from §6.10, pp. 209–210, Eqs. 6.39–6.40.
             </p>
-            <p>
-              <a href="../assets/data/snapfit-dimensions.csv" download
-                >Download the geometry comparison (CSV)</a
-              >
+            <p class="snap-playback-note">
+              The video nearest the center of the screen plays muted, one at a time. Use its
+              controls to hear the sound or pause it. Reduced-motion and data-saving preferences
+              keep playback manual.
             </p>
           </section>
           <section id="early-tests">
-            <h2><span class="mono">03</span>Fit and engagement · Tests 1–4</h2>
-            <p>
-              I started with the complete pair, then changed the mating features and opened the
-              center so the hook motion was easier to inspect. Several dimensions change between
-              these revisions, so the videos should not be treated as a controlled stiffness
-              ranking.
-            </p>
-            <p class="snap-playback-note">
-              Videos load when you press Play. Only one test clip plays at a time; playback pauses
-              off-screen. Use the native controls to inspect or view a clip full-screen.
-            </p>
+            <h2>Tests 1–4: getting the hook to work</h2>
             <article class="snap-test" id="test-01">
-              <h3>Test 01 · Baseline fit and engagement</h3>
+              <h3>Test 1: No clearance, and a broken first test</h3>
               <p>
-                The first coupon establishes the assembly and manual opening check. The matching
-                receiver mesh has a 60 × 50 mm planar envelope; I have not confirmed the editable
-                hook part for this exact print.
+                I didn't leave clearance between the mating parts, so the first pair couldn't move
+                properly once engaged and broke when I tried to take it apart. I needed to sort out
+                the fit before I could learn much about the hook.
               </p>
               <div class="snap-media">
                 <figure>
                   <video
-                    controls
-                    playsinline
-                    preload="none"
-                    data-study-video
-                    data-poster="../assets/video/snapfit-test-01-poster.webp"
-                    width="1280"
-                    height="720"
+                    muted
+                    loop
                     aria-label="Test 1: manual fit and release demonstration"
+                    controls=""
+                    data-poster="../assets/video/snapfit-test-01-poster.webp"
+                    data-study-video=""
+                    height="720"
+                    playsinline=""
+                    preload="none"
+                    width="1280"
                   >
                     <source src="../assets/video/snapfit-test-01.mp4" type="video/mp4" />
                   </video>
-                  <figcaption>Main test recording</figcaption>
+                  <figcaption>Fit and release</figcaption>
                 </figure>
               </div>
-              <p>
-                The recording shows the labelled pair being assembled, handled from the edge and
-                pulled by hand. It is a baseline fit demonstration, not a measured insertion or
-                retention test.
-              </p>
-              <p>
-                Keep the geometry association separate from the test label: an editable part
-                elsewhere in the folder is not automatically the part used for this print.
-              </p>
               <details class="snap-cad-details">
-                <summary>Dimensions and mesh reference</summary>
-                <dl class="snap-metrics">
-                  <div>
-                    <dt>Bending thickness t</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                  <div>
-                    <dt>Out-of-plane width b</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                  <div>
-                    <dt>Base / planar mesh envelope</dt>
-                    <dd>60 × 50 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Straight shank before fillets</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                  <div>
-                    <dt>Unfilleted arm profile height</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face horizontal overhang</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face CAD reference angle</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                  <div>
-                    <dt>Center opening</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                </dl>
+                <summary>CAD and dimensions</summary>
+                <p>Base / planar mesh envelope: 60 × 50 mm.</p>
                 <figure class="figure">
                   <img
+                    alt="Mesh geometry reference for the Test 1 hook coupon."
+                    data-zoom=""
+                    decoding="async"
+                    height="1200"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 60vw"
                     src="../assets/img/snapfit-cad-01-800.webp"
                     srcset="
                       ../assets/img/snapfit-cad-01-800.webp   800w,
                       ../assets/img/snapfit-cad-01-1600.webp 1600w
                     "
-                    sizes="(max-width:900px) 100vw, 60vw"
                     width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Mesh geometry reference for the Test 1 hook coupon."
                   />
-                  <figcaption>
-                    Mesh reference rendered from the preserved print geometry. Source:
-                    <span class="snap-source">STL/test 1 — receiver STL and male 3MF</span>.
-                  </figcaption>
+                  <figcaption>Mesh reference.</figcaption>
                 </figure>
               </details>
             </article>
             <article class="snap-test" id="test-02">
-              <h3>Test 02 · Changing the mating geometry</h3>
+              <h3>Test 2: The support broke</h3>
               <p>
-                The yellow pair uses a 2.5 mm hook profile with a 6 mm out-of-plane arm width. The
-                base plate is 60 × 50 mm, and the hook-face reference angle is 85° in the CAD.
+                The supporting plate around the hook roots was too small and brittle, and it snapped
+                during testing. The fit was still too tight as well, so I was loading a weak support
+                while trying to separate the parts.
               </p>
               <div class="snap-media">
                 <figure>
                   <video
-                    controls
-                    playsinline
-                    preload="none"
-                    data-study-video
-                    data-poster="../assets/video/snapfit-test-02-poster.webp"
-                    width="1280"
-                    height="720"
+                    muted
+                    loop
                     aria-label="Test 2: manual fit and release demonstration"
+                    controls=""
+                    data-poster="../assets/video/snapfit-test-02-poster.webp"
+                    data-study-video=""
+                    height="720"
+                    playsinline=""
+                    preload="none"
+                    width="1280"
                   >
                     <source src="../assets/video/snapfit-test-02.mp4" type="video/mp4" />
                   </video>
-                  <figcaption>Main test recording</figcaption>
+                  <figcaption>Fit and release</figcaption>
                 </figure>
               </div>
-              <p>
-                The clip shows the pair being pressed together and checked at the edge. The fit and
-                release motion can be inspected, but the hand load is not recorded.
-              </p>
-              <p>
-                This is not a thickness-only comparison with the later coupons: the mating profile,
-                plate size and arm width also change.
-              </p>
               <details class="snap-cad-details">
-                <summary>Dimensions and CAD reference</summary>
-                <dl class="snap-metrics">
-                  <div>
-                    <dt>Bending thickness t</dt>
-                    <dd>2.5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Out-of-plane width b</dt>
-                    <dd>6 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Base / planar mesh envelope</dt>
-                    <dd>60 × 50 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Straight shank before fillets</dt>
-                    <dd>35 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Unfilleted arm profile height</dt>
-                    <dd>55 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face horizontal overhang</dt>
-                    <dd>10 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face CAD reference angle</dt>
-                    <dd>85 °</dd>
-                  </div>
-                  <div>
-                    <dt>Center opening</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                </dl>
+                <summary>CAD and dimensions</summary>
+                <p>
+                  Bending thickness t: 2.5 mm. Out-of-plane width b: 6 mm. Base / planar mesh
+                  envelope: 60 × 50 mm. Straight shank before fillets: 35 mm. Hook-face horizontal
+                  overhang: 10 mm.
+                </p>
                 <figure class="figure">
                   <img
+                    alt="SolidWorks geometry reference for the Test 2 hook coupon."
+                    data-zoom=""
+                    decoding="async"
+                    height="1200"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 60vw"
                     src="../assets/img/snapfit-cad-02-800.webp"
                     srcset="
                       ../assets/img/snapfit-cad-02-800.webp   800w,
                       ../assets/img/snapfit-cad-02-1600.webp 1600w
                     "
-                    sizes="(max-width:900px) 100vw, 60vw"
                     width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="SolidWorks geometry reference for the Test 2 hook coupon."
                   />
-                  <figcaption>
-                    Read-only SolidWorks export. Source:
-                    <span class="snap-source">Test 2/snapfit male V1.SLDPRT</span>.
-                  </figcaption>
+                  <figcaption>CAD reference for this test.</figcaption>
                 </figure>
               </details>
             </article>
             <article class="snap-test" id="test-03">
-              <h3>Test 03 · Revising the catch profile</h3>
+              <h3>Test 3: A hook that releases with a pull</h3>
               <p>
-                The plate changes to 60 × 55 mm. The hook remains 2.5 mm thick in the bending plane,
-                while its out-of-plane width is 5 mm and the CAD hook-face angle changes to 95°.
+                This version was better. I was looking for a hook shape I could print easily that
+                would hold the plates together but cam out when I pulled firmly, without having to
+                press a separate release tab. The 2.5 mm arms and revised hook faces gave me a more
+                useful shape to work from.
               </p>
               <div class="snap-media">
                 <figure>
                   <video
-                    controls
-                    playsinline
-                    preload="none"
-                    data-study-video
-                    data-poster="../assets/video/snapfit-test-03-poster.webp"
-                    width="1280"
-                    height="720"
+                    muted
+                    loop
                     aria-label="Test 3: manual fit and release demonstration"
+                    controls=""
+                    data-poster="../assets/video/snapfit-test-03-poster.webp"
+                    data-study-video=""
+                    height="720"
+                    playsinline=""
+                    preload="none"
+                    width="1280"
                   >
                     <source src="../assets/video/snapfit-test-03.mp4" type="video/mp4" />
                   </video>
-                  <figcaption>Main test recording</figcaption>
+                  <figcaption>Fit and release</figcaption>
                 </figure>
               </div>
-              <p>
-                The recording shows the hooks and receiver moving between partly engaged and seated
-                positions during hand cycling.
-              </p>
-              <p>
-                The changed face orientation matters to release behavior. A difference in pull-apart
-                effort would include contact geometry and friction, not just beam stiffness.
-              </p>
               <details class="snap-cad-details">
-                <summary>Dimensions and CAD reference</summary>
-                <dl class="snap-metrics">
-                  <div>
-                    <dt>Bending thickness t</dt>
-                    <dd>2.5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Out-of-plane width b</dt>
-                    <dd>5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Base / planar mesh envelope</dt>
-                    <dd>60 × 55 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Straight shank before fillets</dt>
-                    <dd>35 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Unfilleted arm profile height</dt>
-                    <dd>55 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face horizontal overhang</dt>
-                    <dd>10 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face CAD reference angle</dt>
-                    <dd>95 °</dd>
-                  </div>
-                  <div>
-                    <dt>Center opening</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                </dl>
+                <summary>CAD and dimensions</summary>
+                <p>
+                  Bending thickness t: 2.5 mm. Out-of-plane width b: 5 mm. Base / planar mesh
+                  envelope: 60 × 55 mm. Straight shank before fillets: 35 mm. Hook-face horizontal
+                  overhang: 10 mm.
+                </p>
                 <figure class="figure">
                   <img
+                    alt="SolidWorks geometry reference for the Test 3 hook coupon."
+                    data-zoom=""
+                    decoding="async"
+                    height="1200"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 60vw"
                     src="../assets/img/snapfit-cad-03-800.webp"
                     srcset="
                       ../assets/img/snapfit-cad-03-800.webp   800w,
                       ../assets/img/snapfit-cad-03-1600.webp 1600w
                     "
-                    sizes="(max-width:900px) 100vw, 60vw"
                     width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="SolidWorks geometry reference for the Test 3 hook coupon."
                   />
-                  <figcaption>
-                    Read-only SolidWorks export. Source:
-                    <span class="snap-source">Test 3/snapfit male V1.SLDPRT</span>.
-                  </figcaption>
+                  <figcaption>CAD reference for this test.</figcaption>
                 </figure>
               </details>
             </article>
             <article class="snap-test" id="test-04">
-              <h3>Test 04 · Opening the center to see the hooks</h3>
+              <h3>Test 4: Smoothing the shape</h3>
               <p>
-                A 30 × 15 mm cut opens the middle of the coupon. The hook overhang increases to 11
-                mm, with a 97.5° CAD reference angle. The beam profile remains 2.5 mm thick.
+                I kept the same idea and made the transitions smoother, with a revised hook angle.
+                This was still about getting the engagement and release geometry to work before
+                comparing the arm thicknesses more deliberately.
               </p>
               <div class="snap-media">
                 <figure>
                   <video
-                    controls
-                    playsinline
-                    preload="none"
-                    data-study-video
-                    data-poster="../assets/video/snapfit-test-04-poster.webp"
-                    width="1280"
-                    height="720"
+                    muted
+                    loop
                     aria-label="Test 4: manual fit and release demonstration"
+                    controls=""
+                    data-poster="../assets/video/snapfit-test-04-poster.webp"
+                    data-study-video=""
+                    height="720"
+                    playsinline=""
+                    preload="none"
+                    width="1280"
                   >
                     <source src="../assets/video/snapfit-test-04.mp4" type="video/mp4" />
                   </video>
-                  <figcaption>Main test recording</figcaption>
+                  <figcaption>Fit and release</figcaption>
                 </figure>
               </div>
-              <p>
-                The open center makes the arms easier to see; the two parts are visibly separated
-                around 5 s in the recording.
-              </p>
-              <p>
-                The opening is useful for observing engagement. Because the overhang and face angle
-                also changed, this remains a design iteration rather than an isolated material test.
-              </p>
               <details class="snap-cad-details">
-                <summary>Dimensions and CAD reference</summary>
-                <dl class="snap-metrics">
-                  <div>
-                    <dt>Bending thickness t</dt>
-                    <dd>2.5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Out-of-plane width b</dt>
-                    <dd>5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Base / planar mesh envelope</dt>
-                    <dd>60 × 55 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Straight shank before fillets</dt>
-                    <dd>35 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Unfilleted arm profile height</dt>
-                    <dd>55 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face horizontal overhang</dt>
-                    <dd>11 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face CAD reference angle</dt>
-                    <dd>97.5 °</dd>
-                  </div>
-                  <div>
-                    <dt>Center opening</dt>
-                    <dd>30 × 15 mm</dd>
-                  </div>
-                </dl>
+                <summary>CAD and dimensions</summary>
+                <p>
+                  Bending thickness t: 2.5 mm. Out-of-plane width b: 5 mm. Base / planar mesh
+                  envelope: 60 × 55 mm. Straight shank before fillets: 35 mm. Hook-face horizontal
+                  overhang: 11 mm. Center opening: 30 × 15 mm.
+                </p>
                 <figure class="figure">
                   <img
+                    alt="SolidWorks geometry reference for the Test 4 hook coupon."
+                    data-zoom=""
+                    decoding="async"
+                    height="1200"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 60vw"
                     src="../assets/img/snapfit-cad-04-800.webp"
                     srcset="
                       ../assets/img/snapfit-cad-04-800.webp   800w,
                       ../assets/img/snapfit-cad-04-1600.webp 1600w
                     "
-                    sizes="(max-width:900px) 100vw, 60vw"
                     width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="SolidWorks geometry reference for the Test 4 hook coupon."
                   />
-                  <figcaption>
-                    Read-only SolidWorks export. Source:
-                    <span class="snap-source">Test 4/snapfit male V1.SLDPRT</span>.
-                  </figcaption>
+                  <figcaption>CAD reference for this test.</figcaption>
                 </figure>
               </details>
             </article>
           </section>
           <section id="thickness-tests">
-            <h2><span class="mono">04</span>Thickness and taper · Tests 5–8</h2>
-            <p>
-              Tests 5 and 6 provide the closer comparison: the hook-face reference angle is 75°, the
-              overhang is 11 mm and b is 5 mm, while t changes from 3.5 to 2.5 mm. The side views
-              make the arm movement easier to follow. The clips named “strain” show visible
-              deformation, not a calibrated strain measurement.
-            </p>
+            <h2>Tests 5–8: thickness and taper</h2>
             <article class="snap-test" id="test-05">
-              <h3>Test 05 · 3.5 mm arms and a tolerance issue</h3>
+              <h3>Test 5: 3.5 mm arms, with a fit mistake</h3>
               <p>
-                The arm profile increases to 3.5 mm. The hook-face reference angle changes to 75°,
-                while the 5 mm out-of-plane width and 30 × 15 mm opening remain.
+                I moved to 3.5 mm arms, but I made another clearance mistake around the middle
+                locating feature. That added interference between the plates, so the effort needed
+                to separate this pair includes the bad fit as well as the hooks bending.
               </p>
               <div class="snap-media snap-media--pair">
                 <figure>
                   <video
-                    controls
-                    playsinline
-                    preload="none"
-                    data-study-video
-                    data-poster="../assets/video/snapfit-test-05-poster.webp"
-                    width="1280"
-                    height="720"
+                    muted
+                    loop
                     aria-label="Test 5: manual fit and release demonstration"
+                    controls=""
+                    data-poster="../assets/video/snapfit-test-05-poster.webp"
+                    data-study-video=""
+                    height="720"
+                    playsinline=""
+                    preload="none"
+                    width="1280"
                   >
                     <source src="../assets/video/snapfit-test-05.mp4" type="video/mp4" />
                   </video>
@@ -663,14 +445,16 @@
                 </figure>
                 <figure>
                   <video
-                    controls
-                    playsinline
-                    preload="none"
-                    data-study-video
-                    data-poster="../assets/video/snapfit-test-05-side-poster.webp"
-                    width="1280"
-                    height="720"
+                    muted
+                    loop
                     aria-label="Test 5: side-view flexure"
+                    controls=""
+                    data-poster="../assets/video/snapfit-test-05-side-poster.webp"
+                    data-study-video=""
+                    height="720"
+                    playsinline=""
+                    preload="none"
+                    width="1280"
                   >
                     <source src="../assets/video/snapfit-test-05-side.mp4" type="video/mp4" />
                   </video>
@@ -678,104 +462,74 @@
                 </figure>
               </div>
               <p>
-                This specimen is marked “Bad Tolerance.” Both original handling clips are included
-                in sequence, with the separate side-view recording alongside them. The joined video
-                shows the parts separated around 17 s and together again later.
-              </p>
-              <p>
-                A fit issue can add resistance before the beam response is considered. I need actual
-                clearance measurements before attributing hand effort to stiffness alone.
+                For an otherwise identical arm at the same deflection, the beam equation predicts
+                (3.5/2.5)³ ≈ 2.74 times the bending force and 3.5/2.5 = 1.40 times the nominal
+                strain of a 2.5 mm arm. That is a useful expectation for the thickness change,
+                although the interference here prevents a clean comparison by hand.
               </p>
               <details class="snap-cad-details">
-                <summary>Dimensions and CAD reference</summary>
-                <dl class="snap-metrics">
-                  <div>
-                    <dt>Bending thickness t</dt>
-                    <dd>3.5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Out-of-plane width b</dt>
-                    <dd>5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Base / planar mesh envelope</dt>
-                    <dd>60 × 55 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Straight shank before fillets</dt>
-                    <dd>35 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Unfilleted arm profile height</dt>
-                    <dd>55 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face horizontal overhang</dt>
-                    <dd>11 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face CAD reference angle</dt>
-                    <dd>75 °</dd>
-                  </div>
-                  <div>
-                    <dt>Center opening</dt>
-                    <dd>30 × 15 mm</dd>
-                  </div>
-                </dl>
+                <summary>CAD and dimensions</summary>
+                <p>
+                  Bending thickness t: 3.5 mm. Out-of-plane width b: 5 mm. Base / planar mesh
+                  envelope: 60 × 55 mm. Straight shank before fillets: 35 mm. Hook-face horizontal
+                  overhang: 11 mm. Center opening: 30 × 15 mm.
+                </p>
                 <figure class="figure">
                   <img
+                    alt="SolidWorks geometry reference for the Test 5 hook coupon."
+                    data-zoom=""
+                    decoding="async"
+                    height="1200"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 60vw"
                     src="../assets/img/snapfit-cad-05-800.webp"
                     srcset="
                       ../assets/img/snapfit-cad-05-800.webp   800w,
                       ../assets/img/snapfit-cad-05-1600.webp 1600w
                     "
-                    sizes="(max-width:900px) 100vw, 60vw"
                     width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="SolidWorks geometry reference for the Test 5 hook coupon."
                   />
-                  <figcaption>
-                    Read-only SolidWorks export. Source:
-                    <span class="snap-source">Test 5/snapfit male V5 3.5mm.SLDPRT</span>.
-                  </figcaption>
+                  <figcaption>CAD reference for this test.</figcaption>
                 </figure>
               </details>
             </article>
             <article class="snap-test" id="test-06">
-              <h3>Test 06 · Reducing the arm profile to 2.5 mm</h3>
+              <h3>Test 6: Thinner 2.5 mm arms</h3>
               <p>
-                The later 2.5 mm variant keeps the 75° hook-face reference angle, 11 mm overhang and
-                5 mm arm width. That makes it a more useful thickness comparison with Test 5.
+                This version reduces the arm thickness to 2.5 mm while keeping the later hook
+                profile. The side recording makes the arm movement easier to inspect alongside the
+                assembly and release clip.
               </p>
               <div class="snap-media snap-media--pair">
                 <figure>
                   <video
-                    controls
-                    playsinline
-                    preload="none"
-                    data-study-video
-                    data-poster="../assets/video/snapfit-test-06-poster.webp"
-                    width="1280"
-                    height="720"
+                    muted
+                    loop
                     aria-label="Test 6: manual fit and release demonstration"
+                    controls=""
+                    data-poster="../assets/video/snapfit-test-06-poster.webp"
+                    data-study-video=""
+                    height="720"
+                    playsinline=""
+                    preload="none"
+                    width="1280"
                   >
                     <source src="../assets/video/snapfit-test-06.mp4" type="video/mp4" />
                   </video>
-                  <figcaption>Main test recording</figcaption>
+                  <figcaption>Fit and release</figcaption>
                 </figure>
                 <figure>
                   <video
-                    controls
-                    playsinline
-                    preload="none"
-                    data-study-video
-                    data-poster="../assets/video/snapfit-test-06-side-poster.webp"
-                    width="1280"
-                    height="720"
+                    muted
+                    loop
                     aria-label="Test 6: side-view flexure"
+                    controls=""
+                    data-poster="../assets/video/snapfit-test-06-side-poster.webp"
+                    data-study-video=""
+                    height="720"
+                    playsinline=""
+                    preload="none"
+                    width="1280"
                   >
                     <source src="../assets/video/snapfit-test-06-side.mp4" type="video/mp4" />
                   </video>
@@ -783,388 +537,189 @@
                 </figure>
               </div>
               <p>
-                The main recording shows the parts separated around 10 s. A separate edge view shows
-                the arm moving under finger pressure.
-              </p>
-              <p>
-                For otherwise identical ideal beams, changing 3.5 mm to 2.5 mm predicts about 36% of
-                the bending force at the same deflection. That is a model prediction, not a measured
-                force result.
+                With the same material, width, effective length and deflection, reducing 3.5 mm to
+                2.5 mm predicts about 36% of the bending force and 71% of the nominal root strain. A
+                thinner arm should therefore bend more easily and reach a lower strain for the same
+                movement. Whether the assembled joint holds firmly enough still depends on the catch
+                geometry and fit.
               </p>
               <details class="snap-cad-details">
-                <summary>Dimensions and CAD reference</summary>
-                <dl class="snap-metrics">
-                  <div>
-                    <dt>Bending thickness t</dt>
-                    <dd>2.5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Out-of-plane width b</dt>
-                    <dd>5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Base / planar mesh envelope</dt>
-                    <dd>60 × 55 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Straight shank before fillets</dt>
-                    <dd>35 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Unfilleted arm profile height</dt>
-                    <dd>55 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face horizontal overhang</dt>
-                    <dd>11 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face CAD reference angle</dt>
-                    <dd>75 °</dd>
-                  </div>
-                  <div>
-                    <dt>Center opening</dt>
-                    <dd>30 × 15 mm</dd>
-                  </div>
-                </dl>
+                <summary>CAD and dimensions</summary>
+                <p>
+                  Bending thickness t: 2.5 mm. Out-of-plane width b: 5 mm. Base / planar mesh
+                  envelope: 60 × 55 mm. Straight shank before fillets: 35 mm. Hook-face horizontal
+                  overhang: 11 mm. Center opening: 30 × 15 mm.
+                </p>
                 <figure class="figure">
                   <img
+                    alt="SolidWorks geometry reference for the Test 6 hook coupon."
+                    data-zoom=""
+                    decoding="async"
+                    height="1200"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 60vw"
                     src="../assets/img/snapfit-cad-06-800.webp"
                     srcset="
                       ../assets/img/snapfit-cad-06-800.webp   800w,
                       ../assets/img/snapfit-cad-06-1600.webp 1600w
                     "
-                    sizes="(max-width:900px) 100vw, 60vw"
                     width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="SolidWorks geometry reference for the Test 6 hook coupon."
                   />
-                  <figcaption>
-                    Read-only SolidWorks export. Source:
-                    <span class="snap-source">Test 5/snapfit male V6 2.5mm.SLDPRT</span>.
-                  </figcaption>
+                  <figcaption>CAD reference for this test.</figcaption>
                 </figure>
               </details>
             </article>
             <article class="snap-test" id="test-07">
-              <h3>Test 07 · A 4.5 to 2.5 mm taper</h3>
+              <h3>Test 7: Tapering from 4.5 to 2.5 mm</h3>
               <p>
-                The shank tapers from 4.5 mm at the root toward 2.5 mm near the hook. The
-                root-to-tip thickness ratio is 1.8; the out-of-plane width remains 5 mm.
+                I tried a 4.5 mm root that tapers to 2.5 mm toward the hook. The idea was to keep
+                more material where the bending moment is highest and let the thinner section
+                farther out flex more easily.
               </p>
               <div class="snap-media">
                 <figure>
                   <video
-                    controls
-                    playsinline
-                    preload="none"
-                    data-study-video
-                    data-poster="../assets/video/snapfit-test-07-poster.webp"
-                    width="1280"
-                    height="720"
+                    muted
+                    loop
                     aria-label="Test 7: manual fit and release demonstration"
+                    controls=""
+                    data-poster="../assets/video/snapfit-test-07-poster.webp"
+                    data-study-video=""
+                    height="720"
+                    playsinline=""
+                    preload="none"
+                    width="1280"
                   >
                     <source src="../assets/video/snapfit-test-07.mp4" type="video/mp4" />
                   </video>
-                  <figcaption>Main test recording</figcaption>
+                  <figcaption>Fit and release</figcaption>
                 </figure>
               </div>
               <p>
-                The main recording includes the flexing and release attempt, with the two parts
-                apart around 16 s. There is no separate side-view file for this test in the archive.
-              </p>
-              <p>
-                The section changes along the beam, so a single constant-thickness force estimate is
-                insufficient. The handbook’s thickness-tapered hook model is the appropriate
-                comparison.
+                This arm cannot be treated as a constant 4.5 mm beam. The handbook's thickness-taper
+                model uses ε ≈ 1.5tᵣδ/(L²QK), with K selected for the tip-to-root thickness ratio.
+                Here that ratio is 2.5/4.5 ≈ 0.56. The taper is intended to spread bending more
+                evenly along the arm. I still need the actual deflection and support behavior before
+                calculating a strain value for this print.
               </p>
               <details class="snap-cad-details">
-                <summary>Dimensions and CAD reference</summary>
-                <dl class="snap-metrics">
-                  <div>
-                    <dt>Bending thickness t</dt>
-                    <dd>4.5 → 2.5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Out-of-plane width b</dt>
-                    <dd>5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Base / planar mesh envelope</dt>
-                    <dd>60 × 55 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Straight shank before fillets</dt>
-                    <dd>35 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Unfilleted arm profile height</dt>
-                    <dd>55 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face horizontal overhang</dt>
-                    <dd>11 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face CAD reference angle</dt>
-                    <dd>75 °</dd>
-                  </div>
-                  <div>
-                    <dt>Center opening</dt>
-                    <dd>30 × 15 mm</dd>
-                  </div>
-                </dl>
+                <summary>CAD and dimensions</summary>
+                <p>
+                  Bending thickness t: 4.5 → 2.5 mm. Out-of-plane width b: 5 mm. Base / planar mesh
+                  envelope: 60 × 55 mm. Straight shank before fillets: 35 mm. Hook-face horizontal
+                  overhang: 11 mm. Center opening: 30 × 15 mm.
+                </p>
                 <figure class="figure">
                   <img
+                    alt="SolidWorks geometry reference for the Test 7 hook coupon."
+                    data-zoom=""
+                    decoding="async"
+                    height="1200"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 60vw"
                     src="../assets/img/snapfit-cad-07-800.webp"
                     srcset="
                       ../assets/img/snapfit-cad-07-800.webp   800w,
                       ../assets/img/snapfit-cad-07-1600.webp 1600w
                     "
-                    sizes="(max-width:900px) 100vw, 60vw"
                     width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="SolidWorks geometry reference for the Test 7 hook coupon."
                   />
-                  <figcaption>
-                    Read-only SolidWorks export. Source:
-                    <span class="snap-source"
-                      >Test 5/snapfit male V7 4.5mm tapered 2.5mm.SLDPRT</span
-                    >.
-                  </figcaption>
+                  <figcaption>CAD reference for this test.</figcaption>
                 </figure>
               </details>
             </article>
             <article class="snap-test" id="test-08">
-              <h3>Test 08 · A constant 4.5 mm profile</h3>
+              <h3>Test 8: Constant 4.5 mm arms</h3>
               <p>
-                The video label identifies a 4.5 mm variant. Cross-sections of the saved STL confirm
-                4.5 mm in-plane arm thickness and 5 mm out-of-plane width at the checked shank
-                sections.
+                I kept the arm at 4.5 mm throughout for a comparison with the tapered version. This
+                gives me a thick, constant-section reference alongside the 2.5 mm, 3.5 mm and
+                tapered arms.
               </p>
               <div class="snap-media">
                 <figure>
                   <video
-                    controls
-                    playsinline
-                    preload="none"
-                    data-study-video
-                    data-poster="../assets/video/snapfit-test-08-poster.webp"
-                    width="1280"
-                    height="720"
+                    muted
+                    loop
                     aria-label="Test 8: manual fit and release demonstration"
+                    controls=""
+                    data-poster="../assets/video/snapfit-test-08-poster.webp"
+                    data-study-video=""
+                    height="720"
+                    playsinline=""
+                    preload="none"
+                    width="1280"
                   >
                     <source src="../assets/video/snapfit-test-08.mp4" type="video/mp4" />
                   </video>
-                  <figcaption>Main test recording</figcaption>
+                  <figcaption>Fit and release</figcaption>
                 </figure>
               </div>
               <p>
-                The recording starts with the unmated hook part, then shows assembly and repeated
-                hand loading. This demonstration does not provide a measured retention force.
-              </p>
-              <p>
-                A thicker arm is expected to resist bending more strongly, but this clip cannot
-                supply a retention-force number. The editable V8 part is not present, so I have not
-                carried unverified feature dimensions over from V7.
+                Relative to an otherwise identical 2.5 mm arm, the same-deflection model predicts
+                (4.5/2.5)³ ≈ 5.83 times the bending force and 1.80 times the nominal strain. The
+                thicker arm stores more elastic energy at that deflection, which helps explain a
+                stronger snap-back, but the sound also depends on contact, damping and the
+                surrounding plates. I can't use how loud it clicks to assign a retention force or
+                breaking load.
               </p>
               <details class="snap-cad-details">
-                <summary>Dimensions and mesh reference</summary>
-                <dl class="snap-metrics">
-                  <div>
-                    <dt>Bending thickness t</dt>
-                    <dd>4.5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Out-of-plane width b</dt>
-                    <dd>5 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Base / planar mesh envelope</dt>
-                    <dd>60 × 55 mm</dd>
-                  </div>
-                  <div>
-                    <dt>Straight shank before fillets</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                  <div>
-                    <dt>Unfilleted arm profile height</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face horizontal overhang</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                  <div>
-                    <dt>Hook-face CAD reference angle</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                  <div>
-                    <dt>Center opening</dt>
-                    <dd>Not confirmed</dd>
-                  </div>
-                </dl>
+                <summary>CAD and dimensions</summary>
+                <p>
+                  Bending thickness t: 4.5 mm. Out-of-plane width b: 5 mm. Base / planar mesh
+                  envelope: 60 × 55 mm.
+                </p>
                 <figure class="figure">
                   <img
+                    alt="Mesh geometry reference for the Test 8 hook coupon."
+                    data-zoom=""
+                    decoding="async"
+                    height="1200"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 60vw"
                     src="../assets/img/snapfit-cad-08-800.webp"
                     srcset="
                       ../assets/img/snapfit-cad-08-800.webp   800w,
                       ../assets/img/snapfit-cad-08-1600.webp 1600w
                     "
-                    sizes="(max-width:900px) 100vw, 60vw"
                     width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Mesh geometry reference for the Test 8 hook coupon."
                   />
-                  <figcaption>
-                    Mesh reference rendered from the preserved print geometry. Source:
-                    <span class="snap-source">Test 5/snapfit male V8.STL</span>.
-                  </figcaption>
+                  <figcaption>Mesh reference.</figcaption>
                 </figure>
               </details>
             </article>
           </section>
-          <section id="principles">
-            <h2><span class="mono">05</span>Relating the tests to beam theory</h2>
-            <p>
-              For a rectangular cantilever with a rigid root, the Euler–Bernoulli small-deflection
-              equations give a useful first comparison:
-            </p>
-            <div class="equation-block">
-              <p class="label">Constant rectangular section</p>
-              <p class="equation">I = bt³ / 12</p>
-              <p class="equation">ε<sub>nom</sub> ≈ 1.5tδ / L²</p>
-              <p class="equation">F<sub>bend</sub> ≈ Ebt³δ / (4L³)</p>
-              <p>
-                E is the elastic modulus, L the effective beam length, δ the required transverse
-                deflection, t the bending thickness and b the out-of-plane width. Consistent
-                millimeter and N/mm² units give force in newtons.
-              </p>
-            </div>
-            <p>
-              The strain relation is Bonenberger's Eq. 6.18 (p. 202). The force relation follows
-              from δ = FL³/(3EI), or by substituting the strain into the handbook's rectangular-beam
-              force equation with Q = 1. The book's Q correction accounts for supporting-wall
-              flexibility. Once that correction is included in strain, it must not be applied again
-              in the force equation (Eqs. 6.20, 6.22 and 6.24, pp. 202–203).
-            </p>
-            <p>With E, b, L and δ held fixed, changing t has a large effect:</p>
-            <div class="table-scroll">
-              <table class="engineering-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Ideal beam thickness</th>
-                    <th scope="col">Bending-force ratio</th>
-                    <th scope="col">Nominal strain ratio</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">2.5 mm reference</th>
-                    <td>1.00</td>
-                    <td>1.00</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">3.5 mm</th>
-                    <td>2.74</td>
-                    <td>1.40</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">4.5 mm</th>
-                    <td>5.83</td>
-                    <td>1.80</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p>
-              These are conditional predictions for bending at the same deflection—not measured
-              insertion or pull-apart forces. The hook faces, friction, clearances and unequal
-              loading of the two arms also affect the force felt by hand.
-            </p>
-            <p>
-              The simple equations assume a uniform, linearly elastic beam and small deflection.
-              Printed PLA is direction-dependent, and root fillets change the local strain. I have
-              not measured the modulus or allowable strain of these prints.
-            </p>
-            <h3>Why the taper needs a different calculation</h3>
-            <p>
-              Test 7 has a 4.5:2.5, or 1.8:1, root-to-tip thickness taper. Its stiffness changes
-              along the shank. Section 6.10 of the handbook treats thickness-tapered hooks using the
-              correction factor K:
-            </p>
-            <div class="equation-block">
-              <p class="equation">ε<sub>calc</sub> ≈ 1.5t<sub>root</sub>δ / (L²QK)</p>
-              <p>
-                K is selected from the thickness-taper relationship in Fig. 6.32. Eq. 6.39 gives the
-                corrected strain; Eq. 6.40 calculates force from that corrected strain.
-              </p>
-            </div>
-            <figure class="figure">
-              <img
-                src="../assets/img/snapfit-beam-profiles-1600.webp"
-                srcset="
-                  ../assets/img/snapfit-beam-profiles-800.webp   800w,
-                  ../assets/img/snapfit-beam-profiles-1600.webp 1600w
-                "
-                sizes="(max-width:900px) 100vw, 60vw"
-                width="1600"
-                height="880"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="Dimensioned shank schematic comparing Test 5's constant 3.5 mm thickness with Test 7's 4.5 to 2.5 mm taper over a 35 mm straight span."
-              />
-              <figcaption>
-                Unfilleted shank schematics from the CAD coordinates, with the hook head omitted.
-                The 35 mm straight span is a geometry reference, not a verified effective bending
-                length.
-              </figcaption>
-            </figure>
-            <p>
-              I have not assigned an absolute strain or force to these prints yet. The effective
-              contact length, required deflection, printed material properties and support
-              flexibility still need checking. The taper model is the basis for that comparison, not
-              proof that one print has a particular strength.
-            </p>
-            <p class="reference-note">
-              Reference: Paul R. Bonenberger,
-              <a href="https://doi.org/10.3139/9783446412910"
-                ><cite
-                  >The First Snap-Fit Handbook: Creating and Managing Attachments for Plastic
-                  Parts</cite
-                ></a
-              >, 2nd ed., §6.9, pp. 202–203, Eqs. 6.18, 6.20, 6.22 and 6.24; §6.10, pp. 209–210,
-              Eqs. 6.39–6.40 and Fig. 6.32.
-            </p>
-          </section>
           <section id="measurement">
-            <h2><span class="mono">06</span>What I need to measure next</h2>
+            <h2>What I would change and measure next</h2>
             <p>
-              The recordings document engagement, visible bending and manual release. The next step
-              is to measure the printed thicknesses and mating clearances, then record repeatable
-              insertion and release forces with a scale and a consistent loading direction.
+              For the next version, I would start from the pull-to-release shape in Tests 3–4, keep
+              clearance around the locating feature, and use a rounded root with enough supporting
+              material. The tapered arm is worth testing further because it lets the section change
+              with the bending moment. I haven't measured enough to call any of these the best
+              design yet.
             </p>
             <p>
-              I also want a separate transverse deflection check. That is the loading case used by
-              the beam-force equation; an axial pull-apart test includes the hook angle and
-              friction. If the scale displays a kilogram-equivalent reading, I will convert it to
-              force using approximately 9.81 N per kilogram and check its resolution and peak-hold
-              behavior.
+              I could see and feel differences in flexing and snap-back, but I haven't measured
+              release force or the load that breaks the joint. Next I want to check the printed
+              clearances, measure force at a consistent pull direction with a scale, and record how
+              the hooks change over repeated cycles. A separate sideways deflection test would let
+              me compare the beam equation more directly, since pulling the plates apart also
+              includes friction and the hook angle.
+            </p>
+            <h3>Would a bigger copy behave the same?</h3>
+            <p>
+              If every length scales by s, including the required deflection, ideal beam theory
+              gives the same strain and stress, while bending force scales by s² and stiffness by s.
+              A fully doubled hook would therefore need about four times the force for its doubled
+              movement. For an ideal identical material, the strength expressed as stress stays the
+              same, while the load needed to reach that stress scales with area (s²). If the
+              movement stays fixed while the arm gets bigger, strain and stress fall instead, so the
+              comparison depends on what is actually being scaled.
             </p>
             <p>
-              Repeated cycles, cracking, permanent set and print orientation need to be recorded
-              alongside force. Those results will let me compare the geometry more rigorously before
-              using it in the final mount.
+              A printed copy also depends on the wall thickness, infill layout, layer bonding and
+              print orientation. Keeping the same wall count and infill percentage doesn't make the
+              internal structure an exact scaled copy, so I would check the final-size print rather
+              than transfer a breaking load directly from these coupons.
             </p>
           </section>
         </article>

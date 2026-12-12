@@ -781,3 +781,59 @@
 .snap-study section > h3 {
   margin: 28px 0 14px;
 }
+
+/* Formula-led study: plain paragraphs and optional CAD, without boxed lecture notes. */
+.snap-study .snap-cad-details {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 10px 0 16px;
+}
+.snap-study .snap-cad-details > p {
+  font-size: 0.95rem;
+}
+.snap-equations {
+  margin: 24px 0;
+  color: var(--ink);
+}
+.snap-equations > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-variant-numeric: lining-nums;
+}
+.snap-fraction {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: center;
+}
+.snap-fraction > span {
+  padding: 2px 8px;
+}
+.snap-fraction > span:first-child {
+  border-bottom: 1px solid currentColor;
+}
+.snap-equation-gap {
+  width: 24px;
+}
+@media (max-width: 450px) {
+  .snap-equation-gap {
+    width: 4px;
+  }
+}
+
+.snap-equations > p {
+  gap: 20px 40px;
+}
+.snap-expression {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.snap-expression sub {
+  font-size: 0.65em;
+}

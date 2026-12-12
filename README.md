@@ -65,10 +65,13 @@ Team logo: the current profile mark from [Formula SAE at Iowa State](https://www
 
 ## Snap-fit study media
 
-`python tools/build_snapfit_media.py` builds the eight on-demand test demonstrations and the two
+`python tools/build_snapfit_media.py` builds the eight test demonstrations and the two
 separate side views from the archived originals. Test 5's two main parts are joined in order.
 Use `--all` to rebuild them. These 720p clips use `preload="none"`; study posters are assigned
-near the viewport, only one study clip plays at a time, and off-screen clips pause.
+near the viewport. The most central sufficiently visible clip plays muted, one at a time,
+and off-screen clips pause. Manual pauses are respected until the clip leaves the viewport.
+Reduced-motion or data-saving preferences keep playback manual, with native controls available.
+No MP4 is requested on the initial hero view.
 
 The public geometry CSV contains nominal CAD/mesh dimensions, not measured print dimensions or
 force results. The full per-test notes and original CAD backup are kept in the local project and

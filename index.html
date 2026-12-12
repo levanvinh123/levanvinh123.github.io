@@ -35,7 +35,7 @@
     />
     <link rel="stylesheet" href="assets/css/site.css?v=d777750c" />
     <link rel="stylesheet" href="assets/css/home.css?v=b33bd045" />
-    <script src="assets/js/site.js?v=c54eab84" defer></script>
+    <script src="assets/js/site.js?v=d33e98c9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -138,9 +138,9 @@
         <div class="wrap hero__body">
           <h1 id="name">Vinh Le</h1>
           <p class="hero__lead">
-            I'm a mechanical engineering student at Iowa State, and I spend much of my time
-            designing, building and testing. Right now, I'm working on the low-voltage battery for
-            our Formula SAE car and fire and emissions testing at a research lab on campus.
+            I'm a mechanical engineering student at Iowa State. Outside class, I spend much of my
+            time designing, building and testing, including the low-voltage battery for our Formula
+            SAE car and the fire and emissions setup at a campus research lab.
           </p>
           <div class="hero__actions">
             <a class="button" href="#lv-battery">See my projects</a>
@@ -196,11 +196,10 @@
               </p>
               <h2 class="chapter__title">Low-voltage battery pack</h2>
               <p class="chapter__lead">
-                The old 22 Wh tool pack kept running out during testing. I'm designing a ~162 Wh
-                replacement with about 7.4 times the stored energy, aiming for longer test sessions
-                between charges. A gasketed, fire-resistant enclosure is designed to protect the
-                cells during handling and against splashes, while a quick-release mount makes the
-                pack easier to remove and service.
+                The old 22 Wh tool pack kept running out during testing, so I'm designing a ~162 Wh
+                replacement with about 7.4 times the stored energy. I want it to last through longer
+                test sessions and be easier to handle, with a gasketed enclosure to help protect the
+                cells from splashes and a quick-release mount for servicing.
               </p>
               <dl class="specs specs--impact">
                 <div>
@@ -359,10 +358,10 @@
             </p>
             <h2 id="sim-title">Vehicle Simulation Revamp</h2>
             <p>
-              What started as debugging the team's Python simulator has become a full rebuild of the
-              lap and powertrain model. I'm tracing the inputs back to evidence, checking the energy
-              accounting, and comparing predictions with logs before using them to guide design
-              choices.
+              I started by debugging our team's Python vehicle simulator, and that grew into
+              rebuilding the lap and powertrain model. I'm checking where the inputs come from, how
+              energy moves through the model, and how well the predictions agree with our logs
+              before using the results for design decisions.
             </p>
           </div>
           <ol class="sim-flow" aria-label="Rebuilt simulation workflow">
@@ -376,15 +375,17 @@
             <div>
               <h3>From assumptions to evidence</h3>
               <p>
-                Measured, calibrated and estimated inputs are kept distinct. The rebuild also checks
-                unusable log channels, power-limit placement and the LV supply scenario.
+                I'm separating measured inputs from estimates and checking things like unusable log
+                channels, where the power limit applies, and how the low-voltage system gets its
+                power.
               </p>
             </div>
             <div>
               <h3>Validation is still in progress</h3>
               <p>
-                Battery-voltage replay is promising. Acceleration, grip and powertrain-energy checks
-                still expose gaps, so I am keeping those limits visible.
+                The battery-voltage comparison looks promising, but the acceleration, grip and
+                powertrain-energy checks still need work. Those results help me see which parts of
+                the model I can use and which I need to investigate further.
               </p>
             </div>
           </div>
@@ -401,8 +402,8 @@
           <div class="section-head">
             <h2 id="projects-title">More Projects</h2>
             <p>
-              Smaller Formula SAE projects, personal builds, CAD and code. Open a linked card for
-              the full design and testing story.
+              Smaller Formula SAE projects, personal builds, CAD and code. Some cards open a page
+              with more of the design and testing behind them.
             </p>
           </div>
 
@@ -877,12 +878,12 @@
                   <p class="meta mono">C++ · Arduino</p>
                   <h3>Joystick Motor Test</h3>
                   <p>
-                    An Arduino drives the ESC directly from a joystick so I can check a motor
-                    without the flight controller in the loop. The original sketch maps the stick to
-                    a throttle curve for finer control near zero. The step-test version shown here
-                    changes the pulse in 50 µs increments and uses the stick button to stop the
-                    motor. That version was reconstructed from the earlier setup and still needs
-                    bench validation.
+                    I used an Arduino and joystick to command an ESC directly so I could check a
+                    motor without setting up the flight controller. The original sketch uses a
+                    throttle curve for finer control near zero. The step-test version below changes
+                    the command in 50 µs increments and stops the motor with the joystick button.
+                    That version was reconstructed from the earlier setup, so it still needs a bench
+                    check.
                   </p>
                 </div>
                 <figure class="codewin" aria-label="Excerpt of the joystick motor step-test sketch">
@@ -974,14 +975,14 @@
               <p class="meta mono">Thoi Tan Motorcycle Repair · Da Nang · Apr–Jul 2026</p>
               <h3>Motorbike mechanic apprentice</h3>
               <p>
-                The summer before university, I worked thirty hours a week at a motorbike repair
-                shop. By the end, I was diagnosing and fixing around ten scooters a week on my own,
-                tracing each fault back to its cause in the engine, oil, fuel, electrical,
-                transmission or brake system. I also rebuilt whole engines and tuned carburetors.
+                The summer before university, I worked 30 hours a week at a motorbike repair shop.
+                By the end, I was diagnosing and fixing around ten scooters a week on my own,
+                checking the engine, oil, fuel, electrical, transmission and brake systems to find
+                the cause. I also rebuilt engines and tuned carburetors.
               </p>
               <p>
-                It's where I got used to taking a machine apart, finding what's actually wrong and
-                putting it back together so it works.
+                I got used to taking a machine apart, figuring out what was actually wrong and
+                putting it back together so it worked.
               </p>
             </article>
             <article class="tile">
@@ -1003,9 +1004,9 @@
               <h3>FIRST Tech Challenge</h3>
               <p>
                 My team, NMA ThunderClaw, finished 2nd at the 2026 Vietnam Championship as the
-                finalist alliance captain. I was responsible for manufacturing and improving the
-                intake system, which picks ball artifacts up off the floor. I also helped with
-                sponsor outreach and administrative work.
+                finalist alliance captain. I was responsible for manufacturing the intake and
+                contributing ideas to improve how it picked up the game pieces. I also helped find
+                sponsors and handled administrative work.
               </p>
               <div class="ftc-robot-photo">
                 <img
