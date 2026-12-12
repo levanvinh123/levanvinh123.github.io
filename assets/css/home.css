@@ -507,10 +507,7 @@
   border-bottom: 1px solid #2b2e34;
   color: #9aa0a8;
 }
-.codewin__dots { width: 46px; height: 12px; background:
-  radial-gradient(circle 6px at 6px 6px, #ff5f57 98%, transparent) ,
-  radial-gradient(circle 6px at 23px 6px, #febc2e 98%, transparent),
-  radial-gradient(circle 6px at 40px 6px, #28c840 98%, transparent); }
+
 .codewin__body { display: grid; grid-template-columns: auto minmax(0, 1fr); }
 .codewin__tree {
   margin: 0;
@@ -797,3 +794,8 @@
 .build-card:has(.build-card__detail:focus-visible) { outline:2px solid var(--accent); outline-offset:4px; }
 .build-card__detail:hover { color:var(--accent-ink); }
 .section-anchor { display:block; height:0; scroll-margin-top:var(--header-h); }
+
+/* Plain file header, without decorative operating-system controls. */
+.codewin__bar { justify-content:space-between; gap:12px; padding:12px 16px; }
+.codewin__bar .mono { min-width:0; overflow-wrap:anywhere; }
+.codewin__language { font-family:var(--font-sans); font-size:.8rem; color:#a4adba; white-space:nowrap; }

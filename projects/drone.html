@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../assets/css/site.css?v=27ceea7e">
-  <link rel="stylesheet" href="../assets/css/project.css?v=1f2516ad">
+  <link rel="stylesheet" href="../assets/css/project.css?v=160f7c43">
   <script src="../assets/js/site.js?v=5fdce655" defer></script>
 </head>
 <body>
@@ -74,6 +74,7 @@
           <p class="label">On this page</p>
           <ol>
             <li><a href="#parts">Salvaged parts</a></li>
+            <li><a href="#motor-test">Joystick Motor Test</a></li>
             <li><a href="#flight">First flights</a></li>
             <li><a href="#level">Why V1 couldn't level</a></li>
             <li><a href="#v2">V2</a></li>
@@ -100,8 +101,21 @@
           </figure>
         </section>
 
+        <section id="motor-test">
+          <h2><span class="mono">02</span>Joystick Motor Test</h2>
+          <p>Before putting the motors under flight-controller control, I wanted a way to command one ESC directly. An Arduino reads the joystick and sends the ESC a throttle pulse. That keeps the motor check separate from flight-controller setup and PID tuning.</p>
+          <p>The original sketch maps the stick position to throttle on a curve, giving finer control near zero. A second, reconstructed sketch uses fixed 50 µs steps instead, with a 1600 µs command limit. Pressing the joystick button sends the stop command.</p>
+          <p>The step-test sketch is awaiting bench validation; the command limit is a software setting, not a measured thrust or safety rating. Initial checks are made with the propeller removed.</p>
+          <dl class="motor-test-facts">
+            <div><dt>Input</dt><dd>Joystick Y on A1; button on D2</dd></div>
+            <div><dt>Output</dt><dd>ESC signal on D9</dd></div>
+            <div><dt>Step version</dt><dd>50 µs increments; 1600 µs command limit</dd></div>
+          </dl>
+          <p><a href="../#joystick-motor-test">View the Arduino code excerpt →</a></p>
+        </section>
+
         <section id="flight">
-          <h2><span class="mono">02</span>First flights</h2>
+          <h2><span class="mono">03</span>First flights</h2>
           <p>After PID tuning, V1 flew in manual mode at about 25&nbsp;m.</p>
           <div class="result">
             <span class="result__value">25 m</span>
@@ -110,7 +124,7 @@
         </section>
 
         <section id="level">
-          <h2><span class="mono">03</span>Why V1 couldn't level</h2>
+          <h2><span class="mono">04</span>Why V1 couldn't level</h2>
           <p>V1 could not hold <strong>angle mode</strong>, the mode where the flight controller keeps the drone level on its own. The causes were mechanical:</p>
           <ul>
             <li><strong>A flexible frame.</strong> It was two old frames joined together, made of materials that didn't suit each other. Pressing on the top plate moves the whole frame (below).</li>
@@ -126,7 +140,7 @@
         </section>
 
         <section id="v2">
-          <h2><span class="mono">04</span>V2</h2>
+          <h2><span class="mono">05</span>V2</h2>
           <p>For V2, I designed the frame myself and printed it in PLA, instead of joining frames made for other drones. It's one piece with no joints between mismatched parts, so it's much stiffer than V1. The frame is printed and I'm installing the electronics. I also plan to add <strong>GPS and a compass</strong> for position holding.</p>
           <figure class="figure figure--pair">
             <img src="../assets/img/drone-v2-layout-800.webp" width="800" height="1067" loading="lazy" decoding="async" data-zoom

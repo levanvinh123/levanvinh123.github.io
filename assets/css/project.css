@@ -232,3 +232,9 @@
 .prose .project-brief p + p { margin-top:12px; }
 .project-brief strong { font-family:var(--font-sans); font-size:.9rem; font-weight:500; color:var(--muted); }
 @media(max-width:600px){ .prose .project-brief p { grid-template-columns:1fr; gap:3px; } .project-brief { padding:16px; } }
+
+.motor-test-facts { margin:20px 0; padding:16px 20px; border:1px solid var(--line); border-radius:12px; background:var(--paper-2); }
+.motor-test-facts div { display:grid; grid-template-columns:120px minmax(0,1fr); gap:12px; padding:6px 0; }
+.motor-test-facts dt { color:var(--muted); font-size:.95rem; }
+.motor-test-facts dd { margin:0; }
+@media(max-width:600px){ .motor-test-facts div { grid-template-columns:1fr; gap:2px; } }

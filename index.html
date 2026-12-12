@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/css/site.css?v=27ceea7e">
-  <link rel="stylesheet" href="assets/css/home.css?v=c34b692c">
+  <link rel="stylesheet" href="assets/css/home.css?v=e90eaeda">
   <script src="assets/js/site.js?v=5fdce655" defer></script>
 </head>
 <body>
@@ -206,7 +206,7 @@
               <button type="button" data-filter="hardware" aria-pressed="false">Hardware &amp; CAD</button>
               <button type="button" data-filter="code" aria-pressed="false">Code</button>
             </div>
-            <p class="builds__count" aria-live="polite">11 projects</p>
+            <p class="builds__count" aria-live="polite">9 projects</p>
           </div>
 
           <div class="builds__grid">
@@ -344,81 +344,18 @@
                    width="1600" height="721" loading="lazy" decoding="async" data-zoom alt="Workbench interface: a sidebar of media sections and a flow chart from source media to final export.">
             </article>
 
-            <article class="code-item build-card--code glow" data-group="code" data-build-card>
-              <div class="code-item__text">
-                <p class="meta mono">Python · Windows</p>
-                <h3>Capture Tool</h3>
-                <p>Press F8 to copy the selected text and save it with the window title to the right note: AI chats, emails, writing or everything else. A small green popup confirms how many characters were saved. I packaged it with PyInstaller so it runs in the background as an executable.</p>
-              </div>
-              <figure class="codewin" aria-label="Excerpt of sorter.py from the capture tool">
-                <div class="codewin__bar"><span class="codewin__dots" aria-hidden="true"></span><span class="mono">sorter.py</span></div>
-                <div class="codewin__body">
-                  <ul class="codewin__tree mono" aria-label="Files"><li>CT.py</li><li>get_info.py</li><li class="is-open">sorter.py</li><li>popup.py</li><li>logger.py</li><li>CT.spec</li></ul>
-                  <pre class="codewin__code"><code><span class="v">EMAIL_KEYWORDS</span> = (<span class="s">"gmail"</span>, <span class="s">"outlook"</span>)
-<span class="v">WRITING_KEYWORDS</span> = (<span class="s">"notion"</span>, <span class="s">"obsidian"</span>, <span class="s">"microsoft word"</span>, <span class="s">"google docs"</span>)
-<span class="v">AI_KEYWORDS</span> = (<span class="s">"claude"</span>, <span class="s">"chatgpt"</span>, <span class="s">"gemini"</span>, <span class="s">"grok"</span>, <span class="s">"deepseek"</span>, <span class="s">"kimi"</span>, <span class="s">"perplexity"</span>)
 
-<span class="v">RULES</span> = (
-    (<span class="s">"email"</span>,   <span class="v">EMAIL_FOLDER</span>,   <span class="v">EMAIL_KEYWORDS</span>),
-    (<span class="s">"AI chat"</span>, <span class="v">AI_FOLDER</span>,      <span class="v">AI_KEYWORDS</span>),
-    (<span class="s">"writing"</span>, <span class="v">WRITING_FOLDER</span>, <span class="v">WRITING_KEYWORDS</span>),
-)
 
-<span class="k">def</span> <span class="f">classify</span>(title: str) -&gt; tuple:
-    lowered = (title <span class="k">or</span> <span class="s">""</span>).lower()
-    <span class="k">for</span> kind, folder, keywords <span class="k">in</span> <span class="v">RULES</span>:
-        <span class="k">if</span> <span class="k">any</span>(k <span class="k">in</span> lowered <span class="k">for</span> k <span class="k">in</span> keywords):
-            <span class="k">return</span> folder, kind
-    <span class="k">return</span> <span class="v">GENERAL_FOLDER</span>, <span class="s">"general"</span></code></pre>
-                </div>
-              </figure>
-            </article>
 
-            <article class="code-item build-card--code glow" data-group="code" data-build-card>
-              <div class="code-item__text">
-                <p class="meta mono">JavaScript · Chrome extension</p>
-                <h3>Scroll-Lock For AI Chats</h3>
-                <p>ChatGPT, Gemini, Claude and Grok can jump to the bottom while generating a response, making it hard to keep your place while reading. This extension allows scrolling for the first few seconds after loading so you reach the newest message, then blocks scrolling requested by the page. It has no popup, storage or background script. I kept it open source so anyone can check the code that runs on their pages.</p>
-              </div>
-              <figure class="codewin" aria-label="Excerpt of content.js from the Scroll-Lock extension">
-                <div class="codewin__bar"><span class="codewin__dots" aria-hidden="true"></span><span class="mono">content.js</span></div>
-                <div class="codewin__body">
-                  <ul class="codewin__tree mono" aria-label="Files"><li>manifest.json</li><li class="is-open">content.js</li><li>README.md</li><li>PRIVACY_POLICY.md</li><li>images/</li></ul>
-                  <pre class="codewin__code"><code><span class="k">function</span> <span class="f">blockScrollMethod</span>(owner, methodName) {
-  <span class="k">const</span> originalMethod = owner[methodName];
-  <span class="k">if</span> (!originalMethod || originalMethod.__isOverridden) <span class="k">return</span>;
 
-  Object.defineProperty(owner, methodName, {
-    value: <span class="k">function</span>(...args) {
-      <span class="c">// first few seconds after load: let it scroll to the newest message</span>
-      <span class="k">if</span> (isGracePeriodActive) {
-        <span class="k">return</span> originalMethod.apply(<span class="k">this</span>, args);
-      }
-      <span class="c">// Otherwise, block it entirely</span>
-      <span class="k">return</span>;
-    },
-    writable: <span class="k">false</span>,
-    configurable: <span class="k">false</span>
-  });
-  owner[methodName].__isOverridden = <span class="k">true</span>;
-}
-
-<span class="k">const</span> targets = [
-  { obj: Element.prototype, methods: [<span class="s">'scrollIntoView'</span>, <span class="s">'scrollTo'</span>, <span class="s">'scrollBy'</span>, <span class="s">'scroll'</span>] },
-  { obj: window, methods: [<span class="s">'scrollTo'</span>, <span class="s">'scrollBy'</span>, <span class="s">'scroll'</span>] }
-];</code></pre>
-                </div>
-              </figure>
-            </article>
-
-            <article class="code-item build-card--code glow" data-group="code" data-build-card>
+            <article id="joystick-motor-test" class="code-item build-card--code glow" data-group="code" data-build-card>
               <div class="code-item__text">
                 <p class="meta mono">C++ · Arduino</p>
                 <h3>Joystick Motor Test</h3>
-                <p>I wrote two programs to test the drone's motors and props by controlling the ESC directly from a joystick. The first maps the stick to throttle on a curve, allowing finer control near zero. The second increases throttle by about 5% per push and limits it for bench testing with a prop attached. Pressing the stick cuts the motor in both programs.</p>
+                <p>An Arduino drives the ESC directly from a joystick so I can check a motor without the flight controller in the loop. The original sketch maps the stick to a throttle curve for finer control near zero. The step-test version shown here changes the pulse in 50 µs increments and uses the stick button to stop the motor. That version was reconstructed from the earlier setup and still needs bench validation.</p>
               </div>
               <figure class="codewin" aria-label="Excerpt of the joystick motor step-test sketch">
-                <div class="codewin__bar"><span class="codewin__dots" aria-hidden="true"></span><span class="mono">joystick_motor_step_test.ino</span></div>
+                <div class="codewin__bar"><span class="mono">joystick_motor_step_test.ino</span><span class="codewin__language">Arduino · C++</span></div>
                 <div class="codewin__body">
                   <ul class="codewin__tree mono" aria-label="Files"><li>joystick_testing.ino</li><li class="is-open">joystick_motor_step_test.ino</li></ul>
                   <pre class="codewin__code"><code><span class="k">const</span> <span class="k">int</span> <span class="v">STEP_US</span> = <span class="n">50</span>;  <span class="c">// one push = +/- 50 us (about 5% throttle)</span>
@@ -480,7 +417,7 @@
             <div class="tile__media tile__media--video"><video muted loop playsinline preload="none" data-autoplay data-zoom poster="assets/video/ftc-final-poster.webp" aria-label="NMA ThunderClaw competing in the 2026 FTC Vietnam final."><source src="assets/video/ftc-final.mp4" type="video/mp4"></video></div>
             <p class="meta mono">Le Quy Don High School · 2023–2026</p>
             <h3>FIRST Tech Challenge</h3>
-            <p>My team, NMA ThunderClaw, finished 2nd at the 2026 Vietnam Championship as the finalist alliance captain. I designed the intake, the part that picks game pieces up off the floor.</p>
+            <p>My team, NMA ThunderClaw, finished 2nd at the 2026 Vietnam Championship as the finalist alliance captain. I was responsible for manufacturing and contributed ideas to improve the intake, which picks game pieces up off the floor. I also helped with sponsor outreach and administrative work.</p>
             <div class="ftc-robot-photo"><img src="assets/img/ftc-robot-1600.webp" width="1080" height="1739" loading="lazy" decoding="async" data-zoom alt="The team’s red FTC robot on the workshop floor."></div>
           </article>
         </div>
