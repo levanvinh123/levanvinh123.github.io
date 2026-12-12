@@ -281,7 +281,9 @@ function initMediaGalleries() {
    const photos=slides.filter(s=>s.querySelector('img')).length;
    const videos=slides.filter(s=>s.querySelector('video')).length;
    const count=document.createElement('p'); count.className='build-card__media-count';
-   count.textContent=[photos?photos+' photo'+(photos===1?'':'s'):'',videos?videos+' video'+(videos===1?'':'s'):''].filter(Boolean).join(' · ');
+   count.textContent=String(slides.length);
+   count.setAttribute('aria-label',slides.length+' media items: '+photos+' photos and '+videos+' videos');
+   count.title=slides.length+' photos and videos';
    head.append(count);
   }
   if(slides.length<2)return;
@@ -290,7 +292,7 @@ function initMediaGalleries() {
   function show(n){
    index=(n+slides.length)%slides.length;
    slides.forEach((s,i)=>{s.hidden=i!==index; const v=s.querySelector('video');if(v){v.loop=false;v.removeAttribute('data-autoplay');v.pause();if(i===index){v.currentTime=0;if(visible&&!reduceMotion)v.play().catch(()=>{});}}});
-   if(cap&&slides[index].dataset.cap)cap.textContent=slides[index].dataset.cap;
+   if(cap&&slides[index].dataset.cap){cap.textContent=slides[index].dataset.cap;stage.title=slides[index].dataset.cap;}
   }
   for(const [delta,label,symbol] of [[-1,'Previous view','‹'],[1,'Next view','›']]){
    const b=document.createElement('button');b.type='button';b.className='gallery-arrow '+(delta<0?'gallery-arrow--prev':'gallery-arrow--next');b.setAttribute('aria-label',label);b.textContent=symbol;b.addEventListener('click',()=>show(index+delta));stage.append(b);
