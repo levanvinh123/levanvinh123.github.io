@@ -39,7 +39,7 @@
   --gutter: clamp(20px, 4vw, 48px);
   --max: 1240px;
   --header-h: 64px;
-  --radius: 4px;
+  --radius: 12px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
 }
@@ -490,3 +490,6 @@ h1,h2,h3,h4 { font-weight:650; }
  }
  .site-header :is(a,button):hover, .chapter--cad .chapter__title:hover { text-shadow:0 0 10px color-mix(in srgb,var(--accent) 55%,transparent),0 0 22px color-mix(in srgb,var(--accent) 25%,transparent); }
 }
+
+.button,.icon-button,.nav-toggle { border-radius:12px; }
+.lightbox { border-radius:16px; overflow:hidden; }

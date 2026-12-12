@@ -747,3 +747,17 @@
 
 .mechanic-detail { aspect-ratio:16 / 9; overflow:hidden; border-radius:var(--radius); }
 .mechanic-photos .mechanic-detail img { width:100%; height:100%; aspect-ratio:auto; object-fit:cover; }
+
+/* Dark facts remain readable across image and CAD chapters. */
+.chapter .specs,#drone .specs,.chapter--cad .specs { background:rgb(12 15 20 / .86); border:1px solid rgb(255 255 255 / .1); border-radius:14px; }
+.chapter .specs dt,#drone .specs dt,.chapter--cad .specs dt { color:#b3bac5; }
+.chapter .specs dd,#drone .specs dd,.chapter--cad .specs dd { color:#f2f4f7; }
+.build-card,.card,.codewin,.sim-panel,.cad-frame { border-radius:14px; }
+.builds__filters button,.gallery-arrow,.interests li,.tag { border-radius:10px; }
+.mechanic-photos img,.mechanic-detail,.tile__media,.ftc-robot-photo { border-radius:12px; }
+.ftc-robot-photo { aspect-ratio:4 / 3; overflow:hidden; }
+.ftc-robot-photo img { width:100%; height:100%; max-height:none; object-fit:cover; object-position:50% 56%; }
+.tool-label { display:inline-flex; align-items:center; gap:7px; margin:2px 12px 2px 0; white-space:nowrap; }
+.tool-label img { width:22px; height:22px; object-fit:contain; flex:none; }
+.tool-label img[src*="altium"] { filter:brightness(1.7); }
+.tool-label img[src*="labview"] { filter:brightness(1.7); }

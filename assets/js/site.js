@@ -289,10 +289,29 @@ function initMediaGalleries() {
   if(slides.length<2)return;
   const stage=card.querySelector('.build-card__stage')||card;
   const cap=card.querySelector('.build-card__cap'); let index=0,visible=false;
+  let initialized=false, transitioning=false;
   function show(n){
-   index=(n+slides.length)%slides.length;
-   slides.forEach((s,i)=>{s.hidden=i!==index; const v=s.querySelector('video');if(v){v.loop=false;v.removeAttribute('data-autoplay');v.pause();if(i===index){v.currentTime=0;if(visible&&!reduceMotion)v.play().catch(()=>{});}}});
-   if(cap&&slides[index].dataset.cap){cap.textContent=slides[index].dataset.cap;stage.title=slides[index].dataset.cap;}
+   if(transitioning)return;
+   const next=(n+slides.length)%slides.length;
+   const previous=slides[index];
+   const incoming=slides[next];
+   const animate=initialized&&next!==index&&!reduceMotion;
+   const direction=n<index?-1:1;
+   index=next;
+   slides.forEach((s,i)=>{
+    s.hidden=i!==index&&!(animate&&s===previous);
+    const v=s.querySelector('video');
+    if(v){v.loop=false;v.removeAttribute('data-autoplay');v.pause();if(i===index){v.currentTime=0;if(visible&&!reduceMotion)v.play().catch(()=>{});}}
+   });
+   if(animate){
+    transitioning=true;
+    const timing={duration:700,easing:'cubic-bezier(0.65,0,0.35,1)'};
+    const out=previous.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX('+(-direction*12)+'%)'}],timing);
+    const enter=incoming.animate([{opacity:0,transform:'translateX('+(direction*12)+'%)'},{opacity:1,transform:'translateX(0)'}],timing);
+    Promise.allSettled([out.finished,enter.finished]).then(()=>{previous.hidden=true;transitioning=false;});
+   }
+   initialized=true;
+   if(cap&&incoming.dataset.cap){cap.textContent=incoming.dataset.cap;stage.title=incoming.dataset.cap;}
   }
   for(const [delta,label,symbol] of [[-1,'Previous view','‹'],[1,'Next view','›']]){
    const b=document.createElement('button');b.type='button';b.className='gallery-arrow '+(delta<0?'gallery-arrow--prev':'gallery-arrow--next');b.setAttribute('aria-label',label);b.textContent=symbol;b.addEventListener('click',()=>show(index+delta));stage.append(b);
