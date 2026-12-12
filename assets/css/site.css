@@ -189,7 +189,7 @@ a:hover { color: var(--accent-ink); }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: clamp(1.35rem, 1.1rem + 0.6vw, 1.6rem);
+  font-size: clamp(1.5rem, 1.2rem + 0.7vw, 1.85rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -215,7 +215,8 @@ a:hover { color: var(--accent-ink); }
 .nav a {
   position: relative;
   padding: 10px 12px;
-  font-size: 0.95rem;
+  font-size: 1.06rem;
+  font-weight: 500;
   text-decoration: none;
   color: var(--ink-2);
   min-height: 44px;
@@ -511,3 +512,8 @@ body { background-color:var(--paper); background-image:radial-gradient(ellipse 8
 .site-footer__links a { background:var(--surface); border-color:var(--line); }
 .site-footer__links a:hover,.site-footer__mail:hover { color:var(--accent-ink); }
 .site-footer__base { border-top-color:var(--line); }
+
+/* Email and profile links share one contact row, wrapping only when needed. */
+.contact-actions { display:flex; align-items:center; flex-wrap:wrap; gap:18px clamp(32px,4vw,64px); margin-top:26px; }
+.contact-actions .site-footer__mail,.contact-actions .site-footer__links { margin:0; }
+@media(max-width:650px){ .contact-actions { gap:20px; } }
