@@ -8,9 +8,13 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 function initHeader() {
   const header = document.querySelector(".site-header");
   if (!header) return;
-  const hero = header.classList.contains("site-header--over-hero") ? document.querySelector(".hero") : null;
+  const hero = header.classList.contains("site-header--over-hero")
+    ? document.querySelector(".hero")
+    : null;
   const update = () => {
-    const scrolled = hero ? hero.getBoundingClientRect().bottom <= header.offsetHeight + 2 : window.scrollY > 8;
+    const scrolled = hero
+      ? hero.getBoundingClientRect().bottom <= header.offsetHeight + 2
+      : window.scrollY > 8;
     header.classList.toggle("is-scrolled", scrolled);
   };
   update();
@@ -141,7 +145,9 @@ function initSectionSpy(sectionSelector, linkSelector) {
         }
         inBand.add(entry.target);
         entry.target.classList.add("is-visible");
-        links.forEach((link, id) => link.setAttribute("aria-current", String(id === entry.target.id)));
+        links.forEach((link, id) =>
+          link.setAttribute("aria-current", String(id === entry.target.id)),
+        );
       }
       // the nav shows only while one of its sections is on screen
       nav?.classList.toggle("is-active", inBand.size > 0);
@@ -201,8 +207,12 @@ function initLightbox() {
     // a figure with one photo uses its caption; a pair shares one, so use each photo's own alt text
     const figure = img.closest("figure");
     const slideCap = figure?.dataset.cap;
-    const single = figure && figure.querySelectorAll("img").length === 1 && !figure.classList.contains("pic");
-    caption.textContent = img.getAttribute("aria-label") || slideCap || (single ? figure.querySelector("figcaption")?.textContent || img.alt : img.alt);
+    const single =
+      figure && figure.querySelectorAll("img").length === 1 && !figure.classList.contains("pic");
+    caption.textContent =
+      img.getAttribute("aria-label") ||
+      slideCap ||
+      (single ? figure.querySelector("figcaption")?.textContent || img.alt : img.alt);
   };
 
   images.forEach((img) => {
@@ -269,63 +279,128 @@ function initBuildsGrid() {
 
     buttons.forEach((btn) => btn.addEventListener("click", () => applyFilter(btn.dataset.filter)));
     applyFilter("all");
-
-
   });
 }
 
-
 // One shared photo clock; a video owns its turn until it ends.
 function initMediaGalleries() {
- const states=[];
- document.querySelectorAll('[data-build-card]').forEach(card=>{
-  const slides=[...card.querySelectorAll('.build-slide')];
-  const head=card.querySelector('.build-card__head');
-  if(head&&slides.length){
-   const photos=slides.filter(s=>s.querySelector('img')).length;
-   const videos=slides.filter(s=>s.querySelector('video')).length;
-   const count=document.createElement('p'); count.className='build-card__media-count';
-   count.textContent=String(slides.length);
-   count.setAttribute('aria-label',slides.length+' media items: '+photos+' photos and '+videos+' videos');
-   count.title=slides.length+' photos and videos';
-   head.append(count);
-  }
-  if(slides.length<2)return;
-  const stage=card.querySelector('.build-card__stage')||card;
-  const cap=card.querySelector('.build-card__cap'); let index=0,visible=false;
-  let initialized=false, transitioning=false;
-  function show(n){
-   if(transitioning)return;
-   const next=(n+slides.length)%slides.length;
-   const previous=slides[index];
-   const incoming=slides[next];
-   const animate=initialized&&next!==index&&!reduceMotion;
-   const direction=n<index?-1:1;
-   index=next;
-   slides.forEach((s,i)=>{
-    s.hidden=i!==index&&!(animate&&s===previous);
-    const v=s.querySelector('video');
-    if(v){v.loop=false;v.removeAttribute('data-autoplay');v.pause();if(i===index){v.currentTime=0;if(visible&&!reduceMotion)v.play().catch(()=>{});}}
-   });
-   if(animate){
-    transitioning=true;
-    const timing={duration:700,easing:'cubic-bezier(0.65,0,0.35,1)'};
-    const out=previous.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX('+(-direction*12)+'%)'}],timing);
-    const enter=incoming.animate([{opacity:0,transform:'translateX('+(direction*12)+'%)'},{opacity:1,transform:'translateX(0)'}],timing);
-    Promise.allSettled([out.finished,enter.finished]).then(()=>{previous.hidden=true;transitioning=false;});
-   }
-   initialized=true;
-   if(cap&&incoming.dataset.cap){cap.textContent=incoming.dataset.cap;stage.title=incoming.dataset.cap;}
-  }
-  for(const [delta,label,symbol] of [[-1,'Previous view','‹'],[1,'Next view','›']]){
-   const b=document.createElement('button');b.type='button';b.className='gallery-arrow '+(delta<0?'gallery-arrow--prev':'gallery-arrow--next');b.setAttribute('aria-label',label);b.textContent=symbol;b.addEventListener('click',()=>show(index+delta));stage.append(b);
-  }
-  slides.forEach(s=>s.querySelector('video')?.addEventListener('ended',()=>{if(!document.querySelector('.lightbox')?.open)show(index+1);}));
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;const v=slides[index].querySelector('video');if(v){if(visible&&!reduceMotion)v.play().catch(()=>{});else v.pause();}},{threshold:0.15}).observe(stage);
-  show(0);
-  states.push(()=>{if(visible&&!card.hidden&&!slides[index].querySelector('video')&&!card.contains(document.activeElement))show(index+1);});
- });
- if(!reduceMotion)setInterval(()=>{if(!document.hidden&&!document.querySelector('.lightbox')?.open)states.forEach(next=>next());},8000);
+  const states = [];
+  document.querySelectorAll("[data-build-card]").forEach((card) => {
+    const slides = [...card.querySelectorAll(".build-slide")];
+    const head = card.querySelector(".build-card__head");
+    if (head && slides.length) {
+      const photos = slides.filter((s) => s.querySelector("img")).length;
+      const videos = slides.filter((s) => s.querySelector("video")).length;
+      const count = document.createElement("p");
+      count.className = "build-card__media-count";
+      count.textContent = String(slides.length);
+      count.setAttribute(
+        "aria-label",
+        slides.length + " media items: " + photos + " photos and " + videos + " videos",
+      );
+      count.title = slides.length + " photos and videos";
+      head.append(count);
+    }
+    if (slides.length < 2) return;
+    const stage = card.querySelector(".build-card__stage") || card;
+    const cap = card.querySelector(".build-card__cap");
+    let index = 0,
+      visible = false;
+    let initialized = false,
+      transitioning = false;
+    function show(n) {
+      if (transitioning) return;
+      const next = (n + slides.length) % slides.length;
+      const previous = slides[index];
+      const incoming = slides[next];
+      const animate = initialized && next !== index && !reduceMotion;
+      const direction = n < index ? -1 : 1;
+      index = next;
+      slides.forEach((s, i) => {
+        s.hidden = i !== index && !(animate && s === previous);
+        const v = s.querySelector("video");
+        if (v) {
+          v.loop = false;
+          v.removeAttribute("data-autoplay");
+          v.pause();
+          if (i === index) {
+            v.currentTime = 0;
+            if (visible && !reduceMotion) v.play().catch(() => {});
+          }
+        }
+      });
+      if (animate) {
+        transitioning = true;
+        const timing = { duration: 700, easing: "cubic-bezier(0.65,0,0.35,1)" };
+        const out = previous.animate(
+          [
+            { opacity: 1, transform: "translateX(0)" },
+            { opacity: 0, transform: "translateX(" + -direction * 12 + "%)" },
+          ],
+          timing,
+        );
+        const enter = incoming.animate(
+          [
+            { opacity: 0, transform: "translateX(" + direction * 12 + "%)" },
+            { opacity: 1, transform: "translateX(0)" },
+          ],
+          timing,
+        );
+        Promise.allSettled([out.finished, enter.finished]).then(() => {
+          previous.hidden = true;
+          transitioning = false;
+        });
+      }
+      initialized = true;
+      if (cap && incoming.dataset.cap) {
+        cap.textContent = incoming.dataset.cap;
+        stage.title = incoming.dataset.cap;
+      }
+    }
+    for (const [delta, label, symbol] of [
+      [-1, "Previous view", "‹"],
+      [1, "Next view", "›"],
+    ]) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "gallery-arrow " + (delta < 0 ? "gallery-arrow--prev" : "gallery-arrow--next");
+      b.setAttribute("aria-label", label);
+      b.textContent = symbol;
+      b.addEventListener("click", () => show(index + delta));
+      stage.append(b);
+    }
+    slides.forEach((s) =>
+      s.querySelector("video")?.addEventListener("ended", () => {
+        if (!document.querySelector(".lightbox")?.open) show(index + 1);
+      }),
+    );
+    new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        const v = slides[index].querySelector("video");
+        if (v) {
+          if (visible && !reduceMotion) v.play().catch(() => {});
+          else v.pause();
+        }
+      },
+      { threshold: 0.15 },
+    ).observe(stage);
+    show(0);
+    states.push(() => {
+      if (
+        visible &&
+        !card.hidden &&
+        !slides[index].querySelector("video") &&
+        !card.contains(document.activeElement)
+      )
+        show(index + 1);
+    });
+  });
+  if (!reduceMotion)
+    setInterval(() => {
+      if (!document.hidden && !document.querySelector(".lightbox")?.open)
+        states.forEach((next) => next());
+    }, 8000);
 }
 
 initHeader();

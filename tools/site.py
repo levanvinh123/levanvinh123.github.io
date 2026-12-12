@@ -65,9 +65,15 @@ def title_of(slug: str) -> str:
 def pager(prev: str, nxt: str) -> str:
     return (
         '    <nav class="wrap pager" aria-label="More projects">\n'
-        f'      <a href="{prev}.html"><span class="label">← Previous</span><strong>{title_of(prev)}</strong></a>\n'
-        f'      <a href="{nxt}.html"><span class="label">Next →</span><strong>{title_of(nxt)}</strong></a>\n'
-        "    </nav>\n"
+        f'      <a href="{prev}.html">\n'
+        '        <span class="label">← Previous</span>\n'
+        f'        <strong>{title_of(prev)}</strong>\n'
+        '      </a>\n'
+        f'      <a href="{nxt}.html">\n'
+        '        <span class="label">Next →</span>\n'
+        f'        <strong>{title_of(nxt)}</strong>\n'
+        '      </a>\n'
+        '    </nav>\n'
     )
 
 
@@ -75,6 +81,7 @@ def stamp() -> None:
     """Add ?v=<content hash> to the CSS and JS links, so browsers fetch a changed file at once
     instead of using their cached copy (GitHub Pages lets browsers keep files for 10 minutes)."""
     import hashlib
+
     root = INDEX.parent
     pages = [INDEX, root / "tools" / "project_template.html", *sorted(PROJECTS.glob("*.html"))]
     for path in pages:
@@ -87,7 +94,9 @@ def stamp() -> None:
             digest = hashlib.md5(file.read_bytes()).hexdigest()[:8] if file.exists() else None
             return f"{m.group(1)}assets/{m.group(2)}" + (f"?v={digest}" if digest else "")
 
-        new_page = re.sub(r'((?:\.\./)?)assets/((?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?', versioned, page)
+        new_page = re.sub(
+            r"((?:\.\./)?)assets/((?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?", versioned, page
+        )
         if new_page != page:
             write(path, new_page)
             print(f"stamped  {path.relative_to(root).as_posix()}")
@@ -130,11 +139,18 @@ def new(slug: str, title: str) -> None:
     card = f"""<article class="build-card glow" data-group="built" data-build-card>
             <div class="build-card__stage">
               <figure class="build-slide" data-cap="TODO: short context">
-                <img src="assets/img/{slug}-800.webp" loading="lazy" decoding="async" data-zoom alt="TODO: what the photo shows">
+                <img src="assets/img/{slug}-800.webp" loading="lazy"
+                     decoding="async" data-zoom alt="TODO: what the photo shows">
               </figure>
             </div>
             <div class="build-card__body"><div class="build-card__head">
-              <h3><a class="build-card__detail" href="projects/{slug}.html">{title} <span class="build-card__open">View Project <span aria-hidden="true">↗</span></span></a></h3>
+              <h3>
+                <a class="build-card__detail" href="projects/{slug}.html">{title}
+                  <span class="build-card__open">View Project
+                    <span aria-hidden="true">↗</span>
+                  </span>
+                </a>
+              </h3>
               <p class="build-card__cap">TODO: short context</p>
             </div></div>
           </article>

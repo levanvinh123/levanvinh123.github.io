@@ -93,7 +93,10 @@ CHART_QUALITY = 90
 
 # source file name -> (output base name, seconds into the clip for the poster)
 VIDEOS = {
-    "Drone V1/Drone flight (original).mp4": ("drone-flight", 2.0),  # phone original, not the 2 Mbps re-share
+    "Drone V1/Drone flight (original).mp4": (
+        "drone-flight",
+        2.0,
+    ),  # phone original, not the 2 Mbps re-share
     "Drone V1/V1 frame flex.mp4": ("drone-v1-flex", 1.5),
     "Instron testing for battery basket.mp4": ("instron-test", 3.0),
     "Horizontal bandsaw.mp4": ("shop-bandsaw", 2.0),
@@ -154,20 +157,60 @@ def is_hdr(ffmpeg: str, src: Path) -> bool:
 def build_video(ffmpeg: str, src: Path, name: str, poster_at: float) -> None:
     opts = VIDEO_SETTINGS.get(name, {})
     long_side, crf = opts.get("long", DEFAULT_LONG), opts.get("crf", DEFAULT_CRF)
-    trim = (["-ss", str(opts["start"])] if "start" in opts else []) + (["-t", str(opts["length"])] if "length" in opts else [])
+    trim = (["-ss", str(opts["start"])] if "start" in opts else []) + (
+        ["-t", str(opts["length"])] if "length" in opts else []
+    )
     # long side capped, so portrait phone clips are not upscaled
     scale = f"scale='if(gte(iw,ih),min({long_side},iw),-2)':'if(gte(iw,ih),-2,min({long_side},ih))'"
     vf = f"{HDR_TO_SDR},{scale}" if is_hdr(ffmpeg, src) else f"{scale},format=yuv420p"
     out = VIDEO_OUT / f"{name}.mp4"
     subprocess.run(
-        [ffmpeg, "-v", "error", "-y", *trim, "-i", str(src), "-vf", vf, "-an", "-r", "30",
-         "-c:v", "libx264", "-crf", str(crf), "-preset", "slow", "-movflags", "+faststart",
-         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", str(out)],
+        [
+            ffmpeg,
+            "-v",
+            "error",
+            "-y",
+            *trim,
+            "-i",
+            str(src),
+            "-vf",
+            vf,
+            "-an",
+            "-r",
+            "30",
+            "-c:v",
+            "libx264",
+            "-crf",
+            str(crf),
+            "-preset",
+            "slow",
+            "-movflags",
+            "+faststart",
+            "-color_primaries",
+            "bt709",
+            "-color_trc",
+            "bt709",
+            "-colorspace",
+            "bt709",
+            str(out),
+        ],
         check=True,
     )
     poster_png = VIDEO_OUT / f"{name}-poster.png"
     subprocess.run(
-        [ffmpeg, "-v", "error", "-y", "-ss", str(poster_at), "-i", str(out), "-frames:v", "1", str(poster_png)],
+        [
+            ffmpeg,
+            "-v",
+            "error",
+            "-y",
+            "-ss",
+            str(poster_at),
+            "-i",
+            str(out),
+            "-frames:v",
+            "1",
+            str(poster_png),
+        ],
         check=True,
     )
     with Image.open(poster_png) as poster:
