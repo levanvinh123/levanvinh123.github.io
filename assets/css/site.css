@@ -471,3 +471,9 @@ h1,h2,h3,h4 { font-weight:650; }
 .site-footer__links { margin-top:18px; }
 .site-footer__base { grid-column:1 / -1; margin-top:12px; font-size:.8rem; }
 @media(max-width:650px){ .site-footer > .wrap { grid-template-columns:1fr; gap:24px; } }
+
+/* Paragraph hover: illuminate the text itself, with no background rectangle. */
+@media (hover:hover) and (pointer:fine) {
+ main p:not(.mono):not(.meta):not(.label):not(.build-card__cap):not(.build-card__media-count), .prose li, .site-footer p { transition:transform .24s ease,text-shadow .24s ease; }
+ main p:not(.mono):not(.meta):not(.label):not(.build-card__cap):not(.build-card__media-count):hover, .prose li:hover, .site-footer p:hover { transform:translateX(4px); text-shadow:0 0 10px color-mix(in srgb,var(--accent) 55%,transparent),0 0 22px color-mix(in srgb,var(--accent) 25%,transparent); }
+}
