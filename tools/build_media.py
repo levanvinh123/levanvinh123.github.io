@@ -32,6 +32,17 @@ WEBP_QUALITY = 78
 
 # source file name -> output base name
 PHOTOS = {
+    "LV prototypes/CAD references/cad-v5-case-iso.png": "lv-prototype-cad-early",
+    "LV prototypes/CAD references/cad-v7-case-iso.png": "lv-prototype-cad-old",
+    "LV prototypes/CAD references/cad-v10-case-iso.png": "lv-prototype-cad-new",
+    "LV prototypes/CAD references/cad-v8-electrical-iso.png": "lv-prototype-cad-electrical",
+    "LV prototypes/CAD references/cad-v10-assembly-iso.png": "lv-prototype-cad-assembly",
+    "LV prototypes/Old battery pack prototype.webp": "lv-prototype-early",
+    "LV prototypes/Old battery pack interior.webp": "lv-prototype-interior-old",
+    "LV prototypes/New battery pack interior.webp": "lv-prototype-interior-new",
+    "LV prototypes/Electrical box prototype.webp": "lv-prototype-electrical",
+    "LV prototypes/Electrical box + Battery pack frame.webp": "lv-prototype-mounted",
+    "LV prototypes/Electrical enclosure + Battery pack frame.webp": "lv-prototype-mount-side",
     r"C:\Vinh\1. Downloads\SPS-commercial-lifestyle-desk.jpg": "speaker-exploded",
     r"C:\Vinh\1. Downloads\SPS-Stack-and-Bayonet-Commercial1.png": "speaker-stack-concept",
     "LV Battery V8.png": "lv-battery-v8",
@@ -222,22 +233,37 @@ def build_video(ffmpeg: str, src: Path, name: str, poster_at: float) -> None:
 def main() -> int:
     IMG_OUT.mkdir(parents=True, exist_ok=True)
     VIDEO_OUT.mkdir(parents=True, exist_ok=True)
-    missing = [n for n in [*PHOTOS, *VIDEOS] if not (SOURCE / n).exists()]
-    missing += [str(p) for p in CHARTS if not p.exists()]
+    redo = "--all" in sys.argv
+    photos = {
+        src: name
+        for src, name in PHOTOS.items()
+        if redo or any(not (IMG_OUT / f"{name}-{size}.webp").exists() for size in SIZES)
+    }
+    charts = {
+        src: name
+        for src, name in CHARTS.items()
+        if redo or any(not (IMG_OUT / f"{name}-{size}.webp").exists() for size in SIZES)
+    }
+    videos = {
+        src: settings
+        for src, settings in VIDEOS.items()
+        if redo
+        or not (VIDEO_OUT / f"{settings[0]}.mp4").exists()
+        or not (VIDEO_OUT / f"{settings[0]}-poster.webp").exists()
+    }
+    missing = [str(SOURCE / src) for src in [*photos, *videos] if not (SOURCE / src).exists()]
+    missing += [str(src) for src in charts if not src.exists()]
     if missing:
         print("missing originals:", *missing, sep="\n  ")
         return 1
-    redo = "--all" in sys.argv  # by default only build what doesn't exist yet
-    for src_name, name in PHOTOS.items():
-        if redo or not (IMG_OUT / f"{name}-800.webp").exists():
-            build_photo(SOURCE / src_name, name)
-    for src, name in CHARTS.items():
-        if redo or not (IMG_OUT / f"{name}-800.webp").exists():
-            build_photo(src, name, CHART_QUALITY)
-    ffmpeg = find_ffmpeg()
-    for src_name, (name, poster_at) in VIDEOS.items():
-        if redo or not (VIDEO_OUT / f"{name}.mp4").exists():
-            build_video(ffmpeg, SOURCE / src_name, name, poster_at)
+    for src, name in photos.items():
+        build_photo(SOURCE / src, name)
+    for src, name in charts.items():
+        build_photo(src, name, CHART_QUALITY)
+    if videos:
+        ffmpeg = find_ffmpeg()
+        for src, (name, poster_at) in videos.items():
+            build_video(ffmpeg, SOURCE / src, name, poster_at)
     return 0
 
 

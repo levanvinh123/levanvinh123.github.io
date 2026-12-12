@@ -29,7 +29,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=d9a6e24e" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=35a98186" />
     <script src="../assets/js/site.js?v=e003901d" defer></script>
   </head>
   <body>
@@ -136,7 +136,7 @@
             </div>
             <div>
               <dt class="label">Status</dt>
-              <dd><span class="status status--live">Enclosure designed, not yet printed</span></dd>
+              <dd><span class="status status--live">Printed enclosure prototypes</span></dd>
             </div>
           </dl>
           <nav class="toc" aria-label="On this page">
@@ -147,6 +147,7 @@
               <li><a href="#designs">Four designs</a></li>
               <li><a href="#fuses">Fuse board</a></li>
               <li><a href="#enclosure">Enclosure and mount</a></li>
+              <li><a href="#prototypes">Printed prototypes</a></li>
             </ol>
           </nav>
         </aside>
@@ -163,8 +164,8 @@
             <p>
               <strong>Current state</strong
               ><span
-                >The ~162 Wh design is in CAD. The enclosure still needs printing and fit
-                checks.</span
+                >The ~162 Wh design has printed enclosure and mount prototypes. Pack assembly and
+                validation are still pending.</span
               >
             </p>
           </aside>
@@ -438,7 +439,233 @@
               splash entry. Those benefits still need physical fit, handling and water-ingress
               checks; I have not assigned the enclosure an IP rating.
             </p>
-            <p>Next: print the enclosure and build the pack.</p>
+            <p>
+              Printed enclosure and mounting prototypes are shown below. Next: review the fit, then
+              build and validate the electrical pack.
+            </p>
+          </section>
+          <section id="prototypes">
+            <h2><span class="mono">06</span>Printed prototypes</h2>
+            <p>
+              These prints document the enclosure, internal supports and mounting arrangement
+              alongside the SolidWorks geometry.
+            </p>
+            <p class="prototype-note">
+              CAD views are geometry references; the exact print-to-revision mapping is still being
+              documented.
+            </p>
+            <div class="prototype-comparison">
+              <h3>Earlier fit prototype</h3>
+              <div class="prototype-pair">
+                <figure class="prototype-image">
+                  <img
+                    src="../assets/img/lv-prototype-early-800.webp"
+                    srcset="
+                      ../assets/img/lv-prototype-early-800.webp   800w,
+                      ../assets/img/lv-prototype-early-1600.webp 1600w
+                    "
+                    sizes="(max-width:640px) 100vw, 32vw"
+                    width="600"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="Red printed battery fit model with mock cells and a separate lid."
+                  />
+                  <figcaption>Printed fit model</figcaption>
+                </figure>
+                <figure class="prototype-image prototype-image--cad">
+                  <img
+                    src="../assets/img/lv-prototype-cad-early-800.webp"
+                    srcset="
+                      ../assets/img/lv-prototype-cad-early-800.webp   800w,
+                      ../assets/img/lv-prototype-cad-early-1600.webp 1600w
+                    "
+                    sizes="(max-width:640px) 100vw, 32vw"
+                    width="1600"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="SolidWorks isometric view of the V5 battery enclosure."
+                  />
+                  <figcaption>V5 enclosure CAD reference</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="prototype-comparison">
+              <h3>Earlier blue enclosure</h3>
+              <div class="prototype-pair">
+                <figure class="prototype-image">
+                  <img
+                    src="../assets/img/lv-prototype-interior-old-800.webp"
+                    srcset="
+                      ../assets/img/lv-prototype-interior-old-800.webp   800w,
+                      ../assets/img/lv-prototype-interior-old-1600.webp 1600w
+                    "
+                    sizes="(max-width:640px) 100vw, 32vw"
+                    width="600"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="Interior of the earlier blue printed enclosure, showing its supports."
+                  />
+                  <figcaption>Earlier printed interior</figcaption>
+                </figure>
+                <figure class="prototype-image prototype-image--cad">
+                  <img
+                    src="../assets/img/lv-prototype-cad-old-800.webp"
+                    srcset="
+                      ../assets/img/lv-prototype-cad-old-800.webp   800w,
+                      ../assets/img/lv-prototype-cad-old-1600.webp 1600w
+                    "
+                    sizes="(max-width:640px) 100vw, 32vw"
+                    width="1600"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="SolidWorks isometric view of the V7 enclosure and its internal supports."
+                  />
+                  <figcaption>V7 enclosure CAD reference</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="prototype-comparison">
+              <h3>Revised blue enclosure</h3>
+              <div class="prototype-pair">
+                <figure class="prototype-image">
+                  <img
+                    src="../assets/img/lv-prototype-interior-new-800.webp"
+                    srcset="
+                      ../assets/img/lv-prototype-interior-new-800.webp   800w,
+                      ../assets/img/lv-prototype-interior-new-1600.webp 1600w
+                    "
+                    sizes="(max-width:640px) 100vw, 32vw"
+                    width="600"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="Interior of the revised blue printed enclosure, showing the mounting bosses and ledges."
+                  />
+                  <figcaption>Revised printed interior</figcaption>
+                </figure>
+                <figure class="prototype-image prototype-image--cad">
+                  <img
+                    src="../assets/img/lv-prototype-cad-new-800.webp"
+                    srcset="
+                      ../assets/img/lv-prototype-cad-new-800.webp   800w,
+                      ../assets/img/lv-prototype-cad-new-1600.webp 1600w
+                    "
+                    sizes="(max-width:640px) 100vw, 32vw"
+                    width="1600"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="Read-only SolidWorks export of the V10 battery enclosure."
+                  />
+                  <figcaption>V10 enclosure CAD reference</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="prototype-comparison">
+              <h3>Electrical enclosure</h3>
+              <div class="prototype-pair">
+                <figure class="prototype-image">
+                  <img
+                    src="../assets/img/lv-prototype-electrical-800.webp"
+                    srcset="
+                      ../assets/img/lv-prototype-electrical-800.webp   800w,
+                      ../assets/img/lv-prototype-electrical-1600.webp 1600w
+                    "
+                    sizes="(max-width:640px) 100vw, 32vw"
+                    width="600"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="Blue printed electrical enclosure viewed from the outside, with its mounting flanges."
+                  />
+                  <figcaption>Printed electrical enclosure</figcaption>
+                </figure>
+                <figure class="prototype-image prototype-image--cad">
+                  <img
+                    src="../assets/img/lv-prototype-cad-electrical-800.webp"
+                    srcset="
+                      ../assets/img/lv-prototype-cad-electrical-800.webp   800w,
+                      ../assets/img/lv-prototype-cad-electrical-1600.webp 1600w
+                    "
+                    sizes="(max-width:640px) 100vw, 32vw"
+                    width="1600"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="SolidWorks view of the V8 electrical enclosure exterior and mounting features."
+                  />
+                  <figcaption>V8 electrical enclosure CAD reference</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="prototype-comparison">
+              <h3>Enclosure and battery mounting arrangement</h3>
+              <div class="prototype-pair prototype-pair--three">
+                <figure class="prototype-image">
+                  <img
+                    src="../assets/img/lv-prototype-mounted-800.webp"
+                    srcset="
+                      ../assets/img/lv-prototype-mounted-800.webp   800w,
+                      ../assets/img/lv-prototype-mounted-1600.webp 1600w
+                    "
+                    sizes="(max-width:640px) 100vw, 32vw"
+                    width="600"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="Blue electrical enclosure and battery mounting frame resting on a desk."
+                  />
+                  <figcaption>Electrical enclosure with mounting frame</figcaption>
+                </figure>
+                <figure class="prototype-image">
+                  <img
+                    src="../assets/img/lv-prototype-mount-side-800.webp"
+                    srcset="
+                      ../assets/img/lv-prototype-mount-side-800.webp   800w,
+                      ../assets/img/lv-prototype-mount-side-1600.webp 1600w
+                    "
+                    sizes="(max-width:640px) 100vw, 32vw"
+                    width="600"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="Side view of the printed electrical enclosure and battery mounting frame."
+                  />
+                  <figcaption>Side view of the printed mounting arrangement</figcaption>
+                </figure>
+                <figure class="prototype-image prototype-image--cad">
+                  <img
+                    src="../assets/img/lv-prototype-cad-assembly-800.webp"
+                    srcset="
+                      ../assets/img/lv-prototype-cad-assembly-800.webp   800w,
+                      ../assets/img/lv-prototype-cad-assembly-1600.webp 1600w
+                    "
+                    sizes="(max-width:640px) 100vw, 32vw"
+                    width="1600"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="SolidWorks view of the V10 full assembly, with the battery installed beneath the electrical enclosure."
+                  />
+                  <figcaption>V10 full-assembly reference; battery installed in CAD</figcaption>
+                </figure>
+              </div>
+            </div>
           </section>
         </article>
       </div>

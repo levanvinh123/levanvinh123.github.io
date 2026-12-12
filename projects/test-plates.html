@@ -29,7 +29,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=d9a6e24e" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=35a98186" />
     <script src="../assets/js/site.js?v=e003901d" defer></script>
   </head>
   <body>
@@ -161,6 +161,22 @@
               horizontal bandsaw, then drilled and tapped on the lathe.
             </p>
             <figure class="figure">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                data-autoplay
+                poster="../assets/video/shop-bandsaw-poster.webp"
+                aria-label="Horizontal bandsaw cutting stock for compression-test plates."
+              >
+                <source src="../assets/video/shop-bandsaw.mp4" type="video/mp4" />
+              </video>
+              <figcaption>
+                Cutting stock on the horizontal bandsaw before drilling and tapping the plates.
+              </figcaption>
+            </figure>
+            <figure class="figure">
               <img
                 src="../assets/img/instron-plates-800.webp"
                 width="800"
@@ -177,8 +193,8 @@
           <section id="test">
             <h2><span class="mono">03</span>The test</h2>
             <p>
-              The baskets had to hold at least 16&nbsp;kN. They were loaded to 18&nbsp;kN between
-              the plates, and the plates held the load without any issues.
+              For this test, the team's target was 16&nbsp;kN. The baskets were loaded to 18&nbsp;kN
+              between the plates, and the plates carried that load without any issues.
             </p>
             <figure class="figure">
               <video
@@ -194,6 +210,31 @@
               </video>
               <figcaption class="mono">A casing between the plates in the Shimadzu.</figcaption>
             </figure>
+            <p>
+              The rule basis is <strong>Formula SAE Rules 2027, Version 1.0, F.10.3.1</strong>: the
+              module structure must protect the cells against crushing under 40&nbsp;g longitudinal,
+              40&nbsp;g lateral and 20&nbsp;g vertical acceleration, without relying on the cells or
+              the outer container for that support.
+            </p>
+            <p>
+              Under the physical-test route in <strong>F.10.3.4–F.10.3.5</strong>, an identical
+              spare structure without cells is tested in all three directions to the loads
+              established in the Structural Equivalency Spreadsheet (SES). Permanent deformation or
+              cracking is not acceptable; the tested sample is presented at inspection and is not
+              subsequently used with cells.
+            </p>
+            <p>
+              The force target depends on the supported mass, load direction and SES calculation (F
+              = ma). The 16&nbsp;kN target stated here is the team's project-specific target, not a
+              universal force specified by the rules. This video documents one compression test; it
+              does not establish compliance in every direction.
+            </p>
+            <p class="reference-note">
+              Source:
+              <a href="https://www.fsaeonline.com/cdsweb/gen/DocumentResources.aspx"
+                >SAE International, <cite>Formula SAE Rules 2027</cite>, V1.0 (1 September 2026)</a
+              >, p. 51, F.10.3.1 and F.10.3.4–F.10.3.5.
+            </p>
             <div class="result">
               <span class="result__value">18 kN</span>
               <p>test load on the battery baskets.</p>

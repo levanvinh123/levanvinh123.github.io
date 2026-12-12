@@ -623,3 +623,54 @@
   min-height: 520px;
   background: radial-gradient(ellipse at 85% 20%, #1c3046, transparent 65%), #0c1016;
 }
+
+/* Read-only CAD references alongside the printed parts. */
+.prototype-comparison {
+  margin-top: 32px;
+}
+.prototype-comparison h3 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+}
+.prototype-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.prototype-image {
+  margin: 0;
+  min-width: 0;
+}
+.prototype-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.prototype-image--cad img {
+  object-position: 85% 50%;
+  background: #d2d2d2;
+}
+.prototype-image figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.prototype-note {
+  font-size: 0.94rem;
+}
+.prototype-pair--three .prototype-image:last-child {
+  grid-column: 1 / -1;
+  max-width: 100%;
+}
+.prototype-pair--three .prototype-image:last-child img {
+  aspect-ratio: 16/9;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .prototype-pair {
+    grid-template-columns: 1fr;
+  }
+}
