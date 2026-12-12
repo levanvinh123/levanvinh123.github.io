@@ -658,7 +658,7 @@
 .tile__media video { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
 
 /* Cards reflow with browser zoom; cap their media height on large screens. */
-.builds__grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); }
+.builds__grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .build-card__stage { max-height: 28rem; }
 .media-gallery { position:relative; }
 .media-gallery [hidden] { display:none!important; }
@@ -667,3 +667,34 @@
 .gallery-arrow { position:absolute; z-index:3; top:50%; transform:translateY(-50%); width:34px; height:44px; padding:0; border:1px solid rgb(255 255 255 / .18); border-radius:6px; color:#fff; background:rgb(15 18 22 / .35); backdrop-filter:blur(6px); font-size:28px; cursor:pointer; opacity:.65; transition:opacity .2s,background .2s; }
 .gallery-arrow:hover,.gallery-arrow:focus-visible { opacity:1; background:rgb(15 18 22 / .75); }
 .gallery-arrow--prev { left:9px; } .gallery-arrow--next { right:9px; }
+
+/* Background photographs are a fixed composition, separate from side-project controls. */
+.mechanic-photos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.mechanic-photos img { width:100%; height:100%; min-height:0; object-fit:cover; border-radius:var(--radius); }
+.mechanic-photos img:first-child { grid-column:1 / -1; aspect-ratio:4 / 3; }
+.mechanic-photos img:not(:first-child) { aspect-ratio:4 / 3; }
+.ftc-robot-photo { aspect-ratio:4 / 3; overflow:hidden; border-radius:var(--radius); }
+.ftc-robot-photo img { width:100%; height:100%; object-fit:cover; object-position:50% 46%; }
+.tiles--pair .tile:not(.tile--lead) .tile__media--video { aspect-ratio:135 / 71!important; }
+/* Quiet, conventional type for the project cards. */
+.build-card { font-family:Arial,Helvetica,sans-serif; }
+.build-card__head h3 { font-family:inherit; font-size:1.1rem; font-weight:600; letter-spacing:0; line-height:1.3; }
+.build-card__badge { font-family:Arial,Helvetica,sans-serif; font-weight:500; letter-spacing:.025em; text-transform:none; font-size:.75rem; background:rgb(10 12 16 / .65); border:0; }
+.build-card__cap { font-size:.92rem; line-height:1.5; }
+.build-card__media-count { font-size:.78rem; line-height:1.4; color:var(--muted); font-weight:400; margin-top:6px; }
+/* Plain current-work links: one typographic row, without dashboard tiles. */
+.now { display:grid; grid-template-columns:auto repeat(3,minmax(0,1fr)); gap:24px; padding-top:20px; border:0; border-top:1px solid rgb(255 255 255 / .24); border-radius:0; background:none; backdrop-filter:none; box-shadow:none; }
+.now__label { padding:2px 0; align-items:flex-start; font-family:Arial,Helvetica,sans-serif; text-transform:none; letter-spacing:0; font-size:.9rem; font-weight:400; }
+.now a { padding:0; border:0; background:none; box-shadow:none; gap:6px; }
+.now a:hover { background:none; box-shadow:none; }
+.now strong { font-family:Arial,Helvetica,sans-serif; font-size:1rem; font-weight:600; }
+.now .status { font-family:Arial,Helvetica,sans-serif; font-size:.85rem; font-weight:400; line-height:1.5; }
+.now .status::before { display:none; }
+/* Drone facts read as a short definition list, with no boxed telemetry treatment. */
+#drone .specs { display:flex; flex-wrap:wrap; gap:12px 32px; border:0; border-top:1px solid rgb(255 255 255 / .24); border-radius:0; background:none; backdrop-filter:none; box-shadow:none; padding-top:18px; }
+#drone .specs div { padding:0; border:0; }
+#drone .specs dt { font-family:Arial,Helvetica,sans-serif; text-transform:none; letter-spacing:0; font-size:.85rem; }
+#drone .specs dd { font-family:Arial,Helvetica,sans-serif; font-size:1rem; font-weight:500; line-height:1.5; }
+@media (min-width:1800px) { #builds .wrap { width:min(1480px,100% - 2 * var(--gutter)); } .builds__grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media (max-width:1000px) { .builds__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:650px) { .builds__grid { grid-template-columns:minmax(0,1fr); } .now { grid-template-columns:1fr; gap:18px; } .now a { padding:0; border:0; } }

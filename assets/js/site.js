@@ -274,8 +274,17 @@ function initBuildsGrid() {
 // One shared photo clock; a video owns its turn until it ends.
 function initMediaGalleries() {
  const states=[];
- document.querySelectorAll('[data-build-card], [data-gallery]').forEach(card=>{
-  const slides=[...card.querySelectorAll('.build-slide')]; if(slides.length<2)return;
+ document.querySelectorAll('[data-build-card]').forEach(card=>{
+  const slides=[...card.querySelectorAll('.build-slide')];
+  const head=card.querySelector('.build-card__head');
+  if(head&&slides.length){
+   const photos=slides.filter(s=>s.querySelector('img')).length;
+   const videos=slides.filter(s=>s.querySelector('video')).length;
+   const count=document.createElement('p'); count.className='build-card__media-count';
+   count.textContent=[photos?photos+' photo'+(photos===1?'':'s'):'',videos?videos+' video'+(videos===1?'':'s'):''].filter(Boolean).join(' · ');
+   head.append(count);
+  }
+  if(slides.length<2)return;
   const stage=card.querySelector('.build-card__stage')||card;
   const cap=card.querySelector('.build-card__cap'); let index=0,visible=false;
   function show(n){
