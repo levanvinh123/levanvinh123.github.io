@@ -27,6 +27,9 @@ function initThemeToggle() {
   const syncTheme = () => {
     const isDark = root.dataset.theme === "dark";
     button.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+    document.querySelectorAll("img[data-light-src]").forEach((img) => {
+      img.src = isDark ? img.dataset.darkSrc : img.dataset.lightSrc;
+    });
     if (metaTheme) metaTheme.setAttribute("content", isDark ? "#090a0d" : "#f4f6f9");
   };
   syncTheme();

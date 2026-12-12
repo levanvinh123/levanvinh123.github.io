@@ -781,3 +781,10 @@
 /* Broad, subdued light fields; the photos and video chapters keep their own backgrounds. */
 .section--alt,.chapter--cad { background-image:radial-gradient(ellipse 70% 65% at 0 12%,var(--ambient-cool),transparent 80%),radial-gradient(ellipse 65% 65% at 100% 90%,var(--ambient-warm),transparent 80%),linear-gradient(to right,var(--ambient-line) 1px,transparent 1px),linear-gradient(to bottom,var(--ambient-line) 1px,transparent 1px); background-size:auto,auto,72px 72px,72px 72px; background-repeat:no-repeat,no-repeat,repeat,repeat; }
 .section:not(.section--alt):not(.sim) { background-image:radial-gradient(ellipse 70% 75% at 100% 40%,var(--ambient-cool),transparent 80%),radial-gradient(ellipse 60% 70% at 0 80%,var(--ambient-warm),transparent 80%); }
+
+/* Simulation follows the selected theme, including its graphs. */
+#simulation { background-color:var(--paper); color:var(--ink); background-image:radial-gradient(ellipse 75% 80% at 0 10%,var(--ambient-cool),transparent 80%); }
+.sim-flow li { color:var(--ink-2); background:var(--surface); }
+.sim-flow li strong,.sim-flow li:hover { color:var(--ink); }
+.sim-panel { background:var(--paper-2); }
+.sim-panel figcaption { color:var(--ink-2); }

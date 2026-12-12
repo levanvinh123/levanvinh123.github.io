@@ -5,7 +5,7 @@ Run from the site folder:
     python tools/sim_plots.py
 Writes PNGs into the photo folder ("Sim plots"); build_media.py turns them into WebP.
 """
-import sys, os, numpy as np, pandas as pd
+import sys, os, argparse, numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
@@ -13,9 +13,15 @@ from matplotlib.colors import LinearSegmentedColormap
 import matplotlib.tri as mtri
 
 sim = "C:/Vinh/CODING/PYTHON/Powertrain_Sim/simulation"
-out = "C:/Vinh/2. Documents/UNI doc/Engineering portfolio/Sim plots"
+parser = argparse.ArgumentParser()
+parser.add_argument("--theme", choices=["dark", "light"], default="dark")
+parser.add_argument("--out", default="C:/Vinh/2. Documents/UNI doc/Engineering portfolio/Sim plots")
+args = parser.parse_args()
+out = args.out
 os.makedirs(out, exist_ok=True)
 BG, PANEL, INK, MUTED, GRID, ORANGE = "#101113", "#101113", "#f2f0eb", "#8f9295", "#26282c", "#f26a22"
+if args.theme == "light":
+    BG, PANEL, INK, MUTED, GRID, ORANGE = "#f4f6f9", "#f4f6f9", "#18212c", "#566273", "#dce2e9", "#c84b0b"
 heat = LinearSegmentedColormap.from_list("heat", ["#1d2a44", "#2f6f8f", "#e9c46a", "#f26a22", "#ff3d2e"])
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK, "axes.labelcolor": MUTED,
     "xtick.color": MUTED, "ytick.color": MUTED, "axes.edgecolor": GRID, "font.size": 13,

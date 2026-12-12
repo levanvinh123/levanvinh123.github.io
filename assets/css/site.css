@@ -503,3 +503,11 @@ h1,h2,h3,h4 { font-family:var(--font-sans); font-weight:600; letter-spacing:-.02
 :root[data-theme="dark"] { --ambient-cool:rgb(69 107 157 / .10); --ambient-warm:rgb(193 108 65 / .065); --ambient-line:rgb(255 255 255 / .018); }
 body { background-color:var(--paper); background-image:radial-gradient(ellipse 85% 700px at 0 25%,var(--ambient-cool),transparent 75%),radial-gradient(ellipse 75% 800px at 100% 72%,var(--ambient-warm),transparent 75%); background-repeat:no-repeat; }
 .site-footer { background-image:radial-gradient(ellipse 80% 100% at 100% 100%,var(--ambient-cool),transparent 75%); }
+
+/* Contact uses the active theme rather than fixed night colors. */
+.site-footer { background-color:var(--paper-2); color:var(--ink); }
+.site-footer p,.site-footer__base { color:var(--ink-2); }
+.site-footer__mail,.site-footer__links a { color:var(--ink); }
+.site-footer__links a { background:var(--surface); border-color:var(--line); }
+.site-footer__links a:hover,.site-footer__mail:hover { color:var(--accent-ink); }
+.site-footer__base { border-top-color:var(--line); }
