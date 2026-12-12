@@ -26,7 +26,7 @@
   --glow: 0 0 0 1px color-mix(in srgb, var(--accent) 80%, transparent),
           0 16px 38px -16px color-mix(in srgb, var(--accent) 55%, transparent);
 
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
 
   --step--1: 0.85rem;
@@ -493,3 +493,7 @@ h1,h2,h3,h4 { font-weight:650; }
 
 .button,.icon-button,.nav-toggle { border-radius:12px; }
 .lightbox { border-radius:16px; overflow:hidden; }
+
+:root { --font-reading:"Source Sans 3",system-ui,sans-serif; }
+h1,h2,h3,h4 { font-family:var(--font-sans); font-weight:600; letter-spacing:-.025em; }
+.prose p,.prose li,.about__text > p,.tile > p:not(.meta),.section-head > p { font-family:var(--font-reading); font-size:1.2rem; line-height:1.6; }
