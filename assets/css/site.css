@@ -497,3 +497,9 @@ h1,h2,h3,h4 { font-weight:650; }
 :root { --font-reading:"Source Sans 3",system-ui,sans-serif; }
 h1,h2,h3,h4 { font-family:var(--font-sans); font-weight:600; letter-spacing:-.025em; }
 .prose p,.prose li,.about__text > p,.tile > p:not(.meta),.section-head > p { font-family:var(--font-reading); font-size:1.2rem; line-height:1.6; }
+
+/* Static ambient light adds depth without changing media or text colors. */
+:root { --ambient-cool:rgb(67 108 157 / .065); --ambient-warm:rgb(181 105 60 / .045); --ambient-line:rgb(15 19 26 / .022); }
+:root[data-theme="dark"] { --ambient-cool:rgb(69 107 157 / .10); --ambient-warm:rgb(193 108 65 / .065); --ambient-line:rgb(255 255 255 / .018); }
+body { background-color:var(--paper); background-image:radial-gradient(ellipse 85% 700px at 0 25%,var(--ambient-cool),transparent 75%),radial-gradient(ellipse 75% 800px at 100% 72%,var(--ambient-warm),transparent 75%); background-repeat:no-repeat; }
+.site-footer { background-image:radial-gradient(ellipse 80% 100% at 100% 100%,var(--ambient-cool),transparent 75%); }
