@@ -238,3 +238,19 @@
 .motor-test-facts dt { color:var(--muted); font-size:.95rem; }
 .motor-test-facts dd { margin:0; }
 @media(max-width:600px){ .motor-test-facts div { grid-template-columns:1fr; gap:2px; } }
+
+/* Engineering notes retain reading type; equations are not code. */
+.equation-block { padding:22px 24px; margin:24px 0; border:1px solid var(--line); border-radius:14px; background:var(--paper-2); }
+.prose .equation { color:var(--ink); font-family:var(--font-sans); font-size:clamp(1.2rem,2.8vw,1.65rem); line-height:1.7; overflow-wrap:anywhere; }
+.reference-note { font-size:.94rem; border-top:1px solid var(--line); padding-top:16px; }
+.model-flow { list-style:none; padding:0; display:grid; gap:0; margin:24px 0; }
+.model-flow li { padding:18px 0; border-bottom:1px solid var(--line); }
+.model-flow strong,.model-flow span { display:block; }
+.model-flow span { margin-top:4px; color:var(--ink-2); }
+.table-scroll { overflow-x:auto; margin:24px 0; }
+.engineering-table { width:100%; border-collapse:collapse; font-size:1rem; text-align:left; }
+.engineering-table th,.engineering-table td { padding:14px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+.engineering-table thead { background:var(--paper-2); }
+.engineering-table th { font-weight:500; }
+
+.project-hero--simulation { min-height:520px; background:radial-gradient(ellipse at 85% 20%,#1c3046,transparent 65%),#0c1016; }

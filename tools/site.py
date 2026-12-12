@@ -134,7 +134,7 @@ def new(slug: str, title: str) -> None:
               </figure>
             </div>
             <div class="build-card__body"><div class="build-card__head">
-              <h3><a class="build-card__detail" href="projects/{slug}.html">{title}</a></h3>
+              <h3><a class="build-card__detail" href="projects/{slug}.html">{title} <span class="build-card__open">View Project <span aria-hidden="true">↗</span></span></a></h3>
               <p class="build-card__cap">TODO: short context</p>
             </div></div>
           </article>

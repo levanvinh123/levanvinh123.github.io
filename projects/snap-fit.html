@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snap-Fit Joint Study · Vinh Le</title>
-  <meta name="description" content="Six 3D-printed cantilever snap-fit iterations to develop locking and releasable latches for the FSAE LV battery mount.">
+  <meta name="description" content="Five 3D-printed cantilever snap-fit iterations to develop locking and releasable latches for the FSAE LV battery mount.">
   <meta property="og:title" content="Snap-Fit Joint Study · Vinh Le">
   <meta property="og:image" content="https://levanvinh123.github.io/assets/img/snap-fit-1600.webp">
   <meta name="theme-color" content="#090a0d">
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../assets/css/site.css?v=8834657d">
-  <link rel="stylesheet" href="../assets/css/project.css?v=160f7c43">
+  <link rel="stylesheet" href="../assets/css/project.css?v=6f3c4064">
   <script src="../assets/js/site.js?v=5fdce655" defer></script>
 </head>
 <body>
@@ -57,7 +57,7 @@
         <a class="back mono" href="../#projects">← Back to all projects</a>
         <p class="mono">For the LV battery mount</p>
         <h1>Snap-Fit Joint Study</h1>
-        <p class="project-hero__lead">I printed six latch versions to see how the snap-fits flexed and where they broke, then used the results to develop one that locks and one that releases by hand.</p>
+        <p class="project-hero__lead">I printed five latch versions to see how the snap-fits flexed and where they broke, then used the results to develop one that locks and one that releases by hand.</p>
       </div>
     </section>
 
@@ -65,17 +65,17 @@
       <aside>
         <dl class="facts">
           <div><dt class="label">When</dt><dd>2026</dd></div>
-          <div><dt class="label">Iterations</dt><dd>6</dd></div>
+          <div><dt class="label">Iterations</dt><dd>5</dd></div>
           <div><dt class="label">Tools</dt><dd>SolidWorks, Bambu P2S, PLA</dd></div>
           <div><dt class="label">Designed for</dt><dd><a href="lv-battery.html">LV battery mount</a></dd></div>
-          <div><dt class="label">Status</dt><dd><span class="status">Done</span></dd></div>
+          <div><dt class="label">Status</dt><dd><span class="status status--live">Force testing planned</span></dd></div>
         </dl>
         <nav class="toc" aria-label="On this page">
           <p class="label">On this page</p>
           <ol>
             <li><a href="#question">The question</a></li>
             <li><a href="#varied">What I varied</a></li>
-            <li><a href="#result">Two latches</a></li>
+            <li><a href="#result">Two latches</a></li><li><a href="#principles">Cantilever principles</a></li><li><a href="#measurement">Planned measurements</a></li>
           </ol>
         </nav>
       </aside>
@@ -88,7 +88,7 @@
 
         <section id="varied">
           <h2><span class="mono">02</span>What I varied</h2>
-          <p>I printed <strong>six cantilever snap-fit iterations</strong> in PLA, changing the beam thickness and the height-to-width ratio between them, and watched how each one flexed and where it fractured. They print lying flat, so the layer lines run along the beam. Printed the other way, the beam bends across its layers and splits between them.</p>
+          <p>I printed <strong>five cantilever snap-fit iterations</strong> in PLA, mainly changing beam thickness and the engagement geometry to see how they clicked together, and watched how each one flexed and where it fractured. They print lying flat, so the layer lines run along the beam. Printed the other way, the beam bends across its layers and splits between them.</p>
           <figure class="figure figure--pair">
             <video muted loop playsinline data-autoplay preload="metadata" poster="../assets/video/snap-fit-test-poster.webp" aria-label="Flexing a printed orange snap-fit latch by hand.">
               <source src="../assets/video/snap-fit-test.mp4" type="video/mp4">
@@ -103,17 +103,35 @@
           <h2><span class="mono">03</span>Two latches</h2>
           <p>Based on how the test pieces flexed and fractured, I developed two variants for the <a href="lv-battery.html">battery mount</a>: a <strong>locking</strong> latch that stays shut and a <strong>releasable</strong> one that opens by hand.</p>
           <div class="result">
-            <span class="result__value">6</span>
+            <span class="result__value">5</span>
             <p>printed iterations to reach a locking and a releasable latch.</p>
           </div>
-          <p>So far I've judged the latches by hand. Next I'm measuring the force to snap each one shut and pull it open with a luggage scale, and comparing the results with the standard cantilever equations: the strain at the root grows with beam thickness, and the bending force with thickness cubed.</p>
+          <p>So far, these are qualitative hand tests. I have not measured insertion or release force yet.</p>
+        </section>
+
+        <section id="principles">
+          <h2><span class="mono">04</span>Cantilever principles</h2>
+          <p>I used Paul R. Bonenberger's <cite>The First Snap-Fit Handbook</cite>, second edition, to understand the tradeoff behind the printed tests. Section 6.9 treats a hook with a constant rectangular beam. Its cantilever strain and deflection-force equations provide a starting point for choosing the geometry.</p>
+          <div class="equation-block"><p class="label">Rectangular cantilever · ideal rigid root</p><p class="equation">ε<sub>max</sub> ≈ 3tδ / (2L²)</p><p class="equation">F<sub>bend</sub> ≈ Eb t³δ / (4L³)</p><p>Here L is the free beam length, t its thickness in the bending direction, b its width, δ the tip deflection needed to clear the catch, and E the elastic modulus. Use consistent units: E in N/mm² and lengths in mm give force in N. Strain is dimensionless.</p></div>
+          <p>The first relation is the handbook's Eq. 6.18 (p. 202), using t for its T<sub>b</sub>. The second is the Euler–Bernoulli small-deflection cantilever force relation after substituting that strain into the force equation with a rigid root (Q = 1).</p>
+          <ul><li><strong>Thickness:</strong> at the same required deflection, doubling t predicts twice the root strain and eight times the bending force.</li><li><strong>Length:</strong> a longer beam reduces strain with 1/L² and force with 1/L³, if the other quantities stay fixed.</li><li><strong>Width:</strong> increasing b raises force in proportion, without changing the ideal nominal strain.</li></ul>
+          <p>These relationships explain why a small thickness change can make the click feel very different. They are predictions from beam theory, not relationships I have experimentally verified on these parts.</p>
+          <p>The ideal force relation follows from the rectangular second moment of area, I = bt³/12, and the cantilever tip-deflection relation, δ = FL³/(3EI).</p><p>The handbook also accounts for a flexible supporting wall through a deflection-magnification factor Q: Eq. 6.20 reduces strain by Q, and Eq. 6.22 uses the unadjusted strain with Q in the force denominator. Once strain has been corrected, Eq. 6.24 must not apply Q a second time.</p>
+          <p>Real printed PLA is not a uniform ideal beam. Print orientation, root radius, supporting-wall motion, friction and hook angles all matter. The calculated bending force acts across the beam; it is not automatically the force needed to push the joint together or pull it apart. I have not assigned a measured modulus or allowable strain to these prints yet.</p>
+          <p class="reference-note">Reference: Paul R. Bonenberger, <cite>The First Snap-Fit Handbook: Creating and Managing Attachments for Plastic Parts</cite>, 2nd ed., §6.9, “Cantilever Hook Analysis for a Constant Rectangular Section Beam,” pp. 202–203, Eqs. 6.18, 6.20, 6.22 and 6.24.</p>
+        </section>
+        <section id="measurement">
+          <h2><span class="mono">05</span>Planned measurements</h2>
+          <p>My next step is to use a luggage scale to compare insertion and release forces across the five iterations. I plan to record the beam dimensions, print settings, pull direction and repeated readings for each piece, keeping the test alignment and movement speed as consistent as practical.</p>
+          <p>If the scale reports a mass-equivalent reading in kilograms, I will convert it to force in newtons using approximately 9.81 N per kilogram. Its peak-hold behavior and resolution may miss a short snap event, so the first goal is a repeatable comparison rather than a precision force curve.</p>
+          <p>A separate transverse deflection test would be needed for a direct comparison with the bending-force equation. The insertion and release tests will also include the catch geometry and friction. Results and further iteration photos will be added after testing.</p>
         </section>
       </article>
     </div>
 
     <nav class="wrap pager" aria-label="More projects">
       <a href="test-plates.html"><span class="label">← Previous</span><strong>Compression Test Plates</strong></a>
-      <a href="lv-battery.html"><span class="label">Next →</span><strong>Low-voltage battery pack</strong></a>
+      <a href="speakers.html"><span class="label">Next →</span><strong>Modular Portable Speakers</strong></a>
     </nav>
   </main>
 

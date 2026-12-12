@@ -32,6 +32,8 @@ WEBP_QUALITY = 78
 
 # source file name -> output base name
 PHOTOS = {
+    r"C:\Vinh\1. Downloads\SPS-commercial-lifestyle-desk.jpg": "speaker-exploded",
+    r"C:\Vinh\1. Downloads\SPS-Stack-and-Bayonet-Commercial1.png": "speaker-stack-concept",
     "LV Battery V8.png": "lv-battery-v8",
     "LV battery V1.png": "lv-battery-v1",
     "Fuseboard for LV Battery.png": "lv-fuse-board",

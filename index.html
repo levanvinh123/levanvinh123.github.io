@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/css/site.css?v=8834657d">
-  <link rel="stylesheet" href="assets/css/home.css?v=ed4c824b">
+  <link rel="stylesheet" href="assets/css/home.css?v=e5844c9f">
   <script src="assets/js/site.js?v=5fdce655" defer></script>
 </head>
 <body>
@@ -152,43 +152,13 @@
       </article>
     </div>
 
-<!-- Vehicle simulation: the team's code, shown part by part -->
-    <section class="section sim" id="simulation" aria-labelledby="sim-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="label">Iowa State Formula SAE · team code</p>
-          <h2 id="sim-title">Vehicle simulation</h2>
-          <p>The team's Python simulator models our electric vehicle (EV) on the endurance course so we can compare choices like cell count or power limits before building anything. My contribution was debugging the code and splitting it into separate modules, including the rear-wing DRS cases. Below are the team's results, redrawn to explain each part of the simulation.</p>
-        </div>
-
-        <ol class="sim-flow mono" aria-label="How the simulation is split into modules">
-          <li><strong>Driver</strong><span>steering and speed control</span></li>
-          <li><strong>Powertrain</strong><span>rules, torque split, traction</span></li>
-          <li><strong>Battery</strong><span>voltage, heat, energy used</span></li>
-          <li><strong>Motor &amp; inverter</strong><span>shaft power and losses</span></li>
-          <li><strong>Vehicle dynamics</strong><span>grip, drag, motion</span></li>
-        </ol>
-
-        <div class="sim-grid">
-          <figure class="sim-panel sim-panel--wide glow">
-            <img src="assets/img/sim-track-1600.webp" data-dark-src="assets/img/sim-track-1600.webp" data-light-src="assets/img/sim-track-light-1600.webp" width="1419" height="287" loading="lazy" decoding="async" data-zoom alt="One endurance lap drawn as a loop, colored from blue at about 47 km/h to red at about 87 km/h.">
-            <figcaption><span class="mono">01 · Track</span>One 1.2&nbsp;km endurance lap, colored by the simulated car's speed. It takes about 67 seconds.</figcaption>
-          </figure>
-          <figure class="sim-panel glow">
-            <img src="assets/img/sim-driver-1600.webp" data-dark-src="assets/img/sim-driver-1600.webp" data-light-src="assets/img/sim-driver-light-1600.webp" width="1085" height="649" loading="lazy" decoding="async" data-zoom alt="Speed over one lap: a dashed target line and an orange line for the simulated car, which stays below it.">
-            <figcaption><span class="mono">02 · Driver</span>The dashed line is the speed each corner allows, worked out from the track's curvature. A Stanley steering controller and a PID speed loop try to follow it.</figcaption>
-          </figure>
-          <figure class="sim-panel glow">
-            <img src="assets/img/sim-motor-1600.webp" data-dark-src="assets/img/sim-motor-1600.webp" data-light-src="assets/img/sim-motor-light-1600.webp" width="1038" height="713" loading="lazy" decoding="async" data-zoom alt="Efficiency map of the Emrax 208 motor against speed and torque, peaking around 96 percent, with the 80 kW limit drawn as a dashed curve.">
-            <figcaption><span class="mono">03 · Motor</span>Efficiency map of the Emrax 208. The simulation uses motor speed and torque to look up efficiency and estimate how much power becomes heat.</figcaption>
-          </figure>
-          <figure class="sim-panel sim-panel--wide glow">
-            <img src="assets/img/sim-energy-1600.webp" data-dark-src="assets/img/sim-energy-1600.webp" data-light-src="assets/img/sim-energy-light-1600.webp" width="1310" height="552" loading="lazy" decoding="async" data-zoom alt="Bar chart of where the battery energy went: aero drag 43 percent, kinetic energy 25, heat losses 19, low-voltage system 7, rolling resistance 6.">
-            <figcaption><span class="mono">04 · Energy</span>Where the battery's energy goes over a simulated endurance run. Almost half goes toward overcoming air resistance.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+<!-- Vehicle simulation: team-derived rebuild, with validation limits -->
+    <section class="section sim" id="simulation" aria-labelledby="sim-title"><div class="wrap">
+      <div class="section-head"><p class="label">Iowa State Formula SAE · team-derived simulation</p><h2 id="sim-title">Vehicle Simulation Revamp</h2><p>What started as debugging the team's Python simulator has become a full rebuild of the lap and powertrain model. I'm tracing the inputs back to evidence, checking the energy accounting, and comparing predictions with logs before using them to guide design choices.</p></div>
+      <ol class="sim-flow" aria-label="Rebuilt simulation workflow"><li><strong>Track</strong><span>curvature and speed limits</span></li><li><strong>Grip</strong><span>downforce and combined loads</span></li><li><strong>Powertrain</strong><span>torque, power and losses</span></li><li><strong>Battery</strong><span>voltage, energy and heat</span></li><li><strong>Validation</strong><span>log replay and limitations</span></li></ol>
+      <div class="sim-revamp-summary"><div><h3>From assumptions to evidence</h3><p>Measured, calibrated and estimated inputs are kept distinct. The rebuild also checks unusable log channels, power-limit placement and the LV supply scenario.</p></div><div><h3>Validation is still in progress</h3><p>Battery-voltage replay is promising. Acceleration, grip and powertrain-energy checks still expose gaps, so I am keeping those limits visible.</p></div></div>
+      <a class="button" href="projects/vehicle-simulation.html">Explore the rebuild <span aria-hidden="true">→</span></a>
+    </div></section>
 
     <!-- Side projects: hardware, CAD and code in one filterable grid -->
     <section class="section section--alt" id="projects" aria-labelledby="projects-title">
@@ -216,13 +186,13 @@
 <figure class="build-slide" data-cap="Cut aluminum parts" hidden>
                   <img src="assets/img/shop-sheet-parts-1600.webp" srcset="assets/img/shop-sheet-parts-800.webp 800w, assets/img/shop-sheet-parts-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1600" height="2133" loading="lazy" decoding="async" data-zoom alt="Flat aluminum parts, including one with a large round cut-out, on a perforated fixture table.">
                 </figure></div>
- <div class="build-card__body"><div class="build-card__head"><h3><a class="build-card__detail" href="projects/test-plates.html">Compression Test Plates</a></h3><p class="build-card__cap">Basket compression-strength testing</p></div></div>
+ <div class="build-card__body"><div class="build-card__head"><h3><a class="build-card__detail" href="projects/test-plates.html">Compression Test Plates <span class="build-card__open">View Project <span aria-hidden="true">↗</span></span></a></h3><p class="build-card__cap">Basket compression-strength testing</p></div></div>
 </article>
 <article class="build-card glow build-card--detail" data-group="built" data-build-card>
- <div class="build-card__stage"><figure class="build-slide" data-cap="Six printed latch iterations"><video muted loop playsinline preload="none" data-autoplay poster="assets/video/snap-fit-test-poster.webp" aria-label="Flexing a printed snap-fit latch by hand."><source src="assets/video/snap-fit-test.mp4" type="video/mp4"></video></figure>
+ <div class="build-card__stage"><figure class="build-slide" data-cap="Five printed latch iterations"><video muted loop playsinline preload="none" data-autoplay poster="assets/video/snap-fit-test-poster.webp" aria-label="Flexing a printed snap-fit latch by hand."><source src="assets/video/snap-fit-test.mp4" type="video/mp4"></video></figure>
 <figure class="build-slide" data-cap="Printed latch prototypes" hidden><img src="assets/img/snap-fit-iterations-1600.webp" loading="lazy" decoding="async" data-zoom alt="Two printed cantilever snap-fit prototypes on a filament spool."></figure>
 <figure class="build-slide" data-cap="Locking and releasable latches" hidden><img src="assets/img/snap-fit-1600.webp" loading="lazy" decoding="async" data-zoom alt="Printed snap-fit latch variants developed for the battery mount."></figure></div>
- <div class="build-card__body"><div class="build-card__head"><h3><a class="build-card__detail" href="projects/snap-fit.html">Snap-Fit Joint Study</a></h3><p class="build-card__cap">Six printed latch iterations</p></div></div>
+ <div class="build-card__body"><div class="build-card__head"><h3><a class="build-card__detail" href="projects/snap-fit.html">Snap-Fit Joint Study <span class="build-card__open">View Project <span aria-hidden="true">↗</span></span></a></h3><p class="build-card__cap">Five printed latch iterations</p></div></div>
 </article>
 
 
@@ -313,9 +283,9 @@
 
 
             <article class="build-card glow" data-group="cad" data-build-card>
-              <div class="build-card__stage build-card__stage--cad">
-                <figure class="build-slide" data-cap="Enclosure and electronics layout">
-                  <img src="assets/img/speaker-cad-1600.webp" srcset="assets/img/speaker-cad-800.webp 800w, assets/img/speaker-cad-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="853" height="738" loading="lazy" decoding="async" data-zoom alt="Transparent CAD view of a speaker enclosure with two drivers, a control board, a USB-C port and a button.">
+              <div class="build-card__stage build-card__stage--cad"><figure class="build-slide" data-cap="Stacking and bayonet concept"><img src="assets/img/speaker-stack-concept-1600.webp" srcset="assets/img/speaker-stack-concept-800.webp 800w, assets/img/speaker-stack-concept-1600.webp 1600w" sizes="(max-width:640px) 100vw, 33vw" width="1248" height="832" loading="lazy" decoding="async" data-zoom alt="Stacking and bayonet concept for the modular speaker project."></figure><figure class="build-slide" data-cap="Exploded assembly concept" hidden><img src="assets/img/speaker-exploded-1600.webp" srcset="assets/img/speaker-exploded-800.webp 800w, assets/img/speaker-exploded-1600.webp 1600w" sizes="(max-width:640px) 100vw, 33vw" width="1152" height="864" loading="lazy" decoding="async" data-zoom alt="Exploded assembly concept for the modular speaker project."></figure>
+                <figure class="build-slide" data-cap="Enclosure and electronics layout" hidden>
+                  <img src="assets/img/speaker-cad-1600.webp" srcset="assets/img/speaker-cad-800.webp 800w, assets/img/speaker-cad-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="853" height="738" loading="lazy" decoding="async" data-zoom alt="Transparent CAD view of a speaker enclosure with an active driver and a passive radiator, a control board, a USB-C port and a button.">
                 </figure>
                 <figure class="build-slide" data-cap="Outside" hidden>
                   <img src="assets/img/cad-speaker-cube-1600.webp" srcset="assets/img/cad-speaker-cube-800.webp 800w, assets/img/cad-speaker-cube-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="662" height="590" loading="lazy" decoding="async" data-zoom alt="CAD render of a gray cube speaker with a driver on the side and orange trim.">
@@ -326,8 +296,8 @@
               </div>
               <div class="build-card__body">
                 <div class="build-card__head">
-                  <h3>Speakers</h3>
-                  <p class="build-card__cap">Enclosure and electronics layout</p>
+                  <h3><a class="build-card__detail" href="projects/speakers.html">Modular Portable Speakers <span class="build-card__open">View Project <span aria-hidden="true">↗</span></span></a></h3>
+                  <p class="build-card__cap">Stacking and bayonet concept</p>
                 </div>
               </div>
             </article>
