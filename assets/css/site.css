@@ -517,3 +517,9 @@ body { background-color:var(--paper); background-image:radial-gradient(ellipse 8
 .contact-actions { display:flex; align-items:center; flex-wrap:wrap; gap:18px clamp(32px,4vw,64px); margin-top:26px; }
 .contact-actions .site-footer__mail,.contact-actions .site-footer__links { margin:0; }
 @media(max-width:650px){ .contact-actions { gap:20px; } }
+
+/* Team affiliation: the official mark accompanies its visible name. */
+.team-affiliation { display:inline-flex; align-items:center; gap:12px; max-width:100%; }
+.team-affiliation > span { min-width:0; }
+.team-logo { display:block; width:48px; height:48px; flex:0 0 48px; object-fit:contain; border-radius:50%; background:#000; }
+@media(max-width:600px) { .team-logo { width:40px; height:40px; flex-basis:40px; } .team-affiliation { gap:10px; } }

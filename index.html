@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=8834657d">
+  <link rel="stylesheet" href="assets/css/site.css?v=92421f69">
   <link rel="stylesheet" href="assets/css/home.css?v=e5844c9f">
   <script src="assets/js/site.js?v=5fdce655" defer></script>
 </head>
@@ -87,13 +87,13 @@
       <article class="chapter chapter--cad" id="lv-battery" data-chapter>
         <div class="wrap chapter__body">
           <div class="chapter__content">
-            <p class="chapter__meta mono"><span>Iowa State Formula SAE · Sep 2026 – now</span><span class="status status--live">Designing</span></p>
+            <p class="chapter__meta mono"><span class="team-affiliation"><img class="team-logo" src="assets/icons/isu-formula-sae.jpg" width="48" height="48" alt=""><span>Iowa State Formula SAE · Sep 2026 – now</span></span><span class="status status--live">Designing</span></p>
             <h2 class="chapter__title">Low-voltage battery pack</h2>
-            <p class="chapter__lead">The car's low-voltage system used to run on a 22 Wh power-tool pack that kept running out during testing, so the team had to bring external batteries to keep it running. I'm designing and building a replacement.</p>
-            <dl class="specs">
-              <div><dt>Cells</dt><dd>3S3P Li-ion</dd></div>
-              <div><dt>Energy</dt><dd>~162 Wh</dd></div>
-              <div><dt>Load</dt><dd>15–20 A <small>35 A peak</small></dd></div>
+            <p class="chapter__lead">The old 22 Wh tool pack kept running out during testing. I'm designing a ~162 Wh replacement with about 7.4 times the stored energy, aiming for longer test sessions between charges. A gasketed, fire-resistant enclosure is designed to protect the cells during handling and against splashes, while a quick-release mount makes the pack easier to remove and service.</p>
+            <dl class="specs specs--impact">
+              <div><dt>Energy capacity</dt><dd>~7.4× <small>162 Wh vs 22 Wh</small></dd></div>
+              <div><dt>Protection</dt><dd>Gasketed enclosure <small>Designed for splash protection</small></dd></div>
+              <div><dt>Servicing</dt><dd>Quick-release mount <small>Tool-free pack removal</small></dd></div>
             </dl>
             <a class="button" href="projects/lv-battery.html">See the build <span aria-hidden="true">→</span></a>
           </div>
@@ -154,7 +154,7 @@
 
 <!-- Vehicle simulation: team-derived rebuild, with validation limits -->
     <section class="section sim" id="simulation" aria-labelledby="sim-title"><div class="wrap">
-      <div class="section-head"><p class="label">Iowa State Formula SAE · team-derived simulation</p><h2 id="sim-title">Vehicle Simulation Revamp</h2><p>What started as debugging the team's Python simulator has become a full rebuild of the lap and powertrain model. I'm tracing the inputs back to evidence, checking the energy accounting, and comparing predictions with logs before using them to guide design choices.</p></div>
+      <div class="section-head"><p class="label team-affiliation"><img class="team-logo" src="assets/icons/isu-formula-sae.jpg" width="48" height="48" alt=""><span>Iowa State Formula SAE · simulation development</span></p><h2 id="sim-title">Vehicle Simulation Revamp</h2><p>What started as debugging the team's Python simulator has become a full rebuild of the lap and powertrain model. I'm tracing the inputs back to evidence, checking the energy accounting, and comparing predictions with logs before using them to guide design choices.</p></div>
       <ol class="sim-flow" aria-label="Rebuilt simulation workflow"><li><strong>Track</strong><span>curvature and speed limits</span></li><li><strong>Grip</strong><span>downforce and combined loads</span></li><li><strong>Powertrain</strong><span>torque, power and losses</span></li><li><strong>Battery</strong><span>voltage, energy and heat</span></li><li><strong>Validation</strong><span>log replay and limitations</span></li></ol>
       <div class="sim-revamp-summary"><div><h3>From assumptions to evidence</h3><p>Measured, calibrated and estimated inputs are kept distinct. The rebuild also checks unusable log channels, power-limit placement and the LV supply scenario.</p></div><div><h3>Validation is still in progress</h3><p>Battery-voltage replay is promising. Acceleration, grip and powertrain-energy checks still expose gaps, so I am keeping those limits visible.</p></div></div>
       <a class="button" href="projects/vehicle-simulation.html">Explore the rebuild <span aria-hidden="true">→</span></a>
@@ -403,9 +403,9 @@
         </div>
         <div class="about__text">
           <p>I grew up in Da Nang, Vietnam. I’m now a mechanical engineering student in the Honors Program at Iowa State University, expecting to graduate in May 2029.</p>
-          <p>I’ve always been curious about a lot of things. Before choosing mechanical engineering, I explored programming, volunteering and event work, music, art and theoretical science. That curiosity is also why I started coding and kept trying different languages and tools.</p>
-          <p>Electronics, mechanics and design were what hooked me. Seeing something I designed come to life and move the way I intended is an awesome feeling. Mechanical engineering gives me a broad foundation to build on, and I want to specialize in mechatronics, bringing mechanical systems, electronics and software together.</p>
-          <p>I like challenges that push me beyond what I already know. Between university, Formula SAE and my own projects, I’m learning by building, testing and trying again. I want to take on more complicated projects as I improve, and build cooler, more capable systems along the way.</p>
+          <p>Before choosing mechanical engineering, I explored programming, volunteering and event work, music, art and theoretical science. Working across those interests taught me to approach problems from different directions. Engineering gave that curiosity a practical focus: designing something, building it, and finding out whether it works.</p>
+          <p>What drew me in was seeing a mechanism I designed come to life and move as intended. Mechanical engineering gives me a foundation in how physical systems work. I want to build on that through mechatronics, combining mechanics, electronics and software.</p>
+          <p>I seek out projects that push me beyond what I already know. Through coursework, Formula SAE and personal builds, I’m developing the skills to tackle more complex systems—and the judgment to test, revise and improve them.</p>
           <ul class="interests" aria-label="Interests">
             <li class="is-main">Mechatronics</li>
             <li>Robotics</li>

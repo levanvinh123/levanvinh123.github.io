@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../assets/css/site.css?v=8834657d">
+  <link rel="stylesheet" href="../assets/css/site.css?v=92421f69">
   <link rel="stylesheet" href="../assets/css/project.css?v=6f3c4064">
   <script src="../assets/js/site.js?v=5fdce655" defer></script>
 </head>
@@ -54,7 +54,7 @@
       </div>
       <div class="wrap project-hero__body">
         <a class="back mono" href="../#lv-battery">← Back to all projects</a>
-        <p class="mono">Iowa State Formula SAE</p>
+        <p class="mono team-affiliation"><img class="team-logo" src="../assets/icons/isu-formula-sae.jpg" width="48" height="48" alt=""><span>Iowa State Formula SAE</span></p>
         <h1>Low-voltage battery pack</h1>
         <p class="project-hero__lead">I'm designing a low-voltage pack for the car to replace a power-tool battery that couldn't last through testing.</p>
       </div>
@@ -100,8 +100,8 @@
           <p>A 3S3P lithium-ion layout gives about 11&nbsp;V nominal, and the three cells in parallel share the peak current.</p>
           <p>For the preliminary design review, I started with a requirement of 100 W for 30 minutes, or at least 50 Wh. Three cells in series give 10.8 V nominal, so the current would be about 9.3 A. With two in parallel, the safe capacity was only about 43 Wh, which wasn't enough. Three in parallel cleared 73 Wh, which is why I chose 3S3P. The current pack keeps that layout but uses Samsung 50S 21700 cells.</p>
           <div class="result">
-            <span class="result__value">~162 Wh</span>
-            <p>against about 22&nbsp;Wh from the tool pack it replaces.</p>
+            <span class="result__value">~7.4×</span>
+            <p>the stored energy: about 162&nbsp;Wh compared with 22&nbsp;Wh in the old tool pack. This is an energy-capacity comparison; actual runtime will depend on the loads and usable capacity.</p>
           </div>
         </section>
 
@@ -187,7 +187,7 @@
                  alt="SolidWorks window with the current assembly: the black pack under a gray mount, with the feature tree listing Samsung 50S 21700 cells, spacers, a TPU gasket and threaded heat-set inserts.">
             <figcaption class="mono">The current assembly: the pack under its gray mount. The tree lists the Samsung 50S 21700 cells, spacers, a TPU gasket and threaded heat-set inserts.</figcaption>
           </figure>
-          <p>Next: print the enclosure and build the pack.</p>
+          <p>The enclosure and quick-release mount are intended to make the pack more robust in handling and easier to remove for servicing. The TPU gasket is intended to limit splash entry. Those benefits still need physical fit, handling and water-ingress checks; I have not assigned the enclosure an IP rating.</p><p>Next: print the enclosure and build the pack.</p>
         </section>
       </article>
     </div>

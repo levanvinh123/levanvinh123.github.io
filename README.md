@@ -59,3 +59,5 @@ Colours come from the variables at the top of `site.css`: light values in `:root
 - Only claims that are true today: "designed" is not "tested", "being added" is not "done".
 - Numbers over adjectives: Wh, A, kN, iterations, metres.
 - Every photo has alt text that says what is in it.
+
+Team logo: the current profile mark from [Formula SAE at Iowa State](https://www.instagram.com/iowastateformulasae/), used beside the affiliated projects.
