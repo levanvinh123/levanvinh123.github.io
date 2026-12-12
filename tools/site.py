@@ -127,16 +127,16 @@ def new(slug: str, title: str) -> None:
     index = read(INDEX)
     if CARDS_END not in index:
         sys.exit(f"index.html has no '{CARDS_END}' marker")
-    card = f"""<article class="card glow">
-            <div class="card__media">
-              <img src="assets/img/{slug}-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="TODO: what the photo shows">
+    card = f"""<article class="build-card glow" data-group="built" data-build-card>
+            <div class="build-card__stage">
+              <figure class="build-slide" data-cap="TODO: short context">
+                <img src="assets/img/{slug}-800.webp" loading="lazy" decoding="async" data-zoom alt="TODO: what the photo shows">
+              </figure>
             </div>
-            <div class="card__body">
-              <p class="meta mono">TODO: team or context · date</p>
-              <h3><a class="card__link" href="projects/{slug}.html">{title}</a></h3>
-              <p>TODO: two sentences: what it is, and the one result that matters.</p>
-              <div class="tags"><span class="tag">TODO</span></div>
-            </div>
+            <div class="build-card__body"><div class="build-card__head">
+              <h3><a class="build-card__detail" href="projects/{slug}.html">{title}</a></h3>
+              <p class="build-card__cap">TODO: short context</p>
+            </div></div>
           </article>
 
           """

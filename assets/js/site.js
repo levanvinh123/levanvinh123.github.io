@@ -268,6 +268,7 @@ function initBuildsGrid() {
     };
 
     buttons.forEach((btn) => btn.addEventListener("click", () => applyFilter(btn.dataset.filter)));
+    applyFilter("all");
 
 
   });

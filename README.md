@@ -11,12 +11,12 @@ python -m http.server 8123
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home: photo hero with a "Right now" strip, three featured full-screen projects, more projects (cards), the team vehicle simulation, side projects (a filmstrip of Built, CAD and Code slides with section buttons), background (the apprenticeship and FTC), about and interests |
+| `index.html` | Home: photo hero, three featured projects, vehicle simulation, one filterable More Projects grid, apprenticeship and FTC, About and Contact |
 | `projects/*.html` | One build log per project, all on the same skeleton (hero, facts column, numbered sections, pager) |
 | `assets/css/site.css` | Colours, type, header, footer, buttons, lightbox: used by every page |
 | `assets/css/home.css` | Home page only |
 | `assets/css/project.css` | Project pages only |
-| `assets/js/site.js` | Light/dark switch, hero slideshow, small-builds slideshow, tabs, phone menu, chapter index, video play/pause, lightbox. The site still works without it |
+| `assets/js/site.js` | Light/dark switch, hero slideshow, project-card galleries, tabs, phone menu, chapter index, video play/pause, lightbox. The site still works without it |
 | `assets/img`, `assets/video` | Web versions of the photos and clips, made by `tools/build_media.py` |
 | `tools/build_media.py` | Resizes photos to WebP (and strips GPS metadata), re-encodes clips, makes poster frames. Builds only missing files; `--all` rebuilds everything |
 | `tools/site.py` | `new <slug> "Title"` scaffolds a project page and its card; `sync` copies the header, footer and lightbox from `index.html` into every project page and redoes the previous/next links |

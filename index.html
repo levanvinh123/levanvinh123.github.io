@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/css/site.css?v=27ceea7e">
-  <link rel="stylesheet" href="assets/css/home.css?v=d625b389">
-  <script src="assets/js/site.js?v=3ea89d96" defer></script>
+  <link rel="stylesheet" href="assets/css/home.css?v=c34b692c">
+  <script src="assets/js/site.js?v=5fdce655" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +34,7 @@
       <div class="header-tools">
         <nav class="nav" id="nav" aria-label="Main">
           <a href="#lv-battery">Projects</a>
-          <a href="#builds">Side projects</a>
+          <a href="#projects">More Projects</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
           <a class="button" href="assets/VinhLe-Resume.pdf">Resume</a>
@@ -152,48 +152,7 @@
       </article>
     </div>
 
-    <!-- More projects -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="projects-title">More projects</h2>
-          <p>Smaller projects I've worked on for the Formula SAE team, from compression test plates to printed snap-fit latches.</p>
-        </div>
-        <div class="cards">
-          <article class="card glow">
-            <div class="card__media">
-              <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/instron-test-poster.webp" aria-label="An accumulator casing under compression between the plates.">
-                <source src="assets/video/instron-test.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="card__body">
-              <p class="meta mono">Iowa State Formula SAE · Fall 2026</p>
-              <h3><a class="card__link" href="projects/test-plates.html">Compression plates for accumulator testing</a></h3>
-              <p>Half-inch aluminum plates I designed and made so the HV team could load-test its accumulator casings on a universal testing machine. The casings had to hold 16 kN; the plates held the 18 kN test load without any issues.</p>
-              <div class="tags"><span class="tag">Design</span><span class="tag">Fabrication</span><span class="tag">Testing</span></div>
-            </div>
-          </article>
-
-          <article class="card glow">
-            <div class="card__media">
-              <video muted loop playsinline preload="metadata" data-autoplay poster="assets/video/snap-fit-test-poster.webp" aria-label="Flexing a printed orange snap-fit latch by hand.">
-                <source src="assets/video/snap-fit-test.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="card__body">
-              <p class="meta mono">For the LV battery mount · Fall 2026</p>
-              <h3><a class="card__link" href="projects/snap-fit.html">Snap-fit joint study</a></h3>
-              <p>I printed six cantilever snap-fit versions, varying the thickness and height-to-width ratio to develop one latch that stays locked and another that releases by hand.</p>
-              <div class="tags"><span class="tag">SolidWorks</span><span class="tag">3D printing</span><span class="tag">Iteration</span></div>
-            </div>
-          </article>
-
-          <!-- new project cards go above this line -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Vehicle simulation: the team's code, shown part by part -->
+<!-- Vehicle simulation: the team's code, shown part by part -->
     <section class="section sim" id="simulation" aria-labelledby="sim-title">
       <div class="wrap">
         <div class="section-head">
@@ -232,16 +191,17 @@
     </section>
 
     <!-- Side projects: hardware, CAD and code in one filterable grid -->
-    <section class="section section--alt" id="builds" aria-labelledby="builds-title">
+    <section class="section section--alt" id="projects" aria-labelledby="projects-title">
+      <span id="builds" class="section-anchor" aria-hidden="true"></span>
       <div class="wrap">
         <div class="section-head">
-          <h2 id="builds-title">Side projects</h2>
-          <p>Things I've built, modeled and coded on my own time, from a drone to tools that save me hours. None of them needs a page of its own.</p>
+          <h2 id="projects-title">More Projects</h2>
+          <p>Smaller Formula SAE projects, personal builds, CAD and code. Open a linked card for the full design and testing story.</p>
         </div>
 
         <div class="builds" data-builds>
           <div class="builds__bar">
-            <div class="builds__filters" role="group" aria-label="Filter side projects">
+            <div class="builds__filters" role="group" aria-label="Filter more projects">
               <button type="button" data-filter="all" aria-pressed="true">All</button>
               <button type="button" data-filter="hardware" aria-pressed="false">Hardware &amp; CAD</button>
               <button type="button" data-filter="code" aria-pressed="false">Code</button>
@@ -250,25 +210,22 @@
           </div>
 
           <div class="builds__grid">
-            <article class="build-card glow" data-group="built" data-build-card>
-              <div class="build-card__stage">
-                <figure class="build-slide" data-cap="V1 in the air">
-                  <video muted loop playsinline preload="none" data-autoplay poster="assets/video/drone-flight-poster.webp" aria-label="Drone V1 hovering above campus buildings."><source src="assets/video/drone-flight.mp4" type="video/mp4"></video>
-                </figure>
-                <figure class="build-slide" data-cap="Printed X-frame" hidden>
-                  <img src="assets/img/drone-v2-front-1600.webp" srcset="assets/img/drone-v2-front-800.webp 800w, assets/img/drone-v2-front-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1600" height="2133" loading="lazy" decoding="async" data-zoom alt="Drone V2 on a table: black printed X-frame, two-blade props and an XT60 lead.">
-                </figure>
-                <figure class="build-slide" data-cap="Wiring the center bay" hidden>
-                  <video muted loop playsinline preload="none" poster="assets/video/drone-v2-bench-poster.webp" aria-label="Close-up of wiring inside the center bay of the black drone frame."><source src="assets/video/drone-v2-bench.mp4" type="video/mp4"></video>
-                </figure>
-              </div>
-              <div class="build-card__body">
-                <div class="build-card__head">
-                  <h3>Quadcopter drone</h3>
-                  <p class="build-card__cap">V1 in the air</p>
-                </div>
-              </div>
-            </article>
+<article class="build-card glow build-card--detail" data-group="built" data-build-card>
+ <div class="build-card__stage"><figure class="build-slide" data-cap="Basket compression-strength testing"><video muted loop playsinline preload="none" data-autoplay poster="assets/video/plates-press-poster.webp" aria-label="A battery basket being compressed between test plates in a universal testing machine."><source src="assets/video/plates-press.mp4" type="video/mp4"></video></figure>
+<figure class="build-slide" data-cap="Plates I cut, drilled and tapped" hidden><img src="assets/img/instron-plates-1600.webp" loading="lazy" decoding="async" data-zoom alt="Aluminum compression plates on the fixture table."></figure>
+<figure class="build-slide" data-cap="Cut aluminum parts" hidden>
+                  <img src="assets/img/shop-sheet-parts-1600.webp" srcset="assets/img/shop-sheet-parts-800.webp 800w, assets/img/shop-sheet-parts-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1600" height="2133" loading="lazy" decoding="async" data-zoom alt="Flat aluminum parts, including one with a large round cut-out, on a perforated fixture table.">
+                </figure></div>
+ <div class="build-card__body"><div class="build-card__head"><h3><a class="build-card__detail" href="projects/test-plates.html">Compression Test Plates</a></h3><p class="build-card__cap">Basket compression-strength testing</p></div></div>
+</article>
+<article class="build-card glow build-card--detail" data-group="built" data-build-card>
+ <div class="build-card__stage"><figure class="build-slide" data-cap="Six printed latch iterations"><video muted loop playsinline preload="none" data-autoplay poster="assets/video/snap-fit-test-poster.webp" aria-label="Flexing a printed snap-fit latch by hand."><source src="assets/video/snap-fit-test.mp4" type="video/mp4"></video></figure>
+<figure class="build-slide" data-cap="Printed latch prototypes" hidden><img src="assets/img/snap-fit-iterations-1600.webp" loading="lazy" decoding="async" data-zoom alt="Two printed cantilever snap-fit prototypes on a filament spool."></figure>
+<figure class="build-slide" data-cap="Locking and releasable latches" hidden><img src="assets/img/snap-fit-1600.webp" loading="lazy" decoding="async" data-zoom alt="Printed snap-fit latch variants developed for the battery mount."></figure></div>
+ <div class="build-card__body"><div class="build-card__head"><h3><a class="build-card__detail" href="projects/snap-fit.html">Snap-Fit Joint Study</a></h3><p class="build-card__cap">Six printed latch iterations</p></div></div>
+</article>
+
+
 
             <article class="build-card glow" data-group="built" data-build-card>
               <div class="build-card__stage">
@@ -278,7 +235,7 @@
               </div>
               <div class="build-card__body">
                 <div class="build-card__head">
-                  <h3>Electromagnetic induction experiment</h3>
+                  <h3>Electromagnetic Induction Experiment</h3>
                   <p class="build-card__cap">Spinning magnets, lighting an LED</p>
                 </div>
               </div>
@@ -298,7 +255,7 @@
               </div>
               <div class="build-card__body">
                 <div class="build-card__head">
-                  <h3>IR fan remote</h3>
+                  <h3>IR Fan Remote</h3>
                   <p class="build-card__cap">Breadboard prototype</p>
                 </div>
               </div>
@@ -312,7 +269,7 @@
               </div>
               <div class="build-card__body">
                 <div class="build-card__head">
-                  <h3>Arduino car</h3>
+                  <h3>Arduino Car</h3>
                   <p class="build-card__cap">It does a wheelie</p>
                 </div>
               </div>
@@ -338,16 +295,14 @@
                 <figure class="build-slide" data-cap="Welds" hidden>
                   <img src="assets/img/shop-welds-1600.webp" srcset="assets/img/shop-welds-800.webp 800w, assets/img/shop-welds-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1600" height="2133" loading="lazy" decoding="async" data-zoom alt="Steel plate with several weld beads and a welded T-joint on a fixture table.">
                 </figure>
-                <figure class="build-slide" data-cap="Cut aluminum parts" hidden>
-                  <img src="assets/img/shop-sheet-parts-1600.webp" srcset="assets/img/shop-sheet-parts-800.webp 800w, assets/img/shop-sheet-parts-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1600" height="2133" loading="lazy" decoding="async" data-zoom alt="Flat aluminum parts, including one with a large round cut-out, on a perforated fixture table.">
-                </figure>
+
                 <figure class="build-slide" data-cap="Bandsaw" hidden>
                   <video muted loop playsinline preload="none" poster="assets/video/shop-bandsaw-poster.webp" aria-label="A semi-automatic horizontal bandsaw cutting stock."><source src="assets/video/shop-bandsaw.mp4" type="video/mp4"></video>
                 </figure>
               </div>
               <div class="build-card__body">
                 <div class="build-card__head">
-                  <h3>Machine shop training</h3>
+                  <h3>Machine Shop Training</h3>
                   <p class="build-card__cap">Manual milling</p>
                 </div>
               </div>
@@ -355,25 +310,7 @@
 
 
 
-            <article class="build-card glow" data-group="cad" data-build-card>
-              <div class="build-card__stage build-card__stage--cad">
-                <figure class="build-slide" data-cap="Pack assembly">
-                  <img src="assets/img/lv-pack-solidworks-1600.webp" srcset="assets/img/lv-pack-solidworks-800.webp 800w, assets/img/lv-pack-solidworks-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="1537" height="865" loading="lazy" decoding="async" data-zoom alt="SolidWorks window with the battery pack assembly: black pack under a gray mount, feature tree on the left.">
-                </figure>
-                <figure class="build-slide" data-cap="Fuse board, 3D" hidden>
-                  <img src="assets/img/lv-fuse-board-1600.webp" srcset="assets/img/lv-fuse-board-800.webp 800w, assets/img/lv-fuse-board-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="472" height="802" loading="lazy" decoding="async" data-zoom alt="3D view of the fuse board: nine fuses, cell pads and a balance connector.">
-                </figure>
-                <figure class="build-slide" data-cap="Fuse board, layout" hidden>
-                  <img src="assets/img/lv-fuse-board-2d-1600.webp" srcset="assets/img/lv-fuse-board-2d-800.webp 800w, assets/img/lv-fuse-board-2d-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="371" height="710" loading="lazy" decoding="async" data-zoom alt="2D layout of the fuse board in Altium: fuses F1 to F9 between cell pads, balance pads and the POS+ output.">
-                </figure>
-              </div>
-              <div class="build-card__body">
-                <div class="build-card__head">
-                  <h3>Low-voltage battery pack</h3>
-                  <p class="build-card__cap">Pack assembly</p>
-                </div>
-              </div>
-            </article>
+
 
             <article class="build-card glow" data-group="cad" data-build-card>
               <div class="build-card__stage build-card__stage--cad">
@@ -410,7 +347,7 @@
             <article class="code-item build-card--code glow" data-group="code" data-build-card>
               <div class="code-item__text">
                 <p class="meta mono">Python · Windows</p>
-                <h3>Capture tool</h3>
+                <h3>Capture Tool</h3>
                 <p>Press F8 to copy the selected text and save it with the window title to the right note: AI chats, emails, writing or everything else. A small green popup confirms how many characters were saved. I packaged it with PyInstaller so it runs in the background as an executable.</p>
               </div>
               <figure class="codewin" aria-label="Excerpt of sorter.py from the capture tool">
@@ -440,7 +377,7 @@
             <article class="code-item build-card--code glow" data-group="code" data-build-card>
               <div class="code-item__text">
                 <p class="meta mono">JavaScript · Chrome extension</p>
-                <h3>Scroll-Lock for AI chats</h3>
+                <h3>Scroll-Lock For AI Chats</h3>
                 <p>ChatGPT, Gemini, Claude and Grok can jump to the bottom while generating a response, making it hard to keep your place while reading. This extension allows scrolling for the first few seconds after loading so you reach the newest message, then blocks scrolling requested by the page. It has no popup, storage or background script. I kept it open source so anyone can check the code that runs on their pages.</p>
               </div>
               <figure class="codewin" aria-label="Excerpt of content.js from the Scroll-Lock extension">
@@ -477,7 +414,7 @@
             <article class="code-item build-card--code glow" data-group="code" data-build-card>
               <div class="code-item__text">
                 <p class="meta mono">C++ · Arduino</p>
-                <h3>Joystick motor test</h3>
+                <h3>Joystick Motor Test</h3>
                 <p>I wrote two programs to test the drone's motors and props by controlling the ESC directly from a joystick. The first maps the stick to throttle on a curve, allowing finer control near zero. The second increases throttle by about 5% per push and limits it for bench testing with a prop attached. Pressing the stick cuts the motor in both programs.</p>
               </div>
               <figure class="codewin" aria-label="Excerpt of the joystick motor step-test sketch">
@@ -515,6 +452,7 @@
                 </div>
               </figure>
             </article>
+          <!-- new project cards go above this line -->
           </div>
         </div>
       </div>
