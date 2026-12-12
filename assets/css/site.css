@@ -477,3 +477,16 @@ h1,h2,h3,h4 { font-weight:650; }
  main p:not(.mono):not(.meta):not(.label):not(.build-card__cap):not(.build-card__media-count), .prose li, .site-footer p { transition:transform .24s ease,text-shadow .24s ease; }
  main p:not(.mono):not(.meta):not(.label):not(.build-card__cap):not(.build-card__media-count):hover, .prose li:hover, .site-footer p:hover { transform:translateX(4px); text-shadow:0 0 10px color-mix(in srgb,var(--accent) 55%,transparent),0 0 22px color-mix(in srgb,var(--accent) 25%,transparent); }
 }
+
+/* Contact returns to a single, left-aligned stack. */
+.site-footer > .wrap { display:block; }
+.site-footer__mail { margin-top:24px; }
+.site-footer__links { margin-top:20px; }
+.site-footer__base { margin-top:40px; }
+/* Text glows wherever it is hovered, including headings and navigation. */
+@media (hover:hover) and (pointer:fine) {
+ :where(h1,h2,h3,h4,h5,h6,p,a,button,dt,dd,figcaption,label,li,span,strong,small):hover {
+  text-shadow:0 0 10px color-mix(in srgb,var(--accent) 55%,transparent),0 0 22px color-mix(in srgb,var(--accent) 25%,transparent);
+ }
+ .site-header :is(a,button):hover, .chapter--cad .chapter__title:hover { text-shadow:0 0 10px color-mix(in srgb,var(--accent) 55%,transparent),0 0 22px color-mix(in srgb,var(--accent) 25%,transparent); }
+}
