@@ -266,31 +266,32 @@ function initBuildsGrid() {
 
     buttons.forEach((btn) => btn.addEventListener("click", () => applyFilter(btn.dataset.filter)));
 
-    cards.forEach((card) => {
-      const slides = [...card.querySelectorAll(".build-slide")];
-      const thumbs = [...card.querySelectorAll("[data-slide]")];
-      const capEl = card.querySelector(".build-card__cap");
-      if (slides.length < 2 || !thumbs.length) return;
 
-      const selectSlide = (idx) => {
-        slides.forEach((slide, i) => {
-          const on = i === idx;
-          slide.hidden = !on;
-          const video = slide.querySelector("video");
-          if (video) {
-            if (on && !reduceMotion) video.play().catch(() => {});
-            else video.pause();
-          }
-          if (on && capEl && slide.dataset.cap) capEl.textContent = slide.dataset.cap;
-        });
-        thumbs.forEach((t, i) => t.setAttribute("aria-pressed", String(i === idx)));
-      };
-
-      thumbs.forEach((t) =>
-        t.addEventListener("click", () => selectSlide(Number(t.dataset.slide)))
-      );
-    });
   });
+}
+
+
+// One shared photo clock; a video owns its turn until it ends.
+function initMediaGalleries() {
+ const states=[];
+ document.querySelectorAll('[data-build-card], [data-gallery]').forEach(card=>{
+  const slides=[...card.querySelectorAll('.build-slide')]; if(slides.length<2)return;
+  const stage=card.querySelector('.build-card__stage')||card;
+  const cap=card.querySelector('.build-card__cap'); let index=0,visible=false;
+  function show(n){
+   index=(n+slides.length)%slides.length;
+   slides.forEach((s,i)=>{s.hidden=i!==index; const v=s.querySelector('video');if(v){v.loop=false;v.removeAttribute('data-autoplay');v.pause();if(i===index){v.currentTime=0;if(visible&&!reduceMotion)v.play().catch(()=>{});}}});
+   if(cap&&slides[index].dataset.cap)cap.textContent=slides[index].dataset.cap;
+  }
+  for(const [delta,label,symbol] of [[-1,'Previous view','‹'],[1,'Next view','›']]){
+   const b=document.createElement('button');b.type='button';b.className='gallery-arrow '+(delta<0?'gallery-arrow--prev':'gallery-arrow--next');b.setAttribute('aria-label',label);b.textContent=symbol;b.addEventListener('click',()=>show(index+delta));stage.append(b);
+  }
+  slides.forEach(s=>s.querySelector('video')?.addEventListener('ended',()=>{if(!document.querySelector('.lightbox')?.open)show(index+1);}));
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;const v=slides[index].querySelector('video');if(v){if(visible&&!reduceMotion)v.play().catch(()=>{});else v.pause();}},{threshold:0.15}).observe(stage);
+  show(0);
+  states.push(()=>{if(visible&&!card.hidden&&!slides[index].querySelector('video')&&!card.contains(document.activeElement))show(index+1);});
+ });
+ if(!reduceMotion)setInterval(()=>{if(!document.hidden&&!document.querySelector('.lightbox')?.open)states.forEach(next=>next());},8000);
 }
 
 initHeader();
@@ -299,6 +300,7 @@ initHeroSlides();
 initBuildsGrid();
 initTabs();
 initNav();
+initMediaGalleries();
 initAutoplayVideos();
 initSectionSpy("[data-chapter]", ".rail a");
 initSectionSpy(".prose section[id]", ".toc a");
