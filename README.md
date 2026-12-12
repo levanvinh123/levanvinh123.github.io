@@ -61,3 +61,15 @@ Colours come from the variables at the top of `site.css`: light values in `:root
 - Every photo has alt text that says what is in it.
 
 Team logo: the current profile mark from [Formula SAE at Iowa State](https://www.instagram.com/iowastateformulasae/), used beside the affiliated projects.
+
+
+## Snap-fit study media
+
+`python tools/build_snapfit_media.py` builds the eight on-demand test demonstrations and the two
+separate side views from the archived originals. Test 5's two main parts are joined in order.
+Use `--all` to rebuild them. These 720p clips use `preload="none"`; study posters are assigned
+near the viewport, only one study clip plays at a time, and off-screen clips pause.
+
+The public geometry CSV contains nominal CAD/mesh dimensions, not measured print dimensions or
+force results. The full per-test notes and original CAD backup are kept in the local project and
+media archives rather than published with the website.

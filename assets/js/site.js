@@ -403,6 +403,39 @@ function initMediaGalleries() {
     }, 8000);
 }
 
+// Study recordings are on demand: nearby posters, one player, no off-screen decoding.
+function initStudyVideos() {
+  const videos = [...document.querySelectorAll("video[data-study-video]")];
+  if (!videos.length) return;
+  const preview = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        if (target.dataset.poster) target.poster = target.dataset.poster;
+        preview.unobserve(target);
+      });
+    },
+    { rootMargin: "500px 0px" },
+  );
+  const visibility = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) target.pause();
+    });
+  });
+  videos.forEach((video) => {
+    preview.observe(video);
+    visibility.observe(video);
+    video.addEventListener("play", () => {
+      videos.forEach((other) => {
+        if (other !== video) other.pause();
+      });
+    });
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) videos.forEach((video) => video.pause());
+  });
+}
+
 initHeader();
 initThemeToggle();
 initHeroSlides();
@@ -411,6 +444,7 @@ initTabs();
 initNav();
 initMediaGalleries();
 initAutoplayVideos();
+initStudyVideos();
 initSectionSpy("[data-chapter]", ".rail a");
 initSectionSpy(".prose section[id]", ".toc a");
 initHoverVideos();

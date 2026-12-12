@@ -32,6 +32,16 @@ WEBP_QUALITY = 78
 
 # source file name -> output base name
 PHOTOS = {
+    "Snap-fit study/8 Tests in total.jpg": "snapfit-eight-tests",
+    "Snap-fit study/Analysis/Beam profiles.png": "snapfit-beam-profiles",
+    "Snap-fit study/CAD views/Test 01.png": "snapfit-cad-01",
+    "Snap-fit study/CAD views/Test 02.png": "snapfit-cad-02",
+    "Snap-fit study/CAD views/Test 03.png": "snapfit-cad-03",
+    "Snap-fit study/CAD views/Test 04.png": "snapfit-cad-04",
+    "Snap-fit study/CAD views/Test 05.png": "snapfit-cad-05",
+    "Snap-fit study/CAD views/Test 06.png": "snapfit-cad-06",
+    "Snap-fit study/CAD views/Test 07.png": "snapfit-cad-07",
+    "Snap-fit study/CAD views/Test 08.png": "snapfit-cad-08",
     "LV prototypes/CAD references/cad-v5-case-iso.png": "lv-prototype-cad-early",
     "LV prototypes/CAD references/cad-v7-case-iso.png": "lv-prototype-cad-old",
     "LV prototypes/CAD references/cad-v10-case-iso.png": "lv-prototype-cad-new",

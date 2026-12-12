@@ -1,0 +1,9 @@
+﻿Test,In-plane thickness t (mm),Out-of-plane width b (mm),Base / planar envelope (mm),Straight shank before fillets (mm),Unfilleted arm profile height (mm),Hook-face horizontal overhang (mm),Hook-face CAD reference angle (deg),Center opening (mm),Source type
+1,,,60 × 50,,,,,,Mesh / print-project reference
+2,2.5,6.0,60 × 50,35.0,55.0,10.0,85.0,,Parametric CAD
+3,2.5,5.0,60 × 55,35.0,55.0,10.0,95.0,,Parametric CAD
+4,2.5,5.0,60 × 55,35.0,55.0,11.0,97.5,30 × 15,Parametric CAD
+5,3.5,5.0,60 × 55,35.0,55.0,11.0,75.0,30 × 15,Parametric CAD
+6,2.5,5.0,60 × 55,35.0,55.0,11.0,75.0,30 × 15,Parametric CAD
+7,4.5 → 2.5,5.0,60 × 55,35.0,55.0,11.0,75.0,30 × 15,Parametric CAD
+8,4.5,5.0,60 × 55,,,,,,Mesh cross-section check
