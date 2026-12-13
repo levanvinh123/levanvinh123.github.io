@@ -103,9 +103,9 @@
           <p class="mono">ISU Lab for Advanced Protective Technology</p>
           <h1>Fire and emissions testing</h1>
           <p class="project-hero__lead">
-            I work as a research assistant with the lab's cone calorimeter, gas analyzers, diluter
-            and impactor. Alongside running tests, I'm helping expand the setup so we can collect
-            more measurements together.
+            I run fire and emissions tests, calibrate the measurement equipment and help expand the
+            lab's DAQ and support frame. The work connects the heat, gases and particles from a test
+            with the equipment needed to measure them.
           </p>
         </div>
       </section>
@@ -140,179 +140,195 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
-              <li><a href="#setup">The setup</a></li>
-              <li><a href="#tests">Running the tests</a></li>
-              <li><a href="#daq">More channels on the DAQ</a></li>
-              <li><a href="#duct">Duct frame and sampling line</a></li>
+              <li><a href="#setup">Combustion and emissions</a></li>
+              <li><a href="#tests">Gas and smoke measurements</a></li>
+              <li><a href="#particles">Particle size distribution</a></li>
+              <li><a href="#daq">LabVIEW expansion</a></li>
+              <li><a href="#duct">Frame and sensor mounts</a></li>
             </ol>
           </nav>
         </aside>
 
         <article class="prose">
-          <aside class="project-brief" aria-label="Project overview">
-            <p>
-              <strong>Goal</strong
-              ><span>Run fire tests and bring more measurements into one setup.</span>
-            </p>
-            <p>
-              <strong>My part</strong
-              ><span
-                >Testing and calibration, LabVIEW/NI DAQ work, and help with the duct frame and
-                sensor mounts.</span
-              >
-            </p>
-            <p>
-              <strong>Current state</strong
-              ><span
-                >The lab runs tests. The expanded DAQ and full-system layout are still in
-                progress.</span
-              >
-            </p>
-          </aside>
-
           <section id="setup">
-            <h2><span class="mono">01</span>The setup</h2>
+            <h2>Measuring combustion and emissions</h2>
             <p>
-              The cone calorimeter is at the center of the setup, with gas analyzers, a diluter and
-              an impactor for analyzing the smoke and collecting particles. My work involves both
-              running the equipment and helping connect the different measurements.
+              I work as an undergraduate research assistant with the lab's cone calorimeter and
+              emissions equipment, running tests on protective fabrics and lithium-ion cells. My
+              work includes calibration and testing, and I'm adding thermocouple channels in LabVIEW
+              while helping with the duct frame and sensor mounts.
+            </p>
+            <p>
+              The cone heater exposes a sample to radiant heat. A load cell tracks its mass, the gas
+              analyzer measures O₂, CO and CO₂ in the exhaust, and a laser measures how much light
+              passes through the smoke. Together, those channels describe heat release, mass loss,
+              gas composition and smoke production during the test.
             </p>
             <figure class="figure">
               <img
+                alt="The lab as it is now: the exhaust duct on aluminum extrusion frames, gas analyzers, the DAQ desk with a laptop, and the cone calorimeter on the left."
+                data-zoom=""
+                decoding="async"
+                height="1200"
+                loading="lazy"
+                sizes="(max-width: 900px) 100vw, 60vw"
                 src="../assets/img/lab-cone-1600.webp"
                 srcset="
                   ../assets/img/lab-cone-800.webp   800w,
                   ../assets/img/lab-cone-1600.webp 1600w
                 "
-                sizes="(max-width: 900px) 100vw, 60vw"
                 width="1600"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="The lab as it is now: the exhaust duct on aluminum extrusion frames, gas analyzers, the DAQ desk with a laptop, and the cone calorimeter on the left."
               />
               <figcaption class="mono">
                 The setup as it is now: duct on the extrusion frames, analyzers on the right, the
                 DAQ desk in the middle.
               </figcaption>
             </figure>
+            <p>
+              The manual's reference test uses an incident heat flux of
+              <strong>50 kW/m²</strong> over an exposed area of <strong>81 cm²</strong>. ConeCalc
+              records the sample mass and geometry along with ambient temperature and humidity, then
+              collects a <strong>60-second baseline</strong> before exposure. Those values describe
+              the reference procedure in the manual, with test conditions chosen for the material
+              and study.
+            </p>
+            <p>
+              Heat release rate is calculated from oxygen consumption. The timing of exposure,
+              ignition and the end of flaming is recorded alongside the measurements, which helps
+              relate changes in the data to what happened to the sample.
+            </p>
+          </section>
+          <section id="tests">
+            <h2>Gas calibration and measurement quality</h2>
+            <p>
+              I calibrate the gas analyzers and smoke measurement system as part of the testing
+              work. The SERVOMEX analyzer uses nitrogen for the zero reference, air at
+              <strong>20.950% O₂</strong> for the oxygen span, and a known CO/CO₂ mixture for those
+              gas channels. The readings need time to stabilize before the calibration is accepted.
+            </p>
+            <p>
+              The manual specifies <strong>3.0–3.5 L/min</strong> through the analyzer sampling-flow
+              gauges. That is the small gas stream reaching the analyzer, separate from the much
+              larger exhaust flow through the duct. Soot in the filter or tubing can restrict this
+              stream, while the drying system removes moisture before it reaches the instruments. A
+              drifting reading therefore needs the sampling path checked as well as the analyzer.
+            </p>
+            <p>
+              Smoke is measured from the reduction in laser light transmitted across the duct. Its
+              zero and balance checks establish the reference before a test. The laser cover and
+              unused duct ports also need to be closed because stray light and air leakage can
+              change the measurement conditions.
+            </p>
+            <p>
+              The sample holder needs attention too. Contact between the load-cell support and
+              nearby tubing or the chamber can affect the mass reading. Keeping those parts clear
+              helps separate actual sample mass loss from mechanical interference.
+            </p>
+          </section>
+          <section id="particles">
+            <h2>Particle collection and size distribution</h2>
+            <p>
+              The lab uses a <strong>14-stage impactor</strong>, with stages labelled 2–15, to
+              collect particles across different size ranges. Each stage holds a filter that is
+              weighed before and after the test. Comparing the mass gained at each stage gives a
+              mass-based picture of the particle-size distribution.
+            </p>
             <figure class="figure figure--pair">
               <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                data-autoplay
-                poster="../assets/video/lab-sampling-poster.webp"
                 aria-label="A sampling pump and tubing on a shelf of the extrusion frame."
+                data-autoplay=""
+                loop=""
+                muted=""
+                playsinline=""
+                poster="../assets/video/lab-sampling-poster.webp"
+                preload="none"
               >
                 <source src="../assets/video/lab-sampling.mp4" type="video/mp4" />
               </video>
               <img
-                src="../assets/img/lab-impactor-1600.webp"
-                width="1080"
+                alt="Gloved hands holding a filter case next to a lab balance and rows of stainless impactor stages."
+                data-zoom=""
+                decoding="async"
                 height="610"
                 loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="Gloved hands holding a filter case next to a lab balance and rows of stainless impactor stages."
+                src="../assets/img/lab-impactor-1600.webp"
+                width="1080"
               />
               <figcaption class="mono">
                 The sampling pump and lines, and bench work between tests: impactor stages, filters
                 and the balance.
               </figcaption>
             </figure>
-          </section>
-
-          <section id="tests">
-            <h2><span class="mono">02</span>Running the tests</h2>
             <p>
-              I run tests on protective fabrics and lithium-ion cells, collecting heat release rate,
-              smoke and gas data. The cone heater exposes the sample to radiant heat, and the
-              exhaust measurements help show how it burns. Heat release rate is calculated from
-              oxygen consumption, while the analyzer also records CO and CO₂.
-            </p>
-            <h3>Checking the measurements</h3>
-            <p>
-              Calibration is part of my testing work, alongside operating the equipment. The lab's
-              procedure checks exhaust flow, the smoke measurement system and the gas analyzers
-              before a run. Nitrogen provides the zero reference for the analyzers, while air and a
-              known span-gas mixture provide the upper references. That distinction matters because
-              nitrogen is a calibration gas here, rather than another exhaust-gas reading.
+              The filter measurements use an analytical balance with a draft shield. Air movement,
+              vibration, contamination and a reading that is still drifting can affect a small mass
+              difference, which is why consistent handling and waiting for a stable reading matter.
+              The stage labels also need to stay linked to the before-and-after measurements.
             </p>
             <p>
-              A number on the screen only helps if the sample is reaching the sensor properly.
-              Moisture, soot buildup and restricted tubing can affect that path, which is why the
-              sampling pump, filter and drying system matter alongside the calibration itself.
-            </p>
-            <h3>Looking at the smoke particles</h3>
-            <p>
-              The impactor collects particles on filters across 14 stages, giving a way to examine
-              how the collected mass is distributed across particle sizes. The filters are weighed
-              before and after a test. Small mass changes make careful handling and a stable balance
-              reading important, since contamination, air movement and vibration can affect the
-              result.
-            </p>
-            <p>
-              The setup also uses optical and scanning mobility particle sizers (OPS and SMPS).
-              Diluters reduce the smoke concentration before it reaches those instruments, keeping
-              the sample within a usable range. These measurements add particle information
-              alongside the cone's heat release, smoke and gas data.
+              Optical and scanning mobility particle sizers (OPS and SMPS) add particle measurements
+              alongside the collected filters. The setup uses
+              <strong>10× and 100× diluters</strong> depending on the smoke concentration. The more
+              concentrated samples need greater dilution to keep the instruments from being
+              overloaded. Soot buildup in a diluter nozzle can also reduce flow, making cleaning
+              part of keeping the sampling conditions consistent.
             </p>
           </section>
-
           <section id="daq">
-            <h2><span class="mono">03</span>More channels on the DAQ</h2>
+            <h2>Adding temperature and gas channels in LabVIEW</h2>
             <p>
-              I'm adding thermocouple channels to the LabVIEW and NI DAQ setup, with space in the
-              program for more later. I'm also working on bringing the gas analyzer readings onto
-              the same LabVIEW screen, making it easier to follow temperatures and gases together
-              during a test. That integration is still in progress. The cone's existing ConeCalc
-              software continues to handle its own test data.
+              The cone already records its test data in ConeCalc. I'm expanding the separate LabVIEW
+              and NI DAQ setup with <strong>five type-K thermocouple channels</strong>, reading
+              temperature in °C, and leaving room for more channels later.
             </p>
             <figure class="figure figure--pair">
               <img
-                src="../assets/img/cone-daq-800.webp"
-                width="800"
+                alt="An NI thermocouple module on its Hi-Speed USB carrier, held up next to the lab's aluminum frame and wiring."
+                data-zoom=""
+                decoding="async"
                 height="1067"
                 loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="An NI thermocouple module on its Hi-Speed USB carrier, held up next to the lab's aluminum frame and wiring."
+                src="../assets/img/cone-daq-800.webp"
+                width="800"
               />
               <img
-                src="../assets/img/cone-labview-800.webp"
-                width="800"
+                alt="Laptop screen with a LabVIEW front panel titled Multi-Channel Thermocouple DAQ: five DAQmx channel selectors, type K, degrees C, 0 to 1000."
+                data-zoom=""
+                decoding="async"
                 height="600"
                 loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="Laptop screen with a LabVIEW front panel titled Multi-Channel Thermocouple DAQ: five DAQmx channel selectors, type K, degrees C, 0 to 1000."
+                src="../assets/img/cone-labview-800.webp"
+                width="800"
               />
               <figcaption class="mono">
                 The NI thermocouple module on its USB carrier, and the LabVIEW panel I'm setting up
                 for it: five type-K channels, read in °C.
               </figcaption>
             </figure>
+            <p>
+              I'm also working out how to bring the gas-analyzer readings onto the same LabVIEW
+              screen. The aim is to make temperatures and gas readings easier to follow together
+              during a test and reduce the need to check separate displays. The thermocouple panel
+              is being developed, and the gas integration is still in progress.
+            </p>
             <figure class="figure figure--pair">
               <img
-                src="../assets/img/lab-daq-wired-800.webp"
-                width="800"
+                alt="The NI module wired to thermocouple leads on a shelf of the extrusion frame, next to the duct."
+                data-zoom=""
+                decoding="async"
                 height="600"
                 loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="The NI module wired to thermocouple leads on a shelf of the extrusion frame, next to the duct."
+                src="../assets/img/lab-daq-wired-800.webp"
+                width="800"
               />
               <video
-                muted
-                loop
-                playsinline
-                preload="none"
-                data-autoplay
-                poster="../assets/video/lab-labview-poster.webp"
                 aria-label="LabVIEW plotting on a laptop, then the duct and the analyzer desk."
+                data-autoplay=""
+                loop=""
+                muted=""
+                playsinline=""
+                poster="../assets/video/lab-labview-poster.webp"
+                preload="none"
               >
                 <source src="../assets/video/lab-labview.mp4" type="video/mp4" />
               </video>
@@ -321,58 +337,69 @@
               </figcaption>
             </figure>
           </section>
-
           <section id="duct">
-            <h2><span class="mono">04</span>Duct frame and sampling line</h2>
+            <h2>Duct support and sensor mounting</h2>
             <p>
-              The exhaust duct is being extended into a system about 5 m long. I'm helping design
-              the frame that supports the duct sections and working out how to attach the sensors
-              reliably.
+              I'm helping design the frame that holds the duct sections and the mounts that attach
+              sensors to the system. The assembly drawing shows a frame
+              <strong>5.03 m long, 0.99 m deep and 2.13 m tall</strong>. The supporting structure,
+              sampling lines and measurement ports all need to fit into that arrangement.
             </p>
             <p>
-              The gas sampling line and sensor mounts are also part of that work. The drawing and
-              CAD below show the planned arrangement, which is still in progress.
+              This connects the CAD work to the measurement setup. The supports have to hold the
+              duct sections in position, while the sensor mounts and tubing routes need to work with
+              the available access and connections. I'm still working through that layout with the
+              lab.
             </p>
             <figure class="figure">
               <img
+                alt="Full system assembly drawing in five views: a 5.03 m long, 2.13 m tall extrusion frame with ducts, analyzers and gas cylinders."
+                data-zoom=""
+                decoding="async"
+                height="647"
+                loading="lazy"
+                sizes="(max-width: 900px) 100vw, 60vw"
                 src="../assets/img/lab-assembly-drawing-1600.webp"
                 srcset="
                   ../assets/img/lab-assembly-drawing-800.webp   800w,
                   ../assets/img/lab-assembly-drawing-1600.webp 1467w
                 "
-                sizes="(max-width: 900px) 100vw, 60vw"
                 width="1467"
-                height="647"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="Full system assembly drawing in five views: a 5.03 m long, 2.13 m tall extrusion frame with ducts, analyzers and gas cylinders."
               />
               <figcaption class="mono">
-                The full system assembly: the frame is 5.03&nbsp;m long, 0.99&nbsp;m deep and
-                2.13&nbsp;m tall.
+                The full system assembly: the frame is 5.03 m long, 0.99 m deep and 2.13 m tall.
               </figcaption>
             </figure>
+            <p>
+              The CAD below shows the full arrangement in progress, with a person included for
+              scale.
+            </p>
             <figure class="figure">
               <img
+                alt="CAD of the full setup on two rolling frames: ducting, blowers, a large transition section, three sample stations, valves and gas cylinders, with a human figure for scale."
+                data-zoom=""
+                decoding="async"
+                height="721"
+                loading="lazy"
+                sizes="(max-width: 900px) 100vw, 60vw"
                 src="../assets/img/lab-setup-cad-1600.webp"
                 srcset="
                   ../assets/img/lab-setup-cad-800.webp   800w,
                   ../assets/img/lab-setup-cad-1600.webp 1600w
                 "
-                sizes="(max-width: 900px) 100vw, 60vw"
                 width="1502"
-                height="721"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="CAD of the full setup on two rolling frames: ducting, blowers, a large transition section, three sample stations, valves and gas cylinders, with a human figure for scale."
               />
               <figcaption class="mono">
                 Still in progress: the full setup in CAD, with a person for scale.
               </figcaption>
             </figure>
           </section>
+          <p class="reference-note">
+            Equipment details and reference conditions are based on Nathan Schmidt's
+            <cite>Cone Calorimeter Calibration &amp; Testing SOPs</cite>, updated 13 September 2026,
+            pp. 8–12, 20–23, 31–32 and 48–56. The reference conditions describe the lab procedure,
+            not measured results from a particular experiment.
+          </p>
         </article>
       </div>
 
