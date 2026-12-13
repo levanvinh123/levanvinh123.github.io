@@ -30,6 +30,7 @@
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
     <link rel="stylesheet" href="../assets/css/project.css?v=ce84985c" />
+    <link rel="stylesheet" href="../assets/css/lv-battery.css?v=b950f210" />
     <script src="../assets/js/site.js?v=734d123f" defer></script>
   </head>
   <body>
@@ -146,6 +147,7 @@
               <li><a href="#problem">Initial requirements</a></li>
               <li><a href="#designs">Connections and first prototype</a></li>
               <li><a href="#enclosure">Enclosure refinement</a></li>
+              <li><a href="#connector-mounts">Connectors and cell retention</a></li>
               <li><a href="#prototypes">LV box and removable mount</a></li>
             </ol>
           </nav>
@@ -198,13 +200,13 @@
               Once I understood more about the available space and service access, I moved toward a
               compact enclosure with a separate removable mount.
             </p>
-            <figure class="figure">
+            <figure class="figure lv-early-concept">
               <img
                 alt="The preliminary concept used a hinged lid and toggle latch, before the mounting arrangement was settled."
                 data-zoom=""
                 decoding="async"
                 loading="lazy"
-                sizes="(max-width:900px) 100vw, 65vw"
+                sizes="(max-width:480px) 85vw, 300px"
                 src="../assets/img/lv-design-1-1600.webp"
                 srcset="
                   ../assets/img/lv-design-1-800.webp   800w,
@@ -253,10 +255,10 @@
                   decoding="async"
                   loading="lazy"
                   sizes="(max-width:900px) 100vw, 65vw"
-                  src="../assets/img/lv-native-v5-iso-1600.webp"
+                  src="../assets/img/lv-v5-fit-reference-1600.webp"
                   srcset="
-                    ../assets/img/lv-native-v5-iso-800.webp   800w,
-                    ../assets/img/lv-native-v5-iso-1600.webp 1600w
+                    ../assets/img/lv-v5-fit-reference-800.webp  800w,
+                    ../assets/img/lv-v5-fit-reference-1600.webp 807w
                   "
                 />
                 <figcaption>
@@ -265,6 +267,11 @@
                 </figcaption>
               </figure>
             </div>
+            <p>
+              The print let me handle the layout instead of judging it only on screen. I could check
+              the lid, the cell positions and how much room was left above them for the board and
+              connections. Those fit checks became more useful as the electrical layout developed.
+            </p>
             <h3>Trying a fusible neck in the busbar</h3>
             <p>
               I considered making the cell connection itself act as a fuse, with a narrow nickel
@@ -279,7 +286,6 @@
               PCB, while keeping nickel connections between the cells. This separated the
               current-carrying connection from the component intended to interrupt a fault.
             </p>
-
             <figure class="figure">
               <img
                 alt="The thin-neck busbar concept was smaller in the layout, but difficult to manufacture with the tools available."
@@ -313,7 +319,6 @@
                 and 30 A.
               </figcaption>
             </figure>
-
             <h3 id="fuses">Putting the fuses on a board</h3>
             <p>
               I switched to standard cell spacers and chose pure nickel over nickel-plated steel to
@@ -326,7 +331,13 @@
               balance connections and positive output. Wires from the nickel tabs connect through
               the board, with a JST-XH for balance leads and an XT60 for the output.
             </p>
-
+            <p>
+              The presentation lays out the connection sequence as well. Nickel tabs are spot-welded
+              to the cells, with attached wires running upward to through-hole pads on the fuse
+              board. That needs space for the wire bends, insulation and assembly access above the
+              cell tops. A box that only clears the cell dimensions can still leave nowhere
+              practical to make those connections.
+            </p>
             <figure class="figure figure--trio">
               <img
                 alt="3D view of the fuse board: nine fuses F1 to F9, cell pads B1+ to B9+, a balance connector and the POS+ output."
@@ -357,7 +368,6 @@
               />
               <figcaption class="mono">The board in 3D, its layout, and the schematic.</figcaption>
             </figure>
-
             <p>
               One of the earlier layouts with the fuse board measured 90×82×71.5 mm, about 42% less
               enclosure volume than the initial 102×104×86 mm concept. That comparison belongs to
@@ -366,14 +376,18 @@
             </p>
           </section>
           <section id="enclosure">
-            <h2>Refining the enclosure around the pack</h2>
+            <h2>Refining the enclosure around the connections and cells</h2>
             <p>
-              Once the internal arrangement made more sense, the enclosure work became more
-              specific. The later revisions include the lid flange, connector opening, fuse-board
-              supports and sealing features, rather than just a box around the cells. The blue
-              prints document those changes in the interior and the way the lid meets the case.
+              Once I settled on the fuse board, I had to work out how the rest of the pack would fit
+              around it. The enclosure needs room for the tabs and wires, support for the board,
+              access to the connectors and a way to hold the cells when the lid is tightened. I kept
+              changing the case as those details became clearer.
             </p>
-            <div class="prototype-pair">
+            <p>
+              The blue prints show that work around the interior, connector area and lid interface.
+              I used them to check the shape and fit before committing to the electrical assembly.
+            </p>
+            <div class="prototype-pair lv-interior-prints">
               <figure class="prototype-image">
                 <img
                   alt="Earlier blue printed enclosure interior."
@@ -405,29 +419,154 @@
                 <figcaption>Revised interior and lid-support features.</figcaption>
               </figure>
             </div>
-            <figure class="figure">
+            <h3 id="wire-clearance">Leaving room above the cells</h3>
+            <p>
+              The board sits above the cells, with space around it for the wires coming up from the
+              nickel tabs. I enlarged the area around the connections instead of making the
+              enclosure as tight as possible around the cell spacers. The wire route has to fit when
+              the pack is assembled, with enough clearance to keep the lid from trapping the wires
+              against the board or tabs.
+            </p>
+            <p>
+              The current CAD includes the board envelope, cell spacers and connector positions. The
+              transparent view below makes their relationship easier to see. The individual tab
+              wires still need to be routed and checked during assembly.
+            </p>
+            <figure class="figure lv-cad-view">
               <img
-                alt="V7 assembly reference, showing the board, connector and lid interface. The native screenshot preserves the CAD appearance."
+                alt="V10 battery assembly with the case and lid transparent, revealing the cells, board, spacers, connectors and lid projections."
                 data-zoom=""
                 decoding="async"
+                height="823"
                 loading="lazy"
-                sizes="(max-width:900px) 100vw, 65vw"
-                src="../assets/img/lv-native-v7-iso-1600.webp"
-                srcset="
-                  ../assets/img/lv-native-v7-iso-800.webp   800w,
-                  ../assets/img/lv-native-v7-iso-1600.webp 1600w
-                "
+                sizes="(max-width:650px) 100vw, 760px"
+                src="../assets/img/lv-v10-internal-1600.webp"
+                width="713"
               />
               <figcaption>
-                V7 assembly reference, showing the board, connector and lid interface. The native
-                screenshot preserves the CAD appearance.
+                V10 with the case and lid transparent. The board sits above the cells, while the lid
+                projections extend into the pack.
+              </figcaption>
+            </figure>
+            <h3 id="connector-mounts">Giving the connectors their own support</h3>
+            <p>
+              The four-wire JST-XH balance connector needs a defined place beside the board, with
+              room for its plug and wires. Its position matters during assembly and servicing,
+              because I still need to reach the connection after the cells and board are in the
+              case.
+            </p>
+            <p>
+              For the main output, I'm refining the flanged XT60 mount around screws and heat-set
+              threaded inserts. The aim is to transfer the force from connecting and disconnecting
+              the plug into the enclosure, instead of pulling on the internal wires or their solder
+              joints. The insert seats and surrounding case material are part of that mounting
+              detail, alongside clearance for installing the connector.
+            </p>
+            <div class="lv-detail-pair">
+              <figure class="figure lv-cad-view">
+                <img
+                  alt="Top view of the transparent V10 assembly, showing the JST-XH beside the board and the flanged XT60 at the case wall."
+                  data-zoom=""
+                  decoding="async"
+                  height="861"
+                  loading="lazy"
+                  sizes="(max-width:650px) 100vw, 760px"
+                  src="../assets/img/lv-v10-connectors-1600.webp"
+                  srcset="
+                    ../assets/img/lv-v10-connectors-800.webp   800w,
+                    ../assets/img/lv-v10-connectors-1600.webp 1016w
+                  "
+                  width="1016"
+                />
+                <figcaption>
+                  Top view with the JST-XH at the left of the board and the XT60 at the case wall.
+                </figcaption>
+              </figure>
+              <figure class="figure lv-cad-view">
+                <img
+                  alt="Top view of the empty V10 case showing internal mounting seats, connector clearance and the lid flange."
+                  data-zoom=""
+                  decoding="async"
+                  height="839"
+                  loading="lazy"
+                  sizes="(max-width:650px) 100vw, 760px"
+                  src="../assets/img/lv-v10-case-features-1600.webp"
+                  srcset="
+                    ../assets/img/lv-v10-case-features-800.webp   800w,
+                    ../assets/img/lv-v10-case-features-1600.webp 1024w
+                  "
+                  width="1024"
+                />
+                <figcaption>
+                  The empty case shows the internal mounting seats and the space around the
+                  connector area.
+                </figcaption>
+              </figure>
+            </div>
+            <h3 id="cell-retention">Supporting the cells from below</h3>
+            <p>
+              I added a TPU support at the bottom to cushion the pack and help keep it seated. The
+              cell spacers establish the cell positions, while the compliant layer is intended to
+              reduce movement against the rigid enclosure under vibration. It has a different job
+              from the TPU gasket around the lid, which forms the sealing interface.
+            </p>
+            <figure class="figure lv-cad-view lv-cad-view--low">
+              <img
+                alt="U-shaped TPU bottom support from the current V10 battery CAD."
+                data-zoom=""
+                decoding="async"
+                height="659"
+                loading="lazy"
+                sizes="(max-width:650px) 100vw, 760px"
+                src="../assets/img/lv-v10-tpu-support-1600.webp"
+                srcset="
+                  ../assets/img/lv-v10-tpu-support-800.webp   800w,
+                  ../assets/img/lv-v10-tpu-support-1600.webp 1087w
+                "
+                width="1087"
+              />
+              <figcaption>
+                The TPU bottom support provides a compliant contact layer beneath the pack.
+              </figcaption>
+            </figure>
+            <h3 id="lid-retention">Using the lid to hold the pack in place</h3>
+            <p>
+              The lid does more than cover the opening. I added two internal projections that reach
+              down toward the cell-and-spacer assembly. When the lid is screwed into place, those
+              features are intended to hold the pack firmly against its lower support, while the
+              perimeter closes against the gasket.
+            </p>
+            <p>
+              That makes the fit between the lid, pack and TPU support important. The projections
+              need to retain the pack without pressing on the fuse board or trapping the tab wires.
+              I also need to check that they allow the gasket to compress as intended when the
+              screws are tightened.
+            </p>
+            <figure class="figure lv-cad-view lv-cad-view--low">
+              <img
+                alt="Underside of the V10 lid with two projecting retention ribs and four corner screw holes."
+                data-zoom=""
+                decoding="async"
+                height="733"
+                loading="lazy"
+                sizes="(max-width:650px) 100vw, 760px"
+                src="../assets/img/lv-v10-lid-retainers-1600.webp"
+                srcset="
+                  ../assets/img/lv-v10-lid-retainers-800.webp   800w,
+                  ../assets/img/lv-v10-lid-retainers-1600.webp 1101w
+                "
+                width="1101"
+              />
+              <figcaption>
+                The underside of the lid shows the two retention projections and the corner screw
+                holes.
               </figcaption>
             </figure>
             <p>
-              The enclosure is designed for a UL 94 V-0 rated material, with a TPU gasket for water
-              resistance. The prints let me work through the fit and handling before assembling the
-              electrical pack. Water-ingress testing is still pending, and no IP rating has been
-              assigned.
+              The intended enclosure material has a UL 94 V-0 rating. The TPU gasket and screwed lid
+              are designed to improve water resistance, but the completed pack still needs fit,
+              handling, vibration and water-ingress checks. The prints and CAD document the design
+              development, rather than a validated sealing or vibration rating.
             </p>
           </section>
           <section id="prototypes">
@@ -490,7 +629,6 @@
                 <figcaption>Side view of the mounting arrangement.</figcaption>
               </figure>
             </div>
-
             <p>
               I worked through the removable hook geometry in the
               <a href="snap-fit.html">cantilever snap-fit study</a>. That work addresses how the
