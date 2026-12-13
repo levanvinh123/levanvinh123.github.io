@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Vinh Le · Mechanical engineering, Iowa State</title>
+    <title>Vinh Le · Engineering Projects &amp; Notes</title>
     <meta
       name="description"
       content="Mechanical engineering student at Iowa State. LV battery pack for Formula SAE, fire and emissions lab research, and a drone built from salvaged parts."
     />
-    <meta property="og:title" content="Vinh Le · Mechanical engineering, Iowa State" />
+    <meta property="og:title" content="Vinh Le · Engineering Projects &amp; Notes" />
     <meta
       property="og:description"
-      content="What I'm building and testing right now: an FSAE battery pack, fire-lab instrumentation and a drone."
+      content="Engineering projects, build notes and ongoing work in mechanical design, electronics and code."
     />
     <meta
       property="og:image"
@@ -33,8 +33,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="assets/css/site.css?v=d777750c" />
+    <link rel="stylesheet" href="assets/css/site.css?v=3aa2e362" />
     <link rel="stylesheet" href="assets/css/home.css?v=b33bd045" />
+    <link rel="stylesheet" href="assets/css/project-notes.css?v=243c45b9" />
     <script src="assets/js/site.js?v=734d123f" defer></script>
   </head>
   <body>
@@ -401,10 +402,7 @@
         <div class="wrap">
           <div class="section-head">
             <h2 id="projects-title">More Projects</h2>
-            <p>
-              Smaller Formula SAE projects, personal builds, CAD and code. Some cards open a page
-              with more of the design and testing behind them.
-            </p>
+            <p>Projects and working notes from Formula SAE, personal builds, CAD and code.</p>
           </div>
 
           <div class="builds" data-builds>
@@ -615,7 +613,14 @@
                 </div>
                 <div class="build-card__body">
                   <div class="build-card__head">
-                    <h3>IR Fan Remote</h3>
+                    <h3>
+                      <a class="build-card__detail" href="projects/ir-fan-remote.html"
+                        >IR Fan Remote
+                        <span class="build-card__open"
+                          >View Project <span aria-hidden="true">↗</span></span
+                        ></a
+                      >
+                    </h3>
                     <p class="build-card__cap">Breadboard prototype</p>
                   </div>
                 </div>
@@ -868,66 +873,48 @@
                 />
               </article>
 
-              <article
-                id="joystick-motor-test"
-                class="code-item build-card--code glow"
-                data-group="code"
-                data-build-card
-              >
+              <article class="code-item build-card--code glow" data-group="code" data-build-card>
                 <div class="code-item__text">
-                  <p class="meta mono">C++ · Arduino</p>
-                  <h3>Joystick Motor Test</h3>
+                  <p class="meta mono">Python · HTML, CSS and JavaScript</p>
+                  <h3>
+                    <a class="build-card__detail" href="projects/web-scraping-reader.html"
+                      >Novel Scraping &amp; Offline Reader
+                      <span class="build-card__open"
+                        >View Project <span aria-hidden="true">↗</span></span
+                      ></a
+                    >
+                  </h3>
                   <p>
-                    I used an Arduino and joystick to command an ESC directly so I could check a
-                    motor without setting up the flight controller. The original sketch uses a
-                    throttle curve for finer control near zero. The step-test version below changes
-                    the command in 50 µs increments and stops the motor with the joystick button.
-                    That version was reconstructed from the earlier setup and still needs a bench
-                    check.
+                    I made a few scripts to collect novel chapters for my own use, then bundled the
+                    text into a single HTML reader for my phone. It has a chapter list, reading
+                    settings and a saved place. The project page includes the extraction and parsing
+                    code, plus a sample reader.
                   </p>
                 </div>
-                <figure class="codewin" aria-label="Excerpt of the joystick motor step-test sketch">
-                  <div class="codewin__bar">
-                    <span class="mono">joystick_motor_step_test.ino</span
-                    ><span class="codewin__language">Arduino · C++</span>
-                  </div>
-                  <div class="codewin__body">
-                    <ul class="codewin__tree mono" aria-label="Files">
-                      <li>joystick_testing.ino</li>
-                      <li class="is-open">joystick_motor_step_test.ino</li>
-                    </ul>
-                    <pre
-                      class="codewin__code"
-                    ><code><span class="k">const</span> <span class="k">int</span> <span class="v">STEP_US</span> = <span class="n">50</span>;  <span class="c">// one push = +/- 50 us (about 5% throttle)</span>
-<span class="k">const</span> <span class="k">int</span> <span class="v">MAX_TEST_US</span> = <span class="n">1600</span>;  <span class="c">// safety cap for bench testing, raise on purpose only</span>
-
-<span class="k">void</span> loop() {
-  <span class="k">if</span> (digitalRead(<span class="v">SW_PIN</span>) == <span class="v">LOW</span>) {
-    stopMotor();
-    <span class="k">return</span>;
-  }
-
-  <span class="k">int</span> rawY = analogRead(<span class="v">Y_PIN</span>);
-  <span class="k">int</span> offset = rawY - <span class="v">CENTER</span>;
-  <span class="k">unsigned</span> <span class="k">long</span> now = millis();
-
-  <span class="c">// one step per push, repeating while the stick is held</span>
-  <span class="k">if</span> (abs(offset) &gt; <span class="v">DEADBAND</span> &amp;&amp; now - lastStep &gt;= <span class="v">REPEAT_MS</span>) {
-    <span class="k">if</span> (offset &gt; <span class="n">0</span>) {
-      pulse = (pulse == <span class="v">ESC_STOP</span>) ? <span class="v">ESC_MIN</span> : pulse + <span class="v">STEP_US</span>;
-    } <span class="k">else</span> {
-      pulse = pulse - <span class="v">STEP_US</span>;
-      <span class="k">if</span> (pulse &lt; <span class="v">ESC_MIN</span>) pulse = <span class="v">ESC_STOP</span>;  <span class="c">// stepping below the minimum stops the motor</span>
-    }
-    pulse = constrain(pulse, <span class="v">ESC_STOP</span>, <span class="v">MAX_TEST_US</span>);
-    lastStep = now;
-  }
-  <span class="k">if</span> (abs(offset) &lt;= <span class="v">DEADBAND</span>) lastStep = <span class="n">0</span>;  <span class="c">// released: next push steps right away</span>
-
-  esc.writeMicroseconds(pulse);
-}</code></pre>
-                  </div>
-                </figure>
+                <img
+                  src="assets/img/novel-reader-preview-1600.webp"
+                  srcset="
+                    assets/img/novel-reader-preview-800.webp   800w,
+                    assets/img/novel-reader-preview-1600.webp 1440w
+                  "
+                  sizes="(max-width:900px) 100vw, 60vw"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="The offline reader with sample chapter text, a chapter sidebar and reading controls."
+                  width="1440"
+                  height="510"
+                />
+                <div class="code-subnote" id="joystick-motor-test">
+                  <h4>Arduino Joystick and Motor Checks</h4>
+                  <p>
+                    A smaller part of the drone build. I checked the joystick input, mapped it to an
+                    ESC command and printed the values in the Serial Monitor.
+                    <a href="projects/drone.html#motor-test"
+                      >See the bench test and original sketch →</a
+                    >
+                  </p>
+                </div>
               </article>
               <!-- new project cards go above this line -->
             </div>
@@ -1161,7 +1148,33 @@
               </div>
               <div>
                 <dt>Other</dt>
-                <dd>Microsoft Office (Word, Excel and PowerPoint)</dd>
+                <dd class="tool-list">
+                  <span class="tool-label"
+                    ><img
+                      src="assets/icons/microsoftword.svg"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />Word</span
+                  ><span class="tool-label"
+                    ><img
+                      src="assets/icons/microsoftexcel.svg"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />Excel</span
+                  ><span class="tool-label"
+                    ><img
+                      src="assets/icons/microsoftpowerpoint.svg"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />PowerPoint</span
+                  >
+                </dd>
               </div>
             </dl>
           </div>
@@ -1173,7 +1186,6 @@
       <div class="wrap">
         <div class="contact-intro">
           <h2>Contact</h2>
-          <p>Email is the easiest way to reach me.</p>
         </div>
         <div class="contact-actions">
           <a class="site-footer__mail" href="mailto:vinhle@iastate.edu">

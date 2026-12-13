@@ -1,0 +1,35 @@
+/* Selectable source excerpts, without decorative editor chrome. */
+.source-code {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  overflow-x: auto;
+  font: 0.9rem/1.65 var(--font-mono, monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.source-code code {
+  font: inherit;
+}
+.source-caption {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.code-subnote {
+  grid-column: 1 / -1;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.code-subnote h4 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+.code-subnote p {
+  margin: 0;
+}
+.notes-hero-image {
+  max-height: 460px;
+  object-fit: contain;
+}

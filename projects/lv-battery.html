@@ -28,8 +28,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=ce84985c" />
+    <link rel="stylesheet" href="../assets/css/site.css?v=3aa2e362" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=a4d99f45" />
     <link rel="stylesheet" href="../assets/css/lv-battery.css?v=b950f210" />
     <script src="../assets/js/site.js?v=734d123f" defer></script>
   </head>
@@ -338,6 +338,34 @@
               cell tops. A box that only clears the cell dimensions can still leave nowhere
               practical to make those connections.
             </p>
+            <h3>From fuse positions to a routed board</h3>
+            <p>
+              The early CAD placed nine SMD fuses on a board above the cells, which let me check the
+              packaging. The Altium layout then had to turn those positions into actual connections,
+              including the cell-wire pads, fuses, balance connections and positive output. The
+              mounting holes also had to line up with the enclosure supports without taking away the
+              space needed for routing and assembly.
+            </p>
+            <figure class="figure lv-cad-view lv-cad-view--low">
+              <img
+                src="../assets/img/lv-design-4-1600.webp"
+                loading="lazy"
+                decoding="async"
+                data-zoom
+                alt="Early battery CAD with nine fuse positions on a board above the cells."
+              />
+              <figcaption>
+                The early board placement from the presentation, before the routing details shown
+                below.
+              </figcaption>
+            </figure>
+            <p>
+              I kept the fuses accessible from above and used through-hole pads for the wires from
+              the nickel tabs. That gives the assembly a defined connection point at the PCB instead
+              of leaving separate fuse holders and loose connections between the cell spacers. The
+              board layout still has to be checked against the actual wire sizes, soldering access
+              and enclosure clearances.
+            </p>
             <figure class="figure figure--trio">
               <img
                 alt="3D view of the fuse board: nine fuses F1 to F9, cell pads B1+ to B9+, a balance connector and the POS+ output."
@@ -373,6 +401,74 @@
               enclosure volume than the initial 102×104×86 mm concept. That comparison belongs to
               those historical layouts. The later 21700 pack and its mounting hardware have their
               own geometry.
+            </p>
+            <h3>Choosing thickness for different jobs</h3>
+            <p>
+              The original proposal used 0.3 mm thick, 15 mm wide nickel-plated steel for the cell
+              connections. I later chose pure nickel to reduce connection resistance and moved
+              toward standard spacers with 7 to 8 mm wide, 0.3 mm thick strips. That choice also had
+              to work with the spot-welding equipment we had, rather than only looking good in the
+              CAD.
+            </p>
+            <div
+              class="table-scroll"
+              role="region"
+              aria-label="Battery conductor thickness decisions"
+              tabindex="0"
+            >
+              <table class="engineering-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Part of the design</th>
+                    <th scope="col">Documented section</th>
+                    <th scope="col">Reason for considering it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Initial cell connections</th>
+                    <td>15 mm wide × 0.3 mm thick nickel-plated steel</td>
+                    <td>Matched the initial cell and spacer layout.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Revised nickel strips</th>
+                    <td>7 to 8 mm wide × 0.3 mm thick pure nickel</td>
+                    <td>
+                      Lower resistance, with a width chosen around the standard spacers and weld
+                      access.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Rejected fusible neck</th>
+                    <td>About 0.85 mm wide × 0.2 mm thick</td>
+                    <td>
+                      Reduced cross-section to heat and clear under excess current, but too
+                      difficult to manufacture reliably with our tools.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Fuse-board copper</th>
+                    <td>2 oz copper, about 70 µm on each side</td>
+                    <td>
+                      More copper section for the current paths. This is copper thickness, not the
+                      total PCB thickness.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              The conductor tradeoff follows resistance, <var>R = ρL/A</var>, and resistive heating,
+              <var>P = I²R</var>. A narrower section raises resistance for the same material and
+              length. That was useful for the fusible-neck idea, but it is the opposite of what I
+              want in a connection intended to carry the normal load without unnecessary heat or
+              voltage drop.
+            </p>
+            <p>
+              The archived Altium stack lists 2.7559 mil of copper on the top and bottom layers,
+              approximately 70 µm each, consistent with the 2 oz choice in the presentation. Trace
+              width, route length, pads and joints still affect the current path. The copper weight
+              alone does not establish the completed board's current capacity or temperature rise.
             </p>
           </section>
           <section id="enclosure">
@@ -641,9 +737,9 @@
       </div>
 
       <nav class="wrap pager" aria-label="More projects">
-        <a href="speakers.html">
+        <a href="web-scraping-reader.html">
           <span class="label">← Previous</span>
-          <strong>Modular Portable Speakers</strong>
+          <strong>Novel Scraping & Offline Reader</strong>
         </a>
         <a href="cone-calorimeter.html">
           <span class="label">Next →</span>
@@ -656,7 +752,6 @@
       <div class="wrap">
         <div class="contact-intro">
           <h2>Contact</h2>
-          <p>Email is the easiest way to reach me.</p>
         </div>
         <div class="contact-actions">
           <a class="site-footer__mail" href="mailto:vinhle@iastate.edu">

@@ -921,3 +921,23 @@ body {
     gap: 10px;
   }
 }
+
+/* The header resume link stays outlined, including over the hero photograph. */
+.site-header .nav a.button,
+.site-header--over-hero:not(.is-scrolled) .nav a.button {
+  background: transparent;
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--line));
+  box-shadow: none;
+}
+.site-header .nav a.button:hover,
+.site-header--over-hero:not(.is-scrolled) .nav a.button:hover {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-color: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.site-header .nav a.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

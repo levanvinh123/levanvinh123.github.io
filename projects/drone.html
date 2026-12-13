@@ -29,9 +29,10 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap"
       rel="stylesheet"
     />
-    <link href="../assets/css/site.css?v=d777750c" rel="stylesheet" />
-    <link href="../assets/css/project.css?v=ce84985c" rel="stylesheet" />
+    <link href="../assets/css/site.css?v=3aa2e362" rel="stylesheet" />
+    <link href="../assets/css/project.css?v=a4d99f45" rel="stylesheet" />
     <script defer="" src="../assets/js/site.js?v=734d123f"></script>
+    <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -39,45 +40,45 @@
       <div class="wrap site-header__inner">
         <a class="wordmark" href="../">Vinh Le</a>
         <div class="header-tools">
-          <nav aria-label="Main" class="nav" id="nav">
+          <nav class="nav" id="nav" aria-label="Main">
             <a href="../#lv-battery">Projects</a>
             <a href="../#projects">More Projects</a>
             <a href="../#about">About</a>
             <a href="../#contact">Contact</a>
             <a class="button" href="../assets/VinhLe-Resume.pdf">Resume</a>
           </nav>
-          <button aria-label="Switch to dark theme" class="icon-button theme-toggle" type="button">
+          <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme">
             <svg
-              aria-hidden="true"
               class="icon-moon"
+              viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-linecap="round"
               stroke-width="2"
-              viewbox="0 0 24 24"
+              stroke-linecap="round"
+              aria-hidden="true"
             >
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
             </svg>
             <svg
-              aria-hidden="true"
               class="icon-sun"
+              viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-linecap="round"
               stroke-width="2"
-              viewbox="0 0 24 24"
+              stroke-linecap="round"
+              aria-hidden="true"
             >
-              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="12" cy="12" r="4" />
               <path
                 d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-              ></path>
+              />
             </svg>
           </button>
           <button
-            aria-controls="nav"
-            aria-expanded="false"
             class="icon-button nav-toggle"
             type="button"
+            aria-expanded="false"
+            aria-controls="nav"
           >
             Menu
           </button>
@@ -377,28 +378,42 @@
               pulse-width throttle interface, so matching that interface mattered before assuming a
               newer digital protocol would work.
             </p>
+            <h3 id="joystick-code">Reading the joystick and commanding the ESC</h3>
             <p>
-              The joystick sketch gives me direct control of that command, with a throttle curve for
-              finer adjustment near zero. A reconstructed step-test version changes the pulse width
-              in 50 µs increments, up to a 1600 µs command limit, and sends the stop command when I
-              press the joystick button. That reconstructed version still needs a bench check,
-              starting with the propeller removed.
+              The original sketch reads the joystick's X axis on A0 and prints the raw input,
+              joystick percentage, curved percentage, pulse width and button state. That let me
+              follow the command from my hand to the value being sent to the ESC, instead of judging
+              the program only by whether the motor moved.
             </p>
-            <dl class="motor-test-facts">
-              <div>
-                <dt>Input</dt>
-                <dd>Joystick Y on A1; button on D2</dd>
-              </div>
-              <div>
-                <dt>Output</dt>
-                <dd>ESC signal on D9</dd>
-              </div>
-              <div>
-                <dt>Step version</dt>
-                <dd>50 µs increments; 1600 µs command limit</dd>
-              </div>
-            </dl>
-            <p><a href="../#joystick-motor-test">View the Arduino sketches →</a></p>
+            <p>
+              I used a threshold of 520 and a power curve of 1.75. Raising the normalized input to
+              that power gives smaller commands near the start of the stick's travel. The sketch
+              sends a 1000 µs stop command below the threshold, and maps the active range from 1050
+              to 2000 µs. Pressing the joystick button sends the stop command while it is held.
+            </p>
+            <pre class="source-code"><code>rawX = analogRead(X_PIN);
+float joy = 0, exp = 0;
+
+if (rawX &gt; THRESHOLD) {
+  joy = ((float)(rawX - THRESHOLD) / MAX_TRAVEL) * 100.0;
+  if (joy &gt; 100) joy = 100;
+  exp = pow(joy / 100.0, POWER) * 100.0;
+  pulse = ESC_MIN + (int)(exp / 100.0 * (ESC_MAX - ESC_MIN));
+  pulse = constrain(pulse, ESC_MIN, ESC_MAX);
+} else {
+  pulse = ESC_STOP;
+}
+
+esc.writeMicroseconds(pulse);</code></pre>
+            <p class="source-caption">
+              Excerpt from my original joystick_testing.ino, with its variable names preserved. This
+              replaces the later reconstructed step-test example.
+            </p>
+            <p>
+              <a href="../assets/code/joystick_testing.ino" download
+                >Download the original Arduino sketch</a
+              >
+            </p>
             <p>
               A motor spinning on the bench confirmed that it responded to the setup. It did not
               measure thrust or prove that the full propulsion system had enough margin in flight.
@@ -728,52 +743,44 @@
       <div class="wrap">
         <div class="contact-intro">
           <h2>Contact</h2>
-          <p>Email is the easiest way to reach me.</p>
         </div>
         <div class="contact-actions">
           <a class="site-footer__mail" href="mailto:vinhle@iastate.edu">
             <svg
-              aria-hidden="true"
               class="site-footer__icon site-footer__icon--mail"
+              viewBox="0 0 24 24"
               fill="none"
-              viewbox="0 0 24 24"
+              aria-hidden="true"
             >
-              <rect fill="#0078D4" height="14" rx="2" width="13.5" x="8.5" y="5"></rect>
+              <rect x="8.5" y="5" width="13.5" height="14" rx="2" fill="#0078D4" />
               <path
                 d="M8.5 7.2L15.25 12.2L22 7.2V17a2 2 0 0 1-2 2H10.5a2 2 0 0 1-2-2V7.2Z"
                 fill="#28A8EA"
-              ></path>
+              />
               <path
                 d="M9 6.8L15.25 11.4L21.5 6.8"
                 stroke="#E6F4FF"
+                stroke-width="1.3"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke-width="1.3"
-              ></path>
-              <rect fill="#0364B8" height="11" rx="2" width="10.5" x="2" y="6.5"></rect>
-              <ellipse
-                cx="7.25"
-                cy="12"
-                rx="2.4"
-                ry="2.9"
-                stroke="#FFFFFF"
-                stroke-width="1.8"
-              ></ellipse>
+              />
+              <rect x="2" y="6.5" width="10.5" height="11" rx="2" fill="#0364B8" />
+              <ellipse cx="7.25" cy="12" rx="2.4" ry="2.9" stroke="#FFFFFF" stroke-width="1.8" />
             </svg>
             <span>vinhle@iastate.edu</span>
           </a>
           <ul class="site-footer__links">
             <li>
               <a href="https://www.linkedin.com/in/le-van-vinh-6086b9332/">
-                <svg aria-hidden="true" class="site-footer__icon" fill="none" viewbox="0 0 24 24">
-                  <rect fill="#0A66C2" height="20" rx="4" width="20" x="2" y="2"></rect>
+                <svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2" />
                   <path
                     d="M8.2 10.2V17.2M8.2 6.9V7.1M11.6 17.2V10.2M11.6 12.2C11.6 10.9 12.6 10 14 10C15.5 10 16.4 10.9 16.4 12.6V17.2"
                     stroke="#FFFFFF"
+                    stroke-width="2.1"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    stroke-width="2.1"
-                  ></path>
+                  />
                 </svg>
                 <span>LinkedIn</span>
               </a>
@@ -781,14 +788,14 @@
             <li>
               <a href="https://github.com/levanvinh123">
                 <svg
-                  aria-hidden="true"
                   class="site-footer__icon"
+                  viewBox="0 0 24 24"
                   fill="currentColor"
-                  viewbox="0 0 24 24"
+                  aria-hidden="true"
                 >
                   <path
                     d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"
-                  ></path>
+                  />
                 </svg>
                 <span>GitHub</span>
               </a>
