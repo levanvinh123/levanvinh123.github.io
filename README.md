@@ -77,3 +77,10 @@ No MP4 is requested on the initial hero view.
 The public geometry CSV contains nominal CAD/mesh dimensions, not measured print dimensions or
 force results. The full per-test notes and original CAD backup are kept in the local project and
 media archives rather than published with the website.
+
+## Drone evidence
+
+`python tools/build_drone_evidence.py` rebuilds the selected Vid 3 frames and the eight-second
+controller-orientation clip from the untouched originals. The detailed drone page uses native
+controls and viewport playback for that clip and the flight footage. New stills are capped at
+1280 pixels and exported as WebP.
