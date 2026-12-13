@@ -144,9 +144,8 @@
               whether the fan responded.
             </p>
             <p>
-              I started with one command rather than building the whole remote at once. Receiving a
-              signal, storing its timings and transmitting it are separate steps. Getting one replay
-              to work gave me something to build the controls around.
+              I tried recording one command and sending it back first. Once the fan responded, I
+              could record the other commands and work out how to select them with the joystick.
             </p>
             <figure class="figure">
               <img
@@ -165,18 +164,17 @@
             </figure>
           </section>
           <section id="inputs">
-            <h2>Checking the joystick before connecting it to commands</h2>
+            <h2>Checking the joystick</h2>
             <p>
-              The joystick gave me two analog inputs and a push button. Before assigning fan
-              functions, I needed to see which values changed when I moved it and where each axis
-              rested when released. The code visible in the footage includes a calibrated Y midpoint
-              of 515, rather than treating the center as exactly half of the ADC range.
+              I checked the joystick's two analog inputs and push button before assigning fan
+              functions. I needed to see which values changed when I moved it and where each axis
+              rested when I let go. The Y-axis center in my code was 515, and I used that value to
+              work out how far the stick had moved.
             </p>
             <p>
-              I used the movement relative to that center to select a command. A held direction also
-              needs different handling from a new push, otherwise the program can keep sending a
-              command every time the loop runs. That matters for a toggle such as power, which could
-              turn on and then straight back off.
+              I also needed one push to send one command. If the program kept sending while I held
+              the stick, a power command could turn the fan on and then straight back off. The code
+              needed to distinguish a new push from a direction I was still holding.
             </p>
             <figure class="figure">
               <video
@@ -198,9 +196,8 @@
               </figcaption>
             </figure>
             <p>
-              The screen recording shows separate flags for the different input states. These
-              declarations are transcribed from the visible code, rather than a recovered copy of
-              the complete firmware.
+              These flags keep track of the input states. This excerpt is transcribed from the code
+              in the original recording.
             </p>
             <pre class="source-code"><code>const int CENTER_Y = 515;
 
@@ -212,14 +209,14 @@ bool hasSentDown = false;</code></pre>
             <h2>Recording what the original remote sent</h2>
             <p>
               I pointed the original remote at the IR receiver and checked the output on the laptop.
-              The receiver turns the incoming light pattern into a signal the Arduino can read. What
-              I needed for replay was the sequence of pulse and gap durations for each command.
+              The receiver turns the light pattern into a signal the Arduino can read. I needed to
+              record how long each pulse and gap lasted, then use those timings to send the command
+              back.
             </p>
             <p>
-              I copied those captured timings into arrays in the Arduino program. The footage shows
-              separate raw-signal arrays for the commands, rather than a program that learns a new
-              remote signal while being used. The capture step happened at the computer, and the
-              finished remote replayed the saved sequences.
+              I copied the timings into arrays in the Arduino program, with a separate array for
+              each command. I recorded them at the computer, and the finished remote replayed those
+              saved sequences.
             </p>
             <figure class="figure">
               <video
@@ -251,24 +248,22 @@ bool hasSentDown = false;</code></pre>
                 width="1600"
               />
               <figcaption>
-                The recorded timing arrays in the original code. This is a frame from the footage,
-                with the monitor appearance preserved.
+                The saved timing arrays, with a separate array for each command.
               </figcaption>
             </figure>
           </section>
           <section id="replay">
             <h2>Sending one command back to the fan</h2>
             <p>
-              The next check was whether the transmitter could reproduce a recorded command well
-              enough for the fan to recognize it. Printing numbers on the laptop only confirmed the
-              receive path. The fan responding to a replay was the check that connected the receive
-              and transmit sides of the project.
+              After receiving the data, I tested whether the transmitter could send a command the
+              fan would recognize. This was the point where I could check the whole
+              capture-and-replay process against the fan, rather than only watching numbers appear
+              on the laptop.
             </p>
             <p>
-              The raw timing sequence describes when the infrared output is active and when it is
-              quiet. The carrier used during those active periods is a separate part of transmitting
-              the signal. Copying a list of numbers is only useful if the sender interprets those
-              numbers with the right units and timing.
+              The array stores how long each burst and gap lasts. During a burst, the IR output
+              switches at a carrier frequency. I needed the sender to use the recorded timings with
+              the right units and carrier, otherwise the fan would not receive the same signal.
             </p>
             <figure class="figure">
               <video
@@ -286,7 +281,7 @@ bool hasSentDown = false;</code></pre>
                 <source src="../assets/video/ir-first-replay.mp4" type="video/mp4" />
               </video>
               <figcaption>
-                The early replay test against the fan, with the original recording audio retained.
+                The first replay test against the fan, with the original audio.
               </figcaption>
             </figure>
             <p>
@@ -298,10 +293,10 @@ bool hasSentDown = false;</code></pre>
           <section id="assembly">
             <h2>Putting the controls onto one breadboard</h2>
             <p>
-              I attached the battery holder, Arduino Nano, transmitter and joystick to the
-              breadboard, then connected the modules and uploaded the program. The receiver was
-              useful for capturing the original commands. The handheld remote needed the saved
-              commands, joystick input and transmitter to send them back.
+              I taped the battery holder to the breadboard, attached the Arduino Nano and
+              transmitter, then taped the joystick in place, did the wiring and uploaded the code.
+              The batteries powered the Nano, which powered and controlled the other modules. The
+              receiver had been used to record the commands at the computer.
             </p>
             <p>
               I only had one separate button available, which made the joystick a practical way to
@@ -322,19 +317,17 @@ bool hasSentDown = false;</code></pre>
               <figcaption>The assembled breadboard prototype.</figcaption>
             </figure>
             <p>
-              A burned transmitter interrupted the first attempt, and I had to replace it before
-              finishing. The final assembly still used tape and glue to hold parts in place. It
-              worked as a prototype, while the soldering and mechanical packaging were things I
-              wanted to improve.
+              One transmitter burned out during the first attempt, and I had to replace it before
+              continuing. The breadboard prototype was still held together with tape and glue, and I
+              wanted to improve both the soldering and the way the parts were mounted.
             </p>
           </section>
           <section id="results">
-            <h2>What worked, and where it stopped</h2>
+            <h2>Range and the AC remote attempt</h2>
             <p>
-              The remote controlled the fan across my room, roughly 6 m. It was less forgiving about
-              aiming than the original remote, and I had to point it more directly at the fan's
-              receiver. That made the transmitter and its placement the first things I would revisit
-              for a more convenient version.
+              It worked across my room, about 6 m. I had to aim more directly at the fan's receiver
+              than with the original remote, which still worked when my aim was a little off. Better
+              transmitter positioning would make it more convenient to use.
             </p>
             <figure class="figure">
               <video
@@ -354,20 +347,18 @@ bool hasSentDown = false;</code></pre>
               <figcaption>Using the breadboard remote to switch the fan.</figcaption>
             </figure>
             <p>
-              I also tried the same capture-and-replay approach with an air-conditioner remote, but
-              did not get it working. Those messages can contain a longer set of settings, which
-              makes buffer capacity, memory use and faithful replay more demanding. I had not
-              isolated the exact failure in my implementation, and I wouldn't describe it as proof
-              that the Arduino could not handle an AC remote.
+              I also tried the same approach with an air-conditioner remote, but couldn't get it
+              working. Those messages can contain a longer set of settings, which takes more buffer
+              space and more care when capturing and replaying the timings. I hadn't worked out
+              exactly where my implementation was failing.
             </p>
             <p>
-              The next version would need a cleaner enclosure, better transmitter positioning and a
-              clearer record of the captured messages. For the AC attempt, I would check whether a
-              complete message was captured before changing the hardware.
+              For the next version, I'd improve the enclosure and transmitter placement, and keep a
+              clearer record of the captured commands. Before changing the hardware for the AC
+              remote, I would check whether I had captured the complete message.
             </p>
             <p class="reference-note">
-              Build history comes from my Vid 2 footage and notes. Technical references for raw
-              timings, carrier frequency and longer-message buffers:
+              References for raw timings, carrier frequency and longer-message buffers:
               <a href="https://github.com/Arduino-IRremote/Arduino-IRremote"
                 >Arduino-IRremote documentation</a
               >
@@ -375,8 +366,7 @@ bool hasSentDown = false;</code></pre>
               <a
                 href="https://github.com/Arduino-IRremote/Arduino-IRremote/blob/master/examples/ReceiveAndSend/ReceiveAndSend.ino"
                 >receive-and-send example</a
-              >. These are references, not a claim about the exact library version in the older
-              footage.
+              >. The exact library version used in the older recording is not confirmed.
             </p>
           </section>
         </article>

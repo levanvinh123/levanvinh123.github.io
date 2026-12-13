@@ -135,16 +135,16 @@
         </aside>
         <article class="prose">
           <section id="purpose">
-            <h2>Making an offline reader for my own use</h2>
+            <h2>An offline reader for my phone</h2>
             <p>
               I read novels online and wanted a more convenient way to keep the chapters together
               and read them on my phone. I made a few Python scripts to collect the text, turn it
               into chapters and bundle it into a single HTML reader.
             </p>
             <p>
-              It is a small personal tool. The useful part is the whole path from a webpage to
-              something I can open locally, with a chapter list and reading settings. The portfolio
-              demo uses short sample text in the same interface.
+              I wanted to open the result on my phone without running Python or going back through
+              each webpage. The HTML file keeps the text, chapter list and reading controls
+              together. The demo below uses sample text in the same interface.
             </p>
             <p><a class="button" href="../demos/offline-reader.html">Open the reader demo →</a></p>
             <figure class="figure">
@@ -165,14 +165,14 @@
           <section id="collect">
             <h2>Extracting the chapter text</h2>
             <p>
-              The text scraper uses Playwright to open each chapter and wait for the content
-              container to appear. It then reads the paragraph text from that container and writes
-              it to a UTF-8 file with a heading between chapters.
+              The scraper opens each chapter with Playwright, waits for the content container to
+              load, then writes the paragraph text to a UTF-8 file. I put a heading between chapters
+              so the reader can separate them later.
             </p>
             <p>
-              That selector is specific to the source site. Keeping only its content paragraphs
-              avoids carrying the surrounding navigation and page layout into the output. If the
-              paragraph selection is empty, the script falls back to the container's text.
+              I only wanted the chapter text, so I selected the paragraphs inside the content
+              container. If it found no paragraphs, the script used the container's text. That
+              selector still depends on how the source site is laid out.
             </p>
             <pre class="source-code"><code>page.goto(chapter_url, timeout=30000)
 page.wait_for_selector(&quot;.ln-prose&quot;, timeout=10000)
@@ -188,19 +188,18 @@ else:
               Excerpt from scrape_text.py, showing the paragraph-extraction step.
             </p>
             <p>
-              I also tried a separate Requests and BeautifulSoup script for attachment links. It
-              resolves relative links, skips files already downloaded and checks for the PDF file
-              signature before saving. That last check helps distinguish a document from an HTML
-              response saved with a PDF-looking filename.
+              I also tried downloading attachments with Requests and BeautifulSoup. That script
+              follows relative links, skips files already downloaded and checks for the PDF file
+              signature before saving. The header check helps catch an HTML response that arrives in
+              place of the document.
             </p>
           </section>
           <section id="chapters">
             <h2>Turning the text file into chapters</h2>
             <p>
-              The scraper writes a repeated separator around each chapter heading. The bundler looks
-              for those headings, uses their positions to separate the text and stores each chapter
-              as a title and body. If it cannot find the expected pattern, it keeps the text as a
-              single chapter rather than dropping it.
+              I used repeated separator lines around each chapter heading. The parser finds those
+              headings, takes the text up to the next one and keeps each chapter as a title and
+              body. If it can't find the heading pattern, it keeps the text as a single chapter.
             </p>
             <pre class="source-code"><code>import re
 
@@ -224,9 +223,9 @@ def parse_chapters(text: str):
               The chapter parser and heading pattern from my existing bundler.
             </p>
             <p>
-              The next step serializes that list into JavaScript data and puts it into the reader
-              HTML, alongside the CSS and interface script. The output is one file I can transfer to
-              my phone without bringing a Python environment with it.
+              The bundler turns that list into JavaScript data, then puts it into the HTML with the
+              CSS and reader code. I can copy that one file to my phone and open it in a browser.
+              Python is only needed to prepare the file.
             </p>
           </section>
           <section id="reader">
@@ -237,9 +236,9 @@ def parse_chapters(text: str):
               spacing, and hide the settings bar when I want more room.
             </p>
             <p>
-              The current chapter and display settings are saved in local storage. The display code
-              also escapes the chapter text before inserting paragraph markup, so characters such as
-              angle brackets stay text instead of becoming page elements.
+              The reader remembers the current chapter and display settings in local storage. It
+              also escapes the chapter text before adding paragraph markup, keeping characters such
+              as angle brackets as text rather than treating them as page elements.
             </p>
             <p>
               <a href="../demos/offline-reader.html" download="offline-reader-sample.html"
@@ -250,20 +249,14 @@ def parse_chapters(text: str):
           <section id="limits">
             <h2>What I would change next</h2>
             <p>
-              The scraper reports a failed chapter and continues. That avoids losing the whole run,
-              but it can leave gaps in the saved text. A better version would keep a list of failed
-              chapters and retry those separately, then check that the sequence is complete before
-              bundling.
+              If a chapter fails, the scraper reports it and moves on. That keeps the run going, but
+              can leave gaps in the saved text. I'd keep a list of failed chapters, retry those
+              separately and check for missing chapters before bundling the file.
             </p>
             <p>
-              The current text scraper also needs an actual delay between requests. Its comment
-              mentions waiting, but that loop does not call the delay. The attachment downloader has
-              its own short delay, and neither script has a complete retry or backoff policy yet.
-            </p>
-            <p>
-              The reader solves the local reading part for me. The collection scripts still depend
-              on the source site's structure and available access, which is where most of the
-              maintenance would be.
+              Request pacing and retries still need work. The text scraper has no pause between
+              chapters, while the attachment downloader only has a short fixed delay. I'd add a
+              delay between requests and backoff when a request fails.
             </p>
           </section>
         </article>

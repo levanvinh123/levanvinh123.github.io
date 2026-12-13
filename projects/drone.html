@@ -208,11 +208,7 @@
                     <td>
                       Salvaged inventory includes SunnySky X2212-13, 980 KV, and A2217/9T, 950 KV.
                     </td>
-                    <td>
-                      Reusing the available motors drove the propeller and frame choices. These are
-                      separately identified parts, not a claim that all four installed motors were
-                      identical.
-                    </td>
+                    <td>Reusing the available motors drove the propeller and frame choices.</td>
                   </tr>
                   <tr>
                     <th scope="row">ESCs</th>
@@ -240,8 +236,8 @@
                     <th scope="row">Battery</th>
                     <td>3S LiPo, 2200 mAh. 11.1 V nominal and 12.6 V fully charged.</td>
                     <td>
-                      The supply voltage has to suit the controller, ESCs and motor-propeller load
-                      together. Capacity alone does not establish flight time.
+                      The battery voltage has to suit the controller, ESCs and motor-propeller load
+                      together. I still need measurements to establish flight time.
                     </td>
                   </tr>
                 </tbody>
@@ -337,11 +333,11 @@
               load, which can put the motor or ESC beyond its limit even when the blades fit.
             </p>
             <p>
-              For a quadcopter to hover, the combined thrust must balance its weight. Tilting
-              redirects part of that thrust horizontally, while changing the thrust between motors
-              controls attitude. Propeller diameter, pitch, motor behavior and battery voltage
-              therefore belong to the same selection problem, alongside whether the blades
-              physically clear the frame and one another.
+              For a quadcopter to hover, its combined thrust must balance its weight. Tilting
+              redirects part of that thrust horizontally, and changing the thrust between motors
+              controls its attitude. I had to choose the propellers, motors and battery voltage
+              together, while leaving enough clearance between the blades, frame and neighboring
+              propellers.
             </p>
           </section>
           <section id="motor-test">
@@ -368,8 +364,8 @@
                 <source src="../assets/video/drone-motor-clamp.mp4" type="video/mp4" />
               </video>
               <figcaption>
-                A later motor-and-propeller run, with the motor held in a clamp while I change the
-                throttle command. Original bench audio is retained.
+                A motor-and-propeller run, with the motor held in a clamp while I change the
+                throttle command. Original audio.
               </figcaption>
             </figure>
             <p>
@@ -380,10 +376,9 @@
             </p>
             <h3 id="joystick-code">Reading the joystick and commanding the ESC</h3>
             <p>
-              The original sketch reads the joystick's X axis on A0 and prints the raw input,
-              joystick percentage, curved percentage, pulse width and button state. That let me
-              follow the command from my hand to the value being sent to the ESC, instead of judging
-              the program only by whether the motor moved.
+              I read the joystick's X axis on A0 and printed the raw input, joystick percentage,
+              curved percentage, pulse width and button state. That let me follow the input through
+              to the command sent to the ESC while checking the motor's response.
             </p>
             <p>
               I used a threshold of 520 and a power curve of 1.75. Raising the normalized input to
@@ -405,29 +400,24 @@ if (rawX &gt; THRESHOLD) {
 }
 
 esc.writeMicroseconds(pulse);</code></pre>
-            <p class="source-caption">
-              Excerpt from my original joystick_testing.ino, with its variable names preserved. This
-              replaces the later reconstructed step-test example.
-            </p>
+            <p class="source-caption">Excerpt from joystick_testing.ino.</p>
             <p>
               <a href="../assets/code/joystick_testing.ino" download
                 >Download the original Arduino sketch</a
               >
             </p>
             <p>
-              A motor spinning on the bench confirmed that it responded to the setup. It did not
-              measure thrust or prove that the full propulsion system had enough margin in flight.
-              Those would need controlled measurements with the actual motor, propeller and battery
-              combination.
+              The bench test confirmed that the motor responded to the command. I still need a
+              controlled test with the actual motor, propeller and battery to measure thrust and
+              check the margin for flight.
             </p>
           </section>
           <section id="controller">
             <h2>Checking orientation and the radio link</h2>
             <p>
-              I checked the new controller over USB before mounting it. Tilting the board while
-              watching the model in the configurator let me compare the board's physical movement
-              with the reported orientation. This checked an input to the control system before the
-              motors could respond to it.
+              I checked the new controller over USB before mounting it. I tilted the board and
+              watched the model in the configurator to check that its reported orientation followed
+              the physical movement, before connecting that feedback to the motor outputs.
             </p>
             <figure class="figure">
               <video
@@ -450,10 +440,9 @@ esc.writeMicroseconds(pulse);</code></pre>
               </figcaption>
             </figure>
             <p>
-              The next check was the transmitter and receiver. Moving the sticks and watching the
-              receiver channels respond let me check the radio input independently of the motor
-              outputs. A working radio link and a correctly oriented board answer different
-              questions, and I needed both before putting them into the same system.
+              Next I moved the transmitter sticks and watched the receiver channels respond in the
+              configurator. I checked the radio input separately from the motor outputs before
+              putting them into the same system.
             </p>
             <figure class="figure">
               <video
@@ -485,10 +474,8 @@ esc.writeMicroseconds(pulse);</code></pre>
           <section id="wiring">
             <h2>Making the wiring fit the larger frame</h2>
             <p>
-              Extending the arms created another problem because the existing motor leads no longer
-              reached. I made extensions, soldered the connections and insulated them with
-              heat-shrink tubing. The footage follows the loose leads through the extension work and
-              into the assembled harness.
+              Extending the arms meant the existing motor leads no longer reached. I made
+              extensions, soldered the connections and insulated them with heat-shrink tubing.
             </p>
             <figure class="figure">
               <img
@@ -510,10 +497,9 @@ esc.writeMicroseconds(pulse);</code></pre>
               </figcaption>
             </figure>
             <p>
-              I kept the power path and signal path separate in how I thought about the build. The
-              battery and distribution board supply the ESCs, while the controller sends each ESC
-              its command. An unreliable power joint and an incorrect command can both look like a
-              motor problem, but they need different checks.
+              The battery and distribution board supply power to the ESCs, while the controller
+              sends each ESC its command. A bad power joint and an incorrect command can both look
+              like a motor problem, but need different checks.
             </p>
             <p>
               The extended wires also had to reach their mounting positions without pulling on the
@@ -542,30 +528,29 @@ esc.writeMicroseconds(pulse);</code></pre>
               </figcaption>
             </figure>
             <p>
-              My build notes also record using an incandescent bulb in series for the initial
-              electronics power-up. Its filament can limit current and indicate a high-current
-              fault, although a dark bulb alone does not prove every connection is correct. This was
-              an electronics check, not a way to test the motors under load.
+              I used an incandescent bulb in series for the first electronics power-up. Its filament
+              can limit current and indicate a high-current fault, although a dark bulb alone can't
+              confirm every connection. This was a check on the electronics before running the
+              motors under load.
             </p>
           </section>
           <section id="flight">
             <h2>From the bench to flight attempts</h2>
             <p>
-              Once the subsystems worked individually, I checked the assembled motor outputs through
-              the configurator with the propellers removed. That moved the check from an Arduino
-              commanding one ESC to the flight controller commanding the installed motors.
+              After checking the parts separately, I tested the assembled motor outputs through the
+              configurator with the propellers removed. This time the flight controller was
+              commanding the installed motors, rather than an Arduino commanding one ESC.
             </p>
             <p>
-              The first lift-offs were unstable. The Vid 3 recordings cover repeated attempts,
-              adjustments and damaged propellers before the later flights. I don't have a complete
-              log of the PID values and configuration changes for every attempt, so I can't connect
-              each improvement to one isolated tuning change.
+              The first lift-offs were unstable. I recorded repeated attempts, adjustments and
+              damaged propellers before the later flights. My notes don't link every attempt to its
+              PID values and configuration, so I can't attribute each improvement to one setting
+              change.
             </p>
             <p>
-              One problem I recorded was a receiver connection that became unreliable under
-              vibration. Securing the receiver improved that connection, but the frame still flexed.
-              That gave me both an electrical mounting issue and a mechanical issue to work through,
-              beyond changing controller gains.
+              The receiver connection also became unreliable under vibration. Securing it helped
+              with that connection, but the frame was still flexing. I needed to deal with the
+              mounting and structure as well as the controller gains.
             </p>
             <figure class="figure">
               <video
@@ -585,9 +570,8 @@ esc.writeMicroseconds(pulse);</code></pre>
               <figcaption>V1 flying outdoors after the bench work and tuning sessions.</figcaption>
             </figure>
             <p>
-              I eventually flew V1 manually at an estimated height of about 25 m. That was a visual
-              estimate, not logged altitude. The flight showed that the integrated build could fly,
-              while reliable self-leveling was still unresolved.
+              I eventually flew V1 manually to about 25 m, based on a visual estimate. Reliable
+              self-leveling was still unresolved.
             </p>
           </section>
           <section id="level">
@@ -613,10 +597,7 @@ esc.writeMicroseconds(pulse);</code></pre>
               >
                 <source src="../assets/video/drone-arm-end-flex.mp4" type="video/mp4" />
               </video>
-              <figcaption>
-                Moving the arm at the motor end, rather than pressing the center plate. This is a
-                handling check, not a measured vibration test.
-              </figcaption>
+              <figcaption>Moving an arm near the motor to check the frame's flex.</figcaption>
             </figure>
             <p>
               The flight controller was also a little off center. I couldn't secure it well with
@@ -632,30 +613,25 @@ esc.writeMicroseconds(pulse);</code></pre>
               problem.
             </p>
             <p>
-              Manual flight still involves feedback control. It does not mean that the motors are
-              controlled directly from the radio without stabilization. The difference relevant here
-              is that I was making the leveling corrections myself instead of relying on the
-              self-leveling mode to return the drone to level.
+              The controller was still stabilizing the drone in manual flight. I was making the
+              leveling corrections through the sticks, rather than relying on the self-leveling mode
+              to return the drone to level.
             </p>
             <p>
-              The footage shows the flex and my notes describe the mounting problems, but I haven't
-              recorded a controlled comparison that isolates their individual effects. I treat them
-              as problems to correct in V2, rather than claiming a single proven cause for every
-              unstable flight.
+              Vibration and the flexible frame are possible causes of the leveling problems. I still
+              need a controlled comparison to separate their effects from the controller settings.
             </p>
           </section>
           <section id="v2">
             <h2>Designing V2 around the actual components</h2>
             <p>
-              For V2, I designed the frame myself and printed it in PLA. It is much stiffer than the
-              old joined frames, based on handling the two builds, and it lets me arrange the
-              electronics around my own components. I haven't measured a stiffness value or
-              vibration spectrum yet.
+              For V2, I designed the frame myself and printed it in PLA. It feels much stiffer when
+              I handle it than the old joined frames, and I can arrange the electronics around my
+              own components. I haven't measured its stiffness or vibration response yet.
             </p>
             <p>
-              The redesign also lets me work out where the electronics sit, how much wire they need
-              and how I can reach the connections during assembly. The layout and wiring footage
-              below show that work before everything is closed into the center of the frame.
+              I'm also working out where the electronics sit, how much wire they need and how I can
+              reach the connections before closing the frame's center bay.
             </p>
             <figure class="figure figure--pair">
               <img
@@ -702,16 +678,13 @@ esc.writeMicroseconds(pulse);</code></pre>
               <figcaption class="mono">V2 assembled, with its transmitter.</figcaption>
             </figure>
             <p>
-              The printed frame and electronics assembly are progress toward the next flight test. I
-              still need to check self-leveling on the assembled drone. GPS and a compass are
-              planned for position holding after that, and I haven't demonstrated position holding
-              yet.
+              The frame and electronics are assembled. Next I need to check self-leveling, then add
+              GPS and a compass for position holding.
             </p>
             <p>
-              A useful V1-to-V2 comparison will need the propeller configuration, firmware settings
-              and changes between attempts recorded together. The existing footage documents the
-              build, while that test record would make it easier to isolate what the redesign
-              changes.
+              For the next tests, I want to record the propeller configuration, firmware settings
+              and changes between attempts together. That should make it easier to work out what the
+              redesign changes.
             </p>
           </section>
           <p class="reference-note">

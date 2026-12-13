@@ -256,10 +256,10 @@
           <section id="decide">
             <h2><span class="mono">02</span>Using it to make decisions</h2>
             <p>
-              A sim only matters if it changes a decision, so I added a page that searches for the
-              settings that score the most points. It scores every run with the 2026 rules against the
-              2026 Michigan results. Before trusting that, I checked that the formulas reproduce every
-              team's published acceleration, skidpad and endurance points to within 0.05 points.
+              I added a page that searches for the settings that score the most points. It scores
+              every run with the 2026 rules against the 2026 Michigan results. Before using those
+              results to compare setups, I checked that the formulas reproduce every team's
+              published acceleration, skidpad and endurance points to within 0.05 points.
             </p>
             <div class="equation-block">
               <p class="eq-name">Event score, rules D.9, D.10 and D.12</p>
@@ -364,11 +364,11 @@
           <section id="method">
             <h2><span class="mono">04</span>How the model drives a lap</h2>
             <p>
-              The old sim stepped through time every 8 ms with a steering and throttle controller
-              trying to follow a target speed. That adds a whole controller to tune, and the result
-              changes with the tuning. The new one is a quasi-steady-state (QSS) solver. It walks the
-              course every 0.5 m and assumes the car is always at its limit of that moment, so there's
-              nothing to tune and the same inputs always give the same answer.
+              The old sim stepped through time every 8 ms, with a steering and throttle controller
+              trying to follow a target speed. That added another controller to tune, and the result
+              changed with the tuning. The new model uses a quasi-steady-state (QSS) solver. It
+              steps along the course every 0.5 m and works out the car's limits at each point.
+              There's no driver controller to tune, and the same inputs give the same answer.
             </p>
             <ol class="model-flow">
               <li>
@@ -445,11 +445,12 @@ v = np.minimum(vf, vb)</code></pre></figure>
           <section id="grip">
             <h2><span class="mono">05</span>Tyres, aero and corner speed</h2>
             <p>
-              Grip is the tyre's friction coefficient times the load pressing it into the road, and
-              that load is the car's weight plus downforce. Downforce grows with speed squared, so the
-              car can corner harder the faster it goes. In a corner the sideways acceleration needed
-              is v²κ (κ is the curvature, one over the corner radius), and the fastest speed is
-              where that need equals the grip:
+              In this model, the tyre's grip limit is its friction coefficient times the load
+              pressing it into the road. That load includes the car's weight and downforce.
+              Downforce grows with speed squared, adding more load for grip as speed increases. The
+              sideways acceleration needed in a corner is v²κ (κ is the curvature, one over the
+              corner radius), and the corner-speed limit is where that demand equals the available
+              grip:
             </p>
             <div class="equation-block">
               <p class="eq-name">Corner speed limit</p>
@@ -2905,8 +2906,8 @@ L 130.646719 5.76
 </svg>
 <!-- /chart:energy -->
               <figcaption>
-                Where each lap's energy goes, as a share of what leaves the cells. The books close to
-                0.00 %, so every Wh is accounted for.
+                Where each lap's energy goes, as a share of what leaves the cells. The calculated
+                energy-balance error rounds to 0.00%.
               </figcaption>
             </figure>
           </section>
@@ -2914,9 +2915,9 @@ L 130.646719 5.76
           <section id="checks">
             <h2><span class="mono">09</span>How I checked it</h2>
             <p>
-              A whole-lap match doesn't prove much, because errors can cancel out. So I check each
-              part separately against what that part did on CR30. The fits use some logs, and three
-              logs are held out. They're never used to set any value, so they're a fair test.
+              I check each part separately against what it did on CR30, because errors in different
+              parts can cancel out over a whole lap. Some logs are used to fit parameters, and three
+              are held out of that process to check the result.
             </p>
             <div class="table-scroll">
               <table class="engineering-table">
@@ -2927,7 +2928,11 @@ L 130.646719 5.76
                   <tr><td>Pack voltage</td><td>0.4 to 2.3 % average error</td><td>Good</td></tr>
                   <tr><td>Pack temperature</td><td>0.8 to 2.9 °C RMS, peaks 1 to 3 °C low</td><td>Close</td></tr>
                   <tr><td>Motor energy</td><td>−21 % to +23 %</td><td>Not yet</td></tr>
-                  <tr><td>Acceleration</td><td>model about 25 % quicker (51 runs)</td><td>Not yet</td></tr>
+                  <tr>
+                    <td>Acceleration</td>
+                    <td>predicted times about 25% shorter (51 runs)</td>
+                    <td>Not yet</td>
+                  </tr>
                   <tr><td>Grip</td><td>full-grip skidpad beats every 2026 single-motor car</td><td>Too optimistic</td></tr>
                 </tbody>
               </table>
@@ -3532,14 +3537,14 @@ L 215.357148 149.398305
           <section id="tool">
             <h2><span class="mono">10</span>The code behind it</h2>
             <p>
-              The server only uses Python's standard library, and the page is plain JavaScript with its
-              own chart code, so there's nothing to install and nothing leaves the computer. The
-              "Inside the sim" page is a long read that goes through every formula, and a map at the
-              top shows how each part feeds the next.
+              The server uses Python's standard library, and the page is plain JavaScript with its
+              own chart code. It runs locally without extra Python packages. The "Inside the sim"
+              page goes through the formulas, with a map at the top showing how each part feeds the
+              next.
             </p>
             <p>
-              Each run never edits the saved file. The changes make a new car in memory, so trying a
-              different value can't break the baseline:
+              The settings for a run create a new car in memory. Trying a different value leaves the
+              saved baseline unchanged:
             </p>
             <!-- code:engine -->
 <figure class="codewin" aria-label="Code excerpt from app/engine.py"><div class="codewin__bar"><span class="mono">app/engine.py</span><span class="mono">Python</span></div><pre class="codewin__code"><code><span class="k">def</span> <span class="f">run</span>(changes=<span class="k">None</span>, scenario=<span class="k">None</span>):
@@ -3653,11 +3658,11 @@ L 215.357148 149.398305
           <section id="next">
             <h2><span class="mono">12</span>What's next</h2>
             <p>
-              The battery side is in good shape. The motor and the tyres are where the model is still
-              guessing, and better data would fix most of that: dyno torque at a few current limits,
-              a straight-line run with GPS or wheel speed, a proper map of the competition course and a
-              measured low-voltage current. I'm also deciding whether to lower the grip estimate, since
-              the skidpad results of the other teams suggest it's too high.
+              The battery side is in good shape. The motor and tyre models still need better data:
+              dyno torque at a few current limits, a straight-line run with GPS or wheel speed, a
+              proper map of the competition course and a measured low-voltage current. I'm also
+              deciding whether to lower the grip estimate, since the other teams' skidpad results
+              suggest it's too high.
             </p>
             <p>
               After CR30 matches its logs, I'll add next year's car. I'd love to put an interactive

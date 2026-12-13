@@ -228,9 +228,9 @@
               connections and protection could fit together.
             </p>
             <p>
-              The first red print was a fit prototype for the V5 assembly. The CAD beside it shows
-              the cells, spacers and fuse board together, including the internal arrangement that
-              the enclosure part alone would leave out.
+              The first red print was a fit prototype for the V5 assembly. I used it to check the
+              physical layout, with the CAD showing how the cells, spacers and fuse board fitted
+              inside the case.
             </p>
             <div class="prototype-pair lv-story-pair">
               <figure class="prototype-image">
@@ -261,16 +261,12 @@
                     ../assets/img/lv-v5-fit-reference-1600.webp 807w
                   "
                 />
-                <figcaption>
-                  V5 full assembly, with the cells, fuse board and lid shown in their saved
-                  arrangement.
-                </figcaption>
+                <figcaption>V5 assembly with the cells, spacers, fuse board and lid.</figcaption>
               </figure>
             </div>
             <p>
-              The print let me handle the layout instead of judging it only on screen. I could check
-              the lid, the cell positions and how much room was left above them for the board and
-              connections. Those fit checks became more useful as the electrical layout developed.
+              Printing it let me check the lid, cell positions and room for the board and
+              connections by hand.
             </p>
             <h3>Trying a fusible neck in the busbar</h3>
             <p>
@@ -332,19 +328,17 @@
               the board, with a JST-XH for balance leads and an XT60 for the output.
             </p>
             <p>
-              The presentation lays out the connection sequence as well. Nickel tabs are spot-welded
-              to the cells, with attached wires running upward to through-hole pads on the fuse
-              board. That needs space for the wire bends, insulation and assembly access above the
-              cell tops. A box that only clears the cell dimensions can still leave nowhere
-              practical to make those connections.
+              Wires from the spot-welded nickel tabs run up to through-hole pads on the fuse board.
+              I need room above the cells for the wire bends, insulation and access to make those
+              connections. Clearing the cell dimensions alone doesn't leave enough room to assemble
+              the pack.
             </p>
             <h3>From fuse positions to a routed board</h3>
             <p>
-              The early CAD placed nine SMD fuses on a board above the cells, which let me check the
-              packaging. The Altium layout then had to turn those positions into actual connections,
-              including the cell-wire pads, fuses, balance connections and positive output. The
-              mounting holes also had to line up with the enclosure supports without taking away the
-              space needed for routing and assembly.
+              I first placed the nine SMD fuses on a board in CAD to check how they would fit above
+              the cells. In Altium, I then worked out the routes between the cell-wire pads, fuses,
+              balance connections and positive output. The mounting holes had to line up with the
+              enclosure supports while leaving room for those routes and for assembly.
             </p>
             <figure class="figure lv-cad-view lv-cad-view--low">
               <img
@@ -355,16 +349,12 @@
                 alt="Early battery CAD with nine fuse positions on a board above the cells."
               />
               <figcaption>
-                The early board placement from the presentation, before the routing details shown
-                below.
+                The early board placement, before working through the routing shown below.
               </figcaption>
             </figure>
             <p>
-              I kept the fuses accessible from above and used through-hole pads for the wires from
-              the nickel tabs. That gives the assembly a defined connection point at the PCB instead
-              of leaving separate fuse holders and loose connections between the cell spacers. The
-              board layout still has to be checked against the actual wire sizes, soldering access
-              and enclosure clearances.
+              I kept the fuses accessible from above. The layout still needs checking against the
+              actual wire sizes, soldering access and enclosure clearances.
             </p>
             <figure class="figure figure--trio">
               <img
@@ -397,18 +387,16 @@
               <figcaption class="mono">The board in 3D, its layout, and the schematic.</figcaption>
             </figure>
             <p>
-              One of the earlier layouts with the fuse board measured 90×82×71.5 mm, about 42% less
-              enclosure volume than the initial 102×104×86 mm concept. That comparison belongs to
-              those historical layouts. The later 21700 pack and its mounting hardware have their
-              own geometry.
+              The earlier fuse-board layout measured 90×82×71.5 mm, about 42% less enclosure volume
+              than the initial 102×104×86 mm concept. That comparison is between those two earlier
+              layouts. The later 21700 pack and its mount have different dimensions.
             </p>
             <h3>Choosing thickness for different jobs</h3>
             <p>
               The original proposal used 0.3 mm thick, 15 mm wide nickel-plated steel for the cell
               connections. I later chose pure nickel to reduce connection resistance and moved
-              toward standard spacers with 7 to 8 mm wide, 0.3 mm thick strips. That choice also had
-              to work with the spot-welding equipment we had, rather than only looking good in the
-              CAD.
+              toward standard spacers with 7 to 8 mm wide, 0.3 mm thick strips. I also needed those
+              connections to work with the spot-welding equipment we had.
             </p>
             <div
               class="table-scroll"
@@ -458,17 +446,16 @@
               </table>
             </div>
             <p>
-              The conductor tradeoff follows resistance, <var>R = ρL/A</var>, and resistive heating,
-              <var>P = I²R</var>. A narrower section raises resistance for the same material and
-              length. That was useful for the fusible-neck idea, but it is the opposite of what I
-              want in a connection intended to carry the normal load without unnecessary heat or
-              voltage drop.
+              For these connections, resistance follows <var>R = ρL/A</var>, and resistive heating
+              follows <var>P = I²R</var>. A narrower section raises resistance for the same material
+              and length. I wanted that heating in the fusible neck, while the normal connections
+              needed enough cross-section to carry the load with less heat and voltage drop.
             </p>
             <p>
-              The archived Altium stack lists 2.7559 mil of copper on the top and bottom layers,
-              approximately 70 µm each, consistent with the 2 oz choice in the presentation. Trace
-              width, route length, pads and joints still affect the current path. The copper weight
-              alone does not establish the completed board's current capacity or temperature rise.
+              The Altium stack lists 2.7559 mil of copper on the top and bottom layers, about 70 µm
+              each, matching the 2 oz choice in the presentation. Trace width, length, pads and
+              joints also affect the current path, and I still need to check the completed board's
+              temperature rise under load.
             </p>
           </section>
           <section id="enclosure">
@@ -480,8 +467,8 @@
               changing the case as those details became clearer.
             </p>
             <p>
-              The blue prints show that work around the interior, connector area and lid interface.
-              I used them to check the shape and fit before committing to the electrical assembly.
+              I printed the blue versions to check the interior, connector fit and where the lid
+              meets the case before assembling the electrical pack.
             </p>
             <div class="prototype-pair lv-interior-prints">
               <figure class="prototype-image">
@@ -524,9 +511,8 @@
               against the board or tabs.
             </p>
             <p>
-              The current CAD includes the board envelope, cell spacers and connector positions. The
-              transparent view below makes their relationship easier to see. The individual tab
-              wires still need to be routed and checked during assembly.
+              The transparent view shows how the board, cell spacers and connectors fit together. I
+              still need to route and check the individual tab wires during assembly.
             </p>
             <figure class="figure lv-cad-view">
               <img
@@ -552,11 +538,10 @@
               case.
             </p>
             <p>
-              For the main output, I'm refining the flanged XT60 mount around screws and heat-set
-              threaded inserts. The aim is to transfer the force from connecting and disconnecting
-              the plug into the enclosure, instead of pulling on the internal wires or their solder
-              joints. The insert seats and surrounding case material are part of that mounting
-              detail, alongside clearance for installing the connector.
+              I'm refining the flanged XT60 mount to use screws and heat-set threaded inserts. I
+              want the enclosure to take the force of connecting and disconnecting the plug, rather
+              than pulling on the internal wires or solder joints. That means leaving enough
+              material around the insert seats and enough clearance to install the connector.
             </p>
             <div class="lv-detail-pair">
               <figure class="figure lv-cad-view">
@@ -602,9 +587,9 @@
             <h3 id="cell-retention">Supporting the cells from below</h3>
             <p>
               I added a TPU support at the bottom to cushion the pack and help keep it seated. The
-              cell spacers establish the cell positions, while the compliant layer is intended to
-              reduce movement against the rigid enclosure under vibration. It has a different job
-              from the TPU gasket around the lid, which forms the sealing interface.
+              spacers hold the cells in position, while the softer TPU layer is intended to reduce
+              movement against the rigid case under vibration. The TPU gasket around the lid has a
+              separate job, sealing the joint between the lid and case.
             </p>
             <figure class="figure lv-cad-view lv-cad-view--low">
               <img
@@ -621,21 +606,17 @@
                 "
                 width="1087"
               />
-              <figcaption>
-                The TPU bottom support provides a compliant contact layer beneath the pack.
-              </figcaption>
+              <figcaption>The TPU support underneath the pack.</figcaption>
             </figure>
             <h3 id="lid-retention">Using the lid to hold the pack in place</h3>
             <p>
-              The lid does more than cover the opening. I added two internal projections that reach
-              down toward the cell-and-spacer assembly. When the lid is screwed into place, those
-              features are intended to hold the pack firmly against its lower support, while the
-              perimeter closes against the gasket.
+              I added two projections inside the lid that reach down toward the cell-and-spacer
+              assembly. When I screw the lid into place, those features are intended to hold the
+              pack against its lower support while the perimeter closes against the gasket.
             </p>
             <p>
-              That makes the fit between the lid, pack and TPU support important. The projections
-              need to retain the pack without pressing on the fuse board or trapping the tab wires.
-              I also need to check that they allow the gasket to compress as intended when the
+              I need to check that the projections hold the pack without pressing on the fuse board
+              or trapping the tab wires. Their fit also has to let the gasket compress when the
               screws are tightened.
             </p>
             <figure class="figure lv-cad-view lv-cad-view--low">
@@ -659,10 +640,9 @@
               </figcaption>
             </figure>
             <p>
-              The intended enclosure material has a UL 94 V-0 rating. The TPU gasket and screwed lid
-              are designed to improve water resistance, but the completed pack still needs fit,
-              handling, vibration and water-ingress checks. The prints and CAD document the design
-              development, rather than a validated sealing or vibration rating.
+              I'm designing the enclosure for a UL 94 V-0 rated material. The TPU gasket and screwed
+              lid are intended to improve water resistance. The completed pack still needs fit,
+              handling, vibration and water-ingress checks.
             </p>
           </section>
           <section id="prototypes">
@@ -673,10 +653,10 @@
               asked more about the installation, wiring routes and access needed to remove the pack.
             </p>
             <p>
-              That expanded the work into the LV electronics enclosure and the battery's
-              chassis-mounting arrangement. I'm developing them together to make the pack easier to
-              secure, remove and handle. The mounting concept places the battery below the
-              electronics enclosure, and the full assembly is still in progress.
+              I also started working on the LV electronics enclosure and the battery mount,
+              developing them together to make the pack easier to secure, remove and handle. The
+              mounting concept puts the battery below the electronics enclosure, and the full
+              assembly is still in progress.
             </p>
             <div class="prototype-pair prototype-pair--three">
               <figure class="prototype-image">
@@ -727,10 +707,9 @@
             </div>
             <p>
               I worked through the removable hook geometry in the
-              <a href="snap-fit.html">cantilever snap-fit study</a>. That work addresses how the
-              mount engages and releases, while the enclosure, connector and gasket address the pack
-              itself. The enclosure and mounting prototypes are printed, and pack assembly,
-              electrical validation and final handling checks are still pending.
+              <a href="snap-fit.html">cantilever snap-fit study</a>, looking at how the mount holds
+              and releases the pack. The enclosure and mounting prototypes are printed. Pack
+              assembly, electrical validation and the final handling checks are still pending.
             </p>
           </section>
         </article>
