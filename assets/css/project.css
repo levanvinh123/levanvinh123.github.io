@@ -951,3 +951,23 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.lv-design-story .prototype-pair {
+  margin: 24px 0;
+}
+.lv-design-story .prototype-image img {
+  aspect-ratio: 4/3;
+  object-fit: contain;
+}
+.lv-design-story .prototype-image--native img {
+  background: transparent;
+}
+
+.lv-design-story .lv-story-pair {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+}
+@media (max-width: 650px) {
+  .lv-design-story .lv-story-pair {
+    grid-template-columns: 1fr;
+  }
+}

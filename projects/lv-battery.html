@@ -29,7 +29,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=c425075c" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=ce84985c" />
     <script src="../assets/js/site.js?v=734d123f" defer></script>
   </head>
   <body>
@@ -140,529 +140,427 @@
             </div>
           </dl>
           <nav class="toc" aria-label="On this page">
-            <p class="label">On this page</p>
+            <p class="label">Design development</p>
             <ol>
-              <li><a href="#problem">The problem</a></li>
-              <li><a href="#sizing">Sizing the pack</a></li>
-              <li><a href="#designs">Four designs</a></li>
-              <li><a href="#fuses">Fuse board</a></li>
-              <li><a href="#enclosure">Enclosure and mount</a></li>
-              <li><a href="#prototypes">Printed prototypes</a></li>
+              <li><a href="#problem">Initial requirements</a></li>
+              <li><a href="#designs">Connections and first prototype</a></li>
+              <li><a href="#enclosure">Enclosure refinement</a></li>
+              <li><a href="#prototypes">LV box and removable mount</a></li>
             </ol>
           </nav>
         </aside>
 
-        <article class="prose">
-          <aside class="project-brief" aria-label="Project overview">
-            <p>
-              <strong>Goal</strong
-              ><span>Replace the 22 Wh tool pack with a compact battery made for the car.</span>
-            </p>
-            <p>
-              <strong>My part</strong><span>Cell layout, fuse board, enclosure and mount.</span>
-            </p>
-            <p>
-              <strong>Current state</strong
-              ><span
-                >The ~162 Wh design has printed enclosure and mount prototypes. Pack assembly and
-                validation are still pending.</span
-              >
-            </p>
-          </aside>
-
+        <article class="prose lv-design-story">
           <section id="problem">
-            <h2><span class="mono">01</span>The problem</h2>
+            <h2>Starting with the cells and information we had</h2>
             <p>
-              The car's low-voltage system ran on a power-tool pack with about 22 Wh of energy. It
-              wasn't enough for testing, so the team had to bring external batteries to keep the
-              electronics running.
+              The old 22 Wh power-tool battery kept running out during testing, and the team had to
+              bring external batteries to keep the car's low-voltage system running. I took on its
+              replacement, including the cell connections, fuses, enclosure and removable mount.
             </p>
             <p>
-              I took on the replacement pack, including the cell layout, fuse board, enclosure and
-              the mount that lets us remove it for servicing.
+              At the start, I had Panasonic 18650 cells available and an energy requirement, but the
+              space and mounting arrangement in the car weren't fully defined. My first layout
+              focused on making those cells into a serviceable pack. I used 3×3 spacers,
+              nickel-plated steel connections, separate fuses and a hinged enclosure with a
+              toggle-latch clamp.
             </p>
+            <h3 id="sizing">Choosing the electrical layout</h3>
+            <p>
+              The preliminary requirement was 100 W for 30 minutes, or at least 50 Wh. At 10.8 V
+              nominal, that would draw about 9.3 A. The usable-energy estimate for 3S2P was about 43
+              Wh, while 3S3P cleared 73 Wh, which led me to choose three series groups with three
+              cells in parallel in each group.
+            </p>
+            <p>
+              The later load estimate includes radiator fans, electronics boards, the pre-charge
+              circuit and lights, with 15–20 A continuous and about 35 A peak at roughly 11 V. The
+              current design keeps 3S3P but uses Samsung 50S 21700 cells, giving about 162 Wh, or
+              7.4 times the old pack's stored energy. That is a capacity comparison, with runtime
+              still dependent on the actual loads.
+            </p>
+            <p>
+              The clamp was meant to make the enclosure easy to open and the pack easy to lift out.
+              It was an early handling idea chosen before I knew enough about the available space.
+              As the mounting constraints became clearer, I moved away from the hinged, clamped box
+              and toward a more compact pack with a separate removable mount.
+            </p>
+            <figure class="figure">
+              <img
+                src="../assets/img/lv-design-1-1600.webp"
+                srcset="
+                  ../assets/img/lv-design-1-800.webp   800w,
+                  ../assets/img/lv-design-1-1600.webp 1600w
+                "
+                sizes="(max-width:900px) 100vw, 65vw"
+                loading="lazy"
+                decoding="async"
+                data-zoom
+                alt="The preliminary concept used a hinged lid and toggle latch, before the mounting arrangement was settled."
+              />
+              <figcaption>
+                The preliminary concept used a hinged lid and toggle latch, before the mounting
+                arrangement was settled.
+              </figcaption>
+            </figure>
+            <details class="snap-cad-details">
+              <summary>Early assembly in SolidWorks</summary>
+              <figure class="figure">
+                <img
+                  src="../assets/img/lv-native-initial-iso-1600.webp"
+                  srcset="
+                    ../assets/img/lv-native-initial-iso-800.webp   800w,
+                    ../assets/img/lv-native-initial-iso-1600.webp 1600w
+                  "
+                  sizes="(max-width:900px) 100vw, 65vw"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="An early assembly revision, captured with its existing SolidWorks appearance and gradient background."
+                />
+                <figcaption>
+                  An early assembly revision, captured with its existing SolidWorks appearance and
+                  gradient background.
+                </figcaption>
+              </figure>
+            </details>
           </section>
-
-          <section id="sizing">
-            <h2><span class="mono">02</span>Sizing the pack</h2>
-            <p>
-              The pack supplies the radiator fans, electronics boards, pre-charge circuit and
-              lights, with expected loads of 15–20 A continuous and about 35 A peak at roughly 11 V.
-              It needs to supply that current and store enough energy for testing while fitting into
-              the space available in the car.
-            </p>
-            <p>
-              I chose a 3S3P lithium-ion layout, with three series groups and three cells in
-              parallel in each group. That gives about 11 V nominal while sharing current across the
-              parallel cells.
-            </p>
-            <p>
-              For the preliminary design review, I started with 100 W for 30 minutes, which needs at
-              least 50 Wh. At 10.8 V nominal, that would draw about 9.3 A. The usable-energy
-              estimate for 3S2P was only about 43 Wh, while 3S3P cleared 73 Wh, so I kept the
-              three-parallel layout. The current design uses Samsung 50S 21700 cells in that
-              arrangement.
-            </p>
-            <div class="result">
-              <span class="result__value">~7.4×</span>
-              <p>
-                the stored energy, about 162 Wh compared with 22 Wh in the old tool pack. Actual
-                runtime still depends on the loads and how much of that energy we can use.
-              </p>
-            </div>
-          </section>
-
           <section id="designs">
-            <h2><span class="mono">03</span>Four designs</h2>
+            <h2>Making room for the connections and fuses</h2>
             <p>
-              I went through four designs, mostly trying to make the cell connections and fuses fit
-              into a smaller pack that we could actually build.
+              The first layout was 102×104×86 mm, and the separate fuses and wires used too much
+              height. I had not modeled all the wire routing yet, which made the packaging look
+              easier than it really was. The next revisions worked through how the cells,
+              connections and protection could fit together.
             </p>
-            <ol class="iterations">
-              <li class="iter">
+            <p>
+              The first red print was a fit prototype for the V5 assembly. The CAD beside it shows
+              the cells, spacers and fuse board together, including the internal arrangement that
+              the enclosure part alone would leave out.
+            </p>
+            <div class="prototype-pair lv-story-pair">
+              <figure class="prototype-image">
                 <img
-                  src="../assets/img/lv-design-1-800.webp"
+                  src="../assets/img/lv-prototype-early-1600.webp"
+                  srcset="
+                    ../assets/img/lv-prototype-early-800.webp   800w,
+                    ../assets/img/lv-prototype-early-1600.webp 1600w
+                  "
+                  sizes="(max-width:900px) 100vw, 65vw"
                   loading="lazy"
                   decoding="async"
                   data-zoom
-                  alt="First design: red cells in a gray printed case with a red toggle-latch clamp, lid open."
+                  alt="Early printed fit prototype, with the lid removed."
                 />
-                <div class="iter__text">
-                  <p class="iter__tag mono">Design 1 · PDR</p>
-                  <h3>Initial layout</h3>
-                  <p>
-                    I started with Panasonic 18650 cells because we had them in stock, using 3×3
-                    spacers, nickel-plated steel strip and eight 20 A fuses distributed across the
-                    parallel connections. The case was designed for fire-retardant PC, with a hinged
-                    lid and a toggle-latch clamp. It measured 102×104×86 mm, with an estimated mass
-                    close to 1.5 kg.
-                  </p>
-                  <p class="iter__next">
-                    <span class="iter__next-label">What needed work</span> The fuses and wires took
-                    up too much height, and I hadn't modeled the wires yet. I chose the clamp so we
-                    could open the enclosure and lift the pack out quickly, but I hadn't worked out
-                    the available space and mounting geometry. I dropped that idea as those
-                    constraints became clearer.
-                  </p>
-                </div>
-              </li>
-              <li class="iter">
+                <figcaption>Early printed fit prototype, with the lid removed.</figcaption>
+              </figure>
+              <figure class="prototype-image prototype-image--native">
                 <img
-                  src="../assets/img/lv-design-2-800.webp"
+                  src="../assets/img/lv-native-v5-iso-1600.webp"
+                  srcset="
+                    ../assets/img/lv-native-v5-iso-800.webp   800w,
+                    ../assets/img/lv-native-v5-iso-1600.webp 1600w
+                  "
+                  sizes="(max-width:900px) 100vw, 65vw"
                   loading="lazy"
                   decoding="async"
                   data-zoom
-                  alt="Second design: top view of a busbar plate with narrow fusible necks between the cells."
+                  alt="V5 full assembly, with the cells, fuse board and lid shown in their saved arrangement."
                 />
-                <div class="iter__text">
-                  <p class="iter__tag mono">Design 2 · busbar</p>
-                  <h3>Fusible links in the busbar</h3>
-                  <p>
-                    I tried connecting each cell to a busbar through a narrow fusible neck, which
-                    would remove the separate fuses and simplify the pack. The heating calculation
-                    below gave a starting neck size, and removing the fuses saved more than 10 mm of
-                    height in the layout.
-                  </p>
-                  <p class="iter__next">
-                    <span class="iter__next-label">What needed work</span> The neck was only
-                    0.85×0.2 mm, and the tools available to us couldn't make that reliably. I was
-                    also concerned about handling such thin nickel without damaging it. Wire links
-                    were another option, but they would need more testing. I decided to move the
-                    fuses onto a PCB. I still needed to rethink the spacers as well.
-                  </p>
-                </div>
-              </li>
-              <li class="iter">
+                <figcaption>
+                  V5 full assembly, with the cells, fuse board and lid shown in their saved
+                  arrangement.
+                </figcaption>
+              </figure>
+            </div>
+            <h3>Trying a fusible neck in the busbar</h3>
+            <p>
+              I considered making the cell connection itself act as a fuse, with a narrow nickel
+              neck designed to melt under excess current. Removing the separate fuse hardware saved
+              more than 10 mm of height in the layout. The heating calculation gave a neck about
+              0.85×0.2 mm, but the tools available to us couldn't make it reliably, and I was
+              concerned about damaging such a thin connection during handling.
+            </p>
+            <p>
+              Wire links were another option, but they would need more testing to establish their
+              clearing behavior. I dropped the fusible-neck approach and moved the protection onto a
+              PCB, while keeping nickel connections between the cells. This separated the
+              current-carrying connection from the component intended to interrupt a fault.
+            </p>
+            <details class="snap-cad-details">
+              <summary>Fusible-link calculation and earlier layout</summary>
+              <figure class="figure">
                 <img
-                  src="../assets/img/lv-design-3-800.webp"
+                  src="../assets/img/lv-design-2-1600.webp"
+                  srcset="
+                    ../assets/img/lv-design-2-800.webp   800w,
+                    ../assets/img/lv-design-2-1600.webp 1600w
+                  "
+                  sizes="(max-width:900px) 100vw, 65vw"
                   loading="lazy"
                   decoding="async"
                   data-zoom
-                  alt="Third design: nine red cells in black spacers with green insulator rings."
+                  alt="The thin-neck busbar concept was smaller in the layout, but difficult to manufacture with the tools available."
                 />
-                <div class="iter__text">
-                  <p class="iter__tag mono">Design 3 · spacers</p>
-                  <h3>Standard cell spacers</h3>
-                  <p>
-                    I switched to standard cell spacers because they were cheaper and more reliable
-                    than making my own. I also chose pure nickel instead of nickel-plated steel to
-                    reduce resistance, using 7–8 mm wide, 0.3 mm thick strip that our spot welder
-                    could handle.
-                  </p>
-                  <p class="iter__next">
-                    <span class="iter__next-label">What needed work</span> The cell connections made
-                    more sense, but I still hadn't found a good place for the fuses.
-                  </p>
-                </div>
-              </li>
-              <li class="iter">
+                <figcaption>
+                  The thin-neck busbar concept was smaller in the layout, but difficult to
+                  manufacture with the tools available.
+                </figcaption>
+              </figure>
+              <figure class="figure">
                 <img
-                  src="../assets/img/lv-design-4-800.webp"
+                  alt="Hand calculation of the pure-nickel fusible link width: adiabatic heating of the neck, solved for cross-section at 20, 25 and 30 A."
+                  data-zoom=""
+                  decoding="async"
+                  height="672"
+                  loading="lazy"
+                  src="../assets/img/lv-fusible-calc-1600.webp"
+                  width="1050"
+                />
+                <figcaption class="mono">
+                  Sizing the fusible link for design 2: neck width for a 1 s clearing time at 20, 25
+                  and 30 A.
+                </figcaption>
+              </figure>
+            </details>
+            <h3 id="fuses">Putting the fuses on a board</h3>
+            <p>
+              I switched to standard cell spacers and chose pure nickel over nickel-plated steel to
+              reduce connection resistance. Standard spacers made more sense than continuing to
+              develop my own, but they still left the question of where the fuses should go.
+            </p>
+            <p>
+              A board above the cells gave each cell connection its own 10 A fast-acting SMD fuse. I
+              laid out the two-layer PCB in Altium with 2 oz copper and wide traces, plus the
+              balance connections and positive output. Wires from the nickel tabs connect through
+              the board, with a JST-XH for balance leads and an XT60 for the output.
+            </p>
+
+            <details class="snap-cad-details">
+              <summary>V5 assembly from above and fuse-board details</summary>
+              <figure class="figure">
+                <img
+                  src="../assets/img/lv-native-v5-top-1600.webp"
+                  srcset="
+                    ../assets/img/lv-native-v5-top-800.webp   800w,
+                    ../assets/img/lv-native-v5-top-1600.webp 1600w
+                  "
+                  sizes="(max-width:900px) 100vw, 65vw"
                   loading="lazy"
                   decoding="async"
                   data-zoom
-                  alt="Fourth design: a green fuse PCB laid over the cells inside the case."
+                  alt="Top view of the V5 assembly."
                 />
-                <div class="iter__text">
-                  <p class="iter__tag mono">Design 4 · fuse PCB</p>
-                  <h3>A board for the fuses</h3>
-                  <p>
-                    I put nine 10 A fast-acting SMD fuses on a small PCB above the cells, with one
-                    fuse for each cell connection. Wires from the nickel tabs pass through the
-                    board, with a JST-XH for the balance leads and an XT60 for the output. That
-                    version measured 90×82×71.5 mm.
-                  </p>
-                  <p class="iter__next">
-                    <span class="iter__next-label">Current design</span> I kept the fuse-board
-                    arrangement in the current design, with Samsung 50S 21700 cells and a mount
-                    under the LV electronics box.
-                  </p>
-                </div>
-              </li>
-            </ol>
-            <div class="result">
-              <span class="result__value">−42%</span>
-              <p>
-                volume from design 1 to design 4 (102×104×86&nbsp;mm to 90×82×71.5&nbsp;mm), and a
-                fuse on every cell.
-              </p>
+                <figcaption>Top view of the V5 assembly.</figcaption>
+              </figure>
+              <figure class="figure figure--trio">
+                <img
+                  alt="3D view of the fuse board: nine fuses F1 to F9, cell pads B1+ to B9+, a balance connector and the POS+ output."
+                  data-zoom=""
+                  decoding="async"
+                  height="802"
+                  loading="lazy"
+                  src="../assets/img/lv-fuse-board-800.webp"
+                  width="472"
+                />
+                <img
+                  alt="2D layout of the fuse board: fuses F1 to F9 between cell pads, balance pads and the POS+ output."
+                  data-zoom=""
+                  decoding="async"
+                  height="710"
+                  loading="lazy"
+                  src="../assets/img/lv-fuse-board-2d-800.webp"
+                  width="371"
+                />
+                <img
+                  alt="Schematic of the fuse board: nine fuses between cell terminals B1 to B9, the balance wire and the positive terminal."
+                  data-zoom=""
+                  decoding="async"
+                  height="362"
+                  loading="lazy"
+                  src="../assets/img/lv-fuse-schematic-800.webp"
+                  width="692"
+                />
+                <figcaption class="mono">
+                  The board in 3D, its layout, and the schematic.
+                </figcaption>
+              </figure>
+            </details>
+            <p>
+              One of the earlier layouts with the fuse board measured 90×82×71.5 mm, about 42% less
+              enclosure volume than the initial 102×104×86 mm concept. That comparison belongs to
+              those historical layouts. The later 21700 pack and its mounting hardware have their
+              own geometry.
+            </p>
+          </section>
+          <section id="enclosure">
+            <h2>Refining the enclosure around the pack</h2>
+            <p>
+              Once the internal arrangement made more sense, the enclosure work became more
+              specific. The later revisions include the lid flange, connector opening, fuse-board
+              supports and sealing features, rather than just a box around the cells. The blue
+              prints document those changes in the interior and the way the lid meets the case.
+            </p>
+            <div class="prototype-pair">
+              <figure class="prototype-image">
+                <img
+                  src="../assets/img/lv-prototype-interior-old-1600.webp"
+                  srcset="
+                    ../assets/img/lv-prototype-interior-old-800.webp   800w,
+                    ../assets/img/lv-prototype-interior-old-1600.webp 1600w
+                  "
+                  sizes="(max-width:900px) 100vw, 65vw"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="Earlier blue printed enclosure interior."
+                />
+                <figcaption>Earlier blue enclosure interior.</figcaption>
+              </figure>
+              <figure class="prototype-image">
+                <img
+                  src="../assets/img/lv-prototype-interior-new-1600.webp"
+                  srcset="
+                    ../assets/img/lv-prototype-interior-new-800.webp   800w,
+                    ../assets/img/lv-prototype-interior-new-1600.webp 1600w
+                  "
+                  sizes="(max-width:900px) 100vw, 65vw"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="Revised blue printed enclosure interior."
+                />
+                <figcaption>Revised interior and lid-support features.</figcaption>
+              </figure>
             </div>
             <figure class="figure">
               <img
-                src="../assets/img/lv-fusible-calc-1600.webp"
-                width="1050"
-                height="672"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="Hand calculation of the pure-nickel fusible link width: adiabatic heating of the neck, solved for cross-section at 20, 25 and 30 A."
-              />
-              <figcaption class="mono">
-                Sizing the fusible link for design 2: neck width for a 1&nbsp;s clearing time at 20,
-                25 and 30&nbsp;A.
-              </figcaption>
-            </figure>
-          </section>
-
-          <section id="fuses">
-            <h2><span class="mono">04</span>Fuse board</h2>
-            <p>
-              I laid out the two-layer board in Altium Designer, with nine 10 A fast-acting SMD
-              fuses, F1 to F9. I used 2 oz copper and wide traces to limit heating, and included the
-              balance connections and positive output on the same board.
-            </p>
-            <figure class="figure figure--trio">
-              <img
-                src="../assets/img/lv-fuse-board-800.webp"
-                width="472"
-                height="802"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="3D view of the fuse board: nine fuses F1 to F9, cell pads B1+ to B9+, a balance connector and the POS+ output."
-              />
-              <img
-                src="../assets/img/lv-fuse-board-2d-800.webp"
-                width="371"
-                height="710"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="2D layout of the fuse board: fuses F1 to F9 between cell pads, balance pads and the POS+ output."
-              />
-              <img
-                src="../assets/img/lv-fuse-schematic-800.webp"
-                width="692"
-                height="362"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="Schematic of the fuse board: nine fuses between cell terminals B1 to B9, the balance wire and the positive terminal."
-              />
-              <figcaption class="mono">The board in 3D, its layout, and the schematic.</figcaption>
-            </figure>
-          </section>
-
-          <section id="enclosure">
-            <h2><span class="mono">05</span>Enclosure and mount</h2>
-            <p>
-              I designed the enclosure for a UL 94 V-0 rated material and a position under the
-              serviceable LV electronics box. The removable mount uses the hook geometry I'm working
-              through in the <a href="snap-fit.html">snap-fit study</a>.
-            </p>
-            <p>
-              The first enclosure was mostly a box around the cells. Later versions added the lid
-              flange, space for the fuse board, the output connector and the mounting features.
-            </p>
-            <figure class="figure">
-              <img
-                src="../assets/img/lv-battery-v1-1600.webp"
+                src="../assets/img/lv-native-v7-iso-1600.webp"
                 srcset="
-                  ../assets/img/lv-battery-v1-800.webp   800w,
-                  ../assets/img/lv-battery-v1-1600.webp 1600w
+                  ../assets/img/lv-native-v7-iso-800.webp   800w,
+                  ../assets/img/lv-native-v7-iso-1600.webp 1600w
                 "
-                sizes="(max-width: 900px) 100vw, 60vw"
-                width="1600"
-                height="944"
+                sizes="(max-width:900px) 100vw, 65vw"
                 loading="lazy"
                 decoding="async"
                 data-zoom
-                alt="SolidWorks window showing the first concept: three red cells inside a plain gray box."
+                alt="V7 assembly reference, showing the board, connector and lid interface. The native screenshot preserves the CAD appearance."
               />
-              <figcaption class="mono">Concept V1 in SolidWorks.</figcaption>
-            </figure>
-            <figure class="figure">
-              <img
-                src="../assets/img/lv-pack-solidworks-1600.webp"
-                srcset="
-                  ../assets/img/lv-pack-solidworks-800.webp   800w,
-                  ../assets/img/lv-pack-solidworks-1600.webp 1600w
-                "
-                sizes="(max-width: 900px) 100vw, 60vw"
-                width="1537"
-                height="865"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="SolidWorks window with the current assembly: the black pack under a gray mount, with the feature tree listing Samsung 50S 21700 cells, spacers, a TPU gasket and threaded heat-set inserts."
-              />
-              <figcaption class="mono">
-                The current assembly: the pack under its gray mount. The tree lists the Samsung 50S
-                21700 cells, spacers, a TPU gasket and threaded heat-set inserts.
+              <figcaption>
+                V7 assembly reference, showing the board, connector and lid interface. The native
+                screenshot preserves the CAD appearance.
               </figcaption>
             </figure>
             <p>
-              I want the enclosure to protect the pack during handling and make it quick to remove,
-              with a TPU gasket to help keep splashes out. I haven't given it an IP rating because
-              the physical fit, handling and water entry still need checking.
-            </p>
-            <p>
-              The printed enclosure and mount prototypes are below. I'm checking the fit before
-              assembling and validating the electrical pack.
+              I designed the final enclosure for a UL 94 V-0 rated material, with a TPU gasket
+              intended to help keep water out. The printed prototypes let me check the fit and
+              handling before assembling the electrical pack. Water resistance is a design goal,
+              with ingress testing still to be done and no IP rating assigned.
             </p>
           </section>
           <section id="prototypes">
-            <h2><span class="mono">06</span>Printed prototypes</h2>
+            <h2>Fitting the pack below the LV electronics</h2>
             <p>
-              These are the printed enclosures, internal supports and mounting parts alongside the
-              related SolidWorks models.
+              As the available space and service access became clearer, I developed the battery and
+              its mount around the LV electronics enclosure. The current CAD places the pack
+              underneath it, with mounting features that let the battery be removed for servicing.
             </p>
-            <p class="prototype-note">
-              The CAD images are geometry references while I finish matching each print to its exact
-              revision.
+            <div class="prototype-pair lv-story-pair">
+              <figure class="prototype-image">
+                <img
+                  src="../assets/img/lv-prototype-mounted-1600.webp"
+                  srcset="
+                    ../assets/img/lv-prototype-mounted-800.webp   800w,
+                    ../assets/img/lv-prototype-mounted-1600.webp 1600w
+                  "
+                  sizes="(max-width:900px) 100vw, 65vw"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="Printed electrical enclosure and battery mounting frame."
+                />
+                <figcaption>Printed electrical enclosure and battery mounting frame.</figcaption>
+              </figure>
+              <figure class="prototype-image prototype-image--native">
+                <img
+                  src="../assets/img/lv-native-current-iso-1600.webp"
+                  srcset="
+                    ../assets/img/lv-native-current-iso-800.webp   800w,
+                    ../assets/img/lv-native-current-iso-1600.webp 1600w
+                  "
+                  sizes="(max-width:900px) 100vw, 65vw"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="Current V10 full assembly, showing the battery underneath the LV electronics enclosure."
+                />
+                <figcaption>
+                  Current V10 full assembly, showing the battery underneath the LV electronics
+                  enclosure.
+                </figcaption>
+              </figure>
+            </div>
+            <p>
+              The electrical enclosure and side view below show how the printed mounting features
+              fit into the larger arrangement.
             </p>
-            <div class="prototype-comparison">
-              <h3>Earlier fit prototype</h3>
-              <div class="prototype-pair">
-                <figure class="prototype-image">
-                  <img
-                    src="../assets/img/lv-prototype-early-800.webp"
-                    srcset="
-                      ../assets/img/lv-prototype-early-800.webp   800w,
-                      ../assets/img/lv-prototype-early-1600.webp 1600w
-                    "
-                    sizes="(max-width:640px) 100vw, 32vw"
-                    width="600"
-                    height="800"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Red printed battery fit model with mock cells and a separate lid."
-                  />
-                  <figcaption>Printed fit model</figcaption>
-                </figure>
-                <figure class="prototype-image prototype-image--cad">
-                  <img
-                    src="../assets/img/lv-prototype-cad-early-800.webp"
-                    srcset="
-                      ../assets/img/lv-prototype-cad-early-800.webp   800w,
-                      ../assets/img/lv-prototype-cad-early-1600.webp 1600w
-                    "
-                    sizes="(max-width:640px) 100vw, 32vw"
-                    width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="SolidWorks isometric view of the V5 battery enclosure."
-                  />
-                  <figcaption>V5 enclosure CAD reference</figcaption>
-                </figure>
-              </div>
+            <div class="prototype-pair">
+              <figure class="prototype-image">
+                <img
+                  src="../assets/img/lv-prototype-electrical-1600.webp"
+                  srcset="
+                    ../assets/img/lv-prototype-electrical-800.webp   800w,
+                    ../assets/img/lv-prototype-electrical-1600.webp 1600w
+                  "
+                  sizes="(max-width:900px) 100vw, 65vw"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="Printed LV electrical enclosure with mounting features."
+                />
+                <figcaption>Electrical enclosure prototype.</figcaption>
+              </figure>
+              <figure class="prototype-image">
+                <img
+                  src="../assets/img/lv-prototype-mount-side-1600.webp"
+                  srcset="
+                    ../assets/img/lv-prototype-mount-side-800.webp   800w,
+                    ../assets/img/lv-prototype-mount-side-1600.webp 1600w
+                  "
+                  sizes="(max-width:900px) 100vw, 65vw"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="Side view of the printed battery mounting arrangement."
+                />
+                <figcaption>Side view of the mounting arrangement.</figcaption>
+              </figure>
             </div>
-            <div class="prototype-comparison">
-              <h3>Earlier blue enclosure</h3>
-              <div class="prototype-pair">
-                <figure class="prototype-image">
-                  <img
-                    src="../assets/img/lv-prototype-interior-old-800.webp"
-                    srcset="
-                      ../assets/img/lv-prototype-interior-old-800.webp   800w,
-                      ../assets/img/lv-prototype-interior-old-1600.webp 1600w
-                    "
-                    sizes="(max-width:640px) 100vw, 32vw"
-                    width="600"
-                    height="800"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Interior of the earlier blue printed enclosure, showing its supports."
-                  />
-                  <figcaption>Earlier printed interior</figcaption>
-                </figure>
-                <figure class="prototype-image prototype-image--cad">
-                  <img
-                    src="../assets/img/lv-prototype-cad-old-800.webp"
-                    srcset="
-                      ../assets/img/lv-prototype-cad-old-800.webp   800w,
-                      ../assets/img/lv-prototype-cad-old-1600.webp 1600w
-                    "
-                    sizes="(max-width:640px) 100vw, 32vw"
-                    width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="SolidWorks isometric view of the V7 enclosure and its internal supports."
-                  />
-                  <figcaption>V7 enclosure CAD reference</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="prototype-comparison">
-              <h3>Revised blue enclosure</h3>
-              <div class="prototype-pair">
-                <figure class="prototype-image">
-                  <img
-                    src="../assets/img/lv-prototype-interior-new-800.webp"
-                    srcset="
-                      ../assets/img/lv-prototype-interior-new-800.webp   800w,
-                      ../assets/img/lv-prototype-interior-new-1600.webp 1600w
-                    "
-                    sizes="(max-width:640px) 100vw, 32vw"
-                    width="600"
-                    height="800"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Interior of the revised blue printed enclosure, showing the mounting bosses and ledges."
-                  />
-                  <figcaption>Revised printed interior</figcaption>
-                </figure>
-                <figure class="prototype-image prototype-image--cad">
-                  <img
-                    src="../assets/img/lv-prototype-cad-new-800.webp"
-                    srcset="
-                      ../assets/img/lv-prototype-cad-new-800.webp   800w,
-                      ../assets/img/lv-prototype-cad-new-1600.webp 1600w
-                    "
-                    sizes="(max-width:640px) 100vw, 32vw"
-                    width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Read-only SolidWorks export of the V10 battery enclosure."
-                  />
-                  <figcaption>V10 enclosure CAD reference</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="prototype-comparison">
-              <h3>Electrical enclosure</h3>
-              <div class="prototype-pair">
-                <figure class="prototype-image">
-                  <img
-                    src="../assets/img/lv-prototype-electrical-800.webp"
-                    srcset="
-                      ../assets/img/lv-prototype-electrical-800.webp   800w,
-                      ../assets/img/lv-prototype-electrical-1600.webp 1600w
-                    "
-                    sizes="(max-width:640px) 100vw, 32vw"
-                    width="600"
-                    height="800"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Blue printed electrical enclosure viewed from the outside, with its mounting flanges."
-                  />
-                  <figcaption>Printed electrical enclosure</figcaption>
-                </figure>
-                <figure class="prototype-image prototype-image--cad">
-                  <img
-                    src="../assets/img/lv-prototype-cad-electrical-800.webp"
-                    srcset="
-                      ../assets/img/lv-prototype-cad-electrical-800.webp   800w,
-                      ../assets/img/lv-prototype-cad-electrical-1600.webp 1600w
-                    "
-                    sizes="(max-width:640px) 100vw, 32vw"
-                    width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="SolidWorks view of the V8 electrical enclosure exterior and mounting features."
-                  />
-                  <figcaption>V8 electrical enclosure CAD reference</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div class="prototype-comparison">
-              <h3>Enclosure and battery mounting arrangement</h3>
-              <div class="prototype-pair prototype-pair--three">
-                <figure class="prototype-image">
-                  <img
-                    src="../assets/img/lv-prototype-mounted-800.webp"
-                    srcset="
-                      ../assets/img/lv-prototype-mounted-800.webp   800w,
-                      ../assets/img/lv-prototype-mounted-1600.webp 1600w
-                    "
-                    sizes="(max-width:640px) 100vw, 32vw"
-                    width="600"
-                    height="800"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Blue electrical enclosure and battery mounting frame resting on a desk."
-                  />
-                  <figcaption>Electrical enclosure with mounting frame</figcaption>
-                </figure>
-                <figure class="prototype-image">
-                  <img
-                    src="../assets/img/lv-prototype-mount-side-800.webp"
-                    srcset="
-                      ../assets/img/lv-prototype-mount-side-800.webp   800w,
-                      ../assets/img/lv-prototype-mount-side-1600.webp 1600w
-                    "
-                    sizes="(max-width:640px) 100vw, 32vw"
-                    width="600"
-                    height="800"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Side view of the printed electrical enclosure and battery mounting frame."
-                  />
-                  <figcaption>Side view of the printed mounting arrangement</figcaption>
-                </figure>
-                <figure class="prototype-image prototype-image--cad">
-                  <img
-                    src="../assets/img/lv-prototype-cad-assembly-800.webp"
-                    srcset="
-                      ../assets/img/lv-prototype-cad-assembly-800.webp   800w,
-                      ../assets/img/lv-prototype-cad-assembly-1600.webp 1600w
-                    "
-                    sizes="(max-width:640px) 100vw, 32vw"
-                    width="1600"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="SolidWorks view of the V10 full assembly, with the battery installed beneath the electrical enclosure."
-                  />
-                  <figcaption>V10 full-assembly reference; battery installed in CAD</figcaption>
-                </figure>
-              </div>
-            </div>
+            <p>
+              I worked through the removable hook geometry in the
+              <a href="snap-fit.html">cantilever snap-fit study</a>. That work addresses how the
+              mount engages and releases, while the enclosure, connector and gasket address the pack
+              itself. The enclosure and mounting prototypes are printed, and pack assembly,
+              electrical validation and final handling checks are still pending.
+            </p>
+            <details class="snap-cad-details">
+              <summary>Current assembly from above</summary>
+              <figure class="figure">
+                <img
+                  src="../assets/img/lv-native-current-top-1600.webp"
+                  srcset="
+                    ../assets/img/lv-native-current-top-800.webp   800w,
+                    ../assets/img/lv-native-current-top-1600.webp 1600w
+                  "
+                  sizes="(max-width:900px) 100vw, 65vw"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="Top view of the current integrated assembly."
+                />
+                <figcaption>Top view of the current integrated assembly.</figcaption>
+              </figure>
+            </details>
           </section>
         </article>
       </div>

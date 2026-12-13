@@ -32,6 +32,14 @@ WEBP_QUALITY = 78
 
 # source file name -> output base name
 PHOTOS = {
+    "LV PDR/Native CAD views/lv-native-initial-iso.png": "lv-native-initial-iso",
+    "LV PDR/Native CAD views/lv-native-initial-top.png": "lv-native-initial-top",
+    "LV PDR/Native CAD views/lv-native-v5-iso.png": "lv-native-v5-iso",
+    "LV PDR/Native CAD views/lv-native-v5-top.png": "lv-native-v5-top",
+    "LV PDR/Native CAD views/lv-native-v7-iso.png": "lv-native-v7-iso",
+    "LV PDR/Native CAD views/lv-native-v7-top.png": "lv-native-v7-top",
+    "LV PDR/Native CAD views/lv-native-current-iso.png": "lv-native-current-iso",
+    "LV PDR/Native CAD views/lv-native-current-top.png": "lv-native-current-top",
     "Snap-fit study/8 Tests in total.jpg": "snapfit-eight-tests",
     "Snap-fit study/Analysis/Beam profiles.png": "snapfit-beam-profiles",
     "Snap-fit study/CAD views/Test 01.png": "snapfit-cad-01",
