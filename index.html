@@ -359,9 +359,9 @@
             <h2 id="sim-title">Vehicle Simulation Revamp</h2>
             <p>
               I started by debugging our team's Python vehicle simulator, and that grew into
-              rebuilding the lap and powertrain model. I'm checking where the inputs come from, how
-              energy moves through the model, and how well the predictions agree with our logs
-              before using the results for design decisions.
+              rebuilding the lap and powertrain model. Every input now has a source, each part is
+              checked against CR30's test logs, and it runs as a local web app where a full 22-lap
+              endurance takes about 10 seconds.
             </p>
           </div>
           <ol class="sim-flow" aria-label="Rebuilt simulation workflow">
@@ -375,17 +375,17 @@
             <div>
               <h3>From assumptions to evidence</h3>
               <p>
-                I'm separating measured inputs from estimates and checking things like unusable log
-                channels, where the power limit applies, and how the low-voltage system gets its
-                power.
+                All 72 inputs have a source and a status, and nothing is tuned to match the lap
+                time. The battery model matches CR30's pack voltage to within 2.3 % on logs it never
+                saw.
               </p>
             </div>
             <div>
               <h3>Validation is still in progress</h3>
               <p>
-                The battery-voltage comparison looks promising, but the acceleration, grip and
-                powertrain-energy checks still need work. Those results help me see which parts of
-                the model I can use and which I need to investigate further.
+                Motor energy is still off by up to about 20 %, the model accelerates about 25 %
+                quicker than the real car, and tyre grip is an estimate. Those need better test
+                data, which is the next step.
               </p>
             </div>
           </div>

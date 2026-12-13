@@ -1,0 +1,108 @@
+<svg role="img" aria-label="Share of the lap spent at each limit" class="sim-chart__svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 404.318516 116.856" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 116.856 
+L 404.318516 116.856 
+L 404.318516 0 
+L 0 0 
+L 0 116.856 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 97.238516 111.096 
+L 398.558516 111.096 
+L 398.558516 5.76 
+L 97.238516 5.76 
+L 97.238516 111.096 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 97.238516 26.948884 
+L 161.390516 26.948884 
+L 161.390516 10.548 
+L 97.238516 10.548 
+z
+" clip-path="url(#pf89fe26229)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 97.238516 53.401923 
+L 212.420516 53.401923 
+L 212.420516 37.001039 
+L 97.238516 37.001039 
+z
+" clip-path="url(#pf89fe26229)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 97.238516 79.854961 
+L 151.670516 79.854961 
+L 151.670516 63.454077 
+L 97.238516 63.454077 
+z
+" clip-path="url(#pf89fe26229)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 97.238516 106.308 
+L 349.472516 106.308 
+L 349.472516 89.907116 
+L 97.238516 89.907116 
+z
+" clip-path="url(#pf89fe26229)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="93.738516" y="23.497465" transform="rotate(-0 93.738516 23.497465)">cornering grip</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="93.738516" y="49.950504" transform="rotate(-0 93.738516 49.950504)">braking grip</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="93.738516" y="76.403543" transform="rotate(-0 93.738516 76.403543)">traction</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="93.738516" y="102.856581" transform="rotate(-0 93.738516 102.856581)">power limit</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 97.238516 111.096 
+L 97.238516 5.76 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="166.250516" y="21.995512" transform="rotate(-0 166.250516 21.995512)">13 %</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="217.280516" y="48.448551" transform="rotate(-0 217.280516 48.448551)">24 %</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="156.530516" y="74.90159" transform="rotate(-0 156.530516 74.90159)">11 %</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="354.332516" y="101.354628" transform="rotate(-0 354.332516 101.354628)">52 %</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf89fe26229">
+   <rect x="97.238516" y="5.76" width="301.32" height="105.336"/>
+  </clipPath>
+ </defs>
+</svg>

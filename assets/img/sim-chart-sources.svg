@@ -1,0 +1,142 @@
+<svg role="img" aria-label="Where the 72 inputs come from" class="sim-chart__svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 449.170078 155.664" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 155.664 
+L 449.170078 155.664 
+L 449.170078 0 
+L 0 0 
+L 0 155.664 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 142.090078 149.904 
+L 443.410078 149.904 
+L 443.410078 5.76 
+L 142.090078 5.76 
+L 142.090078 149.904 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 142.090078 26.76837 
+L 192.478038 26.76837 
+L 192.478038 12.312 
+L 142.090078 12.312 
+z
+" clip-path="url(#p2eeff75bda)" style="fill: var(--accent)"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 142.090078 50.085096 
+L 202.55563 50.085096 
+L 202.55563 35.628726 
+L 142.090078 35.628726 
+z
+" clip-path="url(#p2eeff75bda)" style="fill: var(--accent)"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 142.090078 73.401822 
+L 404.107469 73.401822 
+L 404.107469 58.945452 
+L 142.090078 58.945452 
+z
+" clip-path="url(#p2eeff75bda)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 142.090078 96.718548 
+L 283.176366 96.718548 
+L 283.176366 82.262178 
+L 142.090078 82.262178 
+z
+" clip-path="url(#p2eeff75bda)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 142.090078 120.035274 
+L 222.710814 120.035274 
+L 222.710814 105.578904 
+L 142.090078 105.578904 
+z
+" clip-path="url(#p2eeff75bda)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 142.090078 143.352 
+L 273.098774 143.352 
+L 273.098774 128.89563 
+L 142.090078 128.89563 
+z
+" clip-path="url(#p2eeff75bda)" style="fill: var(--chart-faint); stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="138.590078" y="24.289208" transform="rotate(-0 138.590078 24.289208)">measured on CR30</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="138.590078" y="47.605934" transform="rotate(-0 138.590078 47.605934)">fitted to CR30 logs</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="138.590078" y="70.92266" transform="rotate(-0 138.590078 70.92266)">team document</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="138.590078" y="94.239386" transform="rotate(-0 138.590078 94.239386)">datasheet</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="138.590078" y="117.556112" transform="rotate(-0 138.590078 117.556112)">FSAE rulebook</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="138.590078" y="140.872838" transform="rotate(-0 138.590078 140.872838)">estimate, needs data</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 142.090078 149.904 
+L 142.090078 5.76 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="197.516834" y="22.787255" transform="rotate(-0 197.516834 22.787255)">5</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="207.594426" y="46.103981" transform="rotate(-0 207.594426 46.103981)">6</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="409.146265" y="69.420707" transform="rotate(-0 409.146265 69.420707)">26</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="288.215162" y="92.737433" transform="rotate(-0 288.215162 92.737433)">14</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="227.74961" y="116.054159" transform="rotate(-0 227.74961 116.054159)">8</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="278.13757" y="139.370885" transform="rotate(-0 278.13757 139.370885)">13</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2eeff75bda">
+   <rect x="142.090078" y="5.76" width="301.32" height="144.144"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -6,7 +6,7 @@
     <title>Vehicle Simulation Revamp · Vinh Le</title>
     <meta
       name="description"
-      content="Rebuilding our team’s Python lap and powertrain simulator, with traceable inputs, explicit energy accounting and validation against available evidence."
+      content="How I rebuilt our FSAE team's lap and powertrain simulation: a quasi-steady-state solver, a battery model fitted to test logs, every input traced to a source, and checks against real data."
     />
     <meta property="og:title" content="Vehicle Simulation Revamp · Vinh Le" />
     <meta name="theme-color" content="#090a0d" />
@@ -25,7 +25,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=ce84985c" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=a4d99f45" />
     <script src="../assets/js/site.js?v=734d123f" defer></script>
   </head>
   <body>
@@ -83,6 +83,14 @@
 
     <main id="main">
       <section class="project-hero project-hero--simulation">
+        <div class="project-hero__media">
+          <img
+            src="../assets/img/sim-ui-overview-1600.webp"
+            srcset="../assets/img/sim-ui-overview-800.webp 800w, ../assets/img/sim-ui-overview-1600.webp 1600w"
+            sizes="100vw"
+            alt=""
+          />
+        </div>
         <div class="wrap project-hero__body">
           <a class="back mono" href="../#projects">← Back to projects</a>
           <p class="mono team-affiliation">
@@ -96,8 +104,10 @@
           </p>
           <h1>Vehicle Simulation Revamp</h1>
           <p class="project-hero__lead">
-            I'm rebuilding our team's Python lap and powertrain simulator, checking its inputs and
-            energy calculations against the data we have.
+            I rebuilt our team's lap and powertrain simulation so every input has a source and every
+            part of the model gets checked against CR30's test logs. It now runs as a local web app
+            where I can change a value, rerun the whole 22-lap endurance in about 10 seconds and search
+            for the settings that score the most points.
           </p>
         </div>
       </section>
@@ -106,153 +116,3569 @@
         <aside>
           <dl class="facts">
             <div>
-              <dt class="label">My work</dt>
-              <dd>Simulation rebuild and model review</dd>
+              <dt class="label">My part</dt>
+              <dd>Modelling decisions, checks against our data, the web tool</dd>
             </div>
             <div>
-              <dt class="label">Foundation</dt>
-              <dd>Existing team simulation and evidence</dd>
+              <dt class="label">Code</dt>
+              <dd>Written with Claude (an AI model), checked against logs and tests</dd>
             </div>
             <div>
               <dt class="label">Tools</dt>
-              <dd>Python · local browser app</dd>
+              <dd>Python (NumPy, pandas, SciPy, Matplotlib) · JavaScript</dd>
+            </div>
+            <div>
+              <dt class="label">Size</dt>
+              <dd>72 inputs with sources · 74 automated tests</dd>
             </div>
             <div>
               <dt class="label">Stage</dt>
-              <dd>Implemented · validation ongoing</dd>
+              <dd>Runs locally · validation in progress</dd>
+            </div>
+            <div>
+              <dt class="label">Team data</dt>
+              <dd>The code and the team's data stay private. This page shows the website and its results</dd>
             </div>
           </dl>
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
-              <li><a href="#scope">Rebuilding a team simulation</a></li>
-              <li><a href="#method">From a driver model to a speed envelope</a></li>
-              <li><a href="#audit">What the audit changed</a></li>
-              <li><a href="#validation">Checking the model against evidence</a></li>
-              <li><a href="#interface">An interactive tool for design questions</a></li>
+              <li><a href="#site">The sim website</a></li>
+              <li><a href="#decide">Using it to make decisions</a></li>
+              <li><a href="#why">Why I rebuilt it</a></li>
+              <li><a href="#method">How the model drives a lap</a></li>
+              <li><a href="#grip">Tyres, aero and corner speed</a></li>
+              <li><a href="#pack">Powertrain and battery</a></li>
+              <li><a href="#inputs">Where every input comes from</a></li>
+              <li><a href="#race">Driving it like a race</a></li>
+              <li><a href="#checks">How I checked it</a></li>
+              <li><a href="#tool">The code behind it</a></li>
+              <li><a href="#compare">Old sim vs new</a></li>
+              <li><a href="#next">What's next</a></li>
             </ol>
           </nav>
         </aside>
+
         <article class="prose">
-          <section id="scope">
-            <h2><span class="mono">01</span>Rebuilding a team simulation</h2>
+          <section id="site">
+            <h2><span class="mono">01</span>The sim website</h2>
             <p>
-              I started by debugging our team's Python vehicle simulator and splitting it into
-              modules. That grew into rebuilding the lap and powertrain simulation, checking the
-              existing assumptions against team documents, component data and logs as I went.
+              This is what the sim looks like when you open it. I wanted anyone on the team to be able
+              to use it without reading code, so it runs as a small website on the laptop. You pick how
+              the car is driven, press Run, and about 10 seconds later every chart shows the full
+              22-lap race. The last run stays on the charts as grey dashed lines, so a change is easy
+              to compare.
+            </p>
+            <figure class="figure sim-shot">
+              <img data-zoom="" loading="lazy" decoding="async"
+                src="../assets/img/sim-ui-overview-1600.webp"
+                srcset="../assets/img/sim-ui-overview-800.webp 800w, ../assets/img/sim-ui-overview-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 65vw" alt="The sim's Overview page: a sidebar of pages, the scenario chips and Run button on top, and result tiles for lap time, energy, endurance, power limit, temperature, acceleration and skidpad" />
+              <figcaption>The Overview page after a run. The tiles are the numbers I check first: lap time, energy per lap, laps finished, power limit, pack temperature, acceleration, skidpad, efficiency score and total points.</figcaption>
+            </figure>
+            <p>
+              A number is only useful if you know what it means and which way is better, so every tile
+              has a short note under it. Hovering a note lights up its tile, and buttons and text turn
+              light blue under the mouse so it's clear what can be clicked.
+            </p>
+            <figure class="figure sim-shot">
+              <img data-zoom="" loading="lazy" decoding="async"
+                src="../assets/img/sim-ui-guide-1600.webp"
+                srcset="../assets/img/sim-ui-guide-800.webp 800w, ../assets/img/sim-ui-guide-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 65vw" alt="Nine short notes, one per result tile, explaining what each number means" />
+              <figcaption>The notes that explain each number on the Overview page.</figcaption>
+            </figure>
+            <p>
+              Two sliders do most of the work. <b>Grip the driver uses</b> sets how much of the tyre
+              grip the driver actually uses. The 71 % default comes from CR28's GPS log at Michigan
+              2025. <b>Pack power limit</b> caps the battery power the inverter can draw, the way teams
+              set it before endurance. Under each slider there's a note on what it does to the car,
+              since that's the first question anyone asks.
+            </p>
+            <figure class="figure sim-shot">
+              <img data-zoom="" loading="lazy" decoding="async"
+                src="../assets/img/sim-ui-scenario-1600.webp"
+                srcset="../assets/img/sim-ui-scenario-800.webp 800w, ../assets/img/sim-ui-scenario-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 65vw" alt="The scenario card with the driver choice, the grip and power sliders with notes on what each does to the car, next to the run's main conclusions" />
+              <figcaption>The driver and power settings with what each one changes, next to the run's main conclusions.</figcaption>
+            </figure>
+            <p>
+              Each results page has one job, and every chart has a sentence under it that says what it
+              means for this run. The sentences are worked out from the run itself, so they change when
+              the numbers change.
+            </p>
+            <div class="sim-gallery">
+              <figure class="figure sim-shot">
+              <img data-zoom="" loading="lazy" decoding="async"
+                src="../assets/img/sim-ui-lap-1600.webp"
+                srcset="../assets/img/sim-ui-lap-800.webp 800w, ../assets/img/sim-ui-lap-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 32vw" alt="Speed along one lap, with a coloured strip showing what limits the car at each point" />
+              <figcaption>Speed along the lap. The strip on top shows what limits the car at each point.</figcaption>
+            </figure>
+              <figure class="figure sim-shot">
+              <img data-zoom="" loading="lazy" decoding="async"
+                src="../assets/img/sim-ui-map-1600.webp"
+                srcset="../assets/img/sim-ui-map-800.webp 800w, ../assets/img/sim-ui-map-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 32vw" alt="The track drawn from above and coloured by speed" />
+              <figcaption>The course coloured by speed.</figcaption>
+            </figure>
+              <figure class="figure sim-shot">
+              <img data-zoom="" loading="lazy" decoding="async"
+                src="../assets/img/sim-ui-energy-1600.webp"
+                srcset="../assets/img/sim-ui-energy-800.webp 800w, ../assets/img/sim-ui-energy-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 32vw" alt="The energy page: where each lap's energy goes, as a stacked bar and a ranked list" />
+              <figcaption>Where each lap's energy goes, and how it compares with the 2026 teams.</figcaption>
+            </figure>
+              <figure class="figure sim-shot">
+              <img data-zoom="" loading="lazy" decoding="async"
+                src="../assets/img/sim-ui-endurance-1600.webp"
+                srcset="../assets/img/sim-ui-endurance-800.webp 800w, ../assets/img/sim-ui-endurance-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 32vw" alt="The endurance page: charge, voltage and temperature over the whole race" />
+              <figcaption>The whole race: charge, cell voltage and pack temperature.</figcaption>
+            </figure>
+              <figure class="figure sim-shot">
+              <img data-zoom="" loading="lazy" decoding="async"
+                src="../assets/img/sim-ui-motor-1600.webp"
+                srcset="../assets/img/sim-ui-motor-800.webp 800w, ../assets/img/sim-ui-motor-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 32vw" alt="The motor efficiency map with the lap's operating points on top" />
+              <figcaption>Where the motor works on its efficiency map.</figcaption>
+            </figure>
+              <figure class="figure sim-shot">
+              <img data-zoom="" loading="lazy" decoding="async"
+                src="../assets/img/sim-ui-gg-1600.webp"
+                srcset="../assets/img/sim-ui-gg-800.webp 800w, ../assets/img/sim-ui-gg-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 32vw" alt="The grip page: every point of the lap plotted as sideways against forward acceleration inside the tyre limit" />
+              <figcaption>Every point of the lap on the grip circle.</figcaption>
+            </figure>
+            </div>
+          </section>
+
+          <section id="decide">
+            <h2><span class="mono">02</span>Using it to make decisions</h2>
+            <p>
+              A sim only matters if it changes a decision, so I added a page that searches for the
+              settings that score the most points. It scores every run with the 2026 rules against the
+              2026 Michigan results. Before trusting that, I checked that the formulas reproduce every
+              team's published acceleration, skidpad and endurance points to within 0.05 points.
+            </p>
+            <div class="equation-block">
+              <p class="eq-name">Event score, rules D.9, D.10 and D.12</p>
+              <p class="equation">
+                Score = P <span class="frac"><span>(T<sub>max</sub> ⁄ T<sub>your</sub>)<sup>k</sup> − 1</span><span>(T<sub>max</sub> ⁄ T<sub>min</sub>)<sup>k</sup> − 1</span></span> + P<sub>0</sub>
+              </p>
+              <dl class="eq-key"><div><dt>Score</dt><dd>points for the event<span class="eq-unit">points</span></dd></div><div><dt>P</dt><dd>points for the time part: 95.5 acceleration, 71.5 skidpad, 250 endurance<span class="eq-unit">points</span></dd></div><div><dt>P<sub>0</sub></dt><dd>points for a clean run, or for finishing endurance: 4.5, 3.5, 25<span class="eq-unit">points</span></dd></div><div><dt>T<sub>your</sub></dt><dd>our corrected time (endurance leaves out the driver-change lap)<span class="eq-unit">s</span></dd></div><div><dt>T<sub>min</sub></dt><dd>the fastest team's time<span class="eq-unit">s</span></dd></div><div><dt>T<sub>max</sub></dt><dd>slowest time that still scores: 1.5, 1.25 and 1.45 × T<sub>min</sub><span class="eq-unit">s</span></dd></div><div><dt>k</dt><dd>2 for skidpad, 1 for the others<span class="eq-unit">–</span></dd></div></dl>
+            </div>
+            <figure class="figure sim-shot">
+              <img data-zoom="" loading="lazy" decoding="async"
+                src="../assets/img/sim-ui-optimise-1600.webp"
+                srcset="../assets/img/sim-ui-optimise-800.webp 800w, ../assets/img/sim-ui-optimise-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 65vw" alt="The Optimise for points page with result tiles: points with the best settings, best power limit, best final drive ratio and skidpad points" />
+              <figcaption>The Optimise page. One search runs about 40 full races and takes about 1.5 minutes, then it's saved.</figcaption>
+            </figure>
+            <p>
+              The first result surprised me. The auto setting picks the highest power limit that still
+              lasts 22 laps, which is 27 kW. The points search says 12 kW scores about 43 more points.
+              Efficiency is worth 100 points, and a lower limit saves energy faster than it loses
+              endurance time, until the endurance points start to drop. The model is faster than the
+              real car, so I read this as a direction to test on track (a lower limit than we'd pick by
+              feel) and wouldn't copy the number as it is.
+            </p>
+            <figure class="figure sim-shot">
+              <img data-zoom="" loading="lazy" decoding="async"
+                src="../assets/img/sim-ui-opt-power-1600.webp"
+                srcset="../assets/img/sim-ui-opt-power-800.webp 800w, ../assets/img/sim-ui-opt-power-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 65vw" alt="Endurance, efficiency and total points against the pack power limit, with the best limit at 12 kW and the highest limit that lasts at 27 kW" />
+              <figcaption>Each point is a full 22-lap race. The total peaks well below the highest limit that lasts.</figcaption>
+            </figure>
+            <p>
+              For acceleration, CR30's 4.09 ratio keeps the car on the 112 N m torque limit for the
+              whole 75 m. The model says a ratio around 5.5 is 0.68 s quicker, but the expected time
+              still misses the line where acceleration starts scoring by 0.17 s. Finding out why the
+              real car launches 1.34 times slower than the model would be worth more than the gearing.
             </p>
             <p>
-              I'm using AI to help with the implementation while working through the modeling
-              choices and checks. I want to understand where each input comes from, how the physics
-              connects and which results are useful for a design decision. The original simulator is
-              the team's work, and my part is the rebuild and the ongoing checks against data.
+              The last chart answers the question the team asks most: what is worth working on? Each
+              row changes one thing on the car, picks the best power limit again and adds up the
+              points in every event. Grip comes out on top, both the driver using more of it (about
+              25 points for 5 % more) and the tyres having more (about 16), because it helps in skidpad
+              and in every corner of endurance. Less drag, more downforce and less mass come next at
+              about 5 to 6.5 points each. Lower pack resistance scores nothing at this power limit,
+              since the pack never gets close to its voltage or heat limit there. Tyre grip is also the
+              input I trust least, so the most useful next test is a skidpad run with a logged g-sensor.
+            </p>
+            <figure class="figure sim-shot">
+              <img data-zoom="" loading="lazy" decoding="async"
+                src="../assets/img/sim-ui-opt-worth-1600.webp"
+                srcset="../assets/img/sim-ui-opt-worth-800.webp 800w, ../assets/img/sim-ui-opt-worth-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 65vw" alt="Points gained per change to the car, split into acceleration, skidpad and endurance plus efficiency, with driver grip and tyre grip at the top" />
+              <figcaption>Points gained by one change each. This is the list I'd use to argue design priorities.</figcaption>
+            </figure>
+          </section>
+
+          <section id="why">
+            <h2><span class="mono">03</span>Why I rebuilt it</h2>
+            <p>
+              Our team's simulator is a Python program that drives a model of the car around the
+              endurance course and estimates lap time and energy. I started by trying to run it, and
+              it crashed on start-up because one variable was never defined. Once I patched that and
+              read through the rest, I found more problems than I could fix one at a time:
+            </p>
+            <ul>
+              <li>The DRS setting was never read, so open and closed gave the same lap time.</li>
+              <li>
+                Wheel speed was set equal to car speed, so wheel slip was always zero and traction
+                control could never act.
+              </li>
+              <li>
+                The 80 kW power rule was applied at the wheels instead of at the battery, where the
+                rules measure it.
+              </li>
+              <li>
+                A constant 1 kW low-voltage load came out of the main pack, while every log shows
+                0 W at idle.
+              </li>
+              <li>
+                An optimiser had picked physical values (max power, gear ratio, regen power) to make
+                the lap time look right. Those aren't properties of the car anymore.
+              </li>
+              <li>The pack resistance was about twice what CR30's logs show.</li>
+            </ul>
+            <p>
+              Some of the old values were measured or well sourced, so I didn't throw everything
+              out. I went through each value on its own, kept what had evidence, and rebuilt the
+              model around one rule: never tune a physical value just to make the lap time match.
+              Each part gets calibrated against what that part did on the car (voltage, temperature,
+              current), and the lap time comes out of that.
+            </p>
+            <p>
+              I did this with a lot of help from AI. Claude wrote most of the code from what I asked
+              for. My part was deciding what the model should and shouldn't do, questioning results
+              that didn't make sense, and checking each part against our data. A few of those calls:
+              build and check it on CR30 only before adding anything from next year's car, drop the
+              old steering and throttle driver model, add the case where the DC-DC converter fails
+              and the low-voltage battery has to last alone (I own the LV pack, so that one matters to
+              me), and drive endurance the way a team actually races it instead of flat out.
             </p>
           </section>
+
           <section id="method">
-            <h2><span class="mono">02</span>From a driver model to a speed envelope</h2>
+            <h2><span class="mono">04</span>How the model drives a lap</h2>
             <p>
-              The new model works along the distance of the course. At each point, it estimates how
-              fast the car can corner, accelerate and brake. A forward pass limits how quickly it
-              gains speed, and a backward pass checks whether it can slow down for the next corner.
-              Adding up the time spent along that speed profile gives a lap-time estimate.
-            </p>
-            <p>
-              That is a quasi-steady-state model, replacing the earlier steering and PID driver
-              simulation. It gives a car-limit estimate and a separate race scenario with lower grip
-              use and managed power, although it doesn't model every suspension movement or driver
-              correction.
+              The old sim stepped through time every 8 ms with a steering and throttle controller
+              trying to follow a target speed. That adds a whole controller to tune, and the result
+              changes with the tuning. The new one is a quasi-steady-state (QSS) solver. It walks the
+              course every 0.5 m and assumes the car is always at its limit of that moment, so there's
+              nothing to tune and the same inputs always give the same answer.
             </p>
             <ol class="model-flow">
               <li>
-                <strong>Track and inputs</strong
-                ><span>Track curvature, vehicle setup and input sources</span>
+                <strong>1. Speed caps</strong
+                ><span>At every point, the fastest the car can take the corner, or the motor rpm limit.</span>
               </li>
               <li>
-                <strong>Grip and speed envelope</strong
-                ><span>Downforce, load transfer and combined braking/cornering limits</span>
+                <strong>2. Forward pass</strong
+                ><span>From the start, accelerate as hard as the motor or the rear tyres allow.</span>
               </li>
               <li>
-                <strong>Powertrain and pack</strong
-                ><span>Motor limits, losses, voltage sag, energy and heat</span>
+                <strong>3. Backward pass</strong
+                ><span>From the end, brake as hard as the tyres allow. This finds where braking has to start.</span>
               </li>
               <li>
-                <strong>Endurance scenario</strong
-                ><span>Race power cap, charge reserve and temperature limits</span>
+                <strong>4. Result</strong
+                ><span>The speed at each point is the slower of the two passes, and each point records what limited it.</span>
               </li>
             </ol>
+            <p>
+              The course is split by distance, so the model needs acceleration in terms of distance
+              instead of time. The chain rule gives that directly:
+            </p>
+            <div class="equation-block">
+              <p class="eq-name">Chain rule, then the step from one point to the next</p>
+              <p class="equation">
+                a = v <span class="frac"><span>dv</span><span>ds</span></span> = ½ <span class="frac"><span>d(v²)</span><span>ds</span></span>
+                &nbsp;⟹&nbsp; v<sub>i+1</sub>² = v<sub>i</sub>² + 2aΔs
+              </p>
+              <dl class="eq-key"><div><dt>a</dt><dd>acceleration along the path<span class="eq-unit">m/s²</span></dd></div><div><dt>v</dt><dd>speed<span class="eq-unit">m/s</span></dd></div><div><dt>s</dt><dd>distance along the lap<span class="eq-unit">m</span></dd></div><div><dt>v<sub>i</sub>, v<sub>i+1</sub></dt><dd>speed at this point and the next<span class="eq-unit">m/s</span></dd></div><div><dt>Δs</dt><dd>step between points, 0.5<span class="eq-unit">m</span></dd></div><div><dt>Δt</dt><dd>time for the step, 2Δs / (v<sub>i</sub> + v<sub>i+1</sub>)<span class="eq-unit">s</span></dd></div></dl>
+            </div>
+            <p>
+              That formula is exact only when acceleration is constant, and it isn't (drag grows with
+              speed, and motor force drops once the power limit kicks in). So each step uses Heun's
+              method: it takes the rate at the start of the step, predicts the speed at the end,
+              takes the rate there too, and uses the average. That makes the error shrink with the
+              square of the step size, which I checked in part 09.
+            </p>
+            <!-- code:solver -->
+<figure class="codewin" aria-label="Code excerpt from lapsim/solver.py"><div class="codewin__bar"><span class="mono">lapsim/solver.py</span><span class="mono">Python</span></div><pre class="codewin__code"><code><span class="k">def</span> <span class="f">heun</span>(v, rate, k0, k1, v_cap):
+    <span class="s">&quot;&quot;&quot;Speed at the next node, from the</span>
+    <span class="s">average of the start and predicted-end</span>
+    <span class="s">rates of d(v^2)/ds (second order).&quot;&quot;&quot;</span>
+    a0 = rate(v, k0)
+    v2 = max(v*v + <span class="n">2</span>*a0*ds, <span class="n">0</span>)
+    v_pred = min(sqrt(v2), v_cap)
+    a1 = rate(v_pred, k1)
+    <span class="k">return</span> sqrt(max(v*v + (a0+a1)*ds, <span class="n">0</span>))
+
+<span class="c"># forward: as hard as motor or tyres allow</span>
+<span class="k">for</span> i <span class="k">in</span> range(n - <span class="n">1</span>):
+    v = heun(vf[i], accel, k[i], k[i+<span class="n">1</span>],
+             cap[i+<span class="n">1</span>])
+    vf[i+<span class="n">1</span>] = min(v, cap[i+<span class="n">1</span>])
+
+<span class="c"># backward: brake as hard as tyres allow</span>
+<span class="k">for</span> i <span class="k">in</span> range(n - <span class="n">2</span>, -<span class="n">1</span>, -<span class="n">1</span>):
+    v = heun(vb[i+<span class="n">1</span>], decel, k[i+<span class="n">1</span>], k[i],
+             cap[i])
+    vb[i] = min(v, cap[i])
+
+<span class="c"># the car does the slower of the two</span>
+v = np.minimum(vf, vb)</code></pre></figure>
+<!-- /code:solver -->
+            <p class="code-note">Shortened from <code>lapsim/solver.py</code>.</p>
+            <p>
+              The trade-off is that QSS has no driver reaction time, no weight rolling onto the
+              outside tyres, and it doesn't pick a racing line. Some of those make a real lap slower
+              and some make it faster, so I compare against real laps instead of trusting the lap
+              time on its own.
+            </p>
           </section>
-          <section id="audit">
-            <h2><span class="mono">03</span>What the audit changed</h2>
+
+          <section id="grip">
+            <h2><span class="mono">05</span>Tyres, aero and corner speed</h2>
             <p>
-              I added a source category to the inputs so I can tell whether a value was measured,
-              fitted, taken from a datasheet or estimated. That matters when comparing two designs,
-              because an uncertain input can have more influence than the change I'm trying to
-              study.
+              Grip is the tyre's friction coefficient times the load pressing it into the road, and
+              that load is the car's weight plus downforce. Downforce grows with speed squared, so the
+              car can corner harder the faster it goes. In a corner the sideways acceleration needed
+              is v²κ (κ is the curvature, one over the corner radius), and the fastest speed is
+              where that need equals the grip:
             </p>
+            <div class="equation-block">
+              <p class="eq-name">Corner speed limit</p>
+              <p class="equation">
+                v²κ = μ<sub>lat</sub> <span class="frac"><span>mg + ½ρC<sub>L</sub>Av²</span><span>m</span></span>
+                &nbsp;⟹&nbsp; v<sub>corner</sub> = <span class="nb">√<span class="frac"><span>μ<sub>lat</sub>g</span><span>κ − μ<sub>lat</sub>ρC<sub>L</sub>A ⁄ 2m</span></span></span>
+              </p>
+              <dl class="eq-key"><div><dt>v<sub>corner</sub></dt><dd>fastest speed through the corner<span class="eq-unit">m/s</span></dd></div><div><dt>κ</dt><dd>curvature, one over the corner radius<span class="eq-unit">1/m</span></dd></div><div><dt>μ<sub>lat</sub></dt><dd>sideways tyre friction coefficient<span class="eq-unit">–</span></dd></div><div><dt>m</dt><dd>car mass with driver<span class="eq-unit">kg</span></dd></div><div><dt>g</dt><dd>gravity, 9.81<span class="eq-unit">m/s²</span></dd></div><div><dt>ρ</dt><dd>air density<span class="eq-unit">kg/m³</span></dd></div><div><dt>C<sub>L</sub>A</dt><dd>downforce coefficient times area, from the team's CFD<span class="eq-unit">m²</span></dd></div></dl>
+            </div>
             <p>
-              I also moved the rule power limit to the accumulator terminals and kept drivetrain
-              losses separate. For the low-voltage loads, I added cases with the DC-DC converter
-              running and with the LV battery supplying the loads alone, since the old fixed
-              auxiliary-power assumption wasn't supported.
+              Cornering and accelerating share the same grip. If a corner uses most of it, there's
+              less left for putting power down. The model uses a friction ellipse for that:
             </p>
+            <div class="equation-block">
+              <p class="eq-name">Friction ellipse</p>
+              <p class="equation">
+                a<sub>x,max</sub> = a<sub>x,pure</sub> √( 1 − (a<sub>y</sub> / a<sub>y,max</sub>)² )
+              </p>
+              <dl class="eq-key"><div><dt>a<sub>x,max</sub></dt><dd>forward acceleration left while cornering<span class="eq-unit">m/s²</span></dd></div><div><dt>a<sub>x,pure</sub></dt><dd>forward acceleration in a straight line<span class="eq-unit">m/s²</span></dd></div><div><dt>a<sub>y</sub></dt><dd>sideways acceleration the corner needs<span class="eq-unit">m/s²</span></dd></div><div><dt>a<sub>y,max</sub></dt><dd>most sideways acceleration the tyres allow<span class="eq-unit">m/s²</span></dd></div></dl>
+            </div>
             <p>
-              I flag frozen or unusable log channels and reject resistance-fitting windows that
-              don't contain enough useful variation. I also check track scale and curvature
-              smoothing, because smoothing out a slalom can make the predicted speed too high.
+              CR30 is rear-wheel drive, and accelerating moves weight onto the rear tyres, which then
+              grip harder. That's a loop (more force, more load, more force), but with constant μ it
+              settles to a closed form, so the code doesn't have to iterate:
             </p>
+            <div class="equation-block">
+              <p class="eq-name">Rear traction limit with load transfer</p>
+              <p class="equation">
+                F<sub>x</sub> = <span class="frac"><span>μe F<sub>z,rear</sub></span><span>1 − μe h / L</span></span>
+              </p>
+              <dl class="eq-key"><div><dt>F<sub>x</sub></dt><dd>most drive force the rear tyres can take<span class="eq-unit">N</span></dd></div><div><dt>μ</dt><dd>forward tyre friction coefficient<span class="eq-unit">–</span></dd></div><div><dt>e</dt><dd>friction ellipse factor from above<span class="eq-unit">–</span></dd></div><div><dt>F<sub>z,rear</sub></dt><dd>rear tyre load before load transfer<span class="eq-unit">N</span></dd></div><div><dt>h</dt><dd>centre of mass height<span class="eq-unit">m</span></dd></div><div><dt>L</dt><dd>wheelbase<span class="eq-unit">m</span></dd></div></dl>
+            </div>
             <p>
-              These changes make it easier to find where a result comes from and which assumptions
-              matter. I still need to compare the predictions with measurements before treating the
-              lap time as accurate.
+              The tyre grip coefficients are still estimates, since we don't have tyre test data for
+              CR30 yet. That's the input I trust least, and part 09 shows why.
             </p>
           </section>
-          <section id="validation">
-            <h2><span class="mono">04</span>Checking the model against evidence</h2>
+
+          <section id="pack">
+            <h2><span class="mono">06</span>Powertrain and battery</h2>
             <p>
-              I'm checking the components separately from the whole-car result. Replaying logs that
-              weren't used for fitting gives a useful battery-voltage check, but the thermal model
-              misses some temperature peaks. Acceleration and grip predictions are still optimistic,
-              and I haven't resolved the powertrain energy balance yet.
+              When the car needs force at the wheels, the model follows that power back through the
+              chain, the motor's efficiency map and the inverter to the battery. The force needed is:
             </p>
+            <div class="equation-block">
+              <p class="eq-name">Force the motor has to supply</p>
+              <p class="equation">
+                F = m<sub>eff</sub>a + ½ρC<sub>D</sub>Av² + C<sub>rr</sub>mg
+              </p>
+              <dl class="eq-key"><div><dt>F</dt><dd>force needed at the wheels (negative goes to the brakes, since CR30 has no regen)<span class="eq-unit">N</span></dd></div><div><dt>m<sub>eff</sub></dt><dd>mass plus the equivalent mass of the spinning rotor and wheels<span class="eq-unit">kg</span></dd></div><div><dt>a</dt><dd>acceleration<span class="eq-unit">m/s²</span></dd></div><div><dt>ρ</dt><dd>air density<span class="eq-unit">kg/m³</span></dd></div><div><dt>C<sub>D</sub>A</dt><dd>drag coefficient times area<span class="eq-unit">m²</span></dd></div><div><dt>v</dt><dd>speed<span class="eq-unit">m/s</span></dd></div><div><dt>C<sub>rr</sub></dt><dd>rolling resistance coefficient<span class="eq-unit">–</span></dd></div><div><dt>g</dt><dd>gravity, 9.81<span class="eq-unit">m/s²</span></dd></div></dl>
+            </div>
             <p>
-              I want to understand those differences before changing physical parameters just to
-              match a lap time. Better speed, torque and course measurements would help with the
-              next checks.
+              The battery is a voltage source behind one resistor. I picked that because the logs are
+              only 50 Hz and that simple model already matches the pack voltage to 1 or 2 %. A more
+              detailed model would need test data we don't have. The power the inverter takes sets
+              the current, and solving P = (V<sub>oc</sub> − IR)I for I gives the smaller root:
+            </p>
+            <div class="equation-block">
+              <p class="eq-name">Battery: one-resistor model, charge counting and lumped heat balance</p>
+              <p class="equation">
+                I = <span class="frac"><span>V<sub>oc</sub> − √(V<sub>oc</sub>² − 4RP)</span><span>2R</span></span>
+                &nbsp;&nbsp; V = V<sub>oc</sub>(SoC) − IR
+              </p>
+              <p class="equation">
+                SoC<sub>k+1</sub> = SoC<sub>k</sub> − <span class="frac"><span>IΔt</span><span>3600 Q</span></span>
+                &nbsp;&nbsp; C <span class="frac"><span>dT</span><span>dt</span></span> = I²R − hA(T − T<sub>air</sub>)
+              </p>
+              <dl class="eq-key"><div><dt>I</dt><dd>pack current<span class="eq-unit">A</span></dd></div><div><dt>P</dt><dd>power drawn from the pack<span class="eq-unit">W</span></dd></div><div><dt>V<sub>oc</sub></dt><dd>resting (open-circuit) voltage at that charge<span class="eq-unit">V</span></dd></div><div><dt>V</dt><dd>terminal voltage under load<span class="eq-unit">V</span></dd></div><div><dt>R</dt><dd>pack resistance, fitted to CR30's logs<span class="eq-unit">Ω</span></dd></div><div><dt>SoC</dt><dd>state of charge<span class="eq-unit">0 to 1</span></dd></div><div><dt>Δt</dt><dd>time step<span class="eq-unit">s</span></dd></div><div><dt>Q</dt><dd>cell capacity<span class="eq-unit">A h</span></dd></div><div><dt>C</dt><dd>pack heat capacity, fitted<span class="eq-unit">J/K</span></dd></div><div><dt>T, T<sub>air</sub></dt><dd>pack and air temperature<span class="eq-unit">°C</span></dd></div><div><dt>hA</dt><dd>cooling rate, fitted<span class="eq-unit">W/K</span></dd></div></dl>
+            </div>
+            <p>
+              The race stops if any cell drops under 3.0 V under load, the charge hits zero, or the
+              pack reaches 60 °C. Near empty the resting voltage is low and full current pulls it down
+              further, so a car driven flat out stops on voltage with charge still left.
+            </p>
+            <!-- code:battery -->
+<figure class="codewin" aria-label="Code excerpt from lapsim/battery.py"><div class="codewin__bar"><span class="mono">lapsim/battery.py</span><span class="mono">Python</span></div><pre class="codewin__code"><code><span class="k">def</span> <span class="f">step</span>(car, state, p_drive, dt, lv):
+    <span class="s">&quot;&quot;&quot;Advance the pack by dt seconds while</span>
+    <span class="s">the inverter draws p_drive watts.&quot;&quot;&quot;</span>
+    p = p_drive + lv_power(car, lv)
+    <span class="c"># voltage at rest, then the current</span>
+    <span class="c"># that gives p: P = (V_oc - I R) I</span>
+    v_oc = ocv(car, state.soc)
+    i = current_for_power(v_oc, R, p)
+    v_term = v_oc - i * R
+    soc = state.soc - i*dt / <span class="n">3600</span> / Q
+    heat = i*i*R - hA*(state.temp - t_air)
+    temp = state.temp + heat * dt / C
+    <span class="k">if</span> v_term / n_cells &lt; cell_v_min:
+        <span class="k">raise</span> PackLimit(<span class="s">&quot;cell voltage&quot;</span>)
+    <span class="k">if</span> temp &gt; temp_max:
+        <span class="k">raise</span> PackLimit(<span class="s">&quot;pack too hot&quot;</span>)
+    <span class="k">return</span> PackState(soc, temp, v_term, i)</code></pre></figure>
+<!-- /code:battery -->
+            <p class="code-note">Shortened from <code>lapsim/battery.py</code>. Parameter lookups are renamed.</p>
+            <p>
+              The power the inverter is allowed is the smaller of two limits: the rule limit minus
+              what the low-voltage system takes, and what the inverter's current limit allows at the
+              sagged voltage. With a full pack the current limit is above 80 kW, but it drops below
+              that as the pack empties, so late in a race the current limit is what caps power.
+            </p>
+            <div class="equation-block">
+              <p class="eq-name">Power available to drive</p>
+              <p class="equation">
+                P<sub>avail</sub> = min( P<sub>limit</sub> − P<sub>LV</sub> , (V<sub>oc</sub> − I<sub>max</sub>R) I<sub>max</sub> )
+              </p>
+              <dl class="eq-key"><div><dt>P<sub>avail</sub></dt><dd>power the motor can use<span class="eq-unit">W</span></dd></div><div><dt>P<sub>limit</sub></dt><dd>pack power limit (80 kW rule, or the race setting)<span class="eq-unit">W</span></dd></div><div><dt>P<sub>LV</sub></dt><dd>low-voltage system draw from the pack<span class="eq-unit">W</span></dd></div><div><dt>V<sub>oc</sub></dt><dd>resting voltage<span class="eq-unit">V</span></dd></div><div><dt>I<sub>max</sub></dt><dd>inverter DC current limit<span class="eq-unit">A</span></dd></div><div><dt>R</dt><dd>pack resistance<span class="eq-unit">Ω</span></dd></div></dl>
+            </div>
+          </section>
+
+          <section id="inputs">
+            <h2><span class="mono">07</span>Where every input comes from</h2>
+            <p>
+              Every number the model uses lives in one file, with its unit, its source and a status
+              that says how sure I am about it. When two designs are compared, an uncertain input can
+              matter more than the change being studied, so I wanted that visible everywhere. The old
+              sim had no recorded source for any of its values.
+            </p>
+            <!-- code:yaml -->
+<figure class="codewin" aria-label="Code excerpt from config/cr30.yaml"><div class="codewin__bar"><span class="mono">config/cr30.yaml</span><span class="mono">YAML</span></div><pre class="codewin__code"><code><span class="c"># One entry per input: value, unit, where</span>
+<span class="c"># it came from, and how sure I am (status).</span>
+<span class="k">limits</span>:
+  <span class="k">power_accumulator</span>:
+    <span class="k">value</span>: <span class="n">80</span>
+    <span class="k">unit</span>: kW
+    <span class="k">status</span>: rule
+    <span class="k">source</span>: <span class="s">&quot;FSAE EV rules, pack power&quot;</span>
+    <span class="k">old</span>: <span class="s">&quot;fitted to lap time, at the wheel&quot;</span>
+<span class="k">tyre</span>:
+  <span class="k">mu_lat</span>:
+    <span class="c"># hidden here (team data)</span>
+    <span class="k">value</span>: ...
+    <span class="k">range</span>: [..., ...]
+    <span class="c"># no tyre test data yet</span>
+    <span class="k">status</span>: estimate
+    <span class="k">source</span>: <span class="s">&quot;field skidpad: <span class="n">1</span>.4 to 1.6 g&quot;</span></code></pre></figure>
+<!-- /code:yaml -->
+            <p class="code-note">
+              Two entries, shortened. The tyre value is hidden here because it's team data.
+            </p>
+            <figure class="sim-chart">
+              <!-- chart:sources -->
+<svg role="img" aria-label="Where the 72 inputs come from" class="sim-chart__svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 449.170078 155.664" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 155.664 
+L 449.170078 155.664 
+L 449.170078 0 
+L 0 0 
+L 0 155.664 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 142.090078 149.904 
+L 443.410078 149.904 
+L 443.410078 5.76 
+L 142.090078 5.76 
+L 142.090078 149.904 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 142.090078 26.76837 
+L 192.478038 26.76837 
+L 192.478038 12.312 
+L 142.090078 12.312 
+z
+" clip-path="url(#p2eeff75bda)" style="fill: var(--accent)"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 142.090078 50.085096 
+L 202.55563 50.085096 
+L 202.55563 35.628726 
+L 142.090078 35.628726 
+z
+" clip-path="url(#p2eeff75bda)" style="fill: var(--accent)"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 142.090078 73.401822 
+L 404.107469 73.401822 
+L 404.107469 58.945452 
+L 142.090078 58.945452 
+z
+" clip-path="url(#p2eeff75bda)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 142.090078 96.718548 
+L 283.176366 96.718548 
+L 283.176366 82.262178 
+L 142.090078 82.262178 
+z
+" clip-path="url(#p2eeff75bda)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 142.090078 120.035274 
+L 222.710814 120.035274 
+L 222.710814 105.578904 
+L 142.090078 105.578904 
+z
+" clip-path="url(#p2eeff75bda)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 142.090078 143.352 
+L 273.098774 143.352 
+L 273.098774 128.89563 
+L 142.090078 128.89563 
+z
+" clip-path="url(#p2eeff75bda)" style="fill: var(--chart-faint); stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: var(--muted); stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="138.590078" y="24.289208" transform="rotate(-0 138.590078 24.289208)">measured on CR30</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="138.590078" y="47.605934" transform="rotate(-0 138.590078 47.605934)">fitted to CR30 logs</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="138.590078" y="70.92266" transform="rotate(-0 138.590078 70.92266)">team document</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="138.590078" y="94.239386" transform="rotate(-0 138.590078 94.239386)">datasheet</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="138.590078" y="117.556112" transform="rotate(-0 138.590078 117.556112)">FSAE rulebook</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="138.590078" y="140.872838" transform="rotate(-0 138.590078 140.872838)">estimate, needs data</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 142.090078 149.904 
+L 142.090078 5.76 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="197.516834" y="22.787255" transform="rotate(-0 197.516834 22.787255)">5</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="207.594426" y="46.103981" transform="rotate(-0 207.594426 46.103981)">6</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="409.146265" y="69.420707" transform="rotate(-0 409.146265 69.420707)">26</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="288.215162" y="92.737433" transform="rotate(-0 288.215162 92.737433)">14</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="227.74961" y="116.054159" transform="rotate(-0 227.74961 116.054159)">8</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="278.13757" y="139.370885" transform="rotate(-0 278.13757 139.370885)">13</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2eeff75bda">
+   <rect x="142.090078" y="5.76" width="301.32" height="144.144"/>
+  </clipPath>
+ </defs>
+</svg>
+<!-- /chart:sources -->
+              <figcaption>
+                Where the 72 inputs come from. 11 were measured on CR30 or fitted to its logs, and 13
+                are still estimates waiting for data.
+              </figcaption>
+            </figure>
+            <p>
+              The calibrated values come from CR30's own test logs (50 Hz logger files from late May
+              and early June 2026). For example, the pack resistance is a straight-line fit of voltage
+              against current over 30-second windows. A window only counts if the voltage actually
+              followed the current (R² above 0.8) and the result is physically possible. 12 of the 32
+              windows failed that check and were left out.
             </p>
           </section>
-          <section id="interface">
-            <h2><span class="mono">05</span>An interactive tool for design questions</h2>
+
+          <section id="race">
+            <h2><span class="mono">08</span>Driving it like a race</h2>
             <p>
-              The local web app lets me change inputs, compare runs and look through the graphs.
-              Each run applies its changes in memory to a fresh model, leaving the default
-              configuration unchanged when I try a different value. I also added explanations beside
-              the graphs and parameters to make the results easier to follow.
+              At first the model drove endurance completely flat out: full grip on every corner and
+              80 kW whenever it could. That car runs out of energy. One flat-out lap takes about 1.8
+              times the energy of a race lap, and 22 of them would need about 60 % more than the pack
+              holds. No team drives endurance like that, so I asked why we were simulating it.
             </p>
             <p>
-              I'm using it to look at power limits, final-drive ratio, sensitivity to uncertain
-              inputs and the low-voltage supply. The last one connects to my battery project because
-              the energy needed from the LV pack changes when it supplies the loads alone instead of
-              using the DC-DC converter.
+              Now the model drives it the way teams actually do. The driver uses 71 % of the tyre
+              grip, which is what CR28's drivers used at the corner apexes in Michigan 2025 (from its
+              GPS log). Then the model sets a pack power limit, which teams set in the inverter before
+              the race. It finds the highest limit that still finishes all 22 laps with 10 % charge
+              left and the pack at least 3 °C under its temperature limit.
+            </p>
+            <!-- code:search -->
+<figure class="codewin" aria-label="Code excerpt from lapsim/events.py"><div class="codewin__bar"><span class="mono">lapsim/events.py</span><span class="mono">Python</span></div><pre class="codewin__code"><code><span class="c"># keep 10 % charge at the end</span>
+budget = pack_wh * (<span class="n">1</span> - RESERVE)
+
+<span class="c"># 1. quick estimate by bisection:</span>
+<span class="c">#    one lap&#x27;s energy x 22 laps</span>
+lo, hi = <span class="n">5e3</span>, <span class="n">80e3</span>
+<span class="k">while</span> hi - lo &gt; <span class="n">2e3</span>:
+    mid = round((lo + hi) / <span class="n">2e3</span>) * <span class="n">1e3</span>
+    fits = laps * lap_wh(mid) &lt;= budget
+    lo, hi = (mid, hi) <span class="k">if</span> fits <span class="k">else</span> (lo, mid)
+
+<span class="c"># 2. full races with the battery model:</span>
+<span class="c">#    jump by the leftover charge, then</span>
+<span class="c">#    step 1 kW until the next step fails</span>
+cap, race = full_race_search(lo)</code></pre></figure>
+<!-- /code:search -->
+            <p class="code-note">
+              Shortened from <code>lapsim/events.py</code>. The quick estimate gets close, and the
+              full races make sure the answer holds in the complete model.
+            </p>
+            <figure class="sim-chart">
+              <ul class="sim-key">
+                <li style="--swatch: var(--chart-1)">cornering grip</li>
+                <li style="--swatch: var(--chart-2)">braking grip</li>
+                <li style="--swatch: var(--chart-3)">traction</li>
+                <li style="--swatch: var(--chart-4)">power limit</li>
+              </ul>
+              <!-- chart:speed -->
+<svg role="img" aria-label="Speed around one lap, normalised, with what limits the car at each point" class="sim-chart__svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 356.700352 222.060977" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 222.060977 
+L 356.700352 222.060977 
+L 356.700352 0 
+L 0 0 
+L 0 222.060977 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 49.620352 24.417692 
+L 350.940352 24.417692 
+L 350.940352 5.76 
+L 49.620352 5.76 
+L 49.620352 24.417692 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 49.620352 24.417692 
+L 52.030912 24.417692 
+L 52.030912 5.76 
+L 49.620352 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 52.030912 24.417692 
+L 52.934872 24.417692 
+L 52.934872 5.76 
+L 52.030912 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 52.934872 24.417692 
+L 53.537512 24.417692 
+L 53.537512 5.76 
+L 52.934872 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 53.537512 24.417692 
+L 55.345432 24.417692 
+L 55.345432 5.76 
+L 53.537512 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 55.345432 24.417692 
+L 56.550712 24.417692 
+L 56.550712 5.76 
+L 55.345432 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 56.550712 24.417692 
+L 58.358632 24.417692 
+L 58.358632 5.76 
+L 56.550712 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 58.358632 24.417692 
+L 59.563912 24.417692 
+L 59.563912 5.76 
+L 58.358632 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 59.563912 24.417692 
+L 60.166552 24.417692 
+L 60.166552 5.76 
+L 59.563912 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 60.166552 24.417692 
+L 61.673152 24.417692 
+L 61.673152 5.76 
+L 60.166552 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 61.673152 24.417692 
+L 62.577112 24.417692 
+L 62.577112 5.76 
+L 61.673152 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 62.577112 24.417692 
+L 63.481072 24.417692 
+L 63.481072 5.76 
+L 62.577112 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 63.481072 24.417692 
+L 66.494272 24.417692 
+L 66.494272 5.76 
+L 63.481072 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 66.494272 24.417692 
+L 68.603512 24.417692 
+L 68.603512 5.76 
+L 66.494272 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 68.603512 24.417692 
+L 69.507472 24.417692 
+L 69.507472 5.76 
+L 68.603512 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 69.507472 24.417692 
+L 70.411432 24.417692 
+L 70.411432 5.76 
+L 69.507472 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 70.411432 24.417692 
+L 74.027272 24.417692 
+L 74.027272 5.76 
+L 70.411432 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 74.027272 24.417692 
+L 75.835192 24.417692 
+L 75.835192 5.76 
+L 74.027272 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 75.835192 24.417692 
+L 76.739152 24.417692 
+L 76.739152 5.76 
+L 75.835192 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 76.739152 24.417692 
+L 77.341792 24.417692 
+L 77.341792 5.76 
+L 76.739152 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 77.341792 24.417692 
+L 82.765552 24.417692 
+L 82.765552 5.76 
+L 77.341792 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 82.765552 24.417692 
+L 83.970832 24.417692 
+L 83.970832 5.76 
+L 82.765552 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 83.970832 24.417692 
+L 100.844752 24.417692 
+L 100.844752 5.76 
+L 83.970832 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 100.844752 24.417692 
+L 104.460592 24.417692 
+L 104.460592 5.76 
+L 100.844752 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 104.460592 24.417692 
+L 105.364552 24.417692 
+L 105.364552 5.76 
+L 104.460592 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 105.364552 24.417692 
+L 105.967192 24.417692 
+L 105.967192 5.76 
+L 105.364552 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 105.967192 24.417692 
+L 110.185672 24.417692 
+L 110.185672 5.76 
+L 105.967192 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 110.185672 24.417692 
+L 113.198872 24.417692 
+L 113.198872 5.76 
+L 110.185672 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 113.198872 24.417692 
+L 114.404152 24.417692 
+L 114.404152 5.76 
+L 113.198872 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 114.404152 24.417692 
+L 115.308112 24.417692 
+L 115.308112 5.76 
+L 114.404152 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 115.308112 24.417692 
+L 122.539792 24.417692 
+L 122.539792 5.76 
+L 115.308112 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 122.539792 24.417692 
+L 125.854312 24.417692 
+L 125.854312 5.76 
+L 122.539792 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 125.854312 24.417692 
+L 127.059592 24.417692 
+L 127.059592 5.76 
+L 125.854312 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 127.059592 24.417692 
+L 127.963552 24.417692 
+L 127.963552 5.76 
+L 127.059592 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 127.963552 24.417692 
+L 136.701832 24.417692 
+L 136.701832 5.76 
+L 127.963552 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 136.701832 24.417692 
+L 137.907112 24.417692 
+L 137.907112 5.76 
+L 136.701832 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 137.907112 24.417692 
+L 138.811072 24.417692 
+L 138.811072 5.76 
+L 137.907112 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 138.811072 24.417692 
+L 139.112392 24.417692 
+L 139.112392 5.76 
+L 138.811072 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 139.112392 24.417692 
+L 149.357272 24.417692 
+L 149.357272 5.76 
+L 139.112392 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 149.357272 24.417692 
+L 150.562552 24.417692 
+L 150.562552 5.76 
+L 149.357272 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 150.562552 24.417692 
+L 151.767832 24.417692 
+L 151.767832 5.76 
+L 150.562552 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_43">
+    <path d="M 151.767832 24.417692 
+L 154.178392 24.417692 
+L 154.178392 5.76 
+L 151.767832 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_44">
+    <path d="M 154.178392 24.417692 
+L 155.383672 24.417692 
+L 155.383672 5.76 
+L 154.178392 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_45">
+    <path d="M 155.383672 24.417692 
+L 156.890272 24.417692 
+L 156.890272 5.76 
+L 155.383672 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_46">
+    <path d="M 156.890272 24.417692 
+L 157.794232 24.417692 
+L 157.794232 5.76 
+L 156.890272 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_47">
+    <path d="M 157.794232 24.417692 
+L 158.095552 24.417692 
+L 158.095552 5.76 
+L 157.794232 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_48">
+    <path d="M 158.095552 24.417692 
+L 159.602152 24.417692 
+L 159.602152 5.76 
+L 158.095552 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_49">
+    <path d="M 159.602152 24.417692 
+L 161.711392 24.417692 
+L 161.711392 5.76 
+L 159.602152 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_50">
+    <path d="M 161.711392 24.417692 
+L 162.314032 24.417692 
+L 162.314032 5.76 
+L 161.711392 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_51">
+    <path d="M 162.314032 24.417692 
+L 162.916672 24.417692 
+L 162.916672 5.76 
+L 162.314032 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_52">
+    <path d="M 162.916672 24.417692 
+L 181.297192 24.417692 
+L 181.297192 5.76 
+L 162.916672 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_53">
+    <path d="M 181.297192 24.417692 
+L 187.022272 24.417692 
+L 187.022272 5.76 
+L 181.297192 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_54">
+    <path d="M 187.022272 24.417692 
+L 187.926232 24.417692 
+L 187.926232 5.76 
+L 187.022272 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_55">
+    <path d="M 187.926232 24.417692 
+L 189.131512 24.417692 
+L 189.131512 5.76 
+L 187.926232 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_56">
+    <path d="M 189.131512 24.417692 
+L 190.638112 24.417692 
+L 190.638112 5.76 
+L 189.131512 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_57">
+    <path d="M 190.638112 24.417692 
+L 190.939432 24.417692 
+L 190.939432 5.76 
+L 190.638112 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_58">
+    <path d="M 190.939432 24.417692 
+L 191.843392 24.417692 
+L 191.843392 5.76 
+L 190.939432 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_59">
+    <path d="M 191.843392 24.417692 
+L 193.048672 24.417692 
+L 193.048672 5.76 
+L 191.843392 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_60">
+    <path d="M 193.048672 24.417692 
+L 193.952632 24.417692 
+L 193.952632 5.76 
+L 193.048672 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_61">
+    <path d="M 193.952632 24.417692 
+L 196.664512 24.417692 
+L 196.664512 5.76 
+L 193.952632 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_62">
+    <path d="M 196.664512 24.417692 
+L 200.882992 24.417692 
+L 200.882992 5.76 
+L 196.664512 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_63">
+    <path d="M 200.882992 24.417692 
+L 202.389592 24.417692 
+L 202.389592 5.76 
+L 200.882992 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_64">
+    <path d="M 202.389592 24.417692 
+L 204.197512 24.417692 
+L 204.197512 5.76 
+L 202.389592 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_65">
+    <path d="M 204.197512 24.417692 
+L 205.402792 24.417692 
+L 205.402792 5.76 
+L 204.197512 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_66">
+    <path d="M 205.402792 24.417692 
+L 206.306752 24.417692 
+L 206.306752 5.76 
+L 205.402792 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_67">
+    <path d="M 206.306752 24.417692 
+L 207.210712 24.417692 
+L 207.210712 5.76 
+L 206.306752 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_68">
+    <path d="M 207.210712 24.417692 
+L 209.319952 24.417692 
+L 209.319952 5.76 
+L 207.210712 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_69">
+    <path d="M 209.319952 24.417692 
+L 210.223912 24.417692 
+L 210.223912 5.76 
+L 209.319952 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_70">
+    <path d="M 210.223912 24.417692 
+L 211.730512 24.417692 
+L 211.730512 5.76 
+L 210.223912 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_71">
+    <path d="M 211.730512 24.417692 
+L 227.700472 24.417692 
+L 227.700472 5.76 
+L 211.730512 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_72">
+    <path d="M 227.700472 24.417692 
+L 231.617632 24.417692 
+L 231.617632 5.76 
+L 227.700472 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_73">
+    <path d="M 231.617632 24.417692 
+L 232.521592 24.417692 
+L 232.521592 5.76 
+L 231.617632 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_74">
+    <path d="M 232.521592 24.417692 
+L 233.124232 24.417692 
+L 233.124232 5.76 
+L 232.521592 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_75">
+    <path d="M 233.124232 24.417692 
+L 236.740072 24.417692 
+L 236.740072 5.76 
+L 233.124232 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_76">
+    <path d="M 236.740072 24.417692 
+L 237.041392 24.417692 
+L 237.041392 5.76 
+L 236.740072 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_77">
+    <path d="M 237.041392 24.417692 
+L 237.342712 24.417692 
+L 237.342712 5.76 
+L 237.041392 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_78">
+    <path d="M 237.342712 24.417692 
+L 237.644032 24.417692 
+L 237.644032 5.76 
+L 237.342712 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_79">
+    <path d="M 237.644032 24.417692 
+L 238.547992 24.417692 
+L 238.547992 5.76 
+L 237.644032 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_80">
+    <path d="M 238.547992 24.417692 
+L 238.849312 24.417692 
+L 238.849312 5.76 
+L 238.547992 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_81">
+    <path d="M 238.849312 24.417692 
+L 271.391872 24.417692 
+L 271.391872 5.76 
+L 238.849312 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_82">
+    <path d="M 271.391872 24.417692 
+L 272.898472 24.417692 
+L 272.898472 5.76 
+L 271.391872 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_83">
+    <path d="M 272.898472 24.417692 
+L 273.501112 24.417692 
+L 273.501112 5.76 
+L 272.898472 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_84">
+    <path d="M 273.501112 24.417692 
+L 278.322232 24.417692 
+L 278.322232 5.76 
+L 273.501112 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_85">
+    <path d="M 278.322232 24.417692 
+L 278.924872 24.417692 
+L 278.924872 5.76 
+L 278.322232 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_86">
+    <path d="M 278.924872 24.417692 
+L 286.156552 24.417692 
+L 286.156552 5.76 
+L 278.924872 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_87">
+    <path d="M 286.156552 24.417692 
+L 291.881632 24.417692 
+L 291.881632 5.76 
+L 286.156552 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_88">
+    <path d="M 291.881632 24.417692 
+L 292.785592 24.417692 
+L 292.785592 5.76 
+L 291.881632 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_89">
+    <path d="M 292.785592 24.417692 
+L 293.689552 24.417692 
+L 293.689552 5.76 
+L 292.785592 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_90">
+    <path d="M 293.689552 24.417692 
+L 295.196152 24.417692 
+L 295.196152 5.76 
+L 293.689552 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_91">
+    <path d="M 295.196152 24.417692 
+L 296.702752 24.417692 
+L 296.702752 5.76 
+L 295.196152 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_92">
+    <path d="M 296.702752 24.417692 
+L 300.619912 24.417692 
+L 300.619912 5.76 
+L 296.702752 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_93">
+    <path d="M 300.619912 24.417692 
+L 301.825192 24.417692 
+L 301.825192 5.76 
+L 300.619912 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_94">
+    <path d="M 301.825192 24.417692 
+L 303.934432 24.417692 
+L 303.934432 5.76 
+L 301.825192 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_95">
+    <path d="M 303.934432 24.417692 
+L 305.139712 24.417692 
+L 305.139712 5.76 
+L 303.934432 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_96">
+    <path d="M 305.139712 24.417692 
+L 306.344992 24.417692 
+L 306.344992 5.76 
+L 305.139712 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_97">
+    <path d="M 306.344992 24.417692 
+L 306.947632 24.417692 
+L 306.947632 5.76 
+L 306.344992 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_98">
+    <path d="M 306.947632 24.417692 
+L 318.096472 24.417692 
+L 318.096472 5.76 
+L 306.947632 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_99">
+    <path d="M 318.096472 24.417692 
+L 319.000432 24.417692 
+L 319.000432 5.76 
+L 318.096472 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_100">
+    <path d="M 319.000432 24.417692 
+L 321.712312 24.417692 
+L 321.712312 5.76 
+L 319.000432 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_101">
+    <path d="M 321.712312 24.417692 
+L 324.424192 24.417692 
+L 324.424192 5.76 
+L 321.712312 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_102">
+    <path d="M 324.424192 24.417692 
+L 325.026832 24.417692 
+L 325.026832 5.76 
+L 324.424192 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_103">
+    <path d="M 325.026832 24.417692 
+L 325.328152 24.417692 
+L 325.328152 5.76 
+L 325.026832 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_104">
+    <path d="M 325.328152 24.417692 
+L 326.232112 24.417692 
+L 326.232112 5.76 
+L 325.328152 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_105">
+    <path d="M 326.232112 24.417692 
+L 328.341352 24.417692 
+L 328.341352 5.76 
+L 326.232112 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_106">
+    <path d="M 328.341352 24.417692 
+L 329.245312 24.417692 
+L 329.245312 5.76 
+L 328.341352 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_107">
+    <path d="M 329.245312 24.417692 
+L 330.149272 24.417692 
+L 330.149272 5.76 
+L 329.245312 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_108">
+    <path d="M 330.149272 24.417692 
+L 331.957192 24.417692 
+L 331.957192 5.76 
+L 330.149272 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_109">
+    <path d="M 331.957192 24.417692 
+L 334.066432 24.417692 
+L 334.066432 5.76 
+L 331.957192 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_110">
+    <path d="M 334.066432 24.417692 
+L 334.970392 24.417692 
+L 334.970392 5.76 
+L 334.066432 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_111">
+    <path d="M 334.970392 24.417692 
+L 335.874352 24.417692 
+L 335.874352 5.76 
+L 334.970392 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_112">
+    <path d="M 335.874352 24.417692 
+L 337.380952 24.417692 
+L 337.380952 5.76 
+L 335.874352 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_113">
+    <path d="M 337.380952 24.417692 
+L 339.490192 24.417692 
+L 339.490192 5.76 
+L 337.380952 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_114">
+    <path d="M 339.490192 24.417692 
+L 340.394152 24.417692 
+L 340.394152 5.76 
+L 339.490192 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_115">
+    <path d="M 340.394152 24.417692 
+L 341.599432 24.417692 
+L 341.599432 5.76 
+L 340.394152 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_116">
+    <path d="M 341.599432 24.417692 
+L 342.804712 24.417692 
+L 342.804712 5.76 
+L 341.599432 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_117">
+    <path d="M 342.804712 24.417692 
+L 344.311312 24.417692 
+L 344.311312 5.76 
+L 342.804712 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_118">
+    <path d="M 344.311312 24.417692 
+L 344.913952 24.417692 
+L 344.913952 5.76 
+L 344.311312 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_119">
+    <path d="M 344.913952 24.417692 
+L 345.817912 24.417692 
+L 345.817912 5.76 
+L 344.913952 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_120">
+    <path d="M 345.817912 24.417692 
+L 346.420552 24.417692 
+L 346.420552 5.76 
+L 345.817912 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="patch_121">
+    <path d="M 346.420552 24.417692 
+L 349.132432 24.417692 
+L 349.132432 5.76 
+L 346.420552 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_122">
+    <path d="M 349.132432 24.417692 
+L 350.639032 24.417692 
+L 350.639032 5.76 
+L 349.132432 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_123">
+    <path d="M 350.639032 24.417692 
+L 350.940352 24.417692 
+L 350.940352 5.76 
+L 350.639032 5.76 
+z
+" clip-path="url(#pa211ecaaad)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+  </g>
+  <g id="axes_2">
+   <g id="patch_124">
+    <path d="M 49.620352 199.8 
+L 350.940352 199.8 
+L 350.940352 31.880769 
+L 49.620352 31.880769 
+L 49.620352 199.8 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="text_1">
+     <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="200.280352" y="213.298047" transform="rotate(-0 200.280352 213.298047)">distance around the lap (%)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_1">
+     <g id="line2d_1">
+      <path d="M 49.620352 199.8 
+L 350.940352 199.8 
+" clip-path="url(#p8b6a486a68)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="46.120352" y="204.548535" transform="rotate(-0 46.120352 204.548535)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_3">
+      <path d="M 49.620352 167.815385 
+L 350.940352 167.815385 
+" clip-path="url(#p8b6a486a68)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_3">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="46.120352" y="172.56392" transform="rotate(-0 46.120352 172.56392)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_5">
+      <path d="M 49.620352 135.830769 
+L 350.940352 135.830769 
+" clip-path="url(#p8b6a486a68)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_4">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="46.120352" y="140.579304" transform="rotate(-0 46.120352 140.579304)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_7">
+      <path d="M 49.620352 103.846154 
+L 350.940352 103.846154 
+" clip-path="url(#p8b6a486a68)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_5">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="46.120352" y="108.594689" transform="rotate(-0 46.120352 108.594689)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_9">
+      <path d="M 49.620352 71.861538 
+L 350.940352 71.861538 
+" clip-path="url(#p8b6a486a68)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_6">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="46.120352" y="76.610074" transform="rotate(-0 46.120352 76.610074)">80</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_11">
+      <path d="M 49.620352 39.876923 
+L 350.940352 39.876923 
+" clip-path="url(#p8b6a486a68)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_7">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="46.120352" y="44.625458" transform="rotate(-0 46.120352 44.625458)">100</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="15.258047" y="115.840385" transform="rotate(-90 15.258047 115.840385)">speed (% of top speed)</text>
+    </g>
+   </g>
+   <g id="line2d_13">
+    <path d="M 49.620352 142.383604 
+L 50.524312 136.321789 
+L 52.030912 126.627947 
+L 53.537512 118.389447 
+L 54.742792 126.767154 
+L 55.044112 127.931427 
+L 55.345432 128.60215 
+L 55.646752 128.779322 
+L 55.948072 128.62746 
+L 56.249392 128.121254 
+L 56.550712 127.286015 
+L 57.153352 124.69171 
+L 59.262592 113.757664 
+L 59.865232 111.024153 
+L 60.166552 111.454427 
+L 60.769192 115.352212 
+L 61.371832 117.490932 
+L 61.673152 117.845276 
+L 61.974472 117.845276 
+L 62.275792 117.503587 
+L 62.577112 116.832864 
+L 63.179752 114.491662 
+L 64.987672 106.341749 
+L 66.192952 101.456862 
+L 66.494272 100.874726 
+L 67.398232 109.568811 
+L 68.000872 113.086941 
+L 68.302192 114.074043 
+L 68.603512 114.504318 
+L 68.904832 114.580248 
+L 69.206152 114.301835 
+L 69.507472 113.681733 
+L 70.110112 111.467083 
+L 71.918032 103.684168 
+L 73.725952 96.761803 
+L 74.027272 96.698528 
+L 74.629912 102.317412 
+L 75.232552 106.05068 
+L 75.533872 107.088402 
+L 75.835192 107.531332 
+L 76.136512 107.594608 
+L 76.437832 107.265574 
+L 76.739152 106.569541 
+L 77.643112 103.051411 
+L 79.752352 95.129289 
+L 81.861592 88.093028 
+L 83.066872 84.600208 
+L 83.970832 82.360247 
+L 86.080072 76.564191 
+L 88.490632 70.578307 
+L 90.599872 65.845282 
+L 92.106472 62.808047 
+L 93.914392 59.59364 
+L 96.324952 55.847717 
+L 98.735512 52.570034 
+L 99.639472 51.431071 
+L 99.940792 51.924622 
+L 101.447392 68.22445 
+L 103.255312 91.446642 
+L 103.857952 95.926564 
+L 104.159272 97.166768 
+L 104.460592 97.748905 
+L 104.761912 97.913422 
+L 105.063232 97.698284 
+L 105.364552 97.154113 
+L 105.967192 95.268496 
+L 108.076432 88.21958 
+L 109.583032 83.625762 
+L 109.884352 83.106901 
+L 111.089632 97.331285 
+L 111.993592 104.962338 
+L 112.596232 108.024883 
+L 112.897552 108.872778 
+L 113.198872 109.277742 
+L 113.500192 109.366328 
+L 113.801512 109.163846 
+L 114.102832 108.670295 
+L 114.705472 106.91123 
+L 117.116032 97.445181 
+L 119.225272 90.155817 
+L 121.334512 83.625762 
+L 121.937152 81.879352 
+L 122.238472 81.993248 
+L 123.443752 95.546909 
+L 124.347712 103.342479 
+L 124.950352 106.91123 
+L 125.552992 108.936053 
+L 125.854312 109.328363 
+L 126.155632 109.454914 
+L 126.456952 109.303053 
+L 126.758272 108.898088 
+L 127.360912 107.290885 
+L 131.579392 91.497263 
+L 133.688632 84.840656 
+L 135.797872 78.816807 
+L 136.400512 77.209603 
+L 136.701832 78.196704 
+L 137.304472 81.512353 
+L 137.605792 82.474144 
+L 137.907112 82.942384 
+L 138.208432 83.068936 
+L 138.509752 82.866453 
+L 138.811072 82.334937 
+L 142.426912 72.767647 
+L 144.837472 67.136107 
+L 146.645392 63.352218 
+L 148.754632 59.56833 
+L 149.055952 59.074779 
+L 149.357272 59.644261 
+L 149.658592 60.8465 
+L 149.959912 61.31474 
+L 150.261232 61.188189 
+L 151.165192 59.669571 
+L 152.069152 71.350271 
+L 152.671792 78.323256 
+L 153.274432 83.233452 
+L 153.877072 86.004929 
+L 154.178392 86.688307 
+L 155.082352 87.890546 
+L 156.588952 93.370224 
+L 156.890272 93.813154 
+L 157.191592 93.977671 
+L 157.492912 93.813154 
+L 157.794232 93.281638 
+L 158.999512 89.396508 
+L 159.300832 88.434717 
+L 159.602152 91.29478 
+L 160.506112 102.038999 
+L 161.108752 106.202542 
+L 161.410072 107.176988 
+L 161.711392 107.543987 
+L 162.012712 107.417436 
+L 162.314032 106.898575 
+L 162.916672 104.772511 
+L 165.025912 96.635252 
+L 167.135152 89.434474 
+L 169.545712 82.107144 
+L 172.257592 74.79247 
+L 174.668152 68.971103 
+L 177.078712 63.757183 
+L 179.187952 59.922674 
+L 180.091912 58.442022 
+L 180.393232 58.226884 
+L 184.009072 106.683438 
+L 185.214352 122.91999 
+L 185.816992 129.01977 
+L 186.419632 133.031451 
+L 186.720952 134.132449 
+L 187.022272 134.562724 
+L 187.323592 134.524758 
+L 187.624912 134.018552 
+L 187.926232 133.031451 
+L 188.528872 129.703148 
+L 190.035472 121.009063 
+L 190.638112 117.870586 
+L 190.939432 117.845276 
+L 191.542072 121.110304 
+L 191.843392 121.793682 
+L 192.144712 121.920233 
+L 192.446032 121.705096 
+L 192.747352 121.135614 
+L 193.349992 119.022205 
+L 195.760552 107.708504 
+L 196.363192 105.152165 
+L 196.664512 106.88592 
+L 199.075072 139.295748 
+L 199.979032 147.875937 
+L 200.581672 151.305481 
+L 200.882992 152.241962 
+L 201.184312 152.672237 
+L 201.485632 152.596306 
+L 201.786952 152.102756 
+L 202.088272 151.191585 
+L 202.690912 148.078419 
+L 205.704112 126.868395 
+L 206.909392 120.123202 
+L 207.210712 119.08548 
+L 208.114672 132.107625 
+L 208.717312 137.460752 
+L 209.018632 138.827508 
+L 209.319952 139.295748 
+L 209.621272 139.181852 
+L 209.922592 138.511129 
+L 210.525232 135.714342 
+L 212.333152 124.451262 
+L 213.839752 116.440555 
+L 215.647672 108.050193 
+L 217.455592 100.659588 
+L 219.564832 93.01588 
+L 221.674072 86.194757 
+L 224.084632 79.221771 
+L 226.796512 72.236131 
+L 227.399152 70.780789 
+L 228.303112 82.879108 
+L 229.809712 102.342723 
+L 230.412352 108.075504 
+L 231.014992 111.821427 
+L 231.316312 112.833838 
+L 231.617632 113.251458 
+L 231.918952 113.251458 
+L 232.220272 112.884459 
+L 232.521592 112.12515 
+L 233.425552 108.328606 
+L 235.534792 99.761073 
+L 236.740072 95.369737 
+L 237.041392 94.699014 
+L 237.342712 94.471222 
+L 237.945352 94.635739 
+L 238.246672 94.332015 
+L 238.547992 93.635982 
+L 241.259872 84.954552 
+L 243.670432 78.108118 
+L 246.382312 71.236374 
+L 249.094192 65.111284 
+L 250.902112 61.605808 
+L 253.011352 58.062368 
+L 255.421912 54.518927 
+L 257.531152 51.760105 
+L 259.640392 49.279696 
+L 262.653592 46.153875 
+L 265.064152 43.95188 
+L 268.378672 41.294299 
+L 269.885272 40.281888 
+L 270.487912 39.876923 
+L 270.789232 41.243679 
+L 272.295832 59.922674 
+L 272.597152 61.795636 
+L 272.898472 62.580255 
+L 273.199792 62.656185 
+L 274.405072 60.555431 
+L 276.514312 57.138542 
+L 278.322232 54.556892 
+L 278.924872 54.278479 
+L 282.239392 50.127591 
+L 284.348632 47.811699 
+L 284.951272 47.191597 
+L 285.252592 47.571252 
+L 289.772392 109.632086 
+L 290.676352 119.705583 
+L 291.278992 124.350021 
+L 291.580312 125.818018 
+L 291.881632 126.615292 
+L 292.182952 126.754499 
+L 292.484272 126.43812 
+L 292.785592 125.590225 
+L 293.388232 122.565645 
+L 294.894832 114.795386 
+L 295.196152 115.947004 
+L 295.798792 121.122959 
+L 296.401432 123.881781 
+L 296.702752 124.489228 
+L 297.004072 124.679055 
+L 297.305392 124.628434 
+L 297.606712 124.350021 
+L 298.209352 123.337609 
+L 299.715952 119.756203 
+L 300.619912 117.377036 
+L 301.222552 115.048489 
+L 303.030472 106.847954 
+L 303.633112 104.32958 
+L 303.934432 105.936784 
+L 304.537072 110.783705 
+L 304.838392 112.239047 
+L 305.139712 113.023666 
+L 305.441032 113.251458 
+L 305.742352 113.099596 
+L 306.043672 112.580735 
+L 306.646312 110.467326 
+L 308.454232 102.810963 
+L 310.563472 94.901497 
+L 312.672712 87.890546 
+L 315.083272 80.740389 
+L 317.192512 75.096194 
+L 318.096472 73.04606 
+L 318.699112 72.742337 
+L 319.301752 71.489477 
+L 321.109672 67.300624 
+L 321.410992 68.578794 
+L 322.314952 79.677356 
+L 323.520232 95.546909 
+L 324.122872 100.305244 
+L 324.424192 101.305001 
+L 324.725512 101.494828 
+L 325.026832 101.115173 
+L 325.930792 97.888111 
+L 326.232112 100.925346 
+L 327.136072 113.175527 
+L 327.738712 118.655205 
+L 328.040032 120.275064 
+L 328.341352 121.122959 
+L 328.642672 121.287476 
+L 328.943992 121.009063 
+L 329.245312 120.262409 
+L 329.847952 117.579518 
+L 331.655872 109.037295 
+L 331.957192 107.721159 
+L 332.861152 118.149 
+L 333.463792 122.730162 
+L 333.765112 124.134884 
+L 334.066432 124.906847 
+L 334.367752 125.084019 
+L 334.669072 124.830917 
+L 334.970392 124.147539 
+L 335.573032 121.464648 
+L 337.079632 113.82094 
+L 337.380952 114.352456 
+L 338.284912 125.121985 
+L 338.887552 129.741113 
+L 339.188872 131.133179 
+L 339.490192 131.892488 
+L 339.791512 132.031694 
+L 340.092832 131.727971 
+L 340.394152 130.956007 
+L 340.996792 127.994703 
+L 342.503392 119.52841 
+L 342.804712 119.490445 
+L 343.407352 125.55226 
+L 343.708672 127.437877 
+L 344.009992 128.526219 
+L 344.311312 128.855253 
+L 344.612632 128.60215 
+L 344.913952 127.817531 
+L 345.516592 124.780296 
+L 346.420552 119.882755 
+L 347.324512 133.37314 
+L 347.927152 140.130988 
+L 348.529792 144.598254 
+L 348.831112 145.96501 
+L 349.132432 146.787594 
+L 349.433752 147.103973 
+L 349.735072 147.015387 
+L 350.036392 146.559802 
+L 350.337712 145.762528 
+L 350.940352 143.206188 
+L 350.940352 143.206188 
+" clip-path="url(#p8b6a486a68)" style="fill: none; stroke-dasharray: 5.6,4.2; stroke-dashoffset: 0; stroke: var(--muted); stroke-width: 1.4"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 49.620352 152.419134 
+L 50.524312 147.68611 
+L 52.934872 133.702174 
+L 53.236192 132.398694 
+L 53.537512 132.828969 
+L 54.441472 138.738922 
+L 55.044112 141.004193 
+L 55.345432 141.561019 
+L 55.646752 141.700226 
+L 55.948072 141.58633 
+L 56.249392 141.206675 
+L 56.852032 139.675403 
+L 57.454672 137.321545 
+L 59.563912 127.944082 
+L 59.865232 127.020257 
+L 60.467872 129.994216 
+L 61.070512 132.424004 
+L 61.371832 133.082072 
+L 61.673152 133.385795 
+L 61.974472 133.385795 
+L 62.275792 133.132692 
+L 62.577112 132.626486 
+L 63.179752 130.867421 
+L 64.987672 124.058953 
+L 66.192952 120.275064 
+L 66.494272 120.085237 
+L 67.398232 126.944326 
+L 68.000872 129.741113 
+L 68.302192 130.525732 
+L 68.603512 130.880076 
+L 68.904832 130.956007 
+L 69.206152 130.753525 
+L 69.507472 130.285284 
+L 70.110112 128.614805 
+L 71.918032 122.261922 
+L 73.424632 117.895897 
+L 73.725952 117.098622 
+L 74.027272 117.199864 
+L 74.629912 121.61651 
+L 75.232552 124.565158 
+L 75.533872 125.400398 
+L 75.835192 125.754742 
+L 76.136512 125.805363 
+L 76.437832 125.57757 
+L 76.739152 125.058709 
+L 77.341792 123.299644 
+L 78.848392 118.769102 
+L 80.354992 114.896627 
+L 82.162912 110.897601 
+L 83.066872 109.201812 
+L 84.874792 106.113956 
+L 86.984032 102.836273 
+L 89.093272 99.988865 
+L 91.805152 96.837734 
+L 94.517032 94.142188 
+L 96.927592 92.054089 
+L 99.940792 89.776163 
+L 100.543432 89.358543 
+L 100.844752 90.484851 
+L 101.748712 98.875213 
+L 102.953992 111.315221 
+L 103.556632 115.795142 
+L 104.159272 118.275551 
+L 104.460592 118.731136 
+L 104.761912 118.857688 
+L 105.063232 118.705826 
+L 105.364552 118.313516 
+L 105.967192 116.934106 
+L 107.473792 113.302079 
+L 109.583032 108.961364 
+L 109.884352 108.391882 
+L 110.185672 109.556156 
+L 111.089632 117.630139 
+L 111.692272 121.907578 
+L 112.294912 124.995433 
+L 112.897552 126.703878 
+L 113.198872 127.032912 
+L 113.500192 127.108843 
+L 113.801512 126.956981 
+L 114.102832 126.602637 
+L 114.705472 125.286502 
+L 117.417352 117.212519 
+L 119.225272 112.871804 
+L 121.033192 109.163846 
+L 122.238472 106.961851 
+L 122.539792 108.569054 
+L 123.745072 118.515999 
+L 124.649032 123.894436 
+L 125.251672 126.109086 
+L 125.552992 126.741844 
+L 125.854312 127.070877 
+L 126.155632 127.172119 
+L 126.456952 127.070877 
+L 126.758272 126.767154 
+L 127.360912 125.564915 
+L 128.264872 122.742817 
+L 129.771472 118.300861 
+L 131.278072 114.491662 
+L 133.085992 110.555912 
+L 134.893912 107.151678 
+L 136.400512 104.645959 
+L 136.701832 104.899062 
+L 137.304472 107.442746 
+L 137.605792 108.176745 
+L 137.907112 108.543744 
+L 138.208432 108.65764 
+L 138.509752 108.518434 
+L 139.112392 107.607263 
+L 140.920312 104.570028 
+L 142.728232 101.912448 
+L 145.138792 98.824592 
+L 147.549352 96.154356 
+L 149.357272 94.407946 
+L 149.658592 94.483877 
+L 149.959912 94.724325 
+L 150.261232 94.648394 
+L 151.466512 93.534741 
+L 153.274432 108.391882 
+L 153.877072 110.517947 
+L 154.178392 111.049463 
+L 154.781032 111.530358 
+L 155.082352 111.644255 
+L 155.684992 113.276768 
+L 156.287632 114.997868 
+L 156.588952 115.630626 
+L 156.890272 115.98497 
+L 157.191592 116.111521 
+L 157.492912 115.997625 
+L 157.794232 115.61797 
+L 159.300832 112.226391 
+L 159.602152 112.909769 
+L 160.506112 121.388717 
+L 161.108752 124.679055 
+L 161.410072 125.463674 
+L 161.711392 125.767397 
+L 162.012712 125.678811 
+L 162.314032 125.286502 
+L 162.916672 123.704609 
+L 164.423272 119.110791 
+L 165.929872 115.200351 
+L 167.737792 111.150704 
+L 169.847032 107.139023 
+L 171.956272 103.709478 
+L 174.065512 100.760829 
+L 176.174752 98.166524 
+L 178.585312 95.584875 
+L 180.694552 93.585362 
+L 180.995872 93.319604 
+L 181.297192 95.17991 
+L 182.803792 110.037051 
+L 185.515672 139.409644 
+L 186.118312 143.535222 
+L 186.720952 145.825803 
+L 187.022272 146.180147 
+L 187.323592 146.167492 
+L 187.624912 145.775183 
+L 187.926232 145.015874 
+L 188.528872 142.421569 
+L 190.035472 134.018552 
+L 190.638112 131.386282 
+L 191.240752 134.739896 
+L 191.542072 135.790273 
+L 191.843392 136.334444 
+L 192.144712 136.460995 
+L 192.446032 136.309134 
+L 192.747352 135.866204 
+L 193.349992 134.271655 
+L 194.253952 130.538387 
+L 195.459232 125.830673 
+L 196.363192 122.755473 
+L 196.664512 123.590712 
+L 199.075072 149.660313 
+L 199.979032 156.671263 
+L 200.581672 159.480706 
+L 200.882992 160.25267 
+L 201.184312 160.607014 
+L 201.485632 160.556393 
+L 201.786952 160.176739 
+L 202.088272 159.44274 
+L 202.690912 156.987642 
+L 203.293552 153.330305 
+L 205.402792 138.333957 
+L 206.909392 131.23442 
+L 207.210712 133.449071 
+L 208.114672 144.028773 
+L 208.717312 148.394798 
+L 209.018632 149.508451 
+L 209.319952 149.90076 
+L 209.621272 149.824829 
+L 209.922592 149.305968 
+L 210.525232 147.141939 
+L 211.127872 143.851601 
+L 212.333152 136.562237 
+L 213.538432 130.778835 
+L 214.743712 126.033155 
+L 216.250312 121.059683 
+L 217.756912 116.87083 
+L 219.263512 113.251458 
+L 221.071432 109.49288 
+L 222.879352 106.215197 
+L 224.988592 102.924859 
+L 227.097832 100.064796 
+L 227.399152 99.697797 
+L 227.700472 99.520625 
+L 229.809712 121.300131 
+L 230.412352 125.830673 
+L 231.014992 128.804632 
+L 231.316312 129.614562 
+L 231.617632 129.956251 
+L 231.918952 129.968906 
+L 232.220272 129.690493 
+L 232.521592 129.121011 
+L 233.124232 127.210084 
+L 234.630832 122.046784 
+L 236.137432 117.706069 
+L 236.740072 116.187452 
+L 237.041392 115.757177 
+L 237.342712 115.782487 
+L 237.644032 116.238073 
+L 237.945352 116.364624 
+L 238.246672 116.174797 
+L 238.849312 114.959903 
+L 240.657232 110.960877 
+L 242.465152 107.506022 
+L 244.273072 104.481442 
+L 246.683632 101.026587 
+L 249.094192 98.065283 
+L 251.504752 95.483634 
+L 254.517952 92.712157 
+L 257.229832 90.573437 
+L 259.640392 88.890303 
+L 262.050952 87.38434 
+L 265.064152 85.739171 
+L 268.679992 84.030727 
+L 271.090552 83.068936 
+L 271.693192 88.510648 
+L 272.295832 93.357569 
+L 272.597152 94.774945 
+L 272.898472 95.369737 
+L 273.199792 95.445668 
+L 278.322232 91.016367 
+L 278.924872 90.80123 
+L 281.636752 88.890303 
+L 285.553912 86.536445 
+L 285.855232 86.371929 
+L 286.156552 88.042408 
+L 290.676352 134.448827 
+L 291.278992 138.182095 
+L 291.580312 139.371679 
+L 291.881632 140.017091 
+L 292.182952 140.143643 
+L 292.484272 139.903195 
+L 292.785592 139.257783 
+L 293.388232 136.81534 
+L 294.593512 130.993973 
+L 294.894832 129.715803 
+L 296.100112 137.030477 
+L 296.401432 137.903682 
+L 296.702752 138.397233 
+L 297.004072 138.549095 
+L 297.305392 138.523784 
+L 297.606712 138.321302 
+L 298.209352 137.536683 
+L 299.715952 134.815827 
+L 300.619912 133.018796 
+L 301.222552 131.272386 
+L 303.331792 123.41354 
+L 303.633112 122.439094 
+L 304.838392 129.133666 
+L 305.139712 129.766423 
+L 305.441032 129.956251 
+L 305.742352 129.855009 
+L 306.043672 129.4627 
+L 306.646312 127.880807 
+L 308.454232 121.69244 
+L 309.960832 117.402346 
+L 311.768752 113.036321 
+L 313.576672 109.303053 
+L 315.384592 106.063335 
+L 317.192512 103.228583 
+L 318.096472 102.013689 
+L 318.699112 101.823862 
+L 319.904392 100.292589 
+L 321.410992 98.457593 
+L 321.712312 98.381662 
+L 322.616272 107.543987 
+L 323.520232 116.681003 
+L 324.122872 120.452236 
+L 324.424192 121.24951 
+L 324.725512 121.414027 
+L 325.026832 121.122959 
+L 325.629472 119.541066 
+L 325.930792 118.693171 
+L 326.232112 119.654962 
+L 327.136072 129.43739 
+L 327.738712 133.84138 
+L 328.040032 135.14486 
+L 328.341352 135.828238 
+L 328.642672 135.9801 
+L 328.943992 135.764962 
+L 329.245312 135.208136 
+L 329.847952 133.120037 
+L 331.053232 127.994703 
+L 331.957192 124.944813 
+L 332.861152 133.271899 
+L 333.463792 136.954546 
+L 333.765112 138.080854 
+L 334.066432 138.713611 
+L 334.367752 138.865473 
+L 334.669072 138.675646 
+L 334.970392 138.156785 
+L 335.573032 136.093996 
+L 337.079632 129.222252 
+L 337.380952 129.943595 
+L 338.284912 138.61237 
+L 338.887552 142.345638 
+L 339.188872 143.471946 
+L 339.490192 144.092048 
+L 339.791512 144.2186 
+L 340.092832 143.990807 
+L 340.394152 143.396015 
+L 340.996792 141.105434 
+L 342.503392 133.094727 
+L 342.804712 134.170414 
+L 343.407352 139.067956 
+L 343.708672 140.599228 
+L 344.009992 141.472433 
+L 344.311312 141.750846 
+L 344.612632 141.573674 
+L 344.913952 140.966227 
+L 345.215272 139.953816 
+L 346.420552 133.955277 
+L 347.324512 144.901978 
+L 347.927152 150.419621 
+L 348.529792 154.064303 
+L 348.831112 155.177956 
+L 349.132432 155.861334 
+L 349.433752 156.127092 
+L 349.735072 156.063816 
+L 350.036392 155.709472 
+L 350.639032 154.190855 
+L 350.940352 153.064547 
+L 350.940352 153.064547 
+" clip-path="url(#p8b6a486a68)" style="fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="patch_125">
+    <path d="M 49.620352 199.8 
+L 49.620352 31.880769 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_126">
+    <path d="M 49.620352 199.8 
+L 350.940352 199.8 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_15">
+     <path d="M 114.43207 182.662305 
+L 125.93207 182.662305 
+L 137.43207 182.662305 
+" style="fill: none; stroke-dasharray: 5.6,4.2; stroke-dashoffset: 0; stroke: var(--muted); stroke-width: 1.4"/>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="146.63207" y="186.687305" transform="rotate(-0 146.63207 186.687305)">physical limit</text>
+    </g>
+    <g id="line2d_16">
+     <path d="M 245.72793 182.662305 
+L 257.22793 182.662305 
+L 268.72793 182.662305 
+" style="fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="277.92793" y="186.687305" transform="rotate(-0 277.92793 186.687305)">race driver</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa211ecaaad">
+   <rect x="49.620352" y="5.76" width="301.32" height="18.657692"/>
+  </clipPath>
+  <clipPath id="p8b6a486a68">
+   <rect x="49.620352" y="31.880769" width="301.32" height="167.919231"/>
+  </clipPath>
+ </defs>
+</svg>
+<!-- /chart:speed -->
+              <figcaption>
+                One race lap, normalised so no real speeds show. The strip on top is what limits the
+                car at each point. The flat tops on the straights are the power limit doing its job.
+              </figcaption>
+            </figure>
+            <figure class="sim-chart">
+              <!-- chart:limits -->
+<svg role="img" aria-label="Share of the lap spent at each limit" class="sim-chart__svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 404.318516 116.856" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 116.856 
+L 404.318516 116.856 
+L 404.318516 0 
+L 0 0 
+L 0 116.856 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 97.238516 111.096 
+L 398.558516 111.096 
+L 398.558516 5.76 
+L 97.238516 5.76 
+L 97.238516 111.096 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 97.238516 26.948884 
+L 161.390516 26.948884 
+L 161.390516 10.548 
+L 97.238516 10.548 
+z
+" clip-path="url(#pf89fe26229)" style="fill: var(--chart-1)"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 97.238516 53.401923 
+L 212.420516 53.401923 
+L 212.420516 37.001039 
+L 97.238516 37.001039 
+z
+" clip-path="url(#pf89fe26229)" style="fill: var(--chart-2)"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 97.238516 79.854961 
+L 151.670516 79.854961 
+L 151.670516 63.454077 
+L 97.238516 63.454077 
+z
+" clip-path="url(#pf89fe26229)" style="fill: var(--chart-3)"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 97.238516 106.308 
+L 349.472516 106.308 
+L 349.472516 89.907116 
+L 97.238516 89.907116 
+z
+" clip-path="url(#pf89fe26229)" style="fill: var(--chart-4)"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="93.738516" y="23.497465" transform="rotate(-0 93.738516 23.497465)">cornering grip</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="93.738516" y="49.950504" transform="rotate(-0 93.738516 49.950504)">braking grip</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="93.738516" y="76.403543" transform="rotate(-0 93.738516 76.403543)">traction</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="93.738516" y="102.856581" transform="rotate(-0 93.738516 102.856581)">power limit</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 97.238516 111.096 
+L 97.238516 5.76 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="166.250516" y="21.995512" transform="rotate(-0 166.250516 21.995512)">13 %</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="217.280516" y="48.448551" transform="rotate(-0 217.280516 48.448551)">24 %</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="156.530516" y="74.90159" transform="rotate(-0 156.530516 74.90159)">11 %</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="354.332516" y="101.354628" transform="rotate(-0 354.332516 101.354628)">52 %</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf89fe26229">
+   <rect x="97.238516" y="5.76" width="301.32" height="105.336"/>
+  </clipPath>
+ </defs>
+</svg>
+<!-- /chart:limits -->
+              <figcaption>
+                Share of the lap at each limit. The power limit holds the car back about half the
+                time, which is the price of making the energy last.
+              </figcaption>
+            </figure>
+            <p>
+              The power limit costs less time than I expected. It cuts speed at the end of each
+              straight, and the car would throw that speed away in the next braking zone anyway. The
+              energy split shows why: with no regen, braking is the biggest single loss.
+            </p>
+            <figure class="sim-chart">
+              <!-- chart:energy -->
+<svg role="img" aria-label="Where each lap's energy ends up, as a share of the energy taken from the cells" class="sim-chart__svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 437.726719 183.384" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 183.384 
+L 437.726719 183.384 
+L 437.726719 0 
+L 0 0 
+L 0 183.384 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 130.646719 177.624 
+L 431.966719 177.624 
+L 431.966719 5.76 
+L 130.646719 5.76 
+L 130.646719 177.624 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 130.646719 169.812 
+L 137.681542 169.812 
+L 137.681542 157.099559 
+L 130.646719 157.099559 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 130.646719 149.308063 
+L 143.138288 149.308063 
+L 143.138288 136.595622 
+L 130.646719 136.595622 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 130.646719 128.804126 
+L 146.800927 128.804126 
+L 146.800927 116.091685 
+L 130.646719 116.091685 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 130.646719 108.300189 
+L 155.243488 108.300189 
+L 155.243488 95.587748 
+L 130.646719 95.587748 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 130.646719 87.796252 
+L 155.53285 87.796252 
+L 155.53285 75.083811 
+L 130.646719 75.083811 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 130.646719 67.292315 
+L 161.338178 67.292315 
+L 161.338178 54.579874 
+L 130.646719 54.579874 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 130.646719 46.788378 
+L 321.728499 46.788378 
+L 321.728499 34.075937 
+L 130.646719 34.075937 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--accent)"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 130.646719 26.284441 
+L 381.709977 26.284441 
+L 381.709977 13.572 
+L 130.646719 13.572 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--accent)"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="168.204803" transform="rotate(-0 127.146719 168.204803)">low-voltage system</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="147.700866" transform="rotate(-0 127.146719 147.700866)">battery heat (I²R)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="127.196929" transform="rotate(-0 127.146719 127.196929)">inverter losses</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="106.692992" transform="rotate(-0 127.146719 106.692992)">motor losses</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="86.189055" transform="rotate(-0 127.146719 86.189055)">chain and diff</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="65.685118" transform="rotate(-0 127.146719 65.685118)">rolling resistance</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="45.181181" transform="rotate(-0 127.146719 45.181181)">aero drag</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="24.677244" transform="rotate(-0 127.146719 24.677244)">friction brakes</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_11">
+    <path d="M 130.646719 177.624 
+L 130.646719 5.76 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="142.145542" y="166.70285" transform="rotate(-0 142.145542 166.70285)">1.3 %</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="147.602288" y="146.198913" transform="rotate(-0 147.602288 146.198913)">2.2 %</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="151.264927" y="125.694976" transform="rotate(-0 151.264927 125.694976)">2.9 %</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="159.707488" y="105.191039" transform="rotate(-0 159.707488 105.191039)">4.4 %</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="159.99685" y="84.687102" transform="rotate(-0 159.99685 84.687102)">4.5 %</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="165.802178" y="64.183165" transform="rotate(-0 165.802178 64.183165)">5.5 %</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="326.192499" y="43.679228" transform="rotate(-0 326.192499 43.679228)">34.2 %</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="386.173977" y="23.175291" transform="rotate(-0 386.173977 23.175291)">45.0 %</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf46171ebb8">
+   <rect x="130.646719" y="5.76" width="301.32" height="171.864"/>
+  </clipPath>
+ </defs>
+</svg>
+<!-- /chart:energy -->
+              <figcaption>
+                Where each lap's energy goes, as a share of what leaves the cells. The books close to
+                0.00 %, so every Wh is accounted for.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="checks">
+            <h2><span class="mono">09</span>How I checked it</h2>
+            <p>
+              A whole-lap match doesn't prove much, because errors can cancel out. So I check each
+              part separately against what that part did on CR30. The fits use some logs, and three
+              logs are held out. They're never used to set any value, so they're a fair test.
+            </p>
+            <div class="table-scroll">
+              <table class="engineering-table">
+                <thead>
+                  <tr><th>Part</th><th>Result on held-out logs</th><th>Verdict</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Pack voltage</td><td>0.4 to 2.3 % average error</td><td>Good</td></tr>
+                  <tr><td>Pack temperature</td><td>0.8 to 2.9 °C RMS, peaks 1 to 3 °C low</td><td>Close</td></tr>
+                  <tr><td>Motor energy</td><td>−21 % to +23 %</td><td>Not yet</td></tr>
+                  <tr><td>Acceleration</td><td>model about 25 % quicker (51 runs)</td><td>Not yet</td></tr>
+                  <tr><td>Grip</td><td>full-grip skidpad beats every 2026 single-motor car</td><td>Too optimistic</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figure class="sim-chart">
+              <!-- chart:validation -->
+<svg role="img" aria-label="Model error on each CR30 log, voltage and energy. Starred logs were never used for fitting" class="sim-chart__svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 342.720859 297.042945" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 297.042945 
+L 342.720859 297.042945 
+L 342.720859 0 
+L 0 0 
+L 0 297.042945 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 35.640859 129.778898 
+L 336.960859 129.778898 
+L 336.960859 21.258047 
+L 35.640859 21.258047 
+L 35.640859 129.778898 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7"/>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_8">
+      <path d="M 35.640859 129.778898 
+L 336.960859 129.778898 
+" clip-path="url(#p28dd85488a)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_1">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="32.140859" y="134.527433" transform="rotate(-0 32.140859 134.527433)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10">
+      <path d="M 35.640859 92.357915 
+L 336.960859 92.357915 
+" clip-path="url(#p28dd85488a)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_2">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="32.140859" y="97.10645" transform="rotate(-0 32.140859 97.10645)">1</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_12">
+      <path d="M 35.640859 54.936932 
+L 336.960859 54.936932 
+" clip-path="url(#p28dd85488a)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_3">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="32.140859" y="59.685467" transform="rotate(-0 32.140859 59.685467)">2</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 49.337223 129.778898 
+L 74.992043 129.778898 
+L 74.992043 79.434015 
+L 49.337223 79.434015 
+z
+" clip-path="url(#p28dd85488a)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 90.715965 129.778898 
+L 116.370785 129.778898 
+L 116.370785 74.014745 
+L 90.715965 74.014745 
+z
+" clip-path="url(#p28dd85488a)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 132.094707 129.778898 
+L 157.749527 129.778898 
+L 157.749527 72.138891 
+L 132.094707 72.138891 
+z
+" clip-path="url(#p28dd85488a)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 173.473449 129.778898 
+L 199.128269 129.778898 
+L 199.128269 82.650071 
+L 173.473449 82.650071 
+z
+" clip-path="url(#p28dd85488a)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 214.852191 129.778898 
+L 240.507012 129.778898 
+L 240.507012 46.248527 
+L 214.852191 46.248527 
+z
+" clip-path="url(#p28dd85488a)" style="fill: var(--accent)"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 256.230934 129.778898 
+L 281.885754 129.778898 
+L 281.885754 117.001677 
+L 256.230934 117.001677 
+z
+" clip-path="url(#p28dd85488a)" style="fill: var(--accent)"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 297.609676 129.778898 
+L 323.264496 129.778898 
+L 323.264496 110.348333 
+L 297.609676 110.348333 
+z
+" clip-path="url(#p28dd85488a)" style="fill: var(--accent)"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 35.640859 129.778898 
+L 336.960859 129.778898 
+" clip-path="url(#p28dd85488a)" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 35.640859 129.778898 
+L 35.640859 21.258047 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 35.640859 129.778898 
+L 336.960859 129.778898 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="62.164633" y="71.058172" transform="rotate(-0 62.164633 71.058172)">1.3</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="103.543375" y="65.638902" transform="rotate(-0 103.543375 65.638902)">1.5</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="144.922117" y="63.763048" transform="rotate(-0 144.922117 63.763048)">1.5</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="186.300859" y="74.274228" transform="rotate(-0 186.300859 74.274228)">1.3</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="227.679601" y="37.872685" transform="rotate(-0 227.679601 37.872685)">2.2</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="269.058344" y="108.625834" transform="rotate(-0 269.058344 108.625834)">0.3</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="310.437086" y="101.97249" transform="rotate(-0 310.437086 101.97249)">0.5</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="35.640859" y="15.258047" transform="rotate(-0 35.640859 15.258047)">pack voltage error (%)</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_12">
+    <path d="M 35.640859 276.282047 
+L 336.960859 276.282047 
+L 336.960859 167.761196 
+L 35.640859 167.761196 
+L 35.640859 276.282047 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_8">
+     <g id="line2d_15"/>
+     <g id="text_12">
+      <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="62.164633" y="288.52025" transform="rotate(-0 62.164633 288.52025)">log 000</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_16"/>
+     <g id="text_13">
+      <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="103.543375" y="288.52025" transform="rotate(-0 103.543375 288.52025)">log 018</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_17"/>
+     <g id="text_14">
+      <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="144.922117" y="288.52025" transform="rotate(-0 144.922117 288.52025)">log 007</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_18"/>
+     <g id="text_15">
+      <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="186.300859" y="288.52025" transform="rotate(-0 186.300859 288.52025)">log 006</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_19"/>
+     <g id="text_16">
+      <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="227.679601" y="288.52025" transform="rotate(-0 227.679601 288.52025)">log 020*</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_20"/>
+     <g id="text_17">
+      <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="269.058344" y="288.52025" transform="rotate(-0 269.058344 288.52025)">log 001*</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_21"/>
+     <g id="text_18">
+      <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="310.437086" y="288.52025" transform="rotate(-0 310.437086 288.52025)">log 003*</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_4">
+     <g id="line2d_22">
+      <path d="M 35.640859 255.934387 
+L 336.960859 255.934387 
+" clip-path="url(#pd118cf0378)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_23"/>
+     <g id="text_19">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="32.140859" y="260.682922" transform="rotate(-0 32.140859 260.682922)">−20</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_24">
+      <path d="M 35.640859 222.021621 
+L 336.960859 222.021621 
+" clip-path="url(#pd118cf0378)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_25"/>
+     <g id="text_20">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="32.140859" y="226.770156" transform="rotate(-0 32.140859 226.770156)">0</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_26">
+      <path d="M 35.640859 188.108855 
+L 336.960859 188.108855 
+" clip-path="url(#pd118cf0378)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_27"/>
+     <g id="text_21">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="32.140859" y="192.857391" transform="rotate(-0 32.140859 192.857391)">20</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_13">
+    <path d="M 49.337223 222.021621 
+L 74.992043 222.021621 
+L 74.992043 218.315524 
+L 49.337223 218.315524 
+z
+" clip-path="url(#pd118cf0378)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 90.715965 222.021621 
+L 116.370785 222.021621 
+L 116.370785 234.119665 
+L 90.715965 234.119665 
+z
+" clip-path="url(#pd118cf0378)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 132.094707 222.021621 
+L 157.749527 222.021621 
+L 157.749527 239.946384 
+L 132.094707 239.946384 
+z
+" clip-path="url(#pd118cf0378)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 173.473449 222.021621 
+L 199.128269 222.021621 
+L 199.128269 234.014125 
+L 173.473449 234.014125 
+z
+" clip-path="url(#pd118cf0378)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 214.852191 222.021621 
+L 240.507012 222.021621 
+L 240.507012 258.501992 
+L 214.852191 258.501992 
+z
+" clip-path="url(#pd118cf0378)" style="fill: var(--accent)"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 256.230934 222.021621 
+L 281.885754 222.021621 
+L 281.885754 204.486002 
+L 256.230934 204.486002 
+z
+" clip-path="url(#pd118cf0378)" style="fill: var(--accent)"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 297.609676 222.021621 
+L 323.264496 222.021621 
+L 323.264496 182.578534 
+L 297.609676 182.578534 
+z
+" clip-path="url(#pd118cf0378)" style="fill: var(--accent)"/>
+   </g>
+   <g id="line2d_28">
+    <path d="M 35.640859 222.021621 
+L 336.960859 222.021621 
+" clip-path="url(#pd118cf0378)" style="fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 35.640859 276.282047 
+L 35.640859 167.761196 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 35.640859 276.282047 
+L 336.960859 276.282047 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="62.164633" y="213.009371" transform="rotate(-0 62.164633 213.009371)">+2.2</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="103.543375" y="245.400427" transform="rotate(-0 103.543375 245.400427)">-7.1</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="144.922117" y="251.227147" transform="rotate(-0 144.922117 251.227147)">-10.6</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="186.300859" y="245.294887" transform="rotate(-0 186.300859 245.294887)">-7.1</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="227.679601" y="269.782754" transform="rotate(-0 227.679601 269.782754)">-21.5</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="269.058344" y="199.179849" transform="rotate(-0 269.058344 199.179849)">+10.3</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--ink)" x="310.437086" y="177.272381" transform="rotate(-0 310.437086 177.272381)">+23.3</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="35.640859" y="161.761196" transform="rotate(-0 35.640859 161.761196)">energy error (%)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p28dd85488a">
+   <rect x="35.640859" y="21.258047" width="301.32" height="108.520851"/>
+  </clipPath>
+  <clipPath id="pd118cf0378">
+   <rect x="35.640859" y="167.761196" width="301.32" height="108.520851"/>
+  </clipPath>
+ </defs>
+</svg>
+<!-- /chart:validation -->
+              <figcaption>
+                Model error on each log. Orange bars with a star are held out. Voltage is good
+                everywhere. Energy is off by up to about 20 %, because the logs have no true torque
+                signal to calibrate the motor against.
+              </figcaption>
+            </figure>
+            <p>
+              The acceleration gap is still open. On 51 logged full-throttle runs the real car took
+              about 1.34 times as long as the model to reach the same speed, with the same current
+              limits. It could be launch technique, wheelspin or how fast the inverter ramps current,
+              but the logs don't have a speed or GPS channel to tell. Until then the website scales the
+              expected acceleration time by that measured factor and says so.
             </p>
             <p>
-              The app currently runs locally. There isn't a public demo yet. A public version needs
-              a separate deployment approved by the team, with private code and data protected. For
-              now, this page explains the approach and what I'm still checking.
+              I also checked the numbers themselves. Halving the step size from 0.5 m to 0.25 m
+              changes the lap time by 21 ms, and the error falls about four times per halving, which
+              is what Heun's method should do. The efficiency score is calculated the same way as the
+              rules, and it reproduces the official 2026 scores of 20 teams to 0.04 points, which also
+              confirmed the course length. 74 automated tests rerun all of this after every change.
+            </p>
+            <figure class="sim-chart">
+              <!-- chart:convergence -->
+<svg role="img" aria-label="Lap time change against step size, compared with the finest step" class="sim-chart__svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 356.700352 204.796977" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 204.796977 
+L 356.700352 204.796977 
+L 356.700352 0 
+L 0 0 
+L 0 204.796977 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 49.620352 166.536 
+L 350.940352 166.536 
+L 350.940352 5.76 
+L 49.620352 5.76 
+L 49.620352 166.536 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 314.250242 166.536 
+L 314.250242 5.76 
+" clip-path="url(#p94284aa6a9)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="314.250242" y="179.53307" transform="rotate(-0 314.250242 179.53307)">1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 200.280352 166.536 
+L 200.280352 5.76 
+" clip-path="url(#p94284aa6a9)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="200.280352" y="179.53307" transform="rotate(-0 200.280352 179.53307)">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 86.310461 166.536 
+L 86.310461 5.76 
+" clip-path="url(#p94284aa6a9)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="86.310461" y="179.53307" transform="rotate(-0 86.310461 179.53307)">0.25</text>
+     </g>
+    </g>
+    <g id="text_4">
+     <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="200.280352" y="196.034047" transform="rotate(-0 200.280352 196.034047)">step size Δs (m)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <path d="M 49.620352 151.659537 
+L 350.940352 151.659537 
+" clip-path="url(#p94284aa6a9)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_5">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="46.120352" y="156.408072" transform="rotate(-0 46.120352 156.408072)">3</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <path d="M 49.620352 107.485928 
+L 350.940352 107.485928 
+" clip-path="url(#p94284aa6a9)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_6">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="46.120352" y="112.234463" transform="rotate(-0 46.120352 112.234463)">10</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <path d="M 49.620352 67.177982 
+L 350.940352 67.177982 
+" clip-path="url(#p94284aa6a9)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_7">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="46.120352" y="71.926518" transform="rotate(-0 46.120352 71.926518)">30</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13">
+      <path d="M 49.620352 23.004373 
+L 350.940352 23.004373 
+" clip-path="url(#p94284aa6a9)" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_8">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--muted)" x="46.120352" y="27.752909" transform="rotate(-0 46.120352 27.752909)">100</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: middle; fill: var(--muted)" x="15.258047" y="86.148" transform="rotate(-90 15.258047 86.148)">change (ms)</text>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <path d="M 314.250242 25.118778 
+L 200.280352 75.981742 
+L 86.310461 126.844706 
+" clip-path="url(#p94284aa6a9)" style="fill: none; stroke-dasharray: 4.8,3.6; stroke-dashoffset: 0; stroke: var(--muted); stroke-width: 1.2"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 314.250242 25.118778 
+L 200.280352 72.997181 
+L 86.310461 132.91741 
+" clip-path="url(#p94284aa6a9)" style="fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="m4e27cf0239" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: var(--accent)"/>
+    </defs>
+    <g clip-path="url(#p94284aa6a9)">
+     <use xlink:href="#m4e27cf0239" x="314.250242" y="25.118778" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#m4e27cf0239" x="200.280352" y="72.997181" style="fill: var(--accent); stroke: var(--accent)"/>
+     <use xlink:href="#m4e27cf0239" x="86.310461" y="132.91741" style="fill: var(--accent); stroke: var(--accent)"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 49.620352 166.536 
+L 49.620352 5.76 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 49.620352 166.536 
+L 350.940352 166.536 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="304.250242" y="17.118778" transform="rotate(-0 304.250242 17.118778)">94 ms</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="190.280352" y="64.997181" transform="rotate(-0 190.280352 64.997181)">26 ms</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="76.310461" y="124.91741" transform="rotate(-0 76.310461 124.91741)">5 ms</text>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_17">
+     <path d="M 192.357148 132.147406 
+L 203.857148 132.147406 
+L 215.357148 132.147406 
+" style="fill: none; stroke-dasharray: 4.8,3.6; stroke-dashoffset: 0; stroke: var(--muted); stroke-width: 1.2"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="224.557148" y="136.172406" transform="rotate(-0 224.557148 136.172406)">slope 2 (error ∝ Δs²)</text>
+    </g>
+    <g id="line2d_18">
+     <path d="M 192.357148 149.398305 
+L 203.857148 149.398305 
+L 215.357148 149.398305 
+" style="fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m4e27cf0239" x="203.857148" y="149.398305" style="fill: var(--accent); stroke: var(--accent)"/>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 11.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="224.557148" y="153.423305" transform="rotate(-0 224.557148 153.423305)">lap time change</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p94284aa6a9">
+   <rect x="49.620352" y="5.76" width="301.32" height="160.776"/>
+  </clipPath>
+ </defs>
+</svg>
+<!-- /chart:convergence -->
+              <figcaption>
+                Lap time change against step size, compared with the finest step (0.125 m). The
+                dashed line is the slope a second-order method should follow.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="tool">
+            <h2><span class="mono">10</span>The code behind it</h2>
+            <p>
+              The server only uses Python's standard library, and the page is plain JavaScript with its
+              own chart code, so there's nothing to install and nothing leaves the computer. The
+              "Inside the sim" page is a long read that goes through every formula, and a map at the
+              top shows how each part feeds the next.
+            </p>
+            <p>
+              Each run never edits the saved file. The changes make a new car in memory, so trying a
+              different value can't break the baseline:
+            </p>
+            <!-- code:engine -->
+<figure class="codewin" aria-label="Code excerpt from app/engine.py"><div class="codewin__bar"><span class="mono">app/engine.py</span><span class="mono">Python</span></div><pre class="codewin__code"><code><span class="k">def</span> <span class="f">run</span>(changes=<span class="k">None</span>, scenario=<span class="k">None</span>):
+    <span class="s">&quot;&quot;&quot;One run for the website. Changes</span>
+    <span class="s">make a new Car in memory, so the saved</span>
+    <span class="s">parameter file is never edited.&quot;&quot;&quot;</span>
+    car = base_car()
+    <span class="k">if</span> changes:
+        car = car.with_overrides(**changes)
+    grip = scenario[<span class="s">&quot;grip_use&quot;</span>]
+    driven = race_driver(car, grip)
+    cap, race = race_power_cap(driven, course())
+    ideal = solve_lap(car, course(), <span class="n">80e3</span>)
+    <span class="k">return</span> page_data(race, ideal)</code></pre></figure>
+<!-- /code:engine -->
+            <p class="code-note">Shortened from <code>app/engine.py</code>.</p>
+            <figure class="figure sim-shot">
+              <img
+                data-zoom=""
+                loading="lazy"
+                decoding="async"
+                src="../assets/img/sim-ui-flowmap-1600.webp"
+                srcset="../assets/img/sim-ui-flowmap-800.webp 800w, ../assets/img/sim-ui-flowmap-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 65vw"
+                alt="Flow map of the sim: inputs, models, lap solver, battery, events and the website, connected by arrows"
+              />
+              <figcaption>
+                The "Inside the sim" page starts with a map of how every part feeds the next. Each box
+                opens the explanation for that part.
+              </figcaption>
+            </figure>
+            <figure class="figure sim-shot">
+              <img
+                data-zoom=""
+                loading="lazy"
+                decoding="async"
+                src="../assets/img/sim-ui-inside-1600.webp"
+                srcset="../assets/img/sim-ui-inside-800.webp 800w, ../assets/img/sim-ui-inside-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 65vw"
+                alt="The lap solver section of the long-read page, with the three passes and numbered equations"
+              />
+              <figcaption>
+                The long read goes through every formula, names the theorems behind them and checks
+                their conditions. This is the lap solver part.
+              </figcaption>
+            </figure>
+            <figure class="figure sim-shot">
+              <img
+                data-zoom=""
+                loading="lazy"
+                decoding="async"
+                src="../assets/img/sim-ui-checks-1600.webp"
+                srcset="../assets/img/sim-ui-checks-800.webp 800w, ../assets/img/sim-ui-checks-1600.webp 1600w"
+                sizes="(max-width:900px) 100vw, 65vw"
+                alt="The Checks page with pass, close and fail verdicts and the error per log"
+              />
+              <figcaption>
+                The Checks page says plainly which parts pass and which don't yet.
+              </figcaption>
+            </figure>
+            <p>
+              The code is split so each file does one job, and the team's documents and logs sit in a
+              private folder that git never tracks:
+            </p>
+            <!-- code:tree -->
+<figure class="codewin" aria-label="Code excerpt from simulation_revamp/"><div class="codewin__bar"><span class="mono">simulation_revamp/</span><span class="mono">folders</span></div><pre class="codewin__code"><code>1 Open the CR30 sim website.bat
+<span class="f">app/</span>          <span class="c">website: server, page</span>
+<span class="f">lapsim/</span>       <span class="c">the model</span>
+  <span class="f">car.py</span>        <span class="c">inputs + sources</span>
+  <span class="f">track.py</span>      <span class="c">curvature every 0.5 m</span>
+  <span class="f">vehicle.py</span>    <span class="c">tyres and aero</span>
+  <span class="f">powertrain.py</span> <span class="c">motor, inverter, chain</span>
+  <span class="f">solver.py</span>     <span class="c">three-pass lap solver</span>
+  <span class="f">battery.py</span>    <span class="c">voltage, charge, heat</span>
+  <span class="f">events.py</span>     <span class="c">races, efficiency score</span>
+  <span class="f">scoring.py</span>    <span class="c">points from the rules</span>
+<span class="f">config/</span>       <span class="c">cr30.yaml, explanations</span>
+<span class="f">validation/</span>   <span class="c">checks against the logs</span>
+<span class="f">studies/</span>      <span class="c">sweeps, points search</span>
+<span class="f">tests/</span>        <span class="c">74 automated tests</span>
+<span class="f">docs/</span>         <span class="c">decision log, audit, plan</span>
+<span class="f">private/</span>      <span class="c">team files (never in git)</span></code></pre></figure>
+<!-- /code:tree -->
+            <p class="code-note">About 3,700 lines of Python (model, checks, studies and the web server), plus the website's JavaScript.</p>
+          </section>
+
+          <section id="compare">
+            <h2><span class="mono">11</span>Old sim vs new</h2>
+            <div class="table-scroll">
+              <table class="engineering-table">
+                <thead>
+                  <tr><th>Item</th><th>Old sim</th><th>New sim</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Runs</td><td>crashed at start-up</td><td>about 10 s for a full race</td></tr>
+                  <tr><td>Driver</td><td>steering and PID controller</td><td>QSS limit plus measured grip use</td></tr>
+                  <tr><td>Grip</td><td>fixed g, no downforce</td><td>μ × (weight + downforce), friction ellipse</td></tr>
+                  <tr><td>80 kW limit</td><td>at the wheels</td><td>at the pack, as the rules say</td></tr>
+                  <tr><td>LV draw from the pack</td><td>constant 1 kW</td><td>two cases, DC-DC working or failed</td></tr>
+                  <tr><td>Pack voltage error</td><td>never checked</td><td>0.4 to 2.3 % on held-out logs</td></tr>
+                  <tr><td>Efficiency score</td><td>broken</td><td>matches 2026 results to 0.04 points</td></tr>
+                  <tr><td>Values tuned to lap time</td><td>several</td><td>none</td></tr>
+                  <tr><td>Values with a source</td><td>0</td><td>72</td></tr>
+                  <tr><td>Scores competition points</td><td>efficiency only, broken</td><td>all dynamic events, checked against 2026</td></tr>
+                  <tr><td>Automated tests</td><td>0</td><td>74</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="next">
+            <h2><span class="mono">12</span>What's next</h2>
+            <p>
+              The battery side is in good shape. The motor and the tyres are where the model is still
+              guessing, and better data would fix most of that: dyno torque at a few current limits,
+              a straight-line run with GPS or wheel speed, a proper map of the competition course and a
+              measured low-voltage current. I'm also deciding whether to lower the grip estimate, since
+              the skidpad results of the other teams suggest it's too high.
+            </p>
+            <p>
+              After CR30 matches its logs, I'll add next year's car. I'd love to put an interactive
+              version online too, but the CR30 values are the team's, so a public demo would need the
+              team's approval or an example car with made-up numbers. For now, this page explains the
+              approach and what I'm still checking.
             </p>
           </section>
         </article>
       </div>
 
       <nav class="wrap pager" aria-label="More projects">
-        <a href="drone.html">
-          <span class="label">← Previous</span>
-          <strong>Drone, V1 → V2</strong>
-        </a>
-        <a href="test-plates.html">
-          <span class="label">Next →</span>
-          <strong>Compression Test Plates</strong>
-        </a>
-      </nav>
+      <a href="drone.html">
+        <span class="label">← Previous</span>
+        <strong>Drone, V1 → V2</strong>
+      </a>
+      <a href="test-plates.html">
+        <span class="label">Next →</span>
+        <strong>Compression Test Plates</strong>
+      </a>
+    </nav>
     </main>
 
     <footer class="site-footer" id="contact">

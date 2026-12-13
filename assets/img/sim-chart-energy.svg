@@ -1,0 +1,176 @@
+<svg role="img" aria-label="Where each lap's energy ends up, as a share of the energy taken from the cells" class="sim-chart__svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 437.726719 183.384" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 183.384 
+L 437.726719 183.384 
+L 437.726719 0 
+L 0 0 
+L 0 183.384 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 130.646719 177.624 
+L 431.966719 177.624 
+L 431.966719 5.76 
+L 130.646719 5.76 
+L 130.646719 177.624 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 130.646719 169.812 
+L 137.681542 169.812 
+L 137.681542 157.099559 
+L 130.646719 157.099559 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 130.646719 149.308063 
+L 143.138288 149.308063 
+L 143.138288 136.595622 
+L 130.646719 136.595622 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 130.646719 128.804126 
+L 146.800927 128.804126 
+L 146.800927 116.091685 
+L 130.646719 116.091685 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 130.646719 108.300189 
+L 155.243488 108.300189 
+L 155.243488 95.587748 
+L 130.646719 95.587748 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 130.646719 87.796252 
+L 155.53285 87.796252 
+L 155.53285 75.083811 
+L 130.646719 75.083811 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 130.646719 67.292315 
+L 161.338178 67.292315 
+L 161.338178 54.579874 
+L 130.646719 54.579874 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--muted)"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 130.646719 46.788378 
+L 321.728499 46.788378 
+L 321.728499 34.075937 
+L 130.646719 34.075937 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--accent)"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 130.646719 26.284441 
+L 381.709977 26.284441 
+L 381.709977 13.572 
+L 130.646719 13.572 
+z
+" clip-path="url(#pf46171ebb8)" style="fill: var(--accent)"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="168.204803" transform="rotate(-0 127.146719 168.204803)">low-voltage system</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="147.700866" transform="rotate(-0 127.146719 147.700866)">battery heat (I²R)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="127.196929" transform="rotate(-0 127.146719 127.196929)">inverter losses</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="106.692992" transform="rotate(-0 127.146719 106.692992)">motor losses</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="86.189055" transform="rotate(-0 127.146719 86.189055)">chain and diff</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="65.685118" transform="rotate(-0 127.146719 65.685118)">rolling resistance</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="45.181181" transform="rotate(-0 127.146719 45.181181)">aero drag</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: end; fill: var(--ink)" x="127.146719" y="24.677244" transform="rotate(-0 127.146719 24.677244)">friction brakes</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_11">
+    <path d="M 130.646719 177.624 
+L 130.646719 5.76 
+" style="fill: none; stroke: var(--line); stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="142.145542" y="166.70285" transform="rotate(-0 142.145542 166.70285)">1.3 %</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="147.602288" y="146.198913" transform="rotate(-0 147.602288 146.198913)">2.2 %</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="151.264927" y="125.694976" transform="rotate(-0 151.264927 125.694976)">2.9 %</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="159.707488" y="105.191039" transform="rotate(-0 159.707488 105.191039)">4.4 %</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="159.99685" y="84.687102" transform="rotate(-0 159.99685 84.687102)">4.5 %</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="165.802178" y="64.183165" transform="rotate(-0 165.802178 64.183165)">5.5 %</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="326.192499" y="43.679228" transform="rotate(-0 326.192499 43.679228)">34.2 %</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12.5px; font-family: var(--font-sans); text-anchor: start; fill: var(--ink)" x="386.173977" y="23.175291" transform="rotate(-0 386.173977 23.175291)">45.0 %</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf46171ebb8">
+   <rect x="130.646719" y="5.76" width="301.32" height="171.864"/>
+  </clipPath>
+ </defs>
+</svg>

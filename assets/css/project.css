@@ -620,8 +620,13 @@
 }
 
 .project-hero--simulation {
-  min-height: 520px;
-  background: radial-gradient(ellipse at 85% 20%, #1c3046, transparent 65%), #0c1016;
+  min-height: 560px;
+  background: #0c0e12;
+}
+.project-hero--simulation .project-hero__media img {
+  object-position: left top;
+  opacity: 0.22;
+  filter: blur(1.5px);
 }
 
 /* Read-only CAD references alongside the printed parts. */
@@ -968,6 +973,231 @@
 }
 @media (max-width: 650px) {
   .lv-design-story .lv-story-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Vehicle simulation page: charts, code windows, screenshots ------------------- */
+/* Chart colours (CSS variables, so the inline SVG charts follow the theme). */
+:root {
+  --chart-1: #2f6fd0; /* cornering */
+  --chart-2: #c8463c; /* braking */
+  --chart-3: #12897a; /* traction */
+  --chart-4: #b7791f; /* power limit */
+  --chart-faint: rgb(15 19 26 / 0.06);
+}
+:root[data-theme="dark"] {
+  --chart-1: #5b9cf5;
+  --chart-2: #e8695e;
+  --chart-3: #2bb3a0;
+  --chart-4: #e0a43a;
+  --chart-faint: rgb(255 255 255 / 0.05);
+}
+.sim-chart {
+  margin: 28px 0;
+  padding: 18px 18px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+.sim-chart__svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+}
+.sim-chart figcaption,
+.sim-shot figcaption,
+.codewin + .code-note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.sim-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+.prose .sim-key li + li {
+  margin-top: 0;
+}
+.sim-key li::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: var(--swatch);
+}
+.sim-shot {
+  margin: 28px 0;
+}
+.sim-shot img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+/* Code windows: same look as the home page; long lines wrap instead of scrolling sideways. */
+.codewin {
+  margin: 28px 0 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0f1217;
+  color: #d7dae0;
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+.codewin__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #1a1d22;
+  border-bottom: 1px solid #2b2e34;
+  color: #9aa0a8;
+  font-size: 0.82rem;
+}
+.codewin__code {
+  margin: 0;
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.74rem, 0.7rem + 0.15vw, 0.82rem);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.codewin .k { color: #ff9259; }
+.codewin .s { color: #9ece6a; }
+.codewin .c { color: #7c8492; font-style: italic; }
+.codewin .n { color: #e0af68; }
+.codewin .f { color: #7dcfff; }
+.codewin + .code-note {
+  margin-bottom: 28px;
+}
+
+/* Equations written as text: symbols explained underneath. */
+.prose .equation sub,
+.prose .equation sup {
+  font-size: 0.62em;
+}
+.prose .eq-where {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.prose h3 {
+  font-size: var(--step-1);
+  margin: 32px 0 12px;
+}
+
+.prose .equation .frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.15em;
+  font-size: 0.86em;
+  line-height: 1.25;
+}
+.prose .equation .frac > span:last-child {
+  border-top: 1px solid currentColor;
+  padding-top: 2px;
+}
+.prose .equation .frac > span {
+  padding: 0 0.2em;
+}
+.prose .equation sub {
+  font-size: 0.62em;
+}
+
+.prose .equation .nb,
+.prose .equation .frac {
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .codewin__code {
+    font-size: 0.72rem;
+    padding: 12px;
+  }
+  .sim-chart {
+    padding: 12px 8px 10px;
+  }
+}
+
+/* equation name and symbol key */
+.prose .eq-name {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.prose .eq-key {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 2px 16px;
+  font-size: 0.86rem;
+}
+.prose .eq-key > div {
+  display: grid;
+  grid-template-columns: minmax(58px, auto) 1fr;
+  gap: 10px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background-color 0.15s;
+}
+.prose .eq-key > div:hover {
+  background: color-mix(in srgb, #5a9cf8 12%, transparent);
+}
+.prose .eq-key dt {
+  font-style: italic;
+  color: var(--ink);
+}
+.prose .eq-key dd {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.prose .eq-key .eq-unit {
+  display: block;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+.prose .eq-key sub,
+.prose .eq-key sup {
+  font-size: 0.7em;
+}
+.sim-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+.sim-gallery .sim-shot {
+  margin: 0;
+}
+.sim-gallery .sim-shot img {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  object-position: center;
+  background: #0e1014;
+}
+@media (max-width: 700px) {
+  .sim-gallery {
     grid-template-columns: 1fr;
   }
 }
