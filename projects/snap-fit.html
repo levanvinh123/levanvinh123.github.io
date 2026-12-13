@@ -29,8 +29,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=147430ea" />
-    <script src="../assets/js/site.js?v=ee773fd1" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=c425075c" />
+    <script src="../assets/js/site.js?v=734d123f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -158,8 +158,8 @@
             <p>
               I wanted to print as many useful prototypes as I could and learn quickly before
               choosing a snap-fit for the LV battery mount. I made and tested these eight versions
-              over three weekdays while still going to class, so it was a bit cramped, and there
-              were mistakes in the fit and support geometry.
+              over three weekdays while still going to class. The schedule was a bit cramped, and I
+              made mistakes in the fit and support geometry.
             </p>
             <p>
               I intentionally made the hook heads large so the cantilever arms would have to bend
@@ -177,23 +177,40 @@
               change could make the same hook feel quite different. For a uniform arm with a rigid
               support, the small-deflection approximation is
             </p>
-            <div class="snap-equations">
-              <p>
-                <span class="snap-expression"
-                  >ε ≈ <span class="snap-fraction"><span>3tδ</span><span>2L²</span></span></span
-                ><span class="snap-expression"
-                  ><span>F<sub>bend</sub></span> ≈
-                  <span class="snap-fraction"><span>Ebt³δ</span><span>4L³</span></span></span
-                >
-              </p>
+            <div class="formula-reference">
+              <div class="snap-equations">
+                <p>
+                  <span class="snap-expression"
+                    >ε ≈ <span class="snap-fraction"><span>3tδ</span><span>2L²</span></span></span
+                  ><span class="snap-expression"
+                    ><span>F<sub>bend</sub></span> ≈
+                    <span class="snap-fraction"><span>Ebt³δ</span><span>4L³</span></span></span
+                  >
+                </p>
+              </div>
+              <ul class="formula-symbols" aria-label="Symbols and units">
+                <li><strong>t</strong>: arm thickness in the bending direction (mm)</li>
+                <li><strong>b</strong>: arm width, perpendicular to bending (mm)</li>
+                <li>
+                  <strong>L</strong>: effective bending length from the root to the load point (mm)
+                </li>
+                <li><strong>δ</strong>: sideways deflection needed to clear the catch (mm)</li>
+                <li><strong>E</strong>: elastic modulus (N/mm², equivalent to MPa)</li>
+                <li>
+                  <strong>ε</strong>: nominal maximum root strain (dimensionless, multiply by 100
+                  for %)
+                </li>
+                <li>
+                  <strong>F<sub>bend</sub></strong
+                  >: transverse bending force on one arm (N)
+                </li>
+              </ul>
             </div>
             <p>
-              Here t is the arm thickness in the bending direction, b is its width, L is the
-              effective bending length, δ is the sideways movement needed to clear the catch, and E
-              is the material's elastic modulus. At the same deflection, force grows with t³ while
-              nominal root strain grows with t. I use those ratios below to compare Tests 5–8. The
-              forces I felt by hand still need to be measured. This model assumes small elastic
-              deflections, so the oversized hooks, root shape and printed layers also need checking.
+              At the same deflection, force grows with t³ while nominal root strain grows with t. I
+              use those ratios below to compare Tests 5–8. The model assumes a uniform arm, small
+              elastic deflections and a rigid support. The oversized hooks, root shape and printed
+              layers still need checking against physical measurements.
             </p>
             <p class="reference-note">
               Reference: Paul R. Bonenberger,
@@ -203,10 +220,10 @@
               taper correction comes from §6.10, pp. 209–210, Eqs. 6.39–6.40.
             </p>
             <p class="snap-playback-note">
-              The video nearest the center of the screen plays with sound, one at a time. If your
-              browser blocks sound, choose Enable sound once to carry it across the study videos.
-              Off-screen clips pause, and reduced-motion or data-saving preferences keep playback
-              manual.
+              The video nearest the center of the screen plays with sound, one at a time. Use the
+              player controls to mute or unmute it. If your browser blocks automatic sound, unmute
+              the first video to enable it for the following clips. Off-screen clips pause, and
+              reduced-motion or data-saving preferences keep playback manual.
             </p>
           </section>
           <section id="early-tests">
@@ -263,8 +280,8 @@
               <h3>Test 2: The support broke</h3>
               <p>
                 The supporting plate around the hook roots was too small and brittle, and it snapped
-                during testing. The fit was still too tight as well, so I was loading a weak support
-                while trying to separate the parts.
+                during testing. The tight fit also meant I was loading a weak support while trying
+                to separate the parts.
               </p>
               <div class="snap-media">
                 <figure>
@@ -315,9 +332,9 @@
               <h3>Test 3: A hook that releases with a pull</h3>
               <p>
                 This version was better. I was looking for a hook shape I could print easily that
-                would hold the plates together but cam out when I pulled firmly, without having to
-                press a separate release tab. The 2.5 mm arms and revised hook faces gave me a more
-                useful shape to work from.
+                would hold the plates together but release when I pulled firmly, without needing a
+                separate release tab. The 2.5 mm arms and revised hook faces gave me a more useful
+                shape to work from.
               </p>
               <div class="snap-media">
                 <figure>
@@ -423,8 +440,8 @@
               <h3>Test 5: 3.5 mm arms, with a fit mistake</h3>
               <p>
                 I moved to 3.5 mm arms, but I made another clearance mistake around the middle
-                locating feature. That added interference between the plates, so the effort needed
-                to separate this pair includes the bad fit as well as the hooks bending.
+                locating feature. That interference added to the effort needed to separate the
+                plates, alongside the force needed to bend the hooks.
               </p>
               <div class="snap-media snap-media--pair">
                 <figure>
@@ -498,8 +515,8 @@
               <h3>Test 6: Thinner 2.5 mm arms</h3>
               <p>
                 This version reduces the arm thickness to 2.5 mm while keeping the later hook
-                profile. The side recording makes the arm movement easier to inspect alongside the
-                assembly and release clip.
+                profile. The side-view recording makes the arm movement easier to inspect alongside
+                the assembly and release clip.
               </p>
               <div class="snap-media snap-media--pair">
                 <figure>
@@ -538,11 +555,11 @@
                 </figure>
               </div>
               <p>
-                With the same material, width, effective length and deflection, reducing 3.5 mm to
-                2.5 mm predicts about 36% of the bending force and 71% of the nominal root strain. A
-                thinner arm should therefore bend more easily and reach a lower strain for the same
-                movement. Whether the assembled joint holds firmly enough still depends on the catch
-                geometry and fit.
+                With the same material, width, effective length and deflection, reducing the
+                thickness from 3.5 mm to 2.5 mm predicts about 36% of the bending force and 71% of
+                the nominal root strain. A thinner arm should therefore bend more easily and reach a
+                lower strain for the same movement. Whether the assembled joint holds firmly enough
+                still depends on the catch geometry and fit.
               </p>
               <details class="snap-cad-details">
                 <summary>CAD and dimensions</summary>
@@ -598,10 +615,11 @@
               </div>
               <p>
                 This arm cannot be treated as a constant 4.5 mm beam. The handbook's thickness-taper
-                model uses ε ≈ 1.5tᵣδ/(L²QK), with K selected for the tip-to-root thickness ratio.
-                Here that ratio is 2.5/4.5 ≈ 0.56. The taper is intended to spread bending more
-                evenly along the arm. I still need the actual deflection and support behavior before
-                calculating a strain value for this print.
+                model uses ε ≈ 1.5tᵣδ/(L²QK), where Q accounts for supporting-wall flexibility and K
+                accounts for the thickness taper (both dimensionless). K is selected using the
+                tip-to-root thickness ratio. Here that ratio is 2.5/4.5 ≈ 0.56. The taper is
+                intended to spread bending more evenly along the arm. I still need the actual
+                deflection and support behavior before calculating a strain value for this print.
               </p>
               <details class="snap-cad-details">
                 <summary>CAD and dimensions</summary>
@@ -711,16 +729,16 @@
               If every length scales by s, including the required deflection, ideal beam theory
               gives the same strain and stress, while bending force scales by s² and stiffness by s.
               A fully doubled hook would therefore need about four times the force for its doubled
-              movement. For an ideal identical material, the strength expressed as stress stays the
+              movement. For the same idealized material, the strength expressed as stress stays the
               same, while the load needed to reach that stress scales with area (s²). If the
-              movement stays fixed while the arm gets bigger, strain and stress fall instead, so the
+              movement stays fixed while the arm gets bigger, strain and stress fall instead. The
               comparison depends on what is actually being scaled.
             </p>
             <p>
               A printed copy also depends on the wall thickness, infill layout, layer bonding and
               print orientation. Keeping the same wall count and infill percentage doesn't make the
-              internal structure an exact scaled copy, so I would check the final-size print rather
-              than transfer a breaking load directly from these coupons.
+              internal structure an exact scaled copy. I would therefore test the final-size print
+              before assigning it a breaking load based on these coupons.
             </p>
           </section>
         </article>

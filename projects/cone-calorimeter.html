@@ -29,8 +29,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=147430ea" />
-    <script src="../assets/js/site.js?v=ee773fd1" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=c425075c" />
+    <script src="../assets/js/site.js?v=734d123f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -228,14 +228,37 @@
           <section id="tests">
             <h2><span class="mono">02</span>Running the tests</h2>
             <p>
-              The cone calorimeter heats a sample under a cone-shaped radiant heater and measures
-              the exhaust from the fire. The oxygen consumed during burning is used to calculate
-              heat release rate.
+              I run tests on protective fabrics and lithium-ion cells, collecting heat release rate,
+              smoke and gas data. The cone heater exposes the sample to radiant heat, and the
+              exhaust measurements help show how it burns. Heat release rate is calculated from
+              oxygen consumption, while the analyzer also records CO and CO₂.
+            </p>
+            <h3>Checking the measurements</h3>
+            <p>
+              Calibration is part of my testing work, alongside operating the equipment. The lab's
+              procedure checks exhaust flow, the smoke measurement system and the gas analyzers
+              before a run. Nitrogen provides the zero reference for the analyzers, while air and a
+              known span-gas mixture provide the upper references. That distinction matters because
+              nitrogen is a calibration gas here, rather than another exhaust-gas reading.
             </p>
             <p>
-              I run tests on protective fabrics and lithium-ion cells, collecting heat release rate,
-              smoke and gas data (O₂, CO, CO₂ and N₂). I also calibrate the gas analyzers and smoke
-              measurement system before relying on their readings.
+              A number on the screen only helps if the sample is reaching the sensor properly.
+              Moisture, soot buildup and restricted tubing can affect that path, which is why the
+              sampling pump, filter and drying system matter alongside the calibration itself.
+            </p>
+            <h3>Looking at the smoke particles</h3>
+            <p>
+              The impactor collects particles on filters across 14 stages, giving a way to examine
+              how the collected mass is distributed across particle sizes. The filters are weighed
+              before and after a test. Small mass changes make careful handling and a stable balance
+              reading important, since contamination, air movement and vibration can affect the
+              result.
+            </p>
+            <p>
+              The setup also uses optical and scanning mobility particle sizers (OPS and SMPS).
+              Diluters reduce the smoke concentration before it reaches those instruments, keeping
+              the sample within a usable range. These measurements add particle information
+              alongside the cone's heat release, smoke and gas data.
             </p>
           </section>
 
@@ -243,9 +266,10 @@
             <h2><span class="mono">03</span>More channels on the DAQ</h2>
             <p>
               I'm adding thermocouple channels to the LabVIEW and NI DAQ setup, with space in the
-              program for more later. I'm also working out how to bring the O₂, CO₂ and N₂ readings
-              onto the same LabVIEW screen, because having them together should make the tests
-              easier to run and the results easier to check.
+              program for more later. I'm also working on bringing the gas analyzer readings onto
+              the same LabVIEW screen, making it easier to follow temperatures and gases together
+              during a test. That integration is still in progress. The cone's existing ConeCalc
+              software continues to handle its own test data.
             </p>
             <figure class="figure figure--pair">
               <img

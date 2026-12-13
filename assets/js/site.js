@@ -417,13 +417,8 @@ function initStudyVideos() {
   let frame = 0;
   let settle = 0;
   let soundWanted = true;
-  const soundButtons = [];
 
   function syncSound() {
-    soundButtons.forEach((button) => {
-      button.textContent = soundWanted ? "Sound on" : "Enable sound";
-      button.setAttribute("aria-pressed", String(soundWanted));
-    });
     if (active) active.muted = !soundWanted;
   }
 
@@ -436,7 +431,7 @@ function initStudyVideos() {
     video.play().catch((error) => {
       if (active !== video) return;
       if (error.name === "NotAllowedError" && !video.muted) {
-        // A first visit may require a click before the browser permits sound.
+        // If audio autoplay is blocked, the native player still offers unmute.
         soundWanted = false;
         syncSound();
         video.play().catch(failed);
@@ -521,27 +516,6 @@ function initStudyVideos() {
   videos.forEach((video) => {
     video.muted = true;
     video.loop = true;
-    const sound = document.createElement("button");
-    sound.type = "button";
-    sound.className = "study-sound";
-    sound.setAttribute("aria-label", "Toggle sound for the study videos");
-    video.closest("figure").append(sound);
-    soundButtons.push(sound);
-    sound.addEventListener("click", () => {
-      soundWanted = !soundWanted;
-      syncSound();
-      if (visible(video).ratio >= 0.25) {
-        clearTimeout(settle);
-        videos.forEach((other) => {
-          if (other !== video) pause(other);
-        });
-        manual = video;
-        active = video;
-        pausedByViewer.delete(video);
-        blocked.delete(video);
-        start(video);
-      }
-    });
     preview.observe(video);
     video.addEventListener("play", () => {
       expectedPause.delete(video);
@@ -598,6 +572,42 @@ function initStudyVideos() {
   schedule();
 }
 
+// Project facts and navigation can slide away without hiding the article.
+function initProjectSidebar() {
+  const layout = document.querySelector(".project-layout");
+  const sidebar = layout?.querySelector(":scope > aside");
+  if (!sidebar) return;
+  sidebar.id = "project-sidebar";
+  layout.classList.add("project-layout--toggleable");
+  const tools = document.createElement("div");
+  tools.className = "wrap project-tools";
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "project-sidebar-toggle";
+  toggle.setAttribute("aria-controls", sidebar.id);
+  tools.append(toggle);
+  layout.before(tools);
+  let collapsed = false;
+  try {
+    collapsed = localStorage.getItem("project-sidebar-hidden") === "true";
+  } catch {}
+  function render() {
+    layout.classList.toggle("is-sidebar-hidden", collapsed);
+    sidebar.inert = collapsed;
+    sidebar.setAttribute("aria-hidden", String(collapsed));
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+    toggle.textContent = collapsed ? "Show sidebar →" : "← Hide sidebar";
+  }
+  toggle.addEventListener("click", () => {
+    collapsed = !collapsed;
+    render();
+    try {
+      localStorage.setItem("project-sidebar-hidden", String(collapsed));
+    } catch {}
+  });
+  render();
+}
+
 initHeader();
 initThemeToggle();
 initHeroSlides();
@@ -607,6 +617,7 @@ initNav();
 initMediaGalleries();
 initAutoplayVideos();
 initStudyVideos();
+initProjectSidebar();
 initSectionSpy("[data-chapter]", ".rail a");
 initSectionSpy(".prose section[id]", ".toc a");
 initHoverVideos();

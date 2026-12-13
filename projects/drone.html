@@ -29,8 +29,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=d777750c" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=147430ea" />
-    <script src="../assets/js/site.js?v=ee773fd1" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=c425075c" />
+    <script src="../assets/js/site.js?v=734d123f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -172,8 +172,8 @@
             <h2><span class="mono">01</span>Salvaged parts</h2>
             <p>
               V1 is a 10-inch drone I built mostly from salvaged parts, including two old frames
-              joined together. I didn't know the history of the parts, so I checked the components
-              individually before assembling the drone.
+              joined together. Because I didn't know the history of the parts, I checked the
+              components individually before assembling the drone.
             </p>
             <figure class="figure figure--pair">
               <img
@@ -204,8 +204,8 @@
             <h2><span class="mono">02</span>Joystick Motor Test</h2>
             <p>
               Before connecting everything through the flight controller, I wanted a simple way to
-              test one motor and ESC. An Arduino reads the joystick and sends the throttle command
-              directly to the ESC, so I could check that part of the setup on its own.
+              test one motor and ESC. Having an Arduino read the joystick and send the throttle
+              command directly to the ESC let me check that part of the setup on its own.
             </p>
             <p>
               The original sketch maps the joystick to a throttle curve for finer control near zero.
@@ -214,8 +214,8 @@
             </p>
             <p>
               I still need to bench-check the reconstructed version, starting with the propeller
-              removed. The 1600 µs limit is just a command limit in the code, so it doesn't tell me
-              the motor's thrust.
+              removed. The 1600 µs limit is a command limit in the code and doesn't tell me the
+              motor's thrust.
             </p>
             <dl class="motor-test-facts">
               <div>
@@ -256,9 +256,8 @@
               shows.
             </p>
             <p>
-              The flight controller was also a little off center. I couldn't secure it well with
-              tape, so I used zip ties, which gave frame vibration a more direct path into the
-              sensors.
+              The flight controller was also a little off center. After struggling to secure it with
+              tape, I used zip ties, which gave frame vibration a more direct path into the sensors.
             </p>
             <p>
               The accelerometer measures acceleration, including vibration and movement of the
