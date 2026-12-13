@@ -109,8 +109,9 @@
           </p>
           <h1>Low-voltage battery pack</h1>
           <p class="project-hero__lead">
-            I'm designing a low-voltage battery for our Formula SAE car because the old power-tool
-            pack kept running out during testing.
+            I'm replacing the car's Milwaukee tool battery with a larger LV pack intended to support
+            the low-voltage system when the DC-DC supply is unavailable, with an enclosure and mount
+            designed for more reliable handling.
           </p>
         </div>
       </section>
@@ -152,18 +153,30 @@
 
         <article class="prose lv-design-story">
           <section id="problem">
-            <h2>Starting with the cells and information we had</h2>
+            <h2>Why the car needs a different LV battery</h2>
             <p>
-              The old 22 Wh power-tool battery kept running out during testing, and the team had to
-              bring external batteries to keep the car's low-voltage system running. I took on its
-              replacement, including the cell connections, fuses, enclosure and removable mount.
+              The car previously used a 22 Wh Milwaukee power-tool battery. Its capacity was
+              limited, and handling it in the car wasn't reliable enough for what we needed. I
+              started by designing a replacement LV battery that would be easier to handle and
+              better suited to the car.
             </p>
             <p>
-              At the start, I had Panasonic 18650 cells available and an energy requirement, but the
-              space and mounting arrangement in the car weren't fully defined. My first layout
-              focused on making those cells into a serviceable pack. I used 3×3 spacers,
-              nickel-plated steel connections, separate fuses and a hinged enclosure with a
-              toggle-latch clamp.
+              The need for more capacity came from the team's DC-DC converter not working reliably.
+              It normally steps down power from the high-voltage traction battery for the
+              low-voltage system. We were willing to spend a little more budget and space on the LV
+              pack to give those loads a reserve when the converter was unavailable.
+            </p>
+            <p>
+              Durability, water resistance and convenient removal were part of the same goal. The
+              enclosure needed to protect the pack during handling, with the car's rain test and
+              insulation checks in mind. I kept refining it as I learned more about the installation
+              and the rest of the electrical system.
+            </p>
+            <p>
+              At the start, Panasonic 18650 cells were available, but the final component positions,
+              wiring routes and chassis mounting points were still being worked out. My first layout
+              focused on the battery itself, using 3×3 spacers, nickel-plated steel connections,
+              separate fuses and a hinged enclosure with a toggle-latch clamp.
             </p>
             <h3 id="sizing">Choosing the electrical layout</h3>
             <p>
@@ -176,14 +189,14 @@
               The later load estimate includes radiator fans, electronics boards, the pre-charge
               circuit and lights, with 15–20 A continuous and about 35 A peak at roughly 11 V. The
               current design keeps 3S3P but uses Samsung 50S 21700 cells, giving about 162 Wh, or
-              7.4 times the old pack's stored energy. That is a capacity comparison, with runtime
-              still dependent on the actual loads.
+              7.4 times the Milwaukee pack's stored energy. The usable capacity and actual load
+              profile still need to be checked to establish how long it can support the LV system on
+              its own.
             </p>
             <p>
-              The clamp was meant to make the enclosure easy to open and the pack easy to lift out.
-              It was an early handling idea chosen before I knew enough about the available space.
-              As the mounting constraints became clearer, I moved away from the hinged, clamped box
-              and toward a more compact pack with a separate removable mount.
+              The toggle latch was an early way to open the enclosure and lift the pack out quickly.
+              Once I understood more about the available space and service access, I moved toward a
+              compact enclosure with a separate removable mount.
             </p>
             <figure class="figure">
               <img
@@ -411,19 +424,24 @@
               </figcaption>
             </figure>
             <p>
-              I designed the final enclosure for a UL 94 V-0 rated material, with a TPU gasket
-              intended to help keep water out. The printed prototypes let me check the fit and
-              handling before assembling the electrical pack. Water resistance is a design goal,
-              with ingress testing still to be done and no IP rating assigned.
+              The enclosure is designed for a UL 94 V-0 rated material, with a TPU gasket for water
+              resistance. The prints let me work through the fit and handling before assembling the
+              electrical pack. Water-ingress testing is still pending, and no IP rating has been
+              assigned.
             </p>
           </section>
           <section id="prototypes">
-            <h2>Fitting the pack below the LV electronics</h2>
+            <h2>Expanding the design to the enclosure and chassis mount</h2>
             <p>
-              As the available space and service access became clearer, I developed the battery and
-              its mount around the LV electronics enclosure. The mounting concept places the pack
-              underneath it, with features intended to let the battery be removed for servicing. The
-              full assembly is still being developed.
+              I initially worked on the LV battery without knowing exactly where or how it would
+              mount to the chassis. As other components and their positions became more settled, I
+              asked more about the installation, wiring routes and access needed to remove the pack.
+            </p>
+            <p>
+              That expanded the work into the LV electronics enclosure and the battery's
+              chassis-mounting arrangement. I'm developing them together to make the pack easier to
+              secure, remove and handle. The mounting concept places the battery below the
+              electronics enclosure, and the full assembly is still in progress.
             </p>
             <div class="prototype-pair prototype-pair--three">
               <figure class="prototype-image">
