@@ -68,7 +68,8 @@ Team logo: the current profile mark from [Formula SAE at Iowa State](https://www
 `python tools/build_snapfit_media.py` builds the eight test demonstrations and the two
 separate side views from the archived originals. Test 5's two main parts are joined in order.
 Use `--all` to rebuild them. These 720p clips use `preload="none"`; study posters are assigned
-near the viewport. The most central sufficiently visible clip plays muted, one at a time,
+near the viewport. The most central sufficiently visible clip plays with sound, one at a time. If browser policy
+blocks audible autoplay, it falls back to muted playback with an Enable sound control,
 and off-screen clips pause. Manual pauses are respected until the clip leaves the viewport.
 Reduced-motion or data-saving preferences keep playback manual, with native controls available.
 No MP4 is requested on the initial hero view.

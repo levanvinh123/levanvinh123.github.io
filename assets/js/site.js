@@ -416,6 +416,33 @@ function initStudyVideos() {
   let manual = null;
   let frame = 0;
   let settle = 0;
+  let soundWanted = true;
+  const soundButtons = [];
+
+  function syncSound() {
+    soundButtons.forEach((button) => {
+      button.textContent = soundWanted ? "Sound on" : "Enable sound";
+      button.setAttribute("aria-pressed", String(soundWanted));
+    });
+    if (active) active.muted = !soundWanted;
+  }
+
+  function start(video) {
+    video.muted = !soundWanted;
+    const failed = () => {
+      if (active === video) active = null;
+      blocked.add(video);
+    };
+    video.play().catch((error) => {
+      if (active !== video) return;
+      if (error.name === "NotAllowedError" && !video.muted) {
+        // A first visit may require a click before the browser permits sound.
+        soundWanted = false;
+        syncSound();
+        video.play().catch(failed);
+      } else failed();
+    });
+  }
 
   const preview = new IntersectionObserver(
     (entries) => {
@@ -485,12 +512,7 @@ function initStudyVideos() {
     settle = setTimeout(() => {
       if (active !== next || choose() !== next) return;
       if (next.dataset.poster) next.poster = next.dataset.poster;
-      if (manual !== next) next.muted = true;
-      next.play().catch(() => {
-        // Browser policy can reject autoplay. Native Play remains available.
-        if (active === next) active = null;
-        blocked.add(next);
-      });
+      start(next);
     }, 180);
   }
   function schedule() {
@@ -499,6 +521,27 @@ function initStudyVideos() {
   videos.forEach((video) => {
     video.muted = true;
     video.loop = true;
+    const sound = document.createElement("button");
+    sound.type = "button";
+    sound.className = "study-sound";
+    sound.setAttribute("aria-label", "Toggle sound for the study videos");
+    video.closest("figure").append(sound);
+    soundButtons.push(sound);
+    sound.addEventListener("click", () => {
+      soundWanted = !soundWanted;
+      syncSound();
+      if (visible(video).ratio >= 0.25) {
+        clearTimeout(settle);
+        videos.forEach((other) => {
+          if (other !== video) pause(other);
+        });
+        manual = video;
+        active = video;
+        pausedByViewer.delete(video);
+        blocked.delete(video);
+        start(video);
+      }
+    });
     preview.observe(video);
     video.addEventListener("play", () => {
       expectedPause.delete(video);
@@ -507,6 +550,7 @@ function initStudyVideos() {
       // A play outside our chosen activation is a viewer's explicit selection.
       if (active !== video) manual = video;
       active = video;
+      video.muted = !soundWanted;
       videos.forEach((other) => {
         if (other !== video) pause(other);
       });
@@ -518,9 +562,12 @@ function initStudyVideos() {
       if (active === video) active = null;
     });
     video.addEventListener("volumechange", () => {
-      if (!video.muted && active === video) manual = video;
+      if (active !== video || video.muted === !soundWanted) return;
+      soundWanted = !video.muted;
+      syncSound();
     });
   });
+  syncSound();
   const observer = new IntersectionObserver(schedule, {
     threshold: [0, 0.1, 0.25, 0.55, 0.75, 1],
   });
