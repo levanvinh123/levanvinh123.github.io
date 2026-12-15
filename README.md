@@ -43,8 +43,8 @@ result or current status. The `.project-hero__notes` link jumps to `#project-not
 full narrative stays visible as the reader scrolls. No click is required to reveal the notes. On phones, the facts/sidebar starts closed unless the
 visitor has already saved a preference. The sidebar button keeps those details available.
 
-Use `.project-hero--plain` for a text introduction. Add a hero photo only when it gives useful
-context; keep screenshots with their explanation in the notes. End with the result, takeaways
+Use `.project-hero--plain` for every project introduction. Keep photos, videos and screenshots
+with their explanation in the notes, away from the header text. End with the result, takeaways
 or remaining work that fits that project, without promising another version by default.
 
 ## Adding a small build
