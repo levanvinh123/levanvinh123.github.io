@@ -12,7 +12,7 @@ python -m http.server 8123
 | Path | What it is |
 |---|---|
 | `index.html` | Home: photo hero, three featured projects, vehicle simulation, one filterable More Projects grid, apprenticeship and FTC, About and Contact |
-| `projects/*.html` | One build log per project, all on the same skeleton (hero, facts column, numbered sections, pager) |
+| `projects/*.html` | One build log per project, all on the same skeleton (concise overview, full notes, facts column and pager) |
 | `assets/css/site.css` | Colours, type, header, footer, buttons, lightbox: used by every page |
 | `assets/css/home.css` | Home page only |
 | `assets/css/project.css` | Project pages only |
@@ -35,6 +35,17 @@ python -m http.server 8123
 3. For a main project, move it up: add a full-screen `.chapter` on `index.html` (plus a line in
    the `.rail` list) and run `python tools/site.py sync` again, since the previous/next order
    follows the order of links on the home page. Update the "Right now" strip if it is current work.
+
+## Project reading order
+
+Start each project with a short introduction and `.project-overview`: your contribution and the
+result or current status. The `.project-hero__notes` link jumps to `#project-notes`, where the
+full narrative stays visible as the reader scrolls. No click is required to reveal the notes. On phones, the facts/sidebar starts closed unless the
+visitor has already saved a preference. The sidebar button keeps those details available.
+
+Use `.project-hero--plain` for a text introduction. Add a hero photo only when it gives useful
+context; keep screenshots with their explanation in the notes. End with the result, takeaways
+or remaining work that fits that project, without promising another version by default.
 
 ## Adding a small build
 

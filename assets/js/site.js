@@ -587,9 +587,10 @@ function initProjectSidebar() {
   toggle.setAttribute("aria-controls", sidebar.id);
   tools.append(toggle);
   layout.before(tools);
-  let collapsed = false;
+  let collapsed = window.matchMedia("(max-width: 900px)").matches;
   try {
-    collapsed = localStorage.getItem("project-sidebar-hidden") === "true";
+    const saved = localStorage.getItem("project-sidebar-hidden");
+    if (saved !== null) collapsed = saved === "true";
   } catch {}
   function render() {
     layout.classList.toggle("is-sidebar-hidden", collapsed);

@@ -30,8 +30,8 @@
       rel="stylesheet"
     />
     <link href="../assets/css/site.css?v=3aa2e362" rel="stylesheet" />
-    <link href="../assets/css/project.css?v=a4d99f45" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=734d123f"></script>
+    <link href="../assets/css/project.css?v=e7ebde43" rel="stylesheet" />
+    <script defer="" src="../assets/js/site.js?v=b353f8c9"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -101,9 +101,28 @@
           <p class="mono">Personal project and build notes</p>
           <h1>IR Fan Remote</h1>
           <p class="project-hero__lead">
-            A breadboard remote built by recording my fan’s IR commands, replaying them from an
+            A breadboard remote built by recording my fan's IR commands, replaying them from an
             Arduino Nano and selecting functions with a joystick.
           </p>
+          <dl class="project-overview" aria-label="Project overview">
+            <div>
+              <dt>My part</dt>
+              <dd>
+                Captured commands from the original remote, replayed the timings and mapped fan
+                functions to the joystick.
+              </dd>
+            </div>
+            <div>
+              <dt>Result so far</dt>
+              <dd>
+                Controlled the fan across about 6 m. Aiming needed care. The air-conditioner remote
+                attempt did not work.
+              </dd>
+            </div>
+          </dl>
+          <a class="project-hero__notes" href="#project-notes">
+            Read the build notes <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
       <div class="wrap project-layout">
@@ -130,11 +149,11 @@
               <li><a href="#capture">Receiving and recording</a></li>
               <li><a href="#replay">Testing the transmitted signal</a></li>
               <li><a href="#assembly">Building the handheld prototype</a></li>
-              <li><a href="#results">Range and the AC attempt</a></li>
+              <li><a href="#results">Range and limitations</a></li>
             </ol>
           </nav>
         </aside>
-        <article class="prose">
+        <article class="prose" id="project-notes" aria-label="Detailed project notes">
           <section id="idea">
             <h2>A fan remote from the modules I already had</h2>
             <p>
@@ -323,7 +342,7 @@ bool hasSentDown = false;</code></pre>
             </p>
           </section>
           <section id="results">
-            <h2>Range and the AC remote attempt</h2>
+            <h2>Range and limitations</h2>
             <p>
               It worked across my room, about 6 m. I had to aim more directly at the fan's receiver
               than with the original remote, which still worked when my aim was a little off. Better
@@ -352,11 +371,7 @@ bool hasSentDown = false;</code></pre>
               space and more care when capturing and replaying the timings. I hadn't worked out
               exactly where my implementation was failing.
             </p>
-            <p>
-              For the next version, I'd improve the enclosure and transmitter placement, and keep a
-              clearer record of the captured commands. Before changing the hardware for the AC
-              remote, I would check whether I had captured the complete message.
-            </p>
+
             <p class="reference-note">
               References for raw timings, carrier frequency and longer-message buffers:
               <a href="https://github.com/Arduino-IRremote/Arduino-IRremote"
@@ -372,15 +387,15 @@ bool hasSentDown = false;</code></pre>
         </article>
       </div>
       <nav class="wrap pager" aria-label="More projects">
-        <a href="snap-fit.html">
-          <span class="label">← Previous</span>
-          <strong>Snap-Fit Joint Study</strong>
-        </a>
-        <a href="speakers.html">
-          <span class="label">Next →</span>
-          <strong>Modular Portable Speakers</strong>
-        </a>
-      </nav>
+      <a href="snap-fit.html">
+        <span class="label">← Previous</span>
+        <strong>Snap-Fit Joint Study</strong>
+      </a>
+      <a href="speakers.html">
+        <span class="label">Next →</span>
+        <strong>Modular Portable Speakers</strong>
+      </a>
+    </nav>
     </main>
     <footer class="site-footer" id="contact">
       <div class="wrap">

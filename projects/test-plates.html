@@ -29,8 +29,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=3aa2e362" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=a4d99f45" />
-    <script src="../assets/js/site.js?v=734d123f" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=e7ebde43" />
+    <script src="../assets/js/site.js?v=b353f8c9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -94,7 +94,7 @@
             playsinline
             data-autoplay
             poster="../assets/video/instron-test-poster.webp"
-            aria-label="An battery basket under compression between the plates in the testing machine."
+            aria-label="A battery basket under compression between the plates in the testing machine."
           >
             <source src="../assets/video/instron-test.mp4" type="video/mp4" />
           </video>
@@ -104,9 +104,27 @@
           <p class="mono">Iowa State Formula SAE</p>
           <h1>Compression Test Plates</h1>
           <p class="project-hero__lead">
-            I made the plates used to load the HV team's battery baskets in a compression test on a
-            universal testing machine.
+            I designed and made aluminum compression plates to help the HV team test its battery
+            baskets.
           </p>
+          <dl class="project-overview" aria-label="Project overview">
+            <div>
+              <dt>My part</dt>
+              <dd>
+                Cut ½ in stock on the bandsaw, then drilled and tapped the plates.
+              </dd>
+            </div>
+            <div>
+              <dt>Result so far</dt>
+              <dd>
+                Used at 18 kN against the team's 16 kN target. Other directions and conditions
+                remain part of the full rules check.
+              </dd>
+            </div>
+          </dl>
+          <a class="project-hero__notes" href="#project-notes">
+            Read the fabrication and test notes <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
 
@@ -139,12 +157,12 @@
             <ol>
               <li><a href="#why">Why plates</a></li>
               <li><a href="#make">Making them</a></li>
-              <li><a href="#test">The test</a></li>
+              <li><a href="#test">Test result</a></li>
             </ol>
           </nav>
         </aside>
 
-        <article class="prose">
+        <article class="prose" id="project-notes" aria-label="Detailed project notes">
           <section id="why">
             <h2><span class="mono">01</span>Why the test needed plates</h2>
             <p>
@@ -191,7 +209,7 @@
           </section>
 
           <section id="test">
-            <h2><span class="mono">03</span>The test</h2>
+            <h2><span class="mono">03</span>Test result</h2>
             <p>
               The team's target for this test was 16 kN. We loaded the baskets to 18 kN between the
               plates, and the plates carried that load without issues.

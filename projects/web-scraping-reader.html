@@ -30,8 +30,8 @@
       rel="stylesheet"
     />
     <link href="../assets/css/site.css?v=3aa2e362" rel="stylesheet" />
-    <link href="../assets/css/project.css?v=a4d99f45" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=734d123f"></script>
+    <link href="../assets/css/project.css?v=e7ebde43" rel="stylesheet" />
+    <script defer="" src="../assets/js/site.js?v=b353f8c9"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -86,24 +86,34 @@
       </div>
     </header>
     <main id="main">
-      <section class="project-hero">
-        <div class="project-hero__media">
-          <img
-            alt=""
-            fetchpriority="high"
-            height="510"
-            src="../assets/img/novel-reader-preview-1600.webp"
-            width="1440"
-          />
-        </div>
+      <section class="project-hero project-hero--plain">
         <div class="wrap project-hero__body">
           <a class="back mono" href="../#projects">← Back to all projects</a>
           <p class="mono">Personal project and build notes</p>
           <h1>Novel Scraping & Offline Reader</h1>
           <p class="project-hero__lead">
-            Python scripts that collect chapter text and turn it into a single-file browser reader
-            for my own use.
+            I made Python scripts that collect chapter text and bundle it into one HTML file I can
+            read on my phone.
           </p>
+          <dl class="project-overview" aria-label="Project overview">
+            <div>
+              <dt>My part</dt>
+              <dd>
+                Text extraction, chapter parsing and a browser reader with saved settings and a
+                chapter list.
+              </dd>
+            </div>
+            <div>
+              <dt>Result so far</dt>
+              <dd>
+                Working personal reader, with a sample-text demo. The collection scripts still need
+                better pacing and retries.
+              </dd>
+            </div>
+          </dl>
+          <a class="project-hero__notes" href="#project-notes">
+            Read the code and notes <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
       <div class="wrap project-layout">
@@ -129,11 +139,11 @@
               <li><a href="#collect">Extracting chapter text</a></li>
               <li><a href="#chapters">Turning text into chapters</a></li>
               <li><a href="#reader">The browser interface</a></li>
-              <li><a href="#limits">What still needs work</a></li>
+              <li><a href="#limits">Limits of the current scripts</a></li>
             </ol>
           </nav>
         </aside>
-        <article class="prose">
+        <article class="prose" id="project-notes" aria-label="Detailed project notes">
           <section id="purpose">
             <h2>An offline reader for my phone</h2>
             <p>
@@ -247,30 +257,30 @@ def parse_chapters(text: str):
             </p>
           </section>
           <section id="limits">
-            <h2>What I would change next</h2>
+            <h2>Limits of the current scripts</h2>
             <p>
               If a chapter fails, the scraper reports it and moves on. That keeps the run going, but
-              can leave gaps in the saved text. I'd keep a list of failed chapters, retry those
-              separately and check for missing chapters before bundling the file.
+              can leave gaps in the saved text. A list of failed chapters, retries and a
+              completeness check would make the collection more reliable.
             </p>
             <p>
-              Request pacing and retries still need work. The text scraper has no pause between
-              chapters, while the attachment downloader only has a short fixed delay. I'd add a
-              delay between requests and backoff when a request fails.
+              The text scraper has no pause between chapters, while the attachment downloader only
+              has a short fixed delay. Request pacing and backoff after failed requests are still
+              missing from these scripts.
             </p>
           </section>
         </article>
       </div>
       <nav class="wrap pager" aria-label="More projects">
-        <a href="speakers.html">
-          <span class="label">← Previous</span>
-          <strong>Modular Portable Speakers</strong>
-        </a>
-        <a href="lv-battery.html">
-          <span class="label">Next →</span>
-          <strong>Low-voltage battery pack</strong>
-        </a>
-      </nav>
+      <a href="speakers.html">
+        <span class="label">← Previous</span>
+        <strong>Modular Portable Speakers</strong>
+      </a>
+      <a href="lv-battery.html">
+        <span class="label">Next →</span>
+        <strong>Low-voltage battery pack</strong>
+      </a>
+    </nav>
     </main>
     <footer class="site-footer" id="contact">
       <div class="wrap">

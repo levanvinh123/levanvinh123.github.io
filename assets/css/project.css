@@ -6,7 +6,7 @@
 /* 1. Hero: the same photo as the project's chapter on the home page -------- */
 .project-hero {
   position: relative;
-  min-height: min(78svh, 760px);
+  min-height: min(72svh, 700px);
   display: flex;
   align-items: flex-end;
   color: var(--on-night);
@@ -40,7 +40,7 @@
     linear-gradient(to right, rgb(12 12 14 / 0.5), transparent 65%);
 }
 .project-hero__body {
-  padding: 120px 0 56px;
+  padding: 112px 0 40px;
 }
 .project-hero .back {
   display: inline-flex;
@@ -54,8 +54,8 @@
   color: var(--on-night);
 }
 .project-hero h1 {
-  font-size: var(--step-4);
-  max-width: 16ch;
+  font-size: clamp(2.4rem, 1.6rem + 3.8vw, 4.75rem);
+  max-width: 21ch;
   margin: 12px 0 20px;
 }
 .project-hero__lead {
@@ -122,6 +122,101 @@
   }
   .project-hero--light .project-hero__body {
     padding-top: 24px;
+  }
+}
+
+/* A compact overview comes first; the full notes remain in normal document flow. */
+.project-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+  max-width: 76ch;
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgb(243 245 248 / 0.24);
+}
+.project-overview dt {
+  margin-bottom: 5px;
+  color: var(--on-night-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.project-overview dd {
+  margin: 0;
+  color: var(--on-night);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.project-hero__notes {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: inherit;
+}
+.project-hero__notes:hover {
+  color: var(--accent-ink);
+}
+#project-notes {
+  scroll-margin-top: 76px;
+}
+
+/* Interface screenshots belong in the notes, not behind another layer of text. */
+.project-hero--plain {
+  min-height: 0;
+  color: var(--ink);
+  background: transparent;
+}
+.project-hero--plain::before {
+  content: none;
+}
+.project-hero--plain .back {
+  color: var(--muted);
+}
+.project-hero--plain .back:hover {
+  color: var(--ink);
+}
+.project-hero--plain .project-hero__lead {
+  color: var(--ink-2);
+}
+.project-hero--plain .project-hero__body {
+  padding: 40px 0 32px;
+}
+.project-hero--plain .project-overview,
+.project-hero--light .project-overview {
+  border-color: var(--line);
+}
+.project-hero--plain .project-overview dt,
+.project-hero--light .project-overview dt {
+  color: var(--muted);
+}
+.project-hero--plain .project-overview dd,
+.project-hero--light .project-overview dd {
+  color: var(--ink-2);
+}
+@media (max-width: 900px) {
+  .project-hero--light .project-hero__body {
+    order: 1;
+    padding-top: 28px;
+  }
+  .project-hero--light .project-hero__media {
+    order: 2;
+    height: clamp(200px, 34svh, 360px);
+  }
+  .project-hero--light .project-hero__media img {
+    padding: 0 var(--gutter) 24px;
+  }
+}
+@media (max-width: 640px) {
+  .project-overview {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .project-hero__lead {
+    font-size: 1.15rem;
   }
 }
 
@@ -617,16 +712,6 @@
 }
 .engineering-table th {
   font-weight: 500;
-}
-
-.project-hero--simulation {
-  min-height: 560px;
-  background: #0c0e12;
-}
-.project-hero--simulation .project-hero__media img {
-  object-position: left top;
-  opacity: 0.22;
-  filter: blur(1.5px);
 }
 
 /* Read-only CAD references alongside the printed parts. */

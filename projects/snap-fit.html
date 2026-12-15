@@ -29,8 +29,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=3aa2e362" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=a4d99f45" />
-    <script src="../assets/js/site.js?v=734d123f" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=e7ebde43" />
+    <script src="../assets/js/site.js?v=b353f8c9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -106,9 +106,28 @@
           <p class="mono">For the LV battery mount</p>
           <h1>Snap-Fit Joint Study</h1>
           <p class="project-hero__lead">
-            Eight PLA snap-fit variants, tested by hand to compare engagement, thickness and taper
-            for a removable battery mount.
+            A cantilever snap-fit study for the removable LV battery mount, using printed prototypes
+            and beam theory to compare how the hooks engage and release.
           </p>
+          <dl class="project-overview" aria-label="Project overview">
+            <div>
+              <dt>My part</dt>
+              <dd>
+                Designed and printed eight PLA variants, then compared clearance, hook shape,
+                thickness and taper.
+              </dd>
+            </div>
+            <div>
+              <dt>Result so far</dt>
+              <dd>
+                Documented engagement, flex and failures. Release force and breaking load have not
+                yet been measured.
+              </dd>
+            </div>
+          </dl>
+          <a class="project-hero__notes" href="#project-notes">
+            Read the tests and calculations <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
 
@@ -143,7 +162,7 @@
               <li><a href="#principles">The beam relationship</a></li>
               <li><a href="#early-tests">Tests 1–4</a></li>
               <li><a href="#thickness-tests">Tests 5–8</a></li>
-              <li><a href="#measurement">Next steps and scaling</a></li>
+              <li><a href="#measurement">Takeaways and scaling</a></li>
             </ol>
           </nav>
           <nav class="snap-jump" aria-label="Jump to a test">
@@ -152,7 +171,7 @@
             ><a href="#test-07">Test 7</a><a href="#test-08">Test 8</a>
           </nav>
         </aside>
-        <article class="prose snap-study">
+        <article class="prose snap-study" id="project-notes" aria-label="Detailed project notes">
           <section id="question">
             <h2>Why I made eight versions</h2>
             <p>
@@ -707,21 +726,20 @@
             </article>
           </section>
           <section id="measurement">
-            <h2>What I would change and measure next</h2>
+            <h2>Takeaways from the eight tests</h2>
             <p>
-              For the next version, I would start from the pull-to-release shape in Tests 3–4, keep
-              clearance around the locating feature, and use a rounded root with enough supporting
-              material. The tapered arm is worth testing further because it lets the section change
-              with the bending moment. I haven't measured enough to call any of these the best
-              design yet.
+              The pull-to-release shape in Tests 3–4 gives me a starting point for the mount. The
+              earlier failures showed why the locating feature needs clearance and the hook root
+              needs enough supporting material. Tapering lets the section change with the bending
+              moment, but I haven't measured enough to call any of these the best design yet.
             </p>
             <p>
               I could see and feel differences in flexing and snap-back, but I haven't measured
-              release force or the load that breaks the joint. Next I want to check the printed
-              clearances, measure force at a consistent pull direction with a scale, and record how
-              the hooks change over repeated cycles. A separate sideways deflection test would let
-              me compare the beam equation more directly, since pulling the plates apart also
-              includes friction and the hook angle.
+              release force or the load that breaks the joint. Checking the printed clearances,
+              pulling in a consistent direction with a scale and recording repeated cycles would
+              give me a better comparison. A separate sideways deflection test would let me compare
+              the beam equation more directly, since pulling the plates apart also includes friction
+              and the hook angle.
             </p>
             <h3>Would a bigger copy behave the same?</h3>
             <p>

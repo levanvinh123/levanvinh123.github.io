@@ -29,9 +29,9 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=3aa2e362" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=a4d99f45" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=e7ebde43" />
     <link rel="stylesheet" href="../assets/css/lv-battery.css?v=b950f210" />
-    <script src="../assets/js/site.js?v=734d123f" defer></script>
+    <script src="../assets/js/site.js?v=b353f8c9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -110,10 +110,27 @@
           </p>
           <h1>Low-voltage battery pack</h1>
           <p class="project-hero__lead">
-            I'm replacing the car's Milwaukee tool battery with a larger LV pack intended to support
-            the low-voltage system when the DC-DC supply is unavailable, with an enclosure and mount
-            designed for more reliable handling.
+            I'm designing a replacement for the car's 22 Wh Milwaukee tool pack, with more reserve
+            when the DC-DC supply is unavailable and a serviceable enclosure and mount.
           </p>
+          <dl class="project-overview" aria-label="Project overview">
+            <div>
+              <dt>My part</dt>
+              <dd>
+                Pack sizing, fuse-board layout in Altium, enclosure and removable chassis mount.
+              </dd>
+            </div>
+            <div>
+              <dt>Result so far</dt>
+              <dd>
+                Target capacity is about 7.4× the old pack's. Prototypes printed, with pack assembly
+                and electrical validation pending.
+              </dd>
+            </div>
+          </dl>
+          <a class="project-hero__notes" href="#project-notes">
+            Read the design notes <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
 
@@ -153,7 +170,7 @@
           </nav>
         </aside>
 
-        <article class="prose lv-design-story">
+        <article class="prose lv-design-story" id="project-notes" aria-label="Detailed project notes">
           <section id="problem">
             <h2>Why the car needs a different LV battery</h2>
             <p>
@@ -716,15 +733,15 @@
       </div>
 
       <nav class="wrap pager" aria-label="More projects">
-        <a href="web-scraping-reader.html">
-          <span class="label">← Previous</span>
-          <strong>Novel Scraping & Offline Reader</strong>
-        </a>
-        <a href="cone-calorimeter.html">
-          <span class="label">Next →</span>
-          <strong>Fire and emissions testing</strong>
-        </a>
-      </nav>
+      <a href="web-scraping-reader.html">
+        <span class="label">← Previous</span>
+        <strong>Novel Scraping & Offline Reader</strong>
+      </a>
+      <a href="cone-calorimeter.html">
+        <span class="label">Next →</span>
+        <strong>Fire and emissions testing</strong>
+      </a>
+    </nav>
     </main>
 
     <footer class="site-footer" id="contact">

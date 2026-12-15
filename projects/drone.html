@@ -30,8 +30,8 @@
       rel="stylesheet"
     />
     <link href="../assets/css/site.css?v=3aa2e362" rel="stylesheet" />
-    <link href="../assets/css/project.css?v=a4d99f45" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=734d123f"></script>
+    <link href="../assets/css/project.css?v=e7ebde43" rel="stylesheet" />
+    <script defer="" src="../assets/js/site.js?v=b353f8c9"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -108,10 +108,27 @@
           <p class="mono">Personal project</p>
           <h1>Drone, V1 → V2</h1>
           <p class="project-hero__lead">
-            V1 flew in manual mode, but I couldn't get it to level itself reliably. I'm building V2
-            with a frame I designed and printed, then I want to get self-leveling working before
-            adding position holding.
+            I'm building a quadcopter from salvaged parts. V1 flew manually. V2 has a frame I
+            designed and printed to work on the leveling problems.
           </p>
+          <dl class="project-overview" aria-label="Project overview">
+            <div>
+              <dt>My part</dt>
+              <dd>
+                Component checks, CAD, printing, soldering, wiring and flight-controller setup.
+              </dd>
+            </div>
+            <div>
+              <dt>Result so far</dt>
+              <dd>
+                Manual flight to about 25 m (visual estimate). V2 assembled, with reliable
+                self-leveling still needs testing.
+              </dd>
+            </div>
+          </dl>
+          <a class="project-hero__notes" href="#project-notes">
+            Read the build notes <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
       <div class="wrap project-layout">
@@ -153,7 +170,7 @@
             </ol>
           </nav>
         </aside>
-        <article class="prose">
+        <article class="prose" id="project-notes" aria-label="Detailed project notes">
           <section id="parts">
             <h2>Starting with the parts I already had</h2>
             <p>

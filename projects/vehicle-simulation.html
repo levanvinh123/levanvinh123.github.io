@@ -25,8 +25,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=3aa2e362" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=a4d99f45" />
-    <script src="../assets/js/site.js?v=734d123f" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=e7ebde43" />
+    <script src="../assets/js/site.js?v=b353f8c9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -82,15 +82,7 @@
     </header>
 
     <main id="main">
-      <section class="project-hero project-hero--simulation">
-        <div class="project-hero__media">
-          <img
-            src="../assets/img/sim-ui-overview-1600.webp"
-            srcset="../assets/img/sim-ui-overview-800.webp 800w, ../assets/img/sim-ui-overview-1600.webp 1600w"
-            sizes="100vw"
-            alt=""
-          />
-        </div>
+      <section class="project-hero project-hero--plain">
         <div class="wrap project-hero__body">
           <a class="back mono" href="../#projects">← Back to projects</a>
           <p class="mono team-affiliation">
@@ -104,11 +96,27 @@
           </p>
           <h1>Vehicle Simulation Revamp</h1>
           <p class="project-hero__lead">
-            I rebuilt our team's lap and powertrain simulation so every input has a source and every
-            part of the model gets checked against CR30's test logs. It now runs as a local web app
-            where I can change a value, rerun the whole 22-lap endurance in about 10 seconds and search
-            for the settings that score the most points.
+            I rebuilt our FSAE lap and powertrain model into a local web tool for comparing setup
+            changes over a 22-lap endurance.
           </p>
+          <dl class="project-overview" aria-label="Project overview">
+            <div>
+              <dt>My part</dt>
+              <dd>
+                Modelling decisions and checks against team data. Most code was written with Claude.
+              </dd>
+            </div>
+            <div>
+              <dt>Result so far</dt>
+              <dd>
+                A full race runs in about 10 seconds. Battery-voltage error is 0.4 to 2.3%, while
+                motor energy and acceleration still need work.
+              </dd>
+            </div>
+          </dl>
+          <a class="project-hero__notes" href="#project-notes">
+            Read the model and checks <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
 
@@ -154,12 +162,12 @@
               <li><a href="#checks">How I checked it</a></li>
               <li><a href="#tool">The code behind it</a></li>
               <li><a href="#compare">Old sim vs new</a></li>
-              <li><a href="#next">What's next</a></li>
+              <li><a href="#next">What still needs validation</a></li>
             </ol>
           </nav>
         </aside>
 
-        <article class="prose">
+        <article class="prose" id="project-notes" aria-label="Detailed project notes">
           <section id="site">
             <h2><span class="mono">01</span>The sim website</h2>
             <p>
@@ -3656,7 +3664,7 @@ L 215.357148 149.398305
           </section>
 
           <section id="next">
-            <h2><span class="mono">12</span>What's next</h2>
+            <h2><span class="mono">12</span>What still needs validation</h2>
             <p>
               The battery side is in good shape. The motor and tyre models still need better data:
               dyno torque at a few current limits, a straight-line run with GPS or wheel speed, a
