@@ -116,7 +116,7 @@ CHARTS = {
     SOURCE / "Sim plots/sim-energy.png": "sim-energy",
     SOURCE / "Dec 2026 uploads/Fuse board 2D.png": "lv-fuse-board-2d",
     SOURCE / "LV PDR/fusible link calculation.png": "lv-fusible-calc",
-    SOURCE / "LV PDR/fuse board schematic.png": "lv-fuse-schematic",
+    SOURCE / "LV PDR/fuse board schematic - 2026-12-15-5ca286d9.png": "lv-fuse-schematic",
 }
 CHART_QUALITY = 90
 
