@@ -163,6 +163,43 @@
 #project-notes {
   scroll-margin-top: 76px;
 }
+.project-hero .specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 68ch;
+  margin: 26px 0 22px;
+  padding: 20px 22px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: var(--radius);
+  background: rgb(12 15 20 / 0.72);
+  backdrop-filter: blur(14px);
+}
+.project-hero .specs dt {
+  font-family: var(--font-reading);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--on-night-muted);
+}
+.project-hero .specs dd {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--on-night);
+}
+.project-hero .button {
+  background: rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(10px);
+  color: var(--on-night);
+  border-color: rgb(255 255 255 / 0.45);
+}
+.project-hero .button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
 
 /* Interface screenshots belong in the notes, not behind another layer of text. */
 .project-hero--plain {
@@ -214,6 +251,14 @@
   .project-overview {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+  .project-hero .specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 16px;
+  }
+  .project-hero .specs div:nth-child(3) {
+    grid-column: 1 / -1;
   }
   .project-hero__lead {
     font-size: 1.15rem;

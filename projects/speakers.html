@@ -29,7 +29,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=3aa2e362" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=e7ebde43" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=20261218" />
     <script src="../assets/js/site.js?v=b353f8c9" defer></script>
   </head>
   <body>
@@ -37,13 +37,13 @@
 
     <header class="site-header">
       <div class="wrap site-header__inner">
-        <a class="wordmark" href="../">Vinh Le</a>
+        <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../#lv-battery">Projects</a>
-            <a href="../#projects">More Projects</a>
-            <a href="../#about">About</a>
-            <a href="../#contact">Contact</a>
+            <a href="../index.html#lv-battery">Projects</a>
+            <a href="../index.html#projects">More Projects</a>
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#contact">Contact</a>
             <a class="button" href="../assets/VinhLe-Resume.pdf">Resume</a>
           </nav>
           <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme">
@@ -93,7 +93,7 @@
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="auto"
             data-autoplay
             poster="../assets/video/speaker-animation-poster.webp"
           >
@@ -101,32 +101,28 @@
           </video>
         </div>
         <div class="wrap project-hero__body">
-          <a class="back mono" href="../#projects">← Back to projects</a>
+          <a class="back mono" href="../index.html#projects">← Back to projects</a>
           <p class="mono">ME 1700 · Engineering Graphics and Introductory Design · 2026</p>
           <h1>Modular Portable Speakers</h1>
           <p class="project-hero__lead">
             Final project for ME 1700 at Iowa State University. Portable speaker modules that twist
             together with a bayonet lock for carrying and split apart around a room.
           </p>
-          <dl class="project-overview" aria-label="Project overview">
+          <dl class="specs" aria-label="Project summary">
+            <div>
+              <dt>Course</dt>
+              <dd>ME 1700 · Iowa State</dd>
+            </div>
             <div>
               <dt>My work</dt>
-              <dd>
-                I designed the entire SolidWorks CAD model on my own, made three part drawings with
-                GD&amp;T and built a Blender animation on the side.
-              </dd>
+              <dd>Full CAD, 3 drawings, Blender</dd>
             </div>
             <div>
-              <dt>Result so far</dt>
-              <dd>
-                A complete CAD concept, drawings and animation. Physical fit, playback, charging and
-                water resistance have not been tested.
-              </dd>
+              <dt>Stage</dt>
+              <dd>CAD concept · untested</dd>
             </div>
           </dl>
-          <a class="project-hero__notes" href="#project-notes">
-            Read the design notes <span aria-hidden="true">↓</span>
-          </a>
+          <a class="button" href="#project-notes">See the work <span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
@@ -158,10 +154,10 @@
             <p class="label">On this page</p>
             <ol>
               <li><a href="#overview">Overview</a></li>
-              <li><a href="#animation">Blender animation</a></li>
               <li><a href="#drawings">Engineering drawings</a></li>
-              <li><a href="#cad">CAD model and mechanical design</a></li>
-              <li><a href="#render">Exploded rendering and status</a></li>
+              <li><a href="#cad">CAD model and design</a></li>
+              <li><a href="#animation">Blender animation</a></li>
+              <li><a href="#render">Exploded rendering</a></li>
             </ol>
           </nav>
         </aside>
@@ -170,43 +166,164 @@
             <h2><span class="mono">01</span>Overview</h2>
             <p>
               Separated Portable Speakers (SPS) is the final project for ME 1700: Engineering
-              Graphics and Introductory Design at Iowa State University. Our team (Group 6) picked
-              the idea of a modular speaker that stacks together for carrying and separates around a
-              room without loose screws or tools.
+              Graphics and Introductory Design at Iowa State University. Group 6 wanted a portable
+              speaker that stacks together for carrying and separates around a room without loose
+              screws or tools.
             </p>
             <p>
-              I designed the entire SolidWorks CAD model on my own and created three engineering
-              drawings for the mainframe, plastic cover and passive-radiator TPU gasket. On the side,
-              I learned Blender in several days to turn the assembly into a short product animation
-              for extra credit and to try a different 3D tool related to CAD.
-            </p>
-            <p>
-              Through this project I learned how to package off-the-shelf electronics around
-              3D-printing clearances, how to apply ASME Y14.5-2018 GD&amp;T to a flexible TPU gasket
-              and how to move a 48-part SolidWorks assembly into Blender for lighting and camera
-              motion. It shows CAD modeling, engineering drawings and visual communication built
-              from one assembly.
+              I designed the entire SolidWorks CAD model on my own and made three engineering
+              drawings for the mainframe, plastic cover and TPU gasket. On the side, I learned
+              Blender in several days to animate the assembly for extra credit and to try a
+              different 3D tool related to CAD. The project covers packaging off-the-shelf parts for
+              3D printing, ASME Y14.5-2018 GD&amp;T and moving a 48-part CAD assembly into Blender.
             </p>
           </section>
 
-          <section id="animation">
-            <h2><span class="mono">02</span>Blender animation</h2>
+          <section id="drawings">
+            <h2><span class="mono">02</span>Engineering drawings</h2>
             <p>
-              I made this animation on the side after finishing the CAD model. I wanted extra credit
-              for the ME 1700 SolidWorks assignment, and I wanted to learn Blender because it works
-              differently from CAD and gives more control over cameras, lighting and motion.
+              I created these three drawings directly from my SolidWorks parts. Click any sheet to
+              zoom in and read the dimensions.
             </p>
+            <h3>Mainframe (Sheet 1 of 2 and Sheet 2 of 2)</h3>
+            <figure class="figure">
+              <img
+                src="../assets/img/speaker-drawing-mainframe-1-1600.webp"
+                srcset="
+                  ../assets/img/speaker-drawing-mainframe-1-800.webp   800w,
+                  ../assets/img/speaker-drawing-mainframe-1-1600.webp 1600w
+                "
+                sizes="(max-width:900px) 100vw, 65vw"
+                width="1600"
+                height="1236"
+                loading="lazy"
+                decoding="async"
+                data-zoom
+                alt="SolidWorks engineering drawing of the Group 6 Mainframe, Sheet 1 of 2, showing front and side orthographic views with overall 100 by 110 mm dimensions, driver opening radii and mounting holes."
+              />
+              <figcaption>
+                Mainframe, Sheet 1 of 2 (Scale 1:1.5, dimensions in mm, 0.1 mm general tolerance).
+                Overall housing envelope of 100.00 by 110.00 mm, driver and radiator openings (R35.00
+                and R38.50) and 8× Ø3.00 mm mounting holes.
+              </figcaption>
+            </figure>
+            <figure class="figure">
+              <img
+                src="../assets/img/speaker-drawing-mainframe-2-1600.webp"
+                srcset="
+                  ../assets/img/speaker-drawing-mainframe-2-800.webp   800w,
+                  ../assets/img/speaker-drawing-mainframe-2-1600.webp 1600w
+                "
+                sizes="(max-width:900px) 100vw, 65vw"
+                width="1600"
+                height="1236"
+                loading="lazy"
+                decoding="async"
+                data-zoom
+                alt="SolidWorks engineering drawing of the Group 6 Mainframe, Sheet 2 of 2, showing bayonet lock top view geometry and hidden-line isometric view."
+              />
+              <figcaption>
+                Mainframe, Sheet 2 of 2 (Scale 1:1.5). Top view detailing the bayonet lock profile
+                (3× 60°, 3× 45° and 3× 15° angular spacing, R33.25 and R24.75) alongside a
+                hidden-line isometric view.
+              </figcaption>
+            </figure>
+
+            <h3>Plastic cover (PC-01)</h3>
+            <figure class="figure">
+              <img
+                src="../assets/img/speaker-drawing-plastic-cover-1600.webp"
+                srcset="
+                  ../assets/img/speaker-drawing-plastic-cover-800.webp   800w,
+                  ../assets/img/speaker-drawing-plastic-cover-1600.webp 1600w
+                "
+                sizes="(max-width:900px) 100vw, 65vw"
+                width="1600"
+                height="1236"
+                loading="lazy"
+                decoding="async"
+                data-zoom
+                alt="SolidWorks engineering drawing of the Group 6 Plastic cover, DWG NO. PC-01, Rev A, showing the 400-hole diamond grille pattern, Detail A snap-fit tabs and shaded 3D view."
+              />
+              <figcaption>
+                Plastic cover, DWG NO. PC-01, Rev A (Scale 1:2, 100.00 × 117.00 × 24.00 mm). Shows
+                the 400× Ø2.50 mm through-hole diamond grille pattern at 3.50 mm pitch and Detail A
+                (Scale 2.5:1) for the snap-fit retention tabs.
+              </figcaption>
+            </figure>
+
+            <h3>TPU for passive radiator with GD&amp;T (SPS-TPU-02)</h3>
+            <figure class="figure">
+              <img
+                src="../assets/img/speaker-drawing-tpu-gdt-1600.webp"
+                srcset="
+                  ../assets/img/speaker-drawing-tpu-gdt-800.webp   800w,
+                  ../assets/img/speaker-drawing-tpu-gdt-1600.webp 1600w
+                "
+                sizes="(max-width:900px) 100vw, 65vw"
+                width="1600"
+                height="1236"
+                loading="lazy"
+                decoding="async"
+                data-zoom
+                alt="SolidWorks engineering drawing of the Group 6 TPU gasket for the passive radiator, DWG NO. SPS-TPU-02, Rev B, with ASME Y14.5-2018 GD&T callouts for flatness, true position and profile."
+              />
+              <figcaption>
+                TPU gasket, DWG NO. SPS-TPU-02, Rev B (Scale 1:2, TPU Shore 95A, 1.50 mm thick, as
+                printed). ASME Y14.5-2018 callouts specify 0.1 mm flatness to datum A, Ø0.2 mm true
+                position at MMC on the four Ø4.20 mm holes (datums A and B) and 0.3 mm surface
+                profile to datums A, B and C.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="cad">
+            <h2><span class="mono">03</span>CAD model and design</h2>
             <p>
-              I exported the 48-part SolidWorks assembly into Blender, cleaned up the meshes and
-              built the exploded view, camera path, studio lighting and four-module twist-stacking
-              sequence. I also added animated cone vibration and translucent sound wavefronts synced
-              to the background audio.
+              Each module packs an active driver, passive radiator, Samsung 50S cell, IP5306
+              charging board and XH-A158 Bluetooth amplifier board inside a 3D-printable mainframe
+              with 5 mm walls and 0.15 to 0.2 mm per-side clearance on mating features. Units twist
+              together on a bayonet mount like a camera lens, with TPU seals, M2.5 heat-set inserts
+              and proposed pogo-pin charging contacts between stacked speakers.
+            </p>
+            <figure class="figure">
+              <img
+                src="../assets/img/speaker-cad-1600.webp"
+                srcset="
+                  ../assets/img/speaker-cad-800.webp   800w,
+                  ../assets/img/speaker-cad-1600.webp 1600w
+                "
+                sizes="(max-width:900px) 100vw, 65vw"
+                width="853"
+                height="738"
+                loading="lazy"
+                decoding="async"
+                data-zoom
+                alt="Transparent SolidWorks assembly showing internal speaker packaging."
+              />
+              <figcaption>
+                Transparent SolidWorks assembly showing internal component placement and clearances.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="animation">
+            <h2><span class="mono">04</span>Blender animation</h2>
+            <p>
+              I learned Blender over several days for extra credit on the ME 1700 SolidWorks
+              assignment and to try another 3D software related to CAD. I exported the 48-part
+              assembly, cleaned up the meshes and built the exploded view, camera path, studio
+              lighting, four-module twist stack and audio-synced wavefronts.
             </p>
             <figure class="figure">
               <video
                 aria-label="15-second Blender product animation of the modular speaker exploding, showing the interior and bayonet lock, and stacking four modules together."
+                autoplay
                 controls=""
+                data-study-video=""
                 height="1080"
+                loop=""
+                muted=""
                 playsinline=""
                 poster="../assets/video/speaker-animation-poster.webp"
                 preload="metadata"
@@ -323,155 +440,8 @@
             </figure>
           </section>
 
-          <section id="drawings">
-            <h2><span class="mono">03</span>Engineering drawings</h2>
-            <p>
-              I made these three engineering drawings directly from my SolidWorks parts: the
-              mainframe housing (two sheets), the plastic cover and the TPU gasket with GD&amp;T
-              callouts. Click any sheet to zoom in and read the dimensions.
-            </p>
-            <h3>Mainframe (Sheet 1 of 2 and Sheet 2 of 2)</h3>
-            <figure class="figure">
-              <img
-                src="../assets/img/speaker-drawing-mainframe-1-1600.webp"
-                srcset="
-                  ../assets/img/speaker-drawing-mainframe-1-800.webp   800w,
-                  ../assets/img/speaker-drawing-mainframe-1-1600.webp 1600w
-                "
-                sizes="(max-width:900px) 100vw, 65vw"
-                width="1600"
-                height="1236"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="SolidWorks engineering drawing of the Group 6 Mainframe, Sheet 1 of 2, showing front and side orthographic views with overall 100 by 110 mm dimensions, driver opening radii and mounting holes."
-              />
-              <figcaption>
-                Mainframe, Sheet 1 of 2 (Scale 1:1.5, dimensions in mm, 0.1 mm general tolerance).
-                Overall housing envelope of 100.00 by 110.00 mm, driver and radiator openings (R35.00
-                and R38.50) and 8× Ø3.00 mm mounting holes.
-              </figcaption>
-            </figure>
-            <figure class="figure">
-              <img
-                src="../assets/img/speaker-drawing-mainframe-2-1600.webp"
-                srcset="
-                  ../assets/img/speaker-drawing-mainframe-2-800.webp   800w,
-                  ../assets/img/speaker-drawing-mainframe-2-1600.webp 1600w
-                "
-                sizes="(max-width:900px) 100vw, 65vw"
-                width="1600"
-                height="1236"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="SolidWorks engineering drawing of the Group 6 Mainframe, Sheet 2 of 2, showing bayonet lock top view geometry and hidden-line isometric view."
-              />
-              <figcaption>
-                Mainframe, Sheet 2 of 2 (Scale 1:1.5). Top view detailing the bayonet lock profile
-                (3× 60°, 3× 45° and 3× 15° angular spacing, R33.25 and R24.75) alongside a
-                hidden-line isometric view.
-              </figcaption>
-            </figure>
-
-            <h3>Plastic cover (PC-01)</h3>
-            <figure class="figure">
-              <img
-                src="../assets/img/speaker-drawing-plastic-cover-1600.webp"
-                srcset="
-                  ../assets/img/speaker-drawing-plastic-cover-800.webp   800w,
-                  ../assets/img/speaker-drawing-plastic-cover-1600.webp 1600w
-                "
-                sizes="(max-width:900px) 100vw, 65vw"
-                width="1600"
-                height="1236"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="SolidWorks engineering drawing of the Group 6 Plastic cover, DWG NO. PC-01, Rev A, showing the 400-hole diamond grille pattern, Detail A snap-fit tabs and shaded 3D view."
-              />
-              <figcaption>
-                Plastic cover, DWG NO. PC-01, Rev A (Scale 1:2, 100.00 × 117.00 × 24.00 mm). Shows
-                the 400× Ø2.50 mm through-hole diamond grille pattern at 3.50 mm pitch and Detail A
-                (Scale 2.5:1) for the snap-fit retention tabs.
-              </figcaption>
-            </figure>
-
-            <h3>TPU for passive radiator with GD&amp;T (SPS-TPU-02)</h3>
-            <figure class="figure">
-              <img
-                src="../assets/img/speaker-drawing-tpu-gdt-1600.webp"
-                srcset="
-                  ../assets/img/speaker-drawing-tpu-gdt-800.webp   800w,
-                  ../assets/img/speaker-drawing-tpu-gdt-1600.webp 1600w
-                "
-                sizes="(max-width:900px) 100vw, 65vw"
-                width="1600"
-                height="1236"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="SolidWorks engineering drawing of the Group 6 TPU gasket for the passive radiator, DWG NO. SPS-TPU-02, Rev B, with ASME Y14.5-2018 GD&T callouts for flatness, true position and profile."
-              />
-              <figcaption>
-                TPU gasket, DWG NO. SPS-TPU-02, Rev B (Scale 1:2, TPU Shore 95A, 1.50 mm thick, as
-                printed). ASME Y14.5-2018 callouts specify 0.1 mm flatness to datum A, Ø0.2 mm true
-                position at MMC on the four Ø4.20 mm holes (datums A and B) and 0.3 mm surface
-                profile to datums A, B and C.
-              </figcaption>
-            </figure>
-          </section>
-
-          <section id="cad">
-            <h2><span class="mono">04</span>CAD model and mechanical design</h2>
-            <p>
-              I modeled each module around an envelope of roughly 95 × 128 × 122 mm, packing an
-              active driver, passive radiator, Samsung 50S cell, IP5306 charging board and XH-A158
-              Bluetooth amplifier board inside the mainframe. Using supplier drawings for key hole
-              positions and simplified shapes where dimensions were missing let me focus on wall
-              thickness, clearances and assembly order.
-            </p>
-            <p>
-              The modules lock together like a camera lens on a bayonet mount: line up the tabs,
-              seat the speaker and twist to lock, then reverse to separate. I added TPU seals around
-              the cover and acoustic openings, M2.5 heat-set insert pockets for the screws and a
-              proposed pogo-pin pass-through for charging power between stacked units.
-            </p>
-            <p>
-              Because the prototype is meant for 3D printing, I used 5 mm nominal walls, support
-              ribs and fillets around edges and transitions. On a nominal 3 mm feature I left a
-              3.3 to 3.4 mm opening (0.15 to 0.2 mm clearance per side) as a printing starting
-              point. Feature patterns generated the grille holes, and a linear pattern of the full
-              module let me inspect the stacked height and alignment.
-            </p>
-            <figure class="figure">
-              <img
-                src="../assets/img/speaker-cad-1600.webp"
-                srcset="
-                  ../assets/img/speaker-cad-800.webp   800w,
-                  ../assets/img/speaker-cad-1600.webp 1600w
-                "
-                sizes="(max-width:900px) 100vw, 65vw"
-                width="853"
-                height="738"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="Transparent SolidWorks assembly showing internal speaker packaging."
-              />
-              <figcaption>
-                Transparent SolidWorks assembly showing internal component placement and clearances.
-              </figcaption>
-            </figure>
-          </section>
-
           <section id="render">
-            <h2><span class="mono">05</span>Exploded rendering and status</h2>
-            <p>
-              Below is the exploded view render of a single SPS module showing how the mainframe,
-              covers, active driver, passive radiator, TPU seals, battery, fasteners and circuit
-              boards come together.
-            </p>
+            <h2><span class="mono">05</span>Exploded rendering</h2>
             <figure class="figure">
               <img
                 src="../assets/img/speaker-exploded-1600.webp"
@@ -493,11 +463,10 @@
               </figcaption>
             </figure>
             <p>
-              We have not built or tested a physical speaker yet. The CAD, drawings and animation
-              check geometry and layout, while physical fit, bayonet feel, wiring, acoustics, seal
-              compression, charging and water resistance remain untested. Moving from 3D printing to
-              injection molding would also need a separate review of wall thickness, draft angles
-              and tooling.
+              We have not built or tested a physical speaker yet. Physical fit, bayonet feel,
+              wiring, acoustics, seal compression, charging and water resistance remain untested,
+              and injection molding would need a separate review of wall thickness, draft angles and
+              tooling.
             </p>
             <p class="reference-note">
               Source: <cite>SPS: Separated Portable Speakers, Product Modeling Project 2</cite>, ME
