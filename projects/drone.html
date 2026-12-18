@@ -14,7 +14,7 @@
       content="https://levanvinh123.github.io/assets/img/drone-v2-1600.webp"
       property="og:image"
     />
-    <meta content="#090a0d" name="theme-color" />
+    <meta content="#06080f" name="theme-color" />
     <link href="../assets/favicon.svg" rel="icon" type="image/svg+xml" />
     <script>
       // set the theme before anything paints, so there is no flash of the wrong colours
@@ -26,12 +26,12 @@
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link href="../assets/css/site.css?v=3aa2e362" rel="stylesheet" />
-    <link href="../assets/css/project.css?v=e7ebde43" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=b353f8c9"></script>
+    <link href="../assets/css/site.css?v=f71135b9" rel="stylesheet" />
+    <link href="../assets/css/project.css?v=1323b5c6" rel="stylesheet" />
+    <script defer="" src="../assets/js/site.js?v=5dcce7d8"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -41,8 +41,8 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../index.html#lv-battery">Projects</a>
-            <a href="../index.html#projects">More Projects</a>
+            <a href="../index.html#lv-battery">Current Projects</a>
+            <a href="../index.html#projects">Main Projects</a>
             <a href="../index.html#about">About</a>
             <a href="../index.html#contact">Contact</a>
             <a class="button" href="../assets/VinhLe-Resume.pdf">Resume</a>
@@ -184,7 +184,8 @@
                 width="1280"
               />
               <figcaption>
-                The original fiberglass frame, before adding the salvaged arm extensions.
+                <span class="fig-title">Original V1 fiberglass frame</span>
+                <span class="fig-desc">Slotted center frame laid out on the workbench before adding the salvaged arm extensions.</span>
               </figcaption>
             </figure>
             <h3>The components behind those choices</h3>
@@ -364,8 +365,8 @@
                 <source src="../assets/video/drone-motor-clamp.mp4" type="video/mp4" />
               </video>
               <figcaption>
-                A motor-and-propeller run, with the motor held in a clamp while I change the
-                throttle command. Original audio.
+                <span class="fig-title">Clamped motor throttle check</span>
+                <span class="fig-desc">Single motor and propeller run held in a clamp while stepping the Arduino throttle command (original audio).</span>
               </figcaption>
             </figure>
             <p>
@@ -435,8 +436,8 @@ esc.writeMicroseconds(pulse);</code></pre>
                 <source src="../assets/video/drone-graded-orientation.mp4" type="video/mp4" />
               </video>
               <figcaption>
-                Comparing the reported orientation with the board’s physical movement before
-                installation.
+                <span class="fig-title">IMU orientation check</span>
+                <span class="fig-desc">Tilting the CoreWing board over USB and comparing its reported attitude against physical movement before mounting.</span>
               </figcaption>
             </figure>
             <p>
@@ -460,8 +461,8 @@ esc.writeMicroseconds(pulse);</code></pre>
                 <source src="../assets/video/drone-radio-inputs.mp4" type="video/mp4" />
               </video>
               <figcaption>
-                Moving the sticks and checking that the receiver-channel bars follow, before
-                checking motor outputs.
+                <span class="fig-title">Radio receiver channel check</span>
+                <span class="fig-desc">Moving the transmitter sticks and verifying the channel bars follow in the configurator before powering motor outputs.</span>
               </figcaption>
             </figure>
             <p>
@@ -493,7 +494,8 @@ esc.writeMicroseconds(pulse);</code></pre>
                 width="1280"
               />
               <figcaption>
-                The soldered wire extensions before covering the joints with heat-shrink tubing.
+                <span class="fig-title">Soldered motor wire extensions</span>
+                <span class="fig-desc">Extended leads with bullet connectors before covering the solder joints with heat-shrink tubing.</span>
               </figcaption>
             </figure>
             <p>
@@ -523,8 +525,8 @@ esc.writeMicroseconds(pulse);</code></pre>
                 width="1280"
               />
               <figcaption>
-                V1 during integration, with the distribution wiring, ESCs and motor connections
-                visible.
+                <span class="fig-title">V1 wiring integration</span>
+                <span class="fig-desc">Assembled frame with distribution wiring, Afro SLIM ESCs and extended motor connections exposed.</span>
               </figcaption>
             </figure>
             <p>
@@ -567,7 +569,10 @@ esc.writeMicroseconds(pulse);</code></pre>
               >
                 <source src="../assets/video/drone-flight.mp4" type="video/mp4" />
               </video>
-              <figcaption>V1 flying outdoors after the bench work and tuning sessions.</figcaption>
+              <figcaption>
+                <span class="fig-title">V1 outdoor manual flight</span>
+                <span class="fig-desc">Flight test after the bench checks and tuning sessions.</span>
+              </figcaption>
             </figure>
             <p>
               I eventually flew V1 manually to about 25 m, based on a visual estimate. Reliable
@@ -597,7 +602,10 @@ esc.writeMicroseconds(pulse);</code></pre>
               >
                 <source src="../assets/video/drone-arm-end-flex.mp4" type="video/mp4" />
               </video>
-              <figcaption>Moving an arm near the motor to check the frame's flex.</figcaption>
+              <figcaption>
+                <span class="fig-title">V1 arm-tip flex inspection</span>
+                <span class="fig-desc">Moving an outer arm near the motor mount by hand to observe deflection in the joined frame.</span>
+              </figcaption>
             </figure>
             <p>
               The flight controller was also a little off center. I couldn't secure it well with
@@ -633,33 +641,45 @@ esc.writeMicroseconds(pulse);</code></pre>
               I'm also working out where the electronics sit, how much wire they need and how I can
               reach the connections before closing the frame's center bay.
             </p>
-            <figure class="figure figure--pair">
-              <img
-                alt="A 2200 mAh battery, ESC and flight controller laid out on a desk next to a tape measure."
-                data-zoom=""
-                decoding="async"
-                height="1067"
-                loading="lazy"
-                src="../assets/img/drone-v2-layout-800.webp"
-                width="800"
-              />
-              <video
-                aria-label="Close-up of wiring inside the center bay of the black printed frame."
-                controls=""
-                data-poster="../assets/video/drone-v2-bench-poster.webp"
-                data-study-video=""
-                loop=""
-                muted=""
-                playsinline=""
-                preload="none"
-              >
-                <source src="../assets/video/drone-v2-bench.mp4" type="video/mp4" />
-              </video>
-              <figcaption class="mono">
-                Measuring wire lengths while laying out the electronics, then wiring them into the
-                frame's center bay.
-              </figcaption>
-            </figure>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="A 2200 mAh battery, ESC and flight controller laid out on a desk next to a tape measure."
+                    data-zoom=""
+                    decoding="async"
+                    height="1067"
+                    loading="lazy"
+                    src="../assets/img/drone-v2-layout-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">V2 bench layout and wire sizing</span>
+                  <span class="fig-desc">Laying out the 2200 mAh 3S battery, ESC and flight controller next to a tape measure to size wire runs before soldering.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media">
+                  <video
+                    aria-label="Close-up of wiring inside the center bay of the black printed frame."
+                    controls=""
+                    data-poster="../assets/video/drone-v2-bench-poster.webp"
+                    data-study-video=""
+                    loop=""
+                    muted=""
+                    playsinline=""
+                    preload="none"
+                  >
+                    <source src="../assets/video/drone-v2-bench.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="fig-title">Center-bay wiring fit</span>
+                  <span class="fig-desc">Routing and checking connections inside the printed PLA frame's center bay before closing the housing.</span>
+                </figcaption>
+              </figure>
+            </div>
             <figure class="figure">
               <img
                 alt="Drone V2 on a workbench: black printed frame, orange propellers and the radio transmitter beside it."
@@ -675,7 +695,10 @@ esc.writeMicroseconds(pulse);</code></pre>
                 "
                 width="1600"
               />
-              <figcaption class="mono">V2 assembled, with its transmitter.</figcaption>
+              <figcaption>
+                <span class="fig-title">Assembled Drone V2</span>
+                <span class="fig-desc">Printed PLA frame with orange propellers beside the radio transmitter.</span>
+              </figcaption>
             </figure>
             <p>
               The frame and electronics are assembled. Next I need to check self-leveling, then add

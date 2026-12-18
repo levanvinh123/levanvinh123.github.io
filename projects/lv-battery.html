@@ -13,7 +13,7 @@
       property="og:image"
       content="https://levanvinh123.github.io/assets/img/lv-battery-v8-1600.webp"
     />
-    <meta name="theme-color" content="#090a0d" />
+    <meta name="theme-color" content="#06080f" />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <script>
       // set the theme before anything paints, so there is no flash of the wrong colours
@@ -26,12 +26,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="../assets/css/site.css?v=3aa2e362" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=e7ebde43" />
-    <link rel="stylesheet" href="../assets/css/lv-battery.css?v=b950f210" />
-    <script src="../assets/js/site.js?v=b353f8c9" defer></script>
+    <link rel="stylesheet" href="../assets/css/site.css?v=f71135b9" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=1323b5c6" />
+    <link rel="stylesheet" href="../assets/css/lv-battery.css?v=1240c6ad" />
+    <script src="../assets/js/site.js?v=5dcce7d8" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -41,8 +41,8 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../index.html#lv-battery">Projects</a>
-            <a href="../index.html#projects">More Projects</a>
+            <a href="../index.html#lv-battery">Current Projects</a>
+            <a href="../index.html#projects">Main Projects</a>
             <a href="../index.html#about">About</a>
             <a href="../index.html#contact">Contact</a>
             <a class="button" href="../assets/VinhLe-Resume.pdf">Resume</a>
@@ -222,8 +222,8 @@
                 "
               />
               <figcaption>
-                The preliminary concept used a hinged lid and toggle latch, before the mounting
-                arrangement was settled.
+                <span class="fig-title">Preliminary hinged-lid concept</span>
+                <span class="fig-desc">Initial layout with a toggle latch before the chassis mounting arrangement was settled.</span>
               </figcaption>
             </figure>
           </section>
@@ -254,7 +254,10 @@
                     ../assets/img/lv-prototype-early-1600.webp 1600w
                   "
                 />
-                <figcaption>Early printed fit prototype, with the lid removed.</figcaption>
+                <figcaption>
+                  <span class="fig-title">Early printed fit prototype</span>
+                  <span class="fig-desc">Red test print with the lid removed to check cell and board space by hand.</span>
+                </figcaption>
               </figure>
               <figure class="prototype-image prototype-image--native">
                 <img
@@ -269,7 +272,10 @@
                     ../assets/img/lv-v5-fit-reference-1600.webp 807w
                   "
                 />
-                <figcaption>V5 assembly with the cells, spacers, fuse board and lid.</figcaption>
+                <figcaption>
+                  <span class="fig-title">V5 assembly CAD reference</span>
+                  <span class="fig-desc">Cells, spacers, fuse board and lid shown in their saved layout.</span>
+                </figcaption>
               </figure>
             </div>
             <p>
@@ -304,8 +310,8 @@
                 "
               />
               <figcaption>
-                The thin-neck busbar concept was smaller in the layout, but difficult to manufacture
-                with the tools available.
+                <span class="fig-title">Thin-neck busbar concept</span>
+                <span class="fig-desc">Compact layout using integrated fusible necks, dropped because it was hard to make reliably with available tools.</span>
               </figcaption>
             </figure>
             <figure class="figure">
@@ -318,9 +324,9 @@
                 src="../assets/img/lv-fusible-calc-1600.webp"
                 width="1050"
               />
-              <figcaption class="mono">
-                Sizing the fusible link for design 2: neck width for a 1 s clearing time at 20, 25
-                and 30 A.
+              <figcaption>
+                <span class="fig-title">Fusible-link width calculation</span>
+                <span class="fig-desc">Hand calculation sizing the pure-nickel neck for a 1 s clearing time at 20, 25 and 30 A.</span>
               </figcaption>
             </figure>
             <h3 id="fuses">Putting the fuses on a board</h3>
@@ -357,43 +363,67 @@
                 alt="Early battery CAD with nine fuse positions on a board above the cells."
               />
               <figcaption>
-                The early board placement, before working through the routing shown below.
+                <span class="fig-title">Early fuse-board placement</span>
+                <span class="fig-desc">Nine SMD fuse positions checked in CAD above the cells before Altium routing.</span>
               </figcaption>
             </figure>
             <p>
               I kept the fuses accessible from above. The layout still needs checking against the
               actual wire sizes, soldering access and enclosure clearances.
             </p>
-            <figure class="figure figure--trio">
-              <img
-                alt="3D view of the fuse board: nine fuses F1 to F9, cell pads B1+ to B9+, a balance connector and the POS+ output."
-                data-zoom=""
-                decoding="async"
-                height="802"
-                loading="lazy"
-                src="../assets/img/lv-fuse-board-800.webp"
-                width="472"
-              />
-              <img
-                alt="2D layout of the fuse board: fuses F1 to F9 between cell pads, balance pads and the POS+ output."
-                data-zoom=""
-                decoding="async"
-                height="710"
-                loading="lazy"
-                src="../assets/img/lv-fuse-board-2d-800.webp"
-                width="371"
-              />
-              <img
-                alt="Schematic of the fuse board: nine fuses between cell terminals B1 to B9, the balance wire and the positive terminal."
-                data-zoom=""
-                decoding="async"
-                height="562"
-                loading="lazy"
-                src="../assets/img/lv-fuse-schematic-800.webp?v=5ca286d9"
-                width="1065"
-              />
-              <figcaption class="mono">The board in 3D, its layout, and the schematic.</figcaption>
-            </figure>
+            <div class="figure-grid figure-grid--trio">
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="3D view of the fuse board: nine fuses F1 to F9, cell pads B1+ to B9+, a balance connector and the POS+ output."
+                    data-zoom=""
+                    decoding="async"
+                    height="802"
+                    loading="lazy"
+                    src="../assets/img/lv-fuse-board-800.webp"
+                    width="472"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Fuse board 3D assembly</span>
+                  <span class="fig-desc">Top-accessible board with nine individual cell fuses (F1 to F9), cell pads (B1+ to B9+), balance connector and POS+ output.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="2D layout of the fuse board: fuses F1 to F9 between cell pads, balance pads and the POS+ output."
+                    data-zoom=""
+                    decoding="async"
+                    height="710"
+                    loading="lazy"
+                    src="../assets/img/lv-fuse-board-2d-800.webp"
+                    width="371"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Two-layer PCB routing</span>
+                  <span class="fig-desc">Altium 2D board layout routing each cell pad through its fuse toward the balance pads and positive bus.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Schematic of the fuse board: nine fuses between cell terminals B1 to B9, the balance wire and the positive terminal."
+                    data-zoom=""
+                    decoding="async"
+                    height="562"
+                    loading="lazy"
+                    src="../assets/img/lv-fuse-schematic-800.webp?v=5ca286d9"
+                    width="1065"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Fuse board schematic</span>
+                  <span class="fig-desc">Electrical schematic connecting cell terminals B1 to B9 through individual fuses to the balance header and main positive terminal.</span>
+                </figcaption>
+              </figure>
+            </div>
             <p>
               The earlier fuse-board layout measured 90×82×71.5 mm, about 42% less enclosure volume
               than the initial 102×104×86 mm concept. That comparison is between those two earlier
@@ -492,7 +522,10 @@
                     ../assets/img/lv-prototype-interior-old-1600.webp 1600w
                   "
                 />
-                <figcaption>Earlier blue enclosure interior.</figcaption>
+                <figcaption>
+                  <span class="fig-title">Earlier blue enclosure interior</span>
+                  <span class="fig-desc">First interior print used to check connector openings and cell clearance.</span>
+                </figcaption>
               </figure>
               <figure class="prototype-image">
                 <img
@@ -507,7 +540,10 @@
                     ../assets/img/lv-prototype-interior-new-1600.webp 1600w
                   "
                 />
-                <figcaption>Revised interior and lid-support features.</figcaption>
+                <figcaption>
+                  <span class="fig-title">Revised enclosure interior</span>
+                  <span class="fig-desc">Updated walls and lid-support features from the second print pass.</span>
+                </figcaption>
               </figure>
             </div>
             <h3 id="wire-clearance">Leaving room above the cells</h3>
@@ -534,8 +570,8 @@
                 width="713"
               />
               <figcaption>
-                V10 with the case and lid transparent. The board sits above the cells, while the lid
-                projections extend into the pack.
+                <span class="fig-title">V10 transparent enclosure view</span>
+                <span class="fig-desc">Fuse board positioned above the cells with lid projections reaching down toward the spacer assembly.</span>
               </figcaption>
             </figure>
             <h3 id="connector-mounts">Giving the connectors their own support</h3>
@@ -568,7 +604,8 @@
                   width="1016"
                 />
                 <figcaption>
-                  Top view with the JST-XH at the left of the board and the XT60 at the case wall.
+                  <span class="fig-title">V10 connector layout</span>
+                  <span class="fig-desc">Top view with the JST-XH balance header beside the board and the flanged XT60 at the case wall.</span>
                 </figcaption>
               </figure>
               <figure class="figure lv-cad-view">
@@ -587,8 +624,8 @@
                   width="1024"
                 />
                 <figcaption>
-                  The empty case shows the internal mounting seats and the space around the
-                  connector area.
+                  <span class="fig-title">Empty V10 case features</span>
+                  <span class="fig-desc">Internal mounting seats, connector clearance and the lid flange opening.</span>
                 </figcaption>
               </figure>
             </div>
@@ -614,7 +651,10 @@
                 "
                 width="1087"
               />
-              <figcaption>The TPU support underneath the pack.</figcaption>
+              <figcaption>
+                <span class="fig-title">Bottom TPU cell support</span>
+                <span class="fig-desc">U-shaped lower pad designed to cushion and seat the cell-and-spacer stack inside the case.</span>
+              </figcaption>
             </figure>
             <h3 id="lid-retention">Using the lid to hold the pack in place</h3>
             <p>
@@ -643,8 +683,8 @@
                 width="1101"
               />
               <figcaption>
-                The underside of the lid shows the two retention projections and the corner screw
-                holes.
+                <span class="fig-title">V10 lid underside</span>
+                <span class="fig-desc">Two retention projections aimed at the spacer frame and four corner screw holes for gasket compression.</span>
               </figcaption>
             </figure>
             <p>
@@ -680,7 +720,10 @@
                     ../assets/img/lv-prototype-mounted-1600.webp 1600w
                   "
                 />
-                <figcaption>Printed electrical enclosure and battery mounting frame.</figcaption>
+                <figcaption>
+                  <span class="fig-title">Mounted enclosure prototype</span>
+                  <span class="fig-desc">Printed electrical enclosure paired with the battery mounting frame below it.</span>
+                </figcaption>
               </figure>
               <figure class="prototype-image">
                 <img
@@ -695,7 +738,10 @@
                     ../assets/img/lv-prototype-electrical-1600.webp 1600w
                   "
                 />
-                <figcaption>Electrical enclosure prototype.</figcaption>
+                <figcaption>
+                  <span class="fig-title">Electrical enclosure prototype</span>
+                  <span class="fig-desc">LV electronics box with integrated mounting features.</span>
+                </figcaption>
               </figure>
               <figure class="prototype-image">
                 <img
@@ -710,7 +756,10 @@
                     ../assets/img/lv-prototype-mount-side-1600.webp 1600w
                   "
                 />
-                <figcaption>Side view of the mounting arrangement.</figcaption>
+                <figcaption>
+                  <span class="fig-title">Side view of the removable mount</span>
+                  <span class="fig-desc">Battery enclosure positioned below the LV electronics box on the printed frame.</span>
+                </figcaption>
               </figure>
             </div>
             <p>

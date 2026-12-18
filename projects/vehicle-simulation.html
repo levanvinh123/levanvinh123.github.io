@@ -9,7 +9,7 @@
       content="How I rebuilt our FSAE team's lap and powertrain simulation: a quasi-steady-state solver, a battery model fitted to test logs, every input traced to a source, and checks against real data."
     />
     <meta property="og:title" content="Vehicle Simulation Revamp · Vinh Le" />
-    <meta name="theme-color" content="#090a0d" />
+    <meta name="theme-color" content="#06080f" />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <script>
       // set the theme before anything paints, so there is no flash of the wrong colours
@@ -22,11 +22,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="../assets/css/site.css?v=3aa2e362" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=e7ebde43" />
-    <script src="../assets/js/site.js?v=b353f8c9" defer></script>
+    <link rel="stylesheet" href="../assets/css/site.css?v=f71135b9" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=1323b5c6" />
+    <script src="../assets/js/site.js?v=5dcce7d8" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -36,8 +36,8 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../index.html#lv-battery">Projects</a>
-            <a href="../index.html#projects">More Projects</a>
+            <a href="../index.html#lv-battery">Current Projects</a>
+            <a href="../index.html#projects">Main Projects</a>
             <a href="../index.html#about">About</a>
             <a href="../index.html#contact">Contact</a>
             <a class="button" href="../assets/VinhLe-Resume.pdf">Resume</a>
@@ -178,11 +178,25 @@
               to compare.
             </p>
             <figure class="figure sim-shot">
-              <img data-zoom="" loading="lazy" decoding="async"
-                src="../assets/img/sim-ui-overview-1600.webp"
-                srcset="../assets/img/sim-ui-overview-800.webp 800w, ../assets/img/sim-ui-overview-1600.webp 1600w"
-                sizes="(max-width:900px) 100vw, 65vw" alt="The sim's Overview page: a sidebar of pages, the scenario chips and Run button on top, and result tiles for lap time, energy, endurance, power limit, temperature, acceleration and skidpad" />
-              <figcaption>The Overview page after a run. The tiles are the numbers I check first: lap time, energy per lap, laps finished, power limit, pack temperature, acceleration, skidpad, efficiency score and total points.</figcaption>
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                controls
+                data-study-video=""
+                preload="metadata"
+                width="1440"
+                height="1024"
+                poster="../assets/video/sim-track-replay-poster.webp"
+                aria-label="The sim's Overview page driving one full endurance lap around the course with live speed, pack power, lateral and longitudinal g-loads, active limit indicator and nine race summary tiles."
+              >
+                <source src="../assets/video/sim-track-replay.mp4" type="video/mp4" />
+              </video>
+              <figcaption>
+                <span class="fig-title">Overview page and live lap replay</span>
+                <span class="fig-desc">The blue dot drives the race-strategy lap while the hollow dot shows the car's physical limit, alongside the nine numbers I check first after a run.</span>
+              </figcaption>
             </figure>
             <p>
               A number is only useful if you know what it means and which way is better, so every tile
@@ -3570,18 +3584,41 @@ L 215.357148 149.398305
 <!-- /code:engine -->
             <p class="code-note">Shortened from <code>app/engine.py</code>.</p>
             <figure class="figure sim-shot">
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                controls
+                data-study-video=""
+                preload="metadata"
+                width="1664"
+                height="960"
+                poster="../assets/video/sim-flowmap-poster.webp"
+                aria-label="Animated flow map of the sim: inputs, models, lap solver, battery, events and the website, connected by forward and feedback arrows."
+              >
+                <source src="../assets/video/sim-flowmap.mp4" type="video/mp4" />
+              </video>
+              <figcaption>
+                <span class="fig-title">System architecture map</span>
+                <span class="fig-desc">The technical reference starts with how every model feeds the next, including the calibration and 22-lap power-limit feedback loops.</span>
+              </figcaption>
+            </figure>
+            <figure class="figure sim-shot">
               <img
                 data-zoom=""
                 loading="lazy"
                 decoding="async"
-                src="../assets/img/sim-ui-flowmap-1600.webp"
-                srcset="../assets/img/sim-ui-flowmap-800.webp 800w, ../assets/img/sim-ui-flowmap-1600.webp 1600w"
+                width="1600"
+                height="1111"
+                src="../assets/img/sim-code-solver-1600.webp"
+                srcset="../assets/img/sim-code-solver-800.webp 800w, ../assets/img/sim-code-solver-1600.webp 1600w"
                 sizes="(max-width:900px) 100vw, 65vw"
-                alt="Flow map of the sim: inputs, models, lap solver, battery, events and the website, connected by arrows"
+                alt="Built-in Code tab showing the lapsim Python module list on the left and lapsim/solver.py on the right."
               />
               <figcaption>
-                The "Inside the sim" page starts with a map of how every part feeds the next. Each box
-                opens the explanation for that part.
+                <span class="fig-title">Built-in Python code browser</span>
+                <span class="fig-desc">The Code tab lets teammates browse each Python module directly beside its plain-language description (<code>lapsim/solver.py</code> shown).</span>
               </figcaption>
             </figure>
             <figure class="figure sim-shot">

@@ -9,33 +9,36 @@
 /* Light is the default. site.js sets data-theme on <html> from the saved choice
    or the system setting, and the toggle in the header flips it. */
 :root {
-  --paper: #f4f6f9; /* crisp machined light background */
-  --paper-2: #e9edf3; /* cool alternate section background */
-  --surface: rgb(255 255 255 / 0.78); /* translucent glass cards */
-  --ink: #0f131a; /* main text */
-  --ink-2: #3d4554; /* body text */
-  --muted: #657082; /* small print */
-  --line: rgb(15 19 26 / 0.12);
-  --grid-line: rgb(15 19 26 / 0.035);
-  --accent: #e8550c; /* high-contrast safety orange */
-  --accent-ink: #c24204;
-  --night: #090a0d; /* deep obsidian photo chapters and footer */
-  --on-night: #f3f5f8;
-  --on-night-muted: #9aa3b2;
-  --glass-hi: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  --paper: #ffffff; /* crisp pure white background */
+  --paper-2: #f3f6fb; /* cool starlight alternate section background */
+  --surface: rgb(255 255 255 / 0.86);
+  --ink: #090b10; /* deep black ink */
+  --ink-2: #242b38; /* high-contrast body text */
+  --muted: #586377; /* secondary text */
+  --line: rgb(9 11 16 / 0.11);
+  --grid-line: rgb(9 11 16 / 0.03);
+  --accent: #2563eb; /* deep cobalt space-blue */
+  --accent-ink: #1d4ed8;
+  --accent-2: #38bdf8; /* stellar cyan-blue */
+  --space-gradient: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+  --night: #06080f; /* deep space black */
+  --on-night: #f8fafc;
+  --on-night-muted: #94a3b8;
+  --glass-hi: inset 0 1px 0 rgb(255 255 255 / 0.72);
   --glow:
-    0 0 0 1px color-mix(in srgb, var(--accent) 80%, transparent),
-    0 16px 38px -16px color-mix(in srgb, var(--accent) 55%, transparent);
+    0 0 0 1px color-mix(in srgb, var(--accent) 75%, transparent),
+    0 16px 38px -16px color-mix(in srgb, var(--accent) 50%, transparent);
 
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
 
-  --step--1: 0.85rem;
-  --step-0: clamp(1.06rem, 1.01rem + 0.25vw, 1.16rem);
-  --step-1: 1.32rem;
-  --step-2: clamp(1.5rem, 1.2rem + 1.15vw, 1.95rem);
-  --step-3: clamp(2.25rem, 1.5rem + 2.9vw, 3.5rem);
-  --step-4: clamp(3rem, 1.4rem + 6.4vw, 6.8rem);
+  --step--1: 0.9rem;
+  --step-0: clamp(1.02rem, 0.98rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.18rem, 1.1rem + 0.35vw, 1.32rem);
+  --step-2: clamp(1.55rem, 1.25rem + 1.1vw, 2rem);
+  --step-3: clamp(2.3rem, 1.55rem + 2.8vw, 3.45rem);
+  --step-4: clamp(3.1rem, 1.5rem + 6vw, 6.5rem);
 
   --gutter: clamp(20px, 4vw, 48px);
   --max: 1240px;
@@ -46,18 +49,20 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #090a0d;
-  --paper-2: #0f1116;
-  --surface: rgb(20 23 30 / 0.68);
-  --ink: #f3f5f8;
-  --ink-2: #b8bec9;
-  --muted: #7c8492;
-  --line: rgb(255 255 255 / 0.11);
-  --grid-line: rgb(255 255 255 / 0.03);
-  --accent: #ff6b1a;
-  --accent-ink: #ff8a47;
-  --night: #060709;
-  --glass-hi: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --paper: #040509;
+  --paper-2: #080b12;
+  --surface: rgb(10 14 24 / 0.8);
+  --ink: #f8fafc;
+  --ink-2: #cbd5e1;
+  --muted: #8492a8;
+  --line: rgb(248 250 252 / 0.1);
+  --grid-line: rgb(248 250 252 / 0.02);
+  --accent: #3b82f6;
+  --accent-ink: #60a5fa;
+  --accent-2: #38bdf8;
+  --space-gradient: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+  --night: #030408;
+  --glass-hi: inset 0 1px 0 rgb(255 255 255 / 0.07);
   color-scheme: dark;
 }
 
@@ -231,9 +236,10 @@ a:hover {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  font-family: var(--font-display);
   font-size: clamp(1.5rem, 1.2rem + 0.7vw, 1.85rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   text-decoration: none;
 }
 .wordmark:hover {
@@ -248,7 +254,7 @@ a:hover {
   bottom: 5px;
   height: 3px;
   border-radius: 2px;
-  background: var(--accent);
+  background: var(--space-gradient);
   transition: box-shadow 0.25s;
 }
 .wordmark:hover::after {
@@ -550,8 +556,8 @@ a:hover {
     box-shadow 0.25s;
 }
 .lightbox button:hover {
-  border-color: #f26a22;
-  box-shadow: 0 0 16px -2px #f26a22;
+  border-color: var(--accent);
+  box-shadow: 0 0 16px -2px var(--accent);
 }
 
 /* 7. Footer ---------------------------------------------------------------- */
@@ -577,15 +583,15 @@ a:hover {
   font-weight: 600;
   color: var(--on-night);
   text-decoration: none;
-  border-bottom: 2px solid #f26a22;
+  border-bottom: 2px solid var(--accent);
   padding-bottom: 4px;
   transition:
     color 0.2s,
     text-shadow 0.3s;
 }
 .site-footer__mail:hover {
-  color: #ff9259;
-  text-shadow: 0 0 22px rgb(242 106 34 / 0.6);
+  color: var(--accent-ink);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 .site-footer__icon {
   width: 19px;
@@ -595,7 +601,7 @@ a:hover {
 .site-footer__icon--mail {
   width: 26px;
   height: 26px;
-  color: #f26a22;
+  color: var(--accent);
 }
 .site-footer__links {
   display: flex;
@@ -628,7 +634,7 @@ a:hover {
 .site-footer__links a:hover {
   color: #fff;
   border-color: var(--accent);
-  background: rgb(255 107 26 / 0.12);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
   box-shadow: var(--glow);
   transform: translateY(-2px);
 }
@@ -683,6 +689,12 @@ h4 {
   font-family: var(--font-sans);
   letter-spacing: 0;
 }
+.index-num,
+.prose h2 .mono,
+.rail .mono {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
 .codewin,
 .codewin .mono,
 .codewin__code {
@@ -728,7 +740,7 @@ h4 {
 
 /* Paragraph hover: illuminate the text itself, with no background rectangle. */
 @media (hover: hover) and (pointer: fine) {
-  main p:not(.mono):not(.meta):not(.label):not(.build-card__cap):not(.build-card__media-count),
+  main p:not(.mono):not(.meta):not(.label):not(.build-card__cap):not(.build-card__media-count):not(.reference-note):not(.eq-name):not(.eq-where):not(.snap-playback-note),
   .prose li,
   .site-footer p {
     transition:
@@ -736,7 +748,7 @@ h4 {
       text-shadow 0.24s ease;
   }
   main
-    p:not(.mono):not(.meta):not(.label):not(.build-card__cap):not(.build-card__media-count):hover,
+    p:not(.mono):not(.meta):not(.label):not(.build-card__cap):not(.build-card__media-count):not(.reference-note):not(.eq-name):not(.eq-where):not(.snap-playback-note):hover,
   .prose li:hover,
   .site-footer p:hover {
     transform: translateX(4px);
@@ -803,15 +815,15 @@ h4 {
 }
 
 :root {
-  --font-reading: "Source Sans 3", system-ui, sans-serif;
+  --font-reading: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.028em;
 }
 .prose p,
 .prose li,
@@ -819,20 +831,20 @@ h4 {
 .tile > p:not(.meta),
 .section-head > p {
   font-family: var(--font-reading);
-  font-size: 1.2rem;
-  line-height: 1.6;
+  font-size: 1.1rem;
+  line-height: 1.72;
 }
 
-/* Static ambient light adds depth without changing media or text colors. */
+/* Deep space nebula gradient field: cobalt blue into stellar cyan. */
 :root {
-  --ambient-cool: rgb(67 108 157 / 0.065);
-  --ambient-warm: rgb(181 105 60 / 0.045);
-  --ambient-line: rgb(15 19 26 / 0.022);
+  --ambient-cool: rgb(37 99 235 / 0.075);
+  --ambient-warm: rgb(56 189 248 / 0.055);
+  --ambient-line: rgb(9 11 16 / 0.02);
 }
 :root[data-theme="dark"] {
-  --ambient-cool: rgb(69 107 157 / 0.1);
-  --ambient-warm: rgb(193 108 65 / 0.065);
-  --ambient-line: rgb(255 255 255 / 0.018);
+  --ambient-cool: rgb(29 78 216 / 0.075);
+  --ambient-warm: rgb(14 165 233 / 0.038);
+  --ambient-line: rgb(248 250 252 / 0.014);
 }
 body {
   background-color: var(--paper);

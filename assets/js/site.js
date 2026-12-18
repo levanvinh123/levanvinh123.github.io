@@ -34,7 +34,7 @@ function initThemeToggle() {
     document.querySelectorAll("img[data-light-src]").forEach((img) => {
       img.src = isDark ? img.dataset.darkSrc : img.dataset.lightSrc;
     });
-    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#090a0d" : "#f4f6f9");
+    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#06080f" : "#ffffff");
   };
   syncTheme();
   button.addEventListener("click", () => {
@@ -209,10 +209,18 @@ function initLightbox() {
     const slideCap = figure?.dataset.cap;
     const single =
       figure && figure.querySelectorAll("img").length === 1 && !figure.classList.contains("pic");
+    const formatCaption = (fig) => {
+      const capEl = fig?.querySelector("figcaption");
+      if (!capEl) return "";
+      const title = capEl.querySelector(".fig-title")?.textContent.replace(/\s+/g, " ").trim();
+      const desc = capEl.querySelector(".fig-desc")?.textContent.replace(/\s+/g, " ").trim();
+      if (title && desc) return `${title}: ${desc}`;
+      return capEl.textContent.replace(/\s+/g, " ").trim();
+    };
     caption.textContent =
       img.getAttribute("aria-label") ||
       slideCap ||
-      (single ? figure.querySelector("figcaption")?.textContent || img.alt : img.alt);
+      (single ? formatCaption(figure) || img.alt : img.alt);
   };
 
   images.forEach((img) => {

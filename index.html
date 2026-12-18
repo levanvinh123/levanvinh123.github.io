@@ -18,7 +18,7 @@
       content="https://levanvinh123.github.io/assets/img/drone-v2-1600.webp"
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#090a0d" />
+    <meta name="theme-color" content="#06080f" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <script>
       // set the theme before anything paints, so there is no flash of the wrong colours
@@ -31,23 +31,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="assets/css/site.css?v=3aa2e362" />
-    <link rel="stylesheet" href="assets/css/home.css?v=b33bd045" />
+    <link rel="stylesheet" href="assets/css/site.css?v=f71135b9" />
+    <link rel="stylesheet" href="assets/css/home.css?v=5d1bee39" />
     <link rel="stylesheet" href="assets/css/project-notes.css?v=243c45b9" />
-    <script src="assets/js/site.js?v=b353f8c9" defer></script>
+    <script src="assets/js/site.js?v=5dcce7d8" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header site-header--over-hero">
       <div class="wrap site-header__inner">
-        <a class="wordmark" href="./">Vinh Le</a>
+        <a class="wordmark" href="index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="#lv-battery">Projects</a>
-            <a href="#projects">More Projects</a>
+            <a href="#lv-battery">Current Projects</a>
+            <a href="#projects">Main Projects</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
             <a class="button" href="assets/VinhLe-Resume.pdf">Resume</a>
@@ -148,19 +148,19 @@
             <a class="button button--ghost" href="assets/VinhLe-Resume.pdf">Resume (PDF)</a>
           </div>
           <nav class="now" aria-label="What I'm working on now">
-            <span class="now__label mono">Right now</span>
-            <a href="#lv-battery"
-              ><strong>LV battery pack</strong
-              ><span class="status status--live">Enclosure prototypes printed</span></a
-            >
-            <a href="#cone"
-              ><strong>Fire and emissions lab</strong
-              ><span class="status status--live">Adding sensors to the DAQ</span></a
-            >
-            <a href="#drone"
-              ><strong>Drone V2</strong
-              ><span class="status status--live">GPS and compass going in</span></a
-            >
+            <span class="now__label">Right now</span>
+            <a href="#lv-battery">
+              <strong>LV battery pack</strong>
+              <span class="status status--live">Enclosure prototypes printed</span>
+            </a>
+            <a href="#cone">
+              <strong>Fire and emissions lab</strong>
+              <span class="status status--live">Adding sensors to the DAQ</span>
+            </a>
+            <a href="#drone">
+              <strong>Drone V2</strong>
+              <span class="status status--live">GPS and compass going in</span>
+            </a>
           </nav>
         </div>
       </section>
@@ -347,8 +347,8 @@
 
       <!-- Vehicle simulation: team-derived rebuild, with validation limits -->
       <section class="section sim" id="simulation" aria-labelledby="sim-title">
-        <div class="wrap">
-          <div class="section-head">
+        <div class="wrap sim__body">
+          <div class="sim__content">
             <p class="label team-affiliation">
               <img
                 class="team-logo"
@@ -359,41 +359,103 @@
               /><span>Iowa State Formula SAE · simulation development</span>
             </p>
             <h2 id="sim-title">Vehicle Simulation Revamp</h2>
-            <p>
+            <p class="sim__lead">
               I started by debugging our team's Python vehicle simulator, and that grew into
               rebuilding the lap and powertrain model. Every input now has a source, each part is
               checked against CR30's test logs, and it runs as a local web app where a full 22-lap
               endurance takes about 10 seconds.
             </p>
-          </div>
-          <ol class="sim-flow" aria-label="Rebuilt simulation workflow">
-            <li><strong>Track</strong><span>curvature and speed limits</span></li>
-            <li><strong>Grip</strong><span>downforce and combined loads</span></li>
-            <li><strong>Powertrain</strong><span>torque, power and losses</span></li>
-            <li><strong>Battery</strong><span>voltage, energy and heat</span></li>
-            <li><strong>Validation</strong><span>log replay and limitations</span></li>
-          </ol>
-          <div class="sim-revamp-summary">
-            <div>
-              <h3>From assumptions to evidence</h3>
-              <p>
-                All 72 inputs have a source and a status, and nothing is tuned to match the lap
-                time. The battery model matches CR30's pack voltage to within 2.3% on test logs that
-                weren't used to set its parameters.
-              </p>
+            <div class="sim-revamp-summary">
+              <div>
+                <h3>From assumptions to evidence</h3>
+                <p>
+                  All 72 inputs have a source and status, and nothing is tuned to match lap time.
+                  The battery model matches CR30's pack voltage to within 2.3% on held-out logs.
+                </p>
+              </div>
+              <div>
+                <h3>Validation is still in progress</h3>
+                <p>
+                  Motor energy is off by up to about 20%, acceleration times are about 25% shorter
+                  than the real car's, and tyre grip is an estimate waiting on test data.
+                </p>
+              </div>
             </div>
-            <div>
-              <h3>Validation is still in progress</h3>
-              <p>
-                Motor energy is still off by up to about 20%, the model predicts acceleration times
-                about 25% shorter than the real car's, and tyre grip is an estimate. Those need
-                better test data, which is the next step.
-              </p>
+            <a class="button" href="projects/vehicle-simulation.html"
+              >Explore the rebuild <span aria-hidden="true">→</span></a
+            >
+          </div>
+
+          <div class="sim-showcase">
+            <figure class="sim-showcase__lead">
+              <div class="sim-showcase__frame">
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  data-autoplay
+                  data-zoom
+                  width="1440"
+                  height="1024"
+                  poster="assets/video/sim-track-replay-poster.webp"
+                  aria-label="CR30 endurance simulation Overview screen driving a full lap around the Michigan course with live speed, pack power, lateral and longitudinal g-loads, and active grip or power limits."
+                >
+                  <source src="assets/video/sim-track-replay.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <figcaption>
+                <span class="fig-title">Live endurance lap replay</span>
+                <span class="fig-desc">Race driver (blue dot) and physical limit (hollow dot) with live speed, power and g-loads.</span>
+              </figcaption>
+            </figure>
+
+            <div class="sim-showcase__pair">
+              <figure class="sim-showcase__item">
+                <div class="sim-showcase__frame">
+                  <video
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    data-autoplay
+                    data-zoom
+                    poster="assets/video/sim-flowmap-poster.webp"
+                    aria-label="Animated system architecture map of the simulator showing data flowing between parameters, course drawing, test logs, tyres and aero, powertrain, track curvature, calibration, lap solver, race strategy, battery and event scoring."
+                  >
+                    <source src="assets/video/sim-flowmap.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="fig-title">Model architecture</span>
+                </figcaption>
+              </figure>
+
+              <figure class="sim-showcase__item">
+                <div class="sim-showcase__frame">
+                  <img
+                    src="assets/img/sim-code-solver-800.webp"
+                    srcset="
+                      assets/img/sim-code-solver-800.webp   800w,
+                      assets/img/sim-code-solver-1600.webp 1600w
+                    "
+                    sizes="(max-width: 900px) 100vw, 28vw"
+                    width="1600"
+                    height="1111"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="Built-in Python code explorer showing the lapsim module list on the left and lapsim/solver.py forward-backward integration and battery simulation loop on the right."
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Python solver (<code>lapsim/solver.py</code>)</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
-          <a class="button" href="projects/vehicle-simulation.html"
-            >Explore the rebuild <span aria-hidden="true">→</span></a
-          >
         </div>
       </section>
 
@@ -1029,10 +1091,10 @@
       <!-- About and interests -->
       <section class="section section--alt" id="about" aria-labelledby="about-title">
         <div class="wrap about__grid">
-          <div class="section-head">
-            <h2 id="about-title">About me</h2>
-          </div>
           <div class="about__text">
+            <div class="section-head">
+              <h2 id="about-title">About me</h2>
+            </div>
             <p>
               I grew up in Da Nang, Vietnam, and I'm now studying mechanical engineering in the
               Honors Program at Iowa State University. I expect to graduate in May 2029.
@@ -1064,10 +1126,12 @@
               <li>Electronics</li>
               <li>Manufacturing</li>
             </ul>
+          </div>
+          <div class="about__skills">
             <dl class="skills">
               <div>
                 <dt>Design</dt>
-                <dd>
+                <dd class="tool-list">
                   <span class="tool-label"
                     ><img
                       src="assets/icons/solidworks.svg"
@@ -1186,7 +1250,7 @@
                       width="16"
                       height="16"
                       alt=""
-                      aria-hidden="true"
+                    aria-hidden="true"
                     />Excel</span
                   ><span class="tool-label"
                     ><img

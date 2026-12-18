@@ -13,7 +13,7 @@
       property="og:image"
       content="https://levanvinh123.github.io/assets/img/lab-cone-1600.webp"
     />
-    <meta name="theme-color" content="#090a0d" />
+    <meta name="theme-color" content="#06080f" />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <script>
       // set the theme before anything paints, so there is no flash of the wrong colours
@@ -26,11 +26,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="../assets/css/site.css?v=3aa2e362" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=e7ebde43" />
-    <script src="../assets/js/site.js?v=b353f8c9" defer></script>
+    <link rel="stylesheet" href="../assets/css/site.css?v=f71135b9" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=1323b5c6" />
+    <script src="../assets/js/site.js?v=5dcce7d8" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -40,8 +40,8 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../index.html#lv-battery">Projects</a>
-            <a href="../index.html#projects">More Projects</a>
+            <a href="../index.html#lv-battery">Current Projects</a>
+            <a href="../index.html#projects">Main Projects</a>
             <a href="../index.html#about">About</a>
             <a href="../index.html#contact">Contact</a>
             <a class="button" href="../assets/VinhLe-Resume.pdf">Resume</a>
@@ -186,9 +186,9 @@
                 "
                 width="1600"
               />
-              <figcaption class="mono">
-                The setup as it is now: duct on the extrusion frames, analyzers on the right, the
-                DAQ desk in the middle.
+              <figcaption>
+                <span class="fig-title">Lab setup overview</span>
+                <span class="fig-desc">Exhaust duct on aluminum extrusion frames, gas analyzers on the right and the DAQ desk in the middle.</span>
               </figcaption>
             </figure>
             <p>
@@ -240,32 +240,44 @@
               weighed before and after the test. Comparing the mass gained at each stage gives a
               mass-based picture of the particle-size distribution.
             </p>
-            <figure class="figure figure--pair">
-              <video
-                aria-label="A sampling pump and tubing on a shelf of the extrusion frame."
-                data-autoplay=""
-                loop=""
-                muted=""
-                playsinline=""
-                poster="../assets/video/lab-sampling-poster.webp"
-                preload="none"
-              >
-                <source src="../assets/video/lab-sampling.mp4" type="video/mp4" />
-              </video>
-              <img
-                alt="Gloved hands holding a filter case next to a lab balance and rows of stainless impactor stages."
-                data-zoom=""
-                decoding="async"
-                height="610"
-                loading="lazy"
-                src="../assets/img/lab-impactor-1600.webp"
-                width="1080"
-              />
-              <figcaption class="mono">
-                The sampling pump and lines, and bench work between tests: impactor stages, filters
-                and the balance.
-              </figcaption>
-            </figure>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media">
+                  <video
+                    aria-label="A sampling pump and tubing on a shelf of the extrusion frame."
+                    data-autoplay=""
+                    loop=""
+                    muted=""
+                    playsinline=""
+                    poster="../assets/video/lab-sampling-poster.webp"
+                    preload="none"
+                  >
+                    <source src="../assets/video/lab-sampling.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="fig-title">Smoke sampling pump and lines</span>
+                  <span class="fig-desc">Sampling pump and tubing mounted on the extrusion frame shelf pulling exhaust toward the particle instruments.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="Gloved hands holding a filter case next to a lab balance and rows of stainless impactor stages."
+                    data-zoom=""
+                    decoding="async"
+                    height="610"
+                    loading="lazy"
+                    src="../assets/img/lab-impactor-1600.webp"
+                    width="1080"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Impactor stages and filter weighing</span>
+                  <span class="fig-desc">Bench work between runs showing the stainless impactor stages, filter cases and analytical balance used to record mass gain.</span>
+                </figcaption>
+              </figure>
+            </div>
             <p>
               The filter measurements use an analytical balance with a draft shield. Air movement,
               vibration, contamination and a reading that is still drifting can affect a small mass
@@ -288,61 +300,86 @@
               and NI DAQ setup with <strong>five type-K thermocouple channels</strong>, reading
               temperature in °C, and leaving room for more channels later.
             </p>
-            <figure class="figure figure--pair">
-              <img
-                alt="An NI thermocouple module on its Hi-Speed USB carrier, held up next to the lab's aluminum frame and wiring."
-                data-zoom=""
-                decoding="async"
-                height="1067"
-                loading="lazy"
-                src="../assets/img/cone-daq-800.webp"
-                width="800"
-              />
-              <img
-                alt="Laptop screen with a LabVIEW front panel titled Multi-Channel Thermocouple DAQ: five DAQmx channel selectors, type K, degrees C, 0 to 1000."
-                data-zoom=""
-                decoding="async"
-                height="600"
-                loading="lazy"
-                src="../assets/img/cone-labview-800.webp"
-                width="800"
-              />
-              <figcaption class="mono">
-                The NI thermocouple module on its USB carrier, and the LabVIEW panel I'm setting up
-                for it: five type-K channels, read in °C.
-              </figcaption>
-            </figure>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="An NI thermocouple module on its Hi-Speed USB carrier, held up next to the lab's aluminum frame and wiring."
+                    data-zoom=""
+                    decoding="async"
+                    height="1067"
+                    loading="lazy"
+                    src="../assets/img/cone-daq-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">NI thermocouple module</span>
+                  <span class="fig-desc">National Instruments thermocouple module on its USB carrier beside the aluminum frame and lab wiring.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="Laptop screen with a LabVIEW front panel titled Multi-Channel Thermocouple DAQ: five DAQmx channel selectors, type K, degrees C, 0 to 1000."
+                    data-zoom=""
+                    decoding="async"
+                    height="600"
+                    loading="lazy"
+                    src="../assets/img/cone-labview-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">LabVIEW thermocouple front panel</span>
+                  <span class="fig-desc">Multi-channel DAQmx interface configured for five type-K thermocouple inputs reading temperature in °C.</span>
+                </figcaption>
+              </figure>
+            </div>
             <p>
               I'm also working out how to bring the gas-analyzer readings onto the same LabVIEW
               screen. I want to follow the temperatures and gas readings together during a test
               without checking separate displays. The thermocouple panel and gas integration are
               still in progress.
             </p>
-            <figure class="figure figure--pair">
-              <img
-                alt="The NI module wired to thermocouple leads on a shelf of the extrusion frame, next to the duct."
-                data-zoom=""
-                decoding="async"
-                height="600"
-                loading="lazy"
-                src="../assets/img/lab-daq-wired-800.webp"
-                width="800"
-              />
-              <video
-                aria-label="LabVIEW plotting on a laptop, then the duct and the analyzer desk."
-                data-autoplay=""
-                loop=""
-                muted=""
-                playsinline=""
-                poster="../assets/video/lab-labview-poster.webp"
-                preload="none"
-              >
-                <source src="../assets/video/lab-labview.mp4" type="video/mp4" />
-              </video>
-              <figcaption class="mono">
-                The module wired into the setup, and LabVIEW plotting while a test runs.
-              </figcaption>
-            </figure>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="The NI module wired to thermocouple leads on a shelf of the extrusion frame, next to the duct."
+                    data-zoom=""
+                    decoding="async"
+                    height="600"
+                    loading="lazy"
+                    src="../assets/img/lab-daq-wired-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Wired DAQ shelf installation</span>
+                  <span class="fig-desc">Thermocouple leads terminated into the NI module on the frame shelf next to the exhaust duct.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media">
+                  <video
+                    aria-label="LabVIEW plotting on a laptop, then the duct and the analyzer desk."
+                    data-autoplay=""
+                    loop=""
+                    muted=""
+                    playsinline=""
+                    poster="../assets/video/lab-labview-poster.webp"
+                    preload="none"
+                  >
+                    <source src="../assets/video/lab-labview.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <figcaption>
+                  <span class="fig-title">Live LabVIEW plotting during a run</span>
+                  <span class="fig-desc">Screen capture of live readings beside the exhaust duct and gas-analyzer desk during testing.</span>
+                </figcaption>
+              </figure>
+            </div>
           </section>
           <section id="duct">
             <h2>Duct support and sensor mounting</h2>
@@ -372,8 +409,9 @@
                 "
                 width="1467"
               />
-              <figcaption class="mono">
-                The full system assembly: the frame is 5.03 m long, 0.99 m deep and 2.13 m tall.
+              <figcaption>
+                <span class="fig-title">Full system assembly drawing</span>
+                <span class="fig-desc">Five-view drawing showing the aluminum extrusion frame at 5.03 m long, 0.99 m deep and 2.13 m tall.</span>
               </figcaption>
             </figure>
             <p>
@@ -395,8 +433,9 @@
                 "
                 width="1502"
               />
-              <figcaption class="mono">
-                Still in progress: the full setup in CAD, with a person for scale.
+              <figcaption>
+                <span class="fig-title">Work-in-progress setup CAD</span>
+                <span class="fig-desc">Rolling frames, ducting, blowers, sample stations and gas cylinders with a human figure for scale.</span>
               </figcaption>
             </figure>
           </section>

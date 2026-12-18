@@ -86,8 +86,8 @@
   border-color: rgb(255 255 255 / 0.45);
 }
 .hero .button:hover {
-  background: #f26a22;
-  border-color: #f26a22;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 
@@ -212,21 +212,22 @@
   padding: clamp(96px, 14vh, 160px) 0 clamp(48px, 8vh, 88px);
 }
 .chapter__content {
-  max-width: 620px;
+  max-width: 680px;
 }
 .chapter__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 18px;
-  color: var(--on-night-muted);
+  gap: 8px 18px;
+  color: rgb(248 250 252 / 0.84);
 }
 .chapter .status {
-  color: var(--on-night);
+  color: #7dd3fc;
+  font-weight: 600;
 }
 .chapter .status--live::before {
-  background: #f26a22;
-  box-shadow: 0 0 8px #f26a22;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
 }
 .chapter__title {
   font-size: var(--step-3);
@@ -234,7 +235,7 @@
   transition: text-shadow 0.4s;
 }
 .chapter:hover .chapter__title {
-  text-shadow: 0 0 28px rgb(242 106 34 / 0.45);
+  text-shadow: 0 0 28px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .chapter__lead {
   font-size: var(--step-1);
@@ -243,20 +244,22 @@
 }
 
 .specs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 28px 0 24px;
-  border: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: var(--radius);
-  background: rgb(10 12 16 / 0.54);
-  backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 44px;
+  margin: 28px 0 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
 }
 .specs div {
-  padding: 14px 16px;
+  padding: 0;
 }
 .specs div + div {
-  border-left: 1px solid rgb(255 255 255 / 0.14);
+  border-left: 0;
 }
 .specs dt {
   font-family: var(--font-mono);
@@ -317,13 +320,13 @@
   color: var(--ink-2);
 }
 .chapter--cad .specs {
-  border-color: var(--line);
-  background: var(--surface);
-  backdrop-filter: blur(14px);
-  box-shadow: var(--glass-hi);
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
 }
 .chapter--cad .specs div + div {
-  border-left-color: var(--line);
+  border-left: 0;
 }
 .chapter--cad .button {
   background: transparent;
@@ -399,15 +402,7 @@
 }
 @media (max-width: 560px) {
   .specs {
-    grid-template-columns: 1fr 1fr;
-  }
-  .specs div:nth-child(3) {
-    grid-column: 1 / -1;
-    border-left: 0;
-    border-top: 1px solid rgb(255 255 255 / 0.14);
-  }
-  .chapter--cad .specs div:nth-child(3) {
-    border-top-color: var(--line);
+    gap: 18px 28px;
   }
 }
 
@@ -858,7 +853,7 @@
 .codewin__tree li.is-open {
   color: #f2f0eb;
   background: #262a31;
-  box-shadow: inset 2px 0 0 #f26a22;
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 .codewin__code {
   margin: 0;
@@ -870,7 +865,7 @@
   tab-size: 2;
 }
 .codewin .k {
-  color: #ff9259;
+  color: #7dd3fc;
 }
 .codewin .s {
   color: #9ece6a;
@@ -911,63 +906,77 @@
   --line: rgb(255 255 255 / 0.11);
   --surface: rgb(18 20 26 / 0.7);
   --paper-2: #12141a;
-  --accent-ink: #ff8a47;
+  --accent-ink: #60a5fa;
 }
 .sim-flow {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0 0 clamp(28px, 4vw, 44px);
+  gap: 22px 28px;
+  margin: 0 0 clamp(38px, 5vw, 56px);
   padding: 0;
+  border: 0;
   list-style: none;
   counter-reset: step;
 }
 .sim-flow li {
   position: relative;
   display: grid;
-  gap: 4px;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: rgb(255 255 255 / 0.03);
-  backdrop-filter: blur(10px);
-  color: var(--muted);
-  font-size: 0.75rem;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.3s,
-    color 0.2s;
+  align-content: start;
+  gap: 6px;
+  padding: 0;
+  counter-increment: step;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  line-height: 1.52;
+  transition: color 0.2s;
+}
+.sim-flow li + li {
+  padding-left: 0;
+  border-left: 0;
+}
+.sim-flow li::before {
+  content: "0" counter(step);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 2px;
 }
 .sim-flow li strong {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  color: var(--on-night);
-  font-weight: 650;
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .sim-flow li:not(:last-child)::after {
   content: "→";
   position: absolute;
-  right: -10px;
-  top: 50%;
-  transform: translate(50%, -50%);
-  color: var(--accent);
-  font-size: 0.85rem;
+  right: -18px;
+  top: 28px;
+  color: color-mix(in srgb, var(--accent) 55%, var(--muted));
+  font-size: 0.95rem;
 }
 .sim-flow li:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 22px -6px rgb(255 107 26 / 0.6);
-  color: var(--on-night);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink);
 }
 @media (max-width: 900px) {
   .sim-flow {
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 24px 28px;
+  }
+  .sim-flow li:not(:last-child)::after {
+    content: none;
   }
   .sim-flow li:last-child {
     grid-column: 1 / -1;
-  }
-  .sim-flow li::after {
-    display: none;
   }
 }
 
@@ -1073,8 +1082,16 @@
 /* 7. About ----------------------------------------------------------------- */
 .about__grid {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: clamp(32px, 6vw, 96px);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.about__text .section-head {
+  margin-bottom: 10px;
+}
+.about__skills {
+  align-self: center;
+  padding-top: 44px;
 }
 .about__text {
   display: grid;
@@ -1125,9 +1142,9 @@
 }
 .skills div {
   display: grid;
-  grid-template-columns: 9rem 1fr;
-  gap: 16px;
-  padding: 14px 0;
+  grid-template-columns: 7.4rem 1fr;
+  gap: 12px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 .skills dt {
@@ -1280,82 +1297,6 @@
   font-weight: 400;
   margin-top: 6px;
 }
-/* Plain current-work links: one typographic row, without dashboard tiles. */
-.now {
-  display: grid;
-  grid-template-columns: auto repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  padding-top: 20px;
-  border: 0;
-  border-top: 1px solid rgb(255 255 255 / 0.24);
-  border-radius: 0;
-  background: none;
-  backdrop-filter: none;
-  box-shadow: none;
-}
-.now__label {
-  padding: 2px 0;
-  align-items: flex-start;
-  font-family: var(--font-sans);
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 0.9rem;
-  font-weight: 400;
-}
-.now a {
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-  gap: 6px;
-}
-.now a:hover {
-  background: none;
-  box-shadow: none;
-}
-.now strong {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 600;
-}
-.now .status {
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 400;
-  line-height: 1.5;
-}
-.now .status::before {
-  display: none;
-}
-/* Drone facts read as a short definition list, with no boxed telemetry treatment. */
-#drone .specs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-  border: 0;
-  border-top: 1px solid rgb(255 255 255 / 0.24);
-  border-radius: 0;
-  background: none;
-  backdrop-filter: none;
-  box-shadow: none;
-  padding-top: 18px;
-}
-#drone .specs div {
-  padding: 0;
-  border: 0;
-}
-#drone .specs dt {
-  font-family: var(--font-sans);
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 0.85rem;
-}
-#drone .specs dd {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.5;
-}
 @media (min-width: 1800px) {
   #projects .wrap {
     width: min(1480px, 100% - 2 * var(--gutter));
@@ -1373,65 +1314,8 @@
   .builds__grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .now {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  .now a {
-    padding: 0;
-    border: 0;
-  }
 }
 
-/* Fact strips: a shared quiet background, without three boxed cells. */
-.chapter .specs,
-#drone .specs,
-.chapter--cad .specs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 24px;
-  padding: 18px 20px;
-  margin: 24px 0;
-  background: rgb(10 12 16 / 0.7);
-  border: 0;
-  border-radius: 4px;
-  box-shadow: none;
-  backdrop-filter: blur(8px);
-}
-.chapter .specs div,
-#drone .specs div,
-.chapter--cad .specs div {
-  padding: 0;
-  border: 0;
-}
-.chapter .specs dt,
-#drone .specs dt,
-.chapter--cad .specs dt {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  line-height: 1.4;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-  color: rgb(255 255 255 / 0.7);
-}
-.chapter .specs dd,
-#drone .specs dd {
-  font-family: var(--font-sans);
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1.45;
-  margin-top: 5px;
-}
-.chapter--cad .specs {
-  background: rgb(255 255 255 / 0.8);
-}
-.chapter--cad .specs dt {
-  color: var(--muted);
-}
-.chapter--cad .specs dd {
-  color: var(--ink);
-}
 /* Project index: plain links with a single active marker. */
 .rail ol {
   padding: 8px 0;
@@ -1460,20 +1344,9 @@
   border-left-color: var(--accent);
 }
 .rail .mono {
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
-}
-.now__label {
-  font-size: 1rem;
-}
-.now strong {
-  font-size: 1.12rem;
-  font-weight: 550;
-}
-.now .status {
-  font-size: 1rem;
-  line-height: 1.5;
 }
 /* Media gets the space; the footer is one compact title/count row. */
 .build-card {
@@ -1510,18 +1383,6 @@
   color: var(--muted);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
-}
-@media (max-width: 600px) {
-  .chapter .specs,
-  #drone .specs {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 16px;
-  }
-  .chapter .specs div:nth-child(3) {
-    grid-column: auto;
-    border: 0;
-  }
 }
 
 /* Compact footer: title and context left, total count right. */
@@ -1637,24 +1498,6 @@
   object-fit: cover;
 }
 
-/* Dark facts remain readable across image and CAD chapters. */
-.chapter .specs,
-#drone .specs,
-.chapter--cad .specs {
-  background: rgb(12 15 20 / 0.86);
-  border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: 14px;
-}
-.chapter .specs dt,
-#drone .specs dt,
-.chapter--cad .specs dt {
-  color: #b3bac5;
-}
-.chapter .specs dd,
-#drone .specs dd,
-.chapter--cad .specs dd {
-  color: #f2f4f7;
-}
 .build-card,
 .card,
 .codewin,
@@ -1720,46 +1563,14 @@
   font-weight: 400;
 }
 .chapter__meta {
-  font-size: 0.94rem;
-  line-height: 1.5;
-  letter-spacing: 0.005em;
-}
-.chapter .specs,
-#drone .specs,
-.chapter--cad .specs {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.25fr);
-  gap: 20px;
-  padding: 20px 22px;
-  border-color: rgb(255 255 255 / 0.12);
-  background: rgb(12 15 20 / 0.72);
-}
-.chapter .specs dt,
-#drone .specs dt,
-.chapter--cad .specs dt {
-  font-family: var(--font-reading);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.3;
-}
-.chapter .specs dd,
-#drone .specs dd,
-.chapter--cad .specs dd {
   font-family: var(--font-sans);
-  font-size: 1.22rem;
+  font-size: 0.96rem;
   font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  font-variant-numeric: tabular-nums;
-  margin-top: 7px;
-}
-.specs dd small {
-  display: block;
-  margin-top: 3px;
-  font-family: var(--font-reading);
-  font-size: 0.92rem;
-  font-weight: 400;
-  color: #b3bac5;
+  line-height: 1.5;
   letter-spacing: 0;
+}
+.chapter__meta .status {
+  font-size: 0.92rem;
 }
 .tool-label {
   display: inline;
@@ -1792,18 +1603,6 @@
 .skills dd.tool-list > .tool-label {
   margin-left: 0;
 }
-@media (max-width: 600px) {
-  .chapter .specs,
-  #drone .specs,
-  .chapter--cad .specs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    padding: 16px;
-  }
-  .chapter .specs div:nth-child(3) {
-    grid-column: 1 / -1;
-  }
-}
 
 /* Broad, subdued light fields; the photos and video chapters keep their own backgrounds. */
 .section--alt,
@@ -1826,20 +1625,6 @@
     radial-gradient(ellipse 60% 70% at 0 80%, var(--ambient-warm), transparent 80%);
 }
 
-/* Simulation follows the selected theme, including its graphs. */
-#simulation {
-  background-color: var(--paper);
-  color: var(--ink);
-  background-image: radial-gradient(ellipse 75% 80% at 0 10%, var(--ambient-cool), transparent 80%);
-}
-.sim-flow li {
-  color: var(--ink-2);
-  background: var(--surface);
-}
-.sim-flow li strong,
-.sim-flow li:hover {
-  color: var(--ink);
-}
 .sim-panel {
   background: var(--paper-2);
 }
@@ -1911,22 +1696,335 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Simulation: compact 1-screen 2-column layout matching LV battery / Drone */
+#simulation {
+  background-color: var(--paper);
+  color: var(--ink);
+  padding: clamp(64px, 8vh, 96px) 0;
+  background-image:
+    radial-gradient(ellipse 75% 80% at 0 15%, var(--ambient-cool), transparent 78%),
+    radial-gradient(ellipse 65% 70% at 100% 85%, var(--ambient-warm), transparent 78%);
+}
+.sim__body {
+  display: grid;
+  grid-template-columns: minmax(0, 4.6fr) minmax(0, 6.4fr);
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: center;
+}
+.sim__content {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.sim__content h2 {
+  font-size: var(--step-3);
+}
+.sim__lead {
+  color: var(--ink-2);
+  font-size: 1.04rem;
+  line-height: 1.65;
+}
+.sim-showcase {
+  min-width: 0;
+  width: 100%;
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+.sim-showcase figure {
+  min-width: 0;
+  margin: 0;
+}
+.sim-showcase__frame {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #060919;
+  overflow: hidden;
+  transition: border-color 0.2s var(--ease);
+}
+.sim-showcase figure:has([data-zoom]):hover .sim-showcase__frame {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+}
+.sim-showcase__lead video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 410px;
+  object-fit: cover;
+}
+.sim-showcase__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.sim-showcase__item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sim-showcase__item .sim-showcase__frame {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+}
+.sim-showcase__item img,
+.sim-showcase__item video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 185px;
+  object-fit: contain;
+}
+.sim-showcase figcaption {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ink-2);
+}
+.sim-showcase .fig-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.sim-showcase__lead .fig-title::after {
+  content: " · ";
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.sim-showcase .fig-desc {
+  display: inline;
+  color: var(--ink-2);
+}
+.sim-showcase code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+@media (max-width: 960px) {
+  .sim__body {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .sim-showcase__pair {
+    grid-template-columns: 1fr;
+  }
+  .sim-showcase__item img {
+    max-height: 240px;
+  }
+}
+
 .sim-revamp-summary {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-  margin: 32px 0;
+  gap: 16px 24px;
+  margin: 4px 0 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+.sim-revamp-summary > div {
+  padding: 0;
 }
 .sim-revamp-summary h3 {
-  margin-bottom: 10px;
-  font-size: 1.25rem;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--accent-ink);
 }
 .sim-revamp-summary p {
   color: var(--ink-2);
+  font-size: 0.94rem;
+  line-height: 1.56;
 }
-@media (max-width: 700px) {
+@media (max-width: 640px) {
   .sim-revamp-summary {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
+  }
+}
+
+/* Confident, warm hero status row (.now) */
+.now {
+  display: grid;
+  grid-template-columns: 120px repeat(3, minmax(0, 1fr));
+  gap: 18px 36px;
+  padding: 0;
+  margin-top: clamp(48px, 8vh, 84px);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.now__label {
+  display: flex;
+  align-items: flex-start;
+  padding: 3px 0 0;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: #60a5fa;
+}
+.now__label::before {
+  content: none;
+}
+.now a {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  text-decoration: none;
+  color: var(--on-night);
+  background: none;
+  transition: color 0.2s;
+}
+.now a::after {
+  content: none;
+}
+.now a:hover,
+.now a:focus-visible {
+  background: none;
+  box-shadow: none;
+  color: var(--on-night);
+}
+.now a:hover strong,
+.now a:focus-visible strong {
+  color: #7dd3fc;
+}
+.now strong {
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #f6f3ec;
+  transition: color 0.2s;
+}
+.now .status {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.48;
+  color: rgb(246 243 236 / 0.84);
+}
+.now .status::before {
+  display: none;
+}
+@media (max-width: 900px) {
+  .now {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 26px;
+  }
+  .now__label {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+}
+@media (max-width: 640px) {
+  .now {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* Confident, expressive featured chapter highlights (.specs) */
+.chapter .specs,
+#drone .specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 48px;
+  padding: 0;
+  margin: 30px 0 32px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.chapter .specs > div,
+#drone .specs > div {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  border: 0;
+}
+.chapter .specs > div + div,
+#drone .specs > div + div {
+  padding-left: 0;
+  border-left: 0;
+}
+.chapter .specs dt,
+#drone .specs dt {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #7dd3fc;
+}
+.chapter .specs dd,
+#drone .specs dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.26rem, 1.12rem + 0.5vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: #f6f3ec;
+}
+.specs dd small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: 0;
+  color: rgb(246 243 236 / 0.78);
+}
+.chapter--cad .specs {
+  background: none;
+  box-shadow: none;
+}
+.chapter--cad .specs dt {
+  color: var(--accent-ink);
+}
+.chapter--cad .specs dd {
+  color: var(--ink);
+}
+.chapter--cad .specs dd small {
+  color: var(--ink-2);
+}
+@media (max-width: 600px) {
+  .chapter .specs,
+  #drone .specs {
+    gap: 18px 32px;
   }
 }

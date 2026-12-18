@@ -44,8 +44,9 @@ def write(path: Path, text: str) -> None:
 def for_project_page(block: str) -> str:
     """Rewrite a block of index.html for a page one folder down."""
     block = block.replace(" site-header--over-hero", "")
-    block = block.replace('href="./"', 'href="../"')
-    block = block.replace('href="#', 'href="../#')
+    block = block.replace('href="./"', 'href="../index.html"')
+    block = block.replace('href="index.html"', 'href="../index.html"')
+    block = block.replace('href="#', 'href="../index.html#')
     return re.sub(r'(href|src)="assets/', r'\1="../assets/', block)
 
 
