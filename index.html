@@ -33,10 +33,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="assets/css/site.css?v=f71135b9" />
-    <link rel="stylesheet" href="assets/css/home.css?v=5d1bee39" />
+    <link rel="stylesheet" href="assets/css/site.css?v=59b4b6b8" />
+    <link rel="stylesheet" href="assets/css/home.css?v=7900a383" />
     <link rel="stylesheet" href="assets/css/project-notes.css?v=243c45b9" />
-    <script src="assets/js/site.js?v=5dcce7d8" defer></script>
+    <script src="assets/js/site.js?v=956c16db" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -141,7 +141,9 @@
           <p class="hero__lead">
             I'm a mechanical engineering student at Iowa State. Outside class, I spend much of my
             time designing, building and testing, including the low-voltage battery for our Formula
-            SAE car and the fire and emissions setup at a campus research lab.
+            SAE car and the fire and emissions setup at a campus research lab. I also use this site
+            to document how each build progresses and changes over time, which is why the project
+            pages carry full test notes and revisions.
           </p>
           <div class="hero__actions">
             <a class="button" href="#lv-battery">See my projects</a>
@@ -314,7 +316,7 @@
           <div class="wrap chapter__body">
             <div class="chapter__content">
               <p class="chapter__meta mono">
-                <span>Personal project · 2026 – now</span
+                <span>Personal project · July 2026 – now</span
                 ><span class="status status--live">Building V2</span>
               </p>
               <h2 class="chapter__title">Drone, V1 → V2</h2>
@@ -691,7 +693,7 @@
 
               <article class="build-card glow" data-group="built" data-build-card>
                 <div class="build-card__stage">
-                  <figure class="build-slide" data-cap="It does a wheelie">
+                  <figure class="build-slide" data-cap="Doing a wheelie">
                     <video
                       muted
                       loop
@@ -708,7 +710,7 @@
                 <div class="build-card__body">
                   <div class="build-card__head">
                     <h3>Arduino Car</h3>
-                    <p class="build-card__cap">It does a wheelie</p>
+                    <p class="build-card__cap">Doing a wheelie</p>
                   </div>
                 </div>
               </article>
@@ -823,6 +825,7 @@
                       playsinline
                       preload="metadata"
                       data-autoplay
+                      data-has-audio
                       poster="assets/video/speaker-animation-poster.webp"
                       aria-label="Blender product animation of the modular speaker exploding, showing the interior and bayonet lock, and stacking four modules together."
                     >
@@ -928,26 +931,36 @@
               <article class="code-item build-card--code glow" data-group="code" data-build-card>
                 <div class="code-item__text">
                   <p class="meta mono">Python, TypeScript · 2026</p>
-                  <h3>Workbench</h3>
+                  <h3>
+                    <a class="build-card__detail" href="projects/workbench.html"
+                      >Workbench
+                      <span class="build-card__open"
+                        >View Project <span aria-hidden="true">↗</span></span
+                      ></a
+                    >
+                  </h3>
                   <p>
                     I make videos about my builds, but editing was taking up time I wanted to spend
-                    on the projects themselves. So I'm building an AI-assisted pipeline that logs
-                    the footage, transcribes my voice and produces an editable Kdenlive project that
-                    I finish manually. Workbench is the local web app where I rate music, check each
-                    step and review the edit. It's still in development.
+                    on the projects themselves. So I built a local workspace and AI-assisted
+                    pipeline that indexes raw clips with local Qwen vision and OpenCLIP models,
+                    transcribes my voice and produces an editable Kdenlive timeline I finish
+                    manually.
                   </p>
                 </div>
-                <img
-                  src="assets/img/workbench-1600.webp"
-                  srcset="assets/img/workbench-800.webp 800w, assets/img/workbench-1600.webp 1600w"
-                  sizes="(max-width: 900px) 100vw, 60vw"
-                  width="1600"
-                  height="721"
-                  loading="lazy"
-                  decoding="async"
-                  data-zoom
-                  alt="Workbench interface: a sidebar of media sections and a flow chart from source media to final export."
-                />
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  data-autoplay
+                  poster="assets/video/workbench-flow-poster.webp"
+                  width="1832"
+                  height="1080"
+                  aria-label="Animated ten-stage Workbench pipeline diagram showing data moving from source media through voice prep, music library and editable Kdenlive timeline to final export."
+                >
+                  <source src="assets/video/workbench-flow.mp4" type="video/mp4" />
+                </video>
               </article>
 
               <article class="code-item build-card--code glow" data-group="code" data-build-card>
@@ -962,10 +975,10 @@
                     >
                   </h3>
                   <p>
-                    I made a few scripts to collect novel chapters for my own use, then bundled the
-                    text into a single HTML reader for my phone. It has a chapter list and reading
-                    settings, and remembers my current chapter. The project page includes the
-                    extraction and parsing code, plus a sample reader.
+                    I made a few scripts to collect novel chapters for my own use, then bundled
+                    2,664 chapters (about 2.84 million words, 15.4 MB of text) into a single 15.2 MB
+                    HTML reader for my phone. It includes a chapter list, saved reading progress and
+                    display controls, plus the extraction and parsing code on the project page.
                   </p>
                 </div>
                 <img

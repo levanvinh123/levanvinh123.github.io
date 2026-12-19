@@ -108,22 +108,132 @@ function initNav() {
   });
 }
 
-// Background videos play only while on screen. With reduced motion they get controls instead.
+// Videos play muted while on screen (including mobile/phone), respecting reduced motion.
 function initAutoplayVideos() {
-  const videos = document.querySelectorAll("video[data-autoplay]");
-  if (reduceMotion) {
-    videos.forEach((video) => (video.controls = true));
-    return;
+  const videos = [...document.querySelectorAll("video")].filter(
+    (v) => !v.closest(".lightbox"),
+  );
+  if (!videos.length) return;
+  const connection = navigator.connection;
+  const pausedByViewer = new Set();
+  const expectedPause = new Set();
+
+  function safePause(video) {
+    if (!video.paused) {
+      expectedPause.add(video);
+      video.pause();
+    }
   }
-  const observer = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      const slide = target.closest(".build-slide");
-      const hidden = slide && slide.hidden;
-      if (isIntersecting && !hidden) target.play().catch(() => {});
-      else target.pause();
+
+  function tryPlay(video) {
+    if (reduceMotion || connection?.saveData || pausedByViewer.has(video)) return;
+    const slide = video.closest(".build-slide");
+    if (slide && slide.hidden) return;
+    if (video.dataset.poster && !video.poster) video.poster = video.dataset.poster;
+    video.playsInline = true;
+    video.play().catch(() => {
+      if (!video.muted) {
+        video.muted = true;
+        video.play().catch(() => {});
+      }
+    });
+  }
+
+  videos.forEach((video) => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    if (!video.hasAttribute("loop")) video.loop = true;
+    if (reduceMotion && !video.controls && video.hasAttribute("controls") === false) {
+      video.controls = true;
+    }
+    video.addEventListener("play", () => {
+      expectedPause.delete(video);
+      pausedByViewer.delete(video);
+    });
+    video.addEventListener("pause", () => {
+      if (expectedPause.delete(video)) return;
+      pausedByViewer.add(video);
+    });
+    video.addEventListener("volumechange", () => {
+      if (!video.muted) {
+        videos.forEach((other) => {
+          if (other !== video && !other.muted) other.muted = true;
+        });
+      }
+    });
+  });
+
+  if (reduceMotion) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) {
+          tryPlay(target);
+        } else {
+          pausedByViewer.delete(target);
+          safePause(target);
+        }
+      }
+    },
+    { threshold: 0.15 },
+  );
+  videos.forEach((video) => observer.observe(video));
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      videos.forEach(safePause);
+    } else {
+      videos.forEach((video) => {
+        const r = video.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) tryPlay(video);
+      });
     }
   });
-  videos.forEach((video) => observer.observe(video));
+}
+
+// Small, subtle corner sound toggle for videos that carry an audio stream.
+function initVideoSoundToggles() {
+  const videos = [...document.querySelectorAll("video[data-has-audio]")];
+  if (!videos.length) return;
+  const mutedIcon =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
+  const unmutedIcon =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+
+  videos.forEach((video) => {
+    const host = video.parentElement;
+    if (!host || host.querySelector(":scope > .video-sound-toggle")) return;
+    if (getComputedStyle(host).position === "static") host.style.position = "relative";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "video-sound-toggle";
+
+    function sync() {
+      const hasSound = !video.muted;
+      btn.setAttribute("aria-pressed", String(hasSound));
+      btn.setAttribute("aria-label", hasSound ? "Mute video audio" : "Unmute video audio");
+      btn.title = hasSound ? "Mute" : "Unmute audio";
+      btn.innerHTML = hasSound ? unmutedIcon : mutedIcon;
+    }
+
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      video.muted = !video.muted;
+      if (!video.muted) {
+        video.play().catch(() => {});
+      }
+      sync();
+    });
+    video.addEventListener("volumechange", sync);
+    sync();
+    host.append(btn);
+  });
 }
 
 // Mark which section is in view: highlights its link in a nav list (the home rail,
@@ -625,7 +735,7 @@ initTabs();
 initNav();
 initMediaGalleries();
 initAutoplayVideos();
-initStudyVideos();
+initVideoSoundToggles();
 initProjectSidebar();
 initSectionSpy("[data-chapter]", ".rail a");
 initSectionSpy(".prose section[id]", ".toc a");

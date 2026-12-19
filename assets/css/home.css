@@ -688,6 +688,10 @@
   height: 100%;
   object-fit: contain;
 }
+.build-card__stage--cad .build-slide video {
+  object-fit: cover;
+  object-position: center;
+}
 
 .build-card__body {
   display: grid;
@@ -804,7 +808,10 @@
 .code-item p {
   color: var(--ink-2);
 }
-.code-item > img {
+.code-item > :is(img, video) {
+  width: 100%;
+  height: auto;
+  display: block;
   border-radius: var(--radius);
   border: 1px solid var(--line);
 }
@@ -1682,15 +1689,18 @@
 
 /* Detail pages are signposted without adding another footer row. */
 .build-card:has(.build-card__detail) {
-  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
+  border-color: color-mix(in srgb, #7dd3fc 62%, var(--line));
 }
 .build-card__open {
   display: inline-block;
   margin-left: 7px;
-  color: var(--accent-ink);
-  font-size: 0.73rem;
-  font-weight: 500;
+  color: #0284c7;
+  font-size: 0.78rem;
+  font-weight: 600;
   white-space: nowrap;
+}
+:root[data-theme="dark"] .build-card__open {
+  color: #7dd3fc;
 }
 .build-card__detail:hover .build-card__open {
   text-decoration: underline;

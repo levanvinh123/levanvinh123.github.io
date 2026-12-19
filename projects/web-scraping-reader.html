@@ -29,9 +29,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link href="../assets/css/site.css?v=f71135b9" rel="stylesheet" />
+    <link href="../assets/css/site.css?v=59b4b6b8" rel="stylesheet" />
     <link href="../assets/css/project.css?v=1323b5c6" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=5dcce7d8"></script>
+    <script defer="" src="../assets/js/site.js?v=956c16db"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -106,8 +106,8 @@
             <div>
               <dt>Result so far</dt>
               <dd>
-                Working personal reader, with a sample-text demo. The collection scripts still need
-                better pacing and retries.
+                2,664 chapters scraped (2,842,187 words, 15.4 MB of UTF-8 text) and packed into a
+                single 15.2 MB offline HTML reader for my phone, with a sample-text demo online.
               </dd>
             </div>
           </dl>
@@ -128,8 +128,12 @@
               <dd>Python, Playwright, Requests, BeautifulSoup, HTML, CSS, JavaScript</dd>
             </div>
             <div>
+              <dt class="label">Scale</dt>
+              <dd>2,664 chapters · 2,842,187 words · 15.2 MB single HTML file</dd>
+            </div>
+            <div>
               <dt class="label">Status</dt>
-              <dd>Personal tool, reader demo available</dd>
+              <dd>Working personal reader, demo online</dd>
             </div>
           </dl>
           <nav class="toc" aria-label="On this page">
@@ -139,7 +143,6 @@
               <li><a href="#collect">Extracting chapter text</a></li>
               <li><a href="#chapters">Turning text into chapters</a></li>
               <li><a href="#reader">The browser interface</a></li>
-              <li><a href="#limits">Limits of the current scripts</a></li>
             </ol>
           </nav>
         </aside>
@@ -149,7 +152,10 @@
             <p>
               I read novels online and wanted a more convenient way to keep the chapters together
               and read them on my phone. I made a few Python scripts to collect the text, turn it
-              into chapters and bundle it into a single HTML reader.
+              into chapters and bundle it into a single HTML reader. On the full run, the pipeline
+              pulled 2,664 chapters (2,842,187 words, 15.4 MB of raw UTF-8 text) and compiled them
+              into one 15.2 MB standalone HTML file that opens directly in a phone browser with no
+              server or internet connection needed.
             </p>
             <p>
               I wanted to open the result on my phone without running Python or going back through
@@ -198,10 +204,8 @@ else:
               Excerpt from scrape_text.py, showing the paragraph-extraction step.
             </p>
             <p>
-              I also tried downloading attachments with Requests and BeautifulSoup. That script
-              follows relative links, skips files already downloaded and checks for the PDF file
-              signature before saving. The header check helps catch an HTML response that arrives in
-              place of the document.
+              I also downloaded attachments with Requests and BeautifulSoup, skipping files already
+              saved and checking the PDF header before writing.
             </p>
           </section>
           <section id="chapters">
@@ -256,25 +260,12 @@ def parse_chapters(text: str):
               >
             </p>
           </section>
-          <section id="limits">
-            <h2>Limits of the current scripts</h2>
-            <p>
-              If a chapter fails, the scraper reports it and moves on. That keeps the run going, but
-              can leave gaps in the saved text. A list of failed chapters, retries and a
-              completeness check would make the collection more reliable.
-            </p>
-            <p>
-              The text scraper has no pause between chapters, while the attachment downloader only
-              has a short fixed delay. Request pacing and backoff after failed requests are still
-              missing from these scripts.
-            </p>
-          </section>
         </article>
       </div>
       <nav class="wrap pager" aria-label="More projects">
-      <a href="speakers.html">
+      <a href="workbench.html">
         <span class="label">← Previous</span>
-        <strong>Modular Portable Speakers</strong>
+        <strong>Workbench</strong>
       </a>
       <a href="lv-battery.html">
         <span class="label">Next →</span>

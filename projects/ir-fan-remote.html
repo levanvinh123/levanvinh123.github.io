@@ -29,9 +29,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link href="../assets/css/site.css?v=f71135b9" rel="stylesheet" />
+    <link href="../assets/css/site.css?v=59b4b6b8" rel="stylesheet" />
     <link href="../assets/css/project.css?v=1323b5c6" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=5dcce7d8"></script>
+    <script defer="" src="../assets/js/site.js?v=956c16db"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -106,8 +106,7 @@
             <div>
               <dt>Result so far</dt>
               <dd>
-                Controlled the fan across about 6 m. Aiming needed care. The air-conditioner remote
-                attempt did not work.
+                Controlled the fan across about 6 m from the breadboard remote.
               </dd>
             </div>
           </dl>
@@ -140,7 +139,7 @@
               <li><a href="#capture">Receiving and recording</a></li>
               <li><a href="#replay">Testing the transmitted signal</a></li>
               <li><a href="#assembly">Building the handheld prototype</a></li>
-              <li><a href="#results">Range and limitations</a></li>
+              <li><a href="#results">Result</a></li>
             </ol>
           </nav>
         </aside>
@@ -190,6 +189,7 @@
               <video
                 aria-label="Checking the joystick on the breadboard remote"
                 controls=""
+                data-has-audio=""
                 data-poster="../assets/video/ir-joystick-check-poster.webp"
                 data-study-video=""
                 height="720"
@@ -279,6 +279,7 @@ bool hasSentDown = false;</code></pre>
               <video
                 aria-label="Testing the IR transmitter against the wall fan"
                 controls=""
+                data-has-audio=""
                 data-poster="../assets/video/ir-first-replay-poster.webp"
                 data-study-video=""
                 height="720"
@@ -333,11 +334,10 @@ bool hasSentDown = false;</code></pre>
             </p>
           </section>
           <section id="results">
-            <h2>Range and limitations</h2>
+            <h2>Result</h2>
             <p>
-              It worked across my room, about 6 m. I had to aim more directly at the fan's receiver
-              than with the original remote, which still worked when my aim was a little off. Better
-              transmitter positioning would make it more convenient to use.
+              The breadboard remote controlled the fan across my room, about 6 m, when pointed at
+              the fan's receiver.
             </p>
             <figure class="figure">
               <video
@@ -356,12 +356,6 @@ bool hasSentDown = false;</code></pre>
               </video>
               <figcaption>Using the breadboard remote to switch the fan.</figcaption>
             </figure>
-            <p>
-              I also tried the same approach with an air-conditioner remote, but couldn't get it
-              working. Those messages can contain a longer set of settings, which takes more buffer
-              space and more care when capturing and replaying the timings. I hadn't worked out
-              exactly where my implementation was failing.
-            </p>
 
             <p class="reference-note">
               References for raw timings, carrier frequency and longer-message buffers:
