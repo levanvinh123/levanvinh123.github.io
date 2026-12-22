@@ -111,7 +111,7 @@ function initNav() {
 // Videos play muted while on screen (including mobile/phone), respecting reduced motion.
 function initAutoplayVideos() {
   const videos = [...document.querySelectorAll("video")].filter(
-    (v) => !v.closest(".lightbox"),
+    (v) => !v.closest(".lightbox") && v.dataset.galleryManaged !== "1",
   );
   if (!videos.length) return;
   const connection = navigator.connection;
@@ -400,9 +400,8 @@ function initBuildsGrid() {
   });
 }
 
-// One shared photo clock; a video owns its turn until it ends.
+// Per-card auto-advance: images advance on a 4.5s timer; videos advance on ended (with fallback if paused/stalled).
 function initMediaGalleries() {
-  const states = [];
   document.querySelectorAll("[data-build-card]").forEach((card) => {
     const slides = [...card.querySelectorAll(".build-slide")];
     const head = card.querySelector(".build-card__head");
@@ -423,11 +422,43 @@ function initMediaGalleries() {
     const stage = card.querySelector(".build-card__stage") || card;
     const cap = card.querySelector(".build-card__cap");
     let index = 0,
-      visible = false;
+      visible = false,
+      hovered = false;
     let initialized = false,
       transitioning = false;
+    let timerId = 0;
+
+    function clearTimer() {
+      if (timerId) {
+        clearTimeout(timerId);
+        timerId = 0;
+      }
+    }
+
+    function scheduleNext() {
+      clearTimer();
+      if (reduceMotion || !visible || card.hidden || hovered) return;
+      if (document.hidden || document.querySelector(".lightbox")?.open) return;
+      const activeVideo = slides[index].querySelector("video");
+      if (activeVideo && !activeVideo.paused && !activeVideo.ended) return;
+      timerId = window.setTimeout(() => {
+        if (
+          visible &&
+          !card.hidden &&
+          !hovered &&
+          !document.hidden &&
+          !document.querySelector(".lightbox")?.open
+        ) {
+          show(index + 1);
+        } else {
+          scheduleNext();
+        }
+      }, 4500);
+    }
+
     function show(n) {
       if (transitioning) return;
+      clearTimer();
       const next = (n + slides.length) % slides.length;
       const previous = slides[index];
       const incoming = slides[next];
@@ -438,12 +469,21 @@ function initMediaGalleries() {
         s.hidden = i !== index && !(animate && s === previous);
         const v = s.querySelector("video");
         if (v) {
+          v.dataset.galleryManaged = "1";
+          v.muted = true;
+          v.defaultMuted = true;
+          v.playsInline = true;
           v.loop = false;
+          v.removeAttribute("loop");
           v.removeAttribute("data-autoplay");
           v.pause();
           if (i === index) {
             v.currentTime = 0;
-            if (visible && !reduceMotion) v.play().catch(() => {});
+            if (visible && !reduceMotion) {
+              v.play()
+                .then(() => clearTimer())
+                .catch(() => scheduleNext());
+            }
           }
         }
       });
@@ -474,6 +514,7 @@ function initMediaGalleries() {
         cap.textContent = incoming.dataset.cap;
         stage.title = incoming.dataset.cap;
       }
+      scheduleNext();
     }
     for (const [delta, label, symbol] of [
       [-1, "Previous view", "‹"],
@@ -487,38 +528,56 @@ function initMediaGalleries() {
       b.addEventListener("click", () => show(index + delta));
       stage.append(b);
     }
-    slides.forEach((s) =>
-      s.querySelector("video")?.addEventListener("ended", () => {
+    slides.forEach((s) => {
+      const v = s.querySelector("video");
+      if (!v) return;
+      v.addEventListener("ended", () => {
         if (!document.querySelector(".lightbox")?.open) show(index + 1);
-      }),
-    );
+      });
+      v.addEventListener("pause", () => scheduleNext());
+      v.addEventListener("error", () => scheduleNext());
+    });
+    card.addEventListener("pointerenter", () => {
+      hovered = true;
+      clearTimer();
+    });
+    card.addEventListener("pointerleave", () => {
+      hovered = false;
+      scheduleNext();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        clearTimer();
+        slides[index].querySelector("video")?.pause();
+      } else if (visible && !card.hidden) {
+        const v = slides[index].querySelector("video");
+        if (v && !reduceMotion) v.play().catch(() => scheduleNext());
+        else scheduleNext();
+      }
+    });
     new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting;
         const v = slides[index].querySelector("video");
         if (v) {
-          if (visible && !reduceMotion) v.play().catch(() => {});
-          else v.pause();
+          if (visible && !reduceMotion) {
+            v.play()
+              .then(() => clearTimer())
+              .catch(() => scheduleNext());
+          } else {
+            v.pause();
+            clearTimer();
+          }
+        } else if (visible) {
+          scheduleNext();
+        } else {
+          clearTimer();
         }
       },
       { threshold: 0.15 },
     ).observe(stage);
     show(0);
-    states.push(() => {
-      if (
-        visible &&
-        !card.hidden &&
-        !slides[index].querySelector("video") &&
-        !card.contains(document.activeElement)
-      )
-        show(index + 1);
-    });
   });
-  if (!reduceMotion)
-    setInterval(() => {
-      if (!document.hidden && !document.querySelector(".lightbox")?.open)
-        states.forEach((next) => next());
-    }, 8000);
 }
 
 // Study recordings: center-weighted viewport playback, one player, no off-screen decoding.
