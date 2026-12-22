@@ -396,7 +396,7 @@ function initBuildsGrid() {
     };
 
     buttons.forEach((btn) => btn.addEventListener("click", () => applyFilter(btn.dataset.filter)));
-    applyFilter("all");
+    applyFilter("hardware");
   });
 }
 
@@ -727,6 +727,249 @@ function initProjectSidebar() {
   render();
 }
 
+const SKILL_CATALOG = {
+  solidworks: {
+    title: "SolidWorks",
+    items: [
+      { img: "assets/img/lv-battery-v8-800.webp", caption: "3S3P low-voltage battery pack enclosure, lid seal and quick-release mount.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-v10-internal-800.webp", caption: "Internal cell retention, TPU bottom cushion and balance connector clearances.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/snapfit-cad-08-800.webp", caption: "Cantilever snap-fit hook geometry iterated across eight arm thickness and taper tests.", project: "Cantilever snap-fit study", href: "projects/snap-fit.html" },
+      { img: "assets/img/speaker-cad-800.webp", caption: "Modular portable speaker assembly with bayonet twist-lock housing.", project: "Modular portable speakers", href: "projects/speakers.html" },
+      { img: "assets/img/speaker-drawing-mainframe-1-800.webp", caption: "Production engineering drawing for the speaker mainframe.", project: "Modular portable speakers", href: "projects/speakers.html" },
+      { img: "assets/img/lab-setup-cad-800.webp", caption: "Duct supports, sampling-line hardware and sensor mounts for the fire lab.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/drone-v2-frame-800.webp", caption: "Quadcopter V2 PLA frame designed around salvaged motors, ESCs and flight controller.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" }
+    ]
+  },
+  inventor: {
+    title: "Autodesk Inventor",
+    items: [
+      { img: "assets/img/ftc-robot-800.webp", caption: "FTC robot and intake manufacturing CAD work.", project: "Before Iowa State (FTC)", href: "#before-isu" },
+      { img: "assets/img/cad-dispenser-800.webp", caption: "Mechanism assembly modeled in Autodesk Inventor.", project: "More projects", href: "#more-projects" },
+      { img: "assets/img/cam-fixture-800.webp", caption: "Cam fixture assembly modeled in Autodesk Inventor.", project: "More projects", href: "#more-projects" }
+    ]
+  },
+  altium: {
+    title: "Altium Designer",
+    items: [
+      { img: "assets/img/charger-3d-800.webp", caption: "Rev B 4-layer 100 W smart Li-ion charger PCB in Altium Designer.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-top-800.webp", caption: "4-layer smart charger top copper pours, Kelvin current-sense pads and UI layout.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-mid1-800.webp", caption: "Smart charger inner layer 1 continuous ground plane.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-mid2-800.webp", caption: "Smart charger inner layer 2 power copper and telemetry routing.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-bottom-800.webp", caption: "Smart charger bottom copper layer and thermal copper spreading.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/lv-fuse-v2-3d-800.webp", caption: "Revised 1 oz two-sided fuse board with nine 15 A fuses, M2.5 keepouts and 97 vias.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-fuse-v2-top-800.webp", caption: "Top copper layer (60.6% coverage) with full-copper fuse pad connections.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-fuse-v2-bottom-800.webp", caption: "Bottom copper layer (73.7% coverage) sharing current and heat through 97 vias.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-fuse-schematic-800.webp", caption: "Fuse board schematic connecting cell terminals B1 to B9, balance header and POS+ output.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" }
+    ]
+  },
+  blender: {
+    title: "Blender",
+    items: [
+      { img: "assets/img/speaker-blender-layout-800.webp", caption: "Scene layout and camera framing for the modular speaker animation.", project: "Modular portable speakers", href: "projects/speakers.html" },
+      { img: "assets/img/speaker-blender-bayonet-rig-800.webp", caption: "Bayonet twist-lock rig animated to demonstrate two-speaker locking.", project: "Modular portable speakers", href: "projects/speakers.html" },
+      { img: "assets/img/speaker-blender-shaders-800.webp", caption: "Procedural material and shader node setup for enclosure surfaces.", project: "Modular portable speakers", href: "projects/speakers.html" },
+      { img: "assets/img/speaker-blender-rendered-800.webp", caption: "Final rendered frame from the 1080p speaker animation.", project: "Modular portable speakers", href: "projects/speakers.html" }
+    ]
+  },
+  ansys: {
+    title: "Ansys",
+    items: [
+      { img: "assets/img/lv-ansys-model-800.webp", caption: "Sealed hanging-pack thermal CFD model combining SolidWorks enclosure, cells, mount and two-sided Altium PCB.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-ansys-cells-board-800.webp", caption: "Simulated cell (35.5 °C) and fuse-board (47.3 °C) temperatures after 25 min at 15 A.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-ansys-slice-temp-800.webp", caption: "Midplane temperature slice showing heat rising along the upright fuse board.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-ansys-slice-air-800.webp", caption: "Midplane air-speed slice (< 0.06 m/s) inside the sealed enclosure.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-ansys-board-temp-800.webp", caption: "Fuse-board surface contour showing the 47.3 °C simulated hot spot at 15 A.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-ansys-warmup-800.webp", caption: "25-minute simulated warm-up curve for fuse board and cells at 15 A.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-ansys-compare-800.webp", caption: "Original 2 oz (53.9 °C) vs. revised 1 oz two-sided board (47.1 °C) at 20 A in Icepak.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" }
+    ]
+  },
+  labview: {
+    title: "LabVIEW & NI DAQ",
+    items: [
+      { img: "assets/img/labview-g23-controls-800.webp", caption: "G23 dashboard controls, source list and channel view running generated demonstration data.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-g23-graphs-800.webp", caption: "Nine-source scrolling overview graphs (generated test data, not physical measurements).", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-g23-hardware-800.webp", caption: "Hardware setup state requiring a supported connected NI device before collection.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-g23-diagram-800.webp", caption: "Modular LabVIEW G23 main block diagram with shared overview graph subVI and CSV logging.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-g23-daqmx-800.webp", caption: "NI DAQmx Type K thermocouple create, read and clear task wiring.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/cone-labview-800.webp", caption: "Multi-channel DAQmx thermocouple front panel reading °C.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/cone-daq-800.webp", caption: "NI DAQ hardware and signal wiring for calorimeter instrumentation.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/lab-daq-wired-800.webp", caption: "Thermocouple and analyzer wiring inside the lab DAQ enclosure.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" }
+    ]
+  },
+  "test-fixtures": {
+    title: "Test Fixtures",
+    items: [
+      { img: "assets/img/instron-plates-800.webp", caption: "0.5 in aluminum compression plates used in the 18 kN FSAE basket test.", project: "Compression test plates", href: "projects/test-plates.html" },
+      { img: "assets/img/lab-setup-cad-800.webp", caption: "Custom duct supports and sensor mounts for cone calorimeter testing.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/drone-motor-bench-800.webp", hi: "assets/img/drone-motor-bench-800.webp", caption: "Clamp-held motor bench test for thrust and audio checks.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" },
+      { img: "assets/img/snapfit-eight-tests-800.webp", caption: "Eight printed cantilever snap-fit test pieces compared for fit and flex.", project: "Cantilever snap-fit study", href: "projects/snap-fit.html" }
+    ]
+  },
+  "pid-tuning": {
+    title: "PID Tuning",
+    items: [
+      { img: "assets/img/drone-v1-800.webp", caption: "V1 quadcopter tuned to stable manual and self-leveling flight.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" },
+      { img: "assets/img/drone-orientation-800.webp", hi: "assets/img/drone-orientation-800.webp", caption: "Flight controller orientation and response verification on the bench.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" }
+    ]
+  },
+  "data-plotting": {
+    title: "Data Processing & Plotting",
+    items: [
+      { img: "assets/img/lv-fuse-v2-heatmap-800.webp", caption: "20 A steady-state temperature rise map comparing original 2 oz vs revised 1 oz fuse board.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/sim-energy-800.webp", caption: "FSAE endurance energy and battery sizing plot from CR30 log validation.", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" },
+      { img: "assets/img/sim-motor-800.webp", caption: "Motor and powertrain curve output compared against 2026 competition data.", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" }
+    ]
+  },
+  machining: {
+    title: "Metal & Wood Machining",
+    items: [
+      { img: "assets/img/shop-mill-800.webp", caption: "Manual milling practice part from machine shop training.", project: "Machine shop training", href: "#more-projects" },
+      { img: "assets/img/shop-turned-part-800.webp", caption: "Lathe-turned aluminum shaft and stepped features.", project: "Machine shop training", href: "#more-projects" },
+      { img: "assets/img/instron-plates-800.webp", caption: "Bandsaw-cut, drilled and tapped 0.5 in aluminum compression plates.", project: "Compression test plates", href: "projects/test-plates.html" }
+    ]
+  },
+  welding: {
+    title: "Welding",
+    items: [
+      { img: "assets/img/shop-welding-800.webp", caption: "Shop welding practice on steel coupons.", project: "Machine shop training", href: "#more-projects" },
+      { img: "assets/img/shop-welds-800.webp", caption: "Finished practice weld beads from shop training.", project: "Machine shop training", href: "#more-projects" }
+    ]
+  },
+  "sheet-metal": {
+    title: "Sheet Metal",
+    items: [
+      { img: "assets/img/shop-sheet-parts-800.webp", caption: "Cut and bent sheet-metal brackets from shop training.", project: "Machine shop training", href: "#more-projects" }
+    ]
+  },
+  "3d-printing": {
+    title: "3D Printing",
+    items: [
+      { img: "assets/img/lv-prototype-mounted-800.webp", caption: "Printed LV battery enclosure and quick-release mount prototype.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/snapfit-eight-tests-800.webp", caption: "Eight PLA cantilever snap-fit variants printed and tested.", project: "Cantilever snap-fit study", href: "projects/snap-fit.html" },
+      { img: "assets/img/drone-v2-front-800.webp", caption: "Printed PLA frame for Quadcopter V2.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" }
+    ]
+  },
+  soldering: {
+    title: "Soldering",
+    items: [
+      { img: "assets/img/drone-wire-extensions-800.webp", hi: "assets/img/drone-wire-extensions-800.webp", caption: "Soldered ESC and power wire extensions on the quadcopter build.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" },
+      { img: "assets/img/ir-build-800.webp", caption: "Soldered Arduino Nano, joystick and IR LED prototype.", project: "IR fan remote", href: "projects/ir-fan-remote.html" }
+    ]
+  },
+  python: {
+    title: "Python",
+    items: [
+      { img: "assets/img/sim-code-solver-800.webp", caption: "Rebuilt Python lap and powertrain solver (22 laps in 2.2 s, 5.45x faster).", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" },
+      { img: "assets/img/sim-track-800.webp", caption: "Track replay and lap telemetry generated from the Python simulation.", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" },
+      { img: "assets/img/lv-fuse-v2-heatmap-800.webp", caption: "Steady-state finite-difference thermal and current solver in NumPy/SciPy.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/workbench-home-800.webp", caption: "Local Python video-editing pipeline with Kdenlive export and scene indexing.", project: "Workbench video pipeline", href: "projects/workbench.html" },
+      { img: "assets/img/novel-reader-preview-800.webp", caption: "Python scraper packaging 2,664 chapters into a standalone offline reader.", project: "Novel scraping & offline reader", href: "projects/web-scraping-reader.html" }
+    ]
+  },
+  "cpp-arduino": {
+    title: "C++ / Arduino",
+    items: [
+      { img: "assets/img/ir-capture-800.webp", caption: "Arduino sketch capturing raw IR pulse timings from a fan remote.", project: "IR fan remote", href: "projects/ir-fan-remote.html" },
+      { img: "assets/img/ir-raw-timings-800.webp", caption: "Captured microsecond timing array replayed through an IR emitter.", project: "IR fan remote", href: "projects/ir-fan-remote.html" },
+      { img: "assets/img/drone-radio-check-800.webp", hi: "assets/img/drone-radio-check-800.webp", caption: "Arduino joystick and RC link test for the quadcopter controller.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" }
+    ]
+  },
+  html: {
+    title: "HTML",
+    items: [
+      { img: "assets/img/sim-ui-overview-800.webp", caption: "Local FSAE simulation comparison web app.", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" },
+      { img: "assets/img/workbench-home-800.webp", caption: "Local Workbench web interface for video pipeline stages.", project: "Workbench video pipeline", href: "projects/workbench.html" },
+      { img: "assets/img/novel-reader-preview-800.webp", caption: "Single-file offline HTML reader with saved chapter and theme settings.", project: "Novel scraping & offline reader", href: "projects/web-scraping-reader.html" }
+    ]
+  },
+  css: {
+    title: "CSS",
+    items: [
+      { img: "assets/img/sim-ui-overview-800.webp", caption: "Styled dark-mode simulation comparison web interface.", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" },
+      { img: "assets/img/workbench-home-800.webp", caption: "Styled Workbench pipeline UI.", project: "Workbench video pipeline", href: "projects/workbench.html" },
+      { img: "assets/img/novel-reader-preview-800.webp", caption: "Responsive typography and reading themes in the offline reader.", project: "Novel scraping & offline reader", href: "projects/web-scraping-reader.html" }
+    ]
+  },
+  javascript: {
+    title: "JavaScript",
+    items: [
+      { img: "assets/img/sim-ui-overview-800.webp", caption: "Interactive FSAE simulation charts, lap replay and scenario controls.", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" },
+      { img: "assets/img/workbench-home-800.webp", caption: "Interactive job controls and scene search in the Workbench web UI.", project: "Workbench video pipeline", href: "projects/workbench.html" },
+      { img: "assets/img/novel-reader-preview-800.webp", caption: "Client-side chapter navigation and localStorage state in the offline reader.", project: "Novel scraping & offline reader", href: "projects/web-scraping-reader.html" }
+    ]
+  }
+};
+
+function initSkillShowcase() {
+  const triggers = document.querySelectorAll("[data-skill]");
+  if (!triggers.length) return;
+  const dialog = document.createElement("dialog");
+  dialog.className = "skill-dialog";
+  dialog.setAttribute("aria-labelledby", "skill-dialog-title");
+  dialog.innerHTML =
+    '<div class="skill-dialog__head">' +
+    '<div><h3 class="skill-dialog__title" id="skill-dialog-title"></h3><p class="skill-dialog__sub"></p></div>' +
+    '<button type="button" class="skill-dialog__close" aria-label="Close skill gallery">Close</button>' +
+    "</div>" +
+    '<div class="skill-dialog__grid"></div>';
+  document.body.append(dialog);
+  const titleEl = dialog.querySelector(".skill-dialog__title");
+  const subEl = dialog.querySelector(".skill-dialog__sub");
+  const gridEl = dialog.querySelector(".skill-dialog__grid");
+  const closeBtn = dialog.querySelector(".skill-dialog__close");
+  const lightbox = document.querySelector(".lightbox");
+
+  function openSkill(key) {
+    const entry = SKILL_CATALOG[key];
+    if (!entry) return;
+    titleEl.textContent = entry.title;
+    subEl.textContent = `${entry.items.length} example${entry.items.length === 1 ? "" : "s"} across portfolio projects`;
+    gridEl.innerHTML = "";
+    entry.items.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "skill-card";
+      const media = document.createElement("div");
+      media.className = "skill-card__media";
+      const img = document.createElement("img");
+      img.src = item.img;
+      img.alt = item.caption;
+      img.loading = "lazy";
+      img.decoding = "async";
+      media.append(img);
+      media.addEventListener("click", () => {
+        if (!lightbox) return;
+        const lbImg = lightbox.querySelector("img");
+        const lbCap = lightbox.querySelector("figcaption, p");
+        if (lbImg) lbImg.src = item.hi || item.img.replace("-800.webp", "-1600.webp");
+        if (lbCap) lbCap.textContent = `${item.project}: ${item.caption}`;
+        lightbox.showModal();
+      });
+      const body = document.createElement("div");
+      body.className = "skill-card__body";
+      const cap = document.createElement("p");
+      cap.className = "skill-card__caption";
+      cap.textContent = item.caption;
+      const link = document.createElement("a");
+      link.className = "skill-card__link";
+      link.href = item.href;
+      link.textContent = `${item.project} →`;
+      link.addEventListener("click", () => dialog.close());
+      body.append(cap, link);
+      card.append(media, body);
+      gridEl.append(card);
+    });
+    dialog.showModal();
+  }
+
+  triggers.forEach((btn) => {
+    btn.addEventListener("click", () => openSkill(btn.dataset.skill));
+  });
+  closeBtn.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+}
+
 initHeader();
 initThemeToggle();
 initHeroSlides();
@@ -737,6 +980,7 @@ initMediaGalleries();
 initAutoplayVideos();
 initVideoSoundToggles();
 initProjectSidebar();
+initSkillShowcase();
 initSectionSpy("[data-chapter]", ".rail a");
 initSectionSpy(".prose section[id]", ".toc a");
 initHoverVideos();

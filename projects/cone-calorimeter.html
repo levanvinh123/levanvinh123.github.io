@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Fire and emissions testing · Vinh Le</title>
+    <title>Cone calorimetry and smoke characterization · Vinh Le</title>
     <meta
       name="description"
       content="Undergraduate research at Iowa State's Lab for Advanced Protective Technology: cone calorimeter tests, DAQ expansion and exhaust duct hardware."
     />
-    <meta property="og:title" content="Fire and emissions testing · Vinh Le" />
+    <meta property="og:title" content="Cone calorimetry and smoke characterization · Vinh Le" />
     <meta
       property="og:image"
       content="https://levanvinh123.github.io/assets/img/lab-cone-1600.webp"
@@ -29,8 +29,8 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=59b4b6b8" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=1323b5c6" />
-    <script src="../assets/js/site.js?v=956c16db" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=befc8603" />
+    <script src="../assets/js/site.js?v=9b8b5ac4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -90,10 +90,11 @@
         <div class="wrap project-hero__body">
           <a class="back mono" href="../index.html#cone">← Back to all projects</a>
           <p class="mono">ISU Lab for Advanced Protective Technology</p>
-          <h1>Fire and emissions testing</h1>
+          <h1>Cone calorimetry and smoke characterization</h1>
           <p class="project-hero__lead">
-            I run fire and emissions tests on protective fabrics and lithium-ion cells, calibrate
-            the instruments and help expand the measurement setup.
+            I support cone calorimetry, thermal-runaway and smoke-exposure testing on protective
+            fabrics and lithium-ion cells, calibrate gas and particle instruments, and build the
+            lab's LabVIEW/NI DAQ interface.
           </p>
           <dl class="project-overview" aria-label="Project overview">
             <div>
@@ -126,7 +127,7 @@
             </div>
             <div>
               <dt class="label">Group</dt>
-              <dd>NexGen PPT, Iowa State</dd>
+              <dd>Lab for Advanced Protective Technology, Iowa State</dd>
             </div>
             <div>
               <dt class="label">When</dt>
@@ -380,6 +381,121 @@
                 </figcaption>
               </figure>
             </div>
+            <h3>Sensors project G23 LabVIEW dashboard</h3>
+            <p>
+              The starting program showed five thermocouple channels. My mentor wanted to bring
+              temperature, gas and other sensor readings into one interface, with the graphs near
+              each other and a straightforward way to inspect each source. In the current native
+              LabVIEW G dashboard (<strong>Sensors project G23</strong>), clicking a source in the
+              list loads its settings and channel view, while all nine source slots (TC1, TC2, O2,
+              CO2, CO, N2, Smoke, HRR and Particles) stay visible in one scrolling overview pane.
+            </p>
+            <p>
+              <strong>Start test</strong> and <strong>Stop test</strong> handle acquisition and CSV
+              saving together, and individual sources can be paused or resumed during an active run
+              without stopping the rest. A labeled simulation mode lets me exercise the graphs,
+              channel selection and file saving without instruments connected. Graph history stays
+              bounded at 240 samples while CSV logging continues, and a shared array-driven
+              graph-update subVI replaces nine duplicated overview diagram sections.
+            </p>
+            <p>
+              A software verification run saved <strong>2,217 generated rows</strong> (all flagged
+              <code>simulated=true</code>), checking all nine overview graphs, five separate
+              temperature channels per thermocouple source (ch0 through ch4 without averaging),
+              per-source pause/resume (pausing N2 while TC1 kept recording), repeated tests with
+              fresh files and elapsed-time resets, missing-device handling (no empty file created)
+              and file-failure stops. Live NI DAQmx Type K thermocouple code (5 to 16 channels in
+              °C with built-in CJC for an NI 9213 module and USB-9162 carrier) is implemented,
+              while gas, smoke, HRR and particle drivers still need instrument models and protocols,
+              and lab-laptop hardware validation remains pending.
+            </p>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Sensors project G23 running a software-generated demonstration with source list, channel inspection and Start/Stop test controls."
+                    data-zoom=""
+                    decoding="async"
+                    height="557"
+                    loading="lazy"
+                    src="../assets/img/labview-g23-controls-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">G23 dashboard controls (generated data)</span>
+                  <span class="fig-desc">Source list, channel inspection and combined Start/Stop test controls running a clearly labeled software-generated demonstration.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="All nine source histories in the scrolling G23 dashboard using software-generated test data."
+                    data-zoom=""
+                    decoding="async"
+                    height="1521"
+                    loading="lazy"
+                    src="../assets/img/labview-g23-graphs-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Nine-source overview graphs (generated data)</span>
+                  <span class="fig-desc">All nine source slots in one scrolling pane. Curves are generated test data (including N2 and HRR) and do not represent physical measurements.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Hardware setup screen after simulated configurations are disabled, requiring a supported connected device."
+                    data-zoom=""
+                    decoding="async"
+                    height="557"
+                    loading="lazy"
+                    src="../assets/img/labview-g23-hardware-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Hardware setup (no device connected)</span>
+                  <span class="fig-desc">Hardware mode after simulation is disabled: requires a supported NI device and channel configuration before collection starts.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Native LabVIEW G23 main block diagram with subVIs for source state updates, overview graphs, control locking and command resets."
+                    data-zoom=""
+                    decoding="async"
+                    height="416"
+                    loading="lazy"
+                    src="../assets/img/labview-g23-diagram-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">G23 main block diagram</span>
+                  <span class="fig-desc">Native LabVIEW G diagram using subVIs for source state updates, shared overview graphs, control locking and CSV output (hidden Case frames not expanded).</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="NI DAQmx thermocouple read sub-diagram with Create Virtual Channel, Read and Clear Task connected by task and error wires."
+                    data-zoom=""
+                    decoding="async"
+                    height="176"
+                    loading="lazy"
+                    src="../assets/img/labview-g23-daqmx-800.webp"
+                    width="440"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">NI DAQmx thermocouple read VI</span>
+                  <span class="fig-desc">Channel creation, multichannel Type K read and task cleanup wired by task and error lines. Live hardware validation remains pending.</span>
+                </figcaption>
+              </figure>
+            </div>
           </section>
           <section id="duct">
             <h2>Duct support and sensor mounting</h2>
@@ -449,13 +565,13 @@
       </div>
 
       <nav class="wrap pager" aria-label="More projects">
-      <a href="lv-battery.html">
-        <span class="label">← Previous</span>
-        <strong>Low-voltage battery pack</strong>
-      </a>
       <a href="drone.html">
-        <span class="label">Next →</span>
+        <span class="label">← Previous</span>
         <strong>Drone, V1 → V2</strong>
+      </a>
+      <a href="vehicle-simulation.html">
+        <span class="label">Next →</span>
+        <strong>Vehicle Simulation Revamp</strong>
       </a>
     </nav>
     </main>

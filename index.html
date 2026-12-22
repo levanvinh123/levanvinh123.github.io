@@ -34,9 +34,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="assets/css/site.css?v=59b4b6b8" />
-    <link rel="stylesheet" href="assets/css/home.css?v=7900a383" />
+    <link rel="stylesheet" href="assets/css/home.css?v=9e08328f" />
     <link rel="stylesheet" href="assets/css/project-notes.css?v=243c45b9" />
-    <script src="assets/js/site.js?v=956c16db" defer></script>
+    <script src="assets/js/site.js?v=9b8b5ac4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -139,11 +139,12 @@
         <div class="wrap hero__body">
           <h1 id="name">Vinh Le</h1>
           <p class="hero__lead">
-            I'm a mechanical engineering student at Iowa State. Outside class, I spend much of my
-            time designing, building and testing, including the low-voltage battery for our Formula
-            SAE car and the fire and emissions setup at a campus research lab. I also use this site
-            to document how each build progresses and changes over time, which is why the project
-            pages carry full test notes and revisions.
+            I'm studying mechanical engineering in the Honors Program at Iowa State University,
+            expecting to graduate in May 2029. Outside class, I spend much of my time designing,
+            building and testing, including the low-voltage battery for our Formula SAE car and the
+            cone calorimetry and lab DAQ setup at a campus research lab. I also use this site to
+            document how each build progresses and changes over time, which is why the project pages
+            carry full test notes and revisions.
           </p>
           <div class="hero__actions">
             <a class="button" href="#lv-battery">See my projects</a>
@@ -153,21 +154,21 @@
             <span class="now__label">Right now</span>
             <a href="#lv-battery">
               <strong>LV battery pack</strong>
-              <span class="status status--live">Enclosure prototypes printed</span>
+              <span class="status status--live">Enclosure &amp; Ansys thermal model</span>
+            </a>
+            <a href="#charger">
+              <strong>2–5S Smart Li-ion Charger</strong>
+              <span class="status status--live">4-layer PCB designed</span>
             </a>
             <a href="#cone">
-              <strong>Fire and emissions lab</strong>
-              <span class="status status--live">Adding sensors to the DAQ</span>
-            </a>
-            <a href="#drone">
-              <strong>Drone V2</strong>
-              <span class="status status--live">GPS and compass going in</span>
+              <strong>Cone calorimetry lab</strong>
+              <span class="status status--live">Multi-sensor LabVIEW G23 dashboard</span>
             </a>
           </nav>
         </div>
       </section>
 
-      <!-- Featured: the three projects that are most clearly mine, one screen each -->
+      <!-- Featured: the main projects, one screen each -->
       <div class="featured">
         <nav class="rail" aria-label="Featured projects">
           <ol>
@@ -175,10 +176,13 @@
               <a href="#lv-battery"><span class="mono">01</span>LV battery</a>
             </li>
             <li>
-              <a href="#cone"><span class="mono">02</span>Lab research</a>
+              <a href="#charger"><span class="mono">02</span>Battery charger</a>
             </li>
             <li>
-              <a href="#drone"><span class="mono">03</span>Drone</a>
+              <a href="#drone"><span class="mono">03</span>Quadcopter</a>
+            </li>
+            <li>
+              <a href="#cone"><span class="mono">04</span>Lab research</a>
             </li>
           </ol>
         </nav>
@@ -200,10 +204,11 @@
               <h2 class="chapter__title">Low-voltage battery pack</h2>
               <p class="chapter__lead">
                 Our 22 Wh Milwaukee tool pack had limited capacity and wasn't reliable to handle in
-                the car. The DC-DC supply was also unreliable, which is why I'm designing a ~162 Wh
-                replacement to give the LV system more reserve. I'm working on the enclosure and
-                removable chassis mount to make it more durable, water resistant and easier to
-                service.
+                the car. I'm designing a ~162 Wh replacement with a flame-retardant, gasketed
+                enclosure and quick-release mount. My two-layer Altium fuse board moves from 2 oz
+                to 1 oz copper on both sides (97 vias, $36.20 to $2.00 quote), and Ansys sealed-pack
+                thermal simulation predicts a 47.3 °C board hot spot and 35.5 °C cell peak after 25 min
+                at 15 A (~20% cooler than the original board).
               </p>
               <dl class="specs specs--impact">
                 <div>
@@ -225,9 +230,9 @@
             </div>
             <div class="cad-frame glow">
               <div class="cad-frame__bar mono">
-                <span>Pack · SolidWorks</span><span>Fuse board · Altium</span>
+                <span>Pack · SolidWorks</span><span>Fuse board · Altium</span><span>Thermal · Ansys</span>
               </div>
-              <div class="cad-frame__views">
+              <div class="cad-frame__views cad-frame__views--trio">
                 <img
                   src="assets/img/lv-battery-v8-1600.webp"
                   width="887"
@@ -238,15 +243,135 @@
                   alt="CAD render of the battery pack: black enclosure with an orange lid flange, green fuse board on top and a side mount."
                 />
                 <img
-                  src="assets/img/lv-fuse-board-1600.webp"
-                  width="472"
-                  height="802"
+                  src="assets/img/lv-fuse-v2-3d-1600.webp"
+                  width="475"
+                  height="948"
                   loading="lazy"
                   decoding="async"
                   data-zoom
-                  alt="3D view of the fuse board PCB with nine fuses, one per cell, and a balance connector."
+                  alt="3D view of the updated fuse board PCB with nine 15 A fuses (F1 to F9), equal cell pads, M2.5 screw keepouts and 97 vias."
+                />
+                <img
+                  src="assets/img/lv-ansys-cells-board-1600.webp"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="Ansys Icepak simulated thermal contour of the nine cells and fuse board inside the sealed hanging battery pack after 25 minutes at 15 A."
                 />
               </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="chapter chapter--cad" id="charger" data-chapter>
+          <div class="wrap chapter__body">
+            <div class="chapter__content">
+              <p class="chapter__meta mono">
+                <span>Personal project · Nov 2026 – now</span
+                ><span class="status status--live">4-layer PCB designed</span>
+              </p>
+              <h2 class="chapter__title">2–5S Smart Li-ion Charger</h2>
+              <p class="chapter__lead">
+                After designing our FSAE low-voltage battery, I wanted to build my own charger so I
+                could understand battery systems from the inside out. Making a basic charger is
+                straightforward, so I'm designing one that is both fast (up to 100 W USB-C PD and
+                7 A) and protected by multiple independent safety layers: fuses, a standalone
+                BQ76905 cell-monitor cutoff, a hardware STOP button and ESP32 watchdog monitoring,
+                all on a 100×90 mm four-layer board with active cooling for a PLA enclosure.
+              </p>
+              <dl class="specs specs--impact">
+                <div>
+                  <dt>Output</dt>
+                  <dd>2–5S, up to 7 A <small>100 W USB-C PD buck-boost</small></dd>
+                </div>
+                <div>
+                  <dt>Safety</dt>
+                  <dd>3 cutoff layers <small>Fuses, BQ76905, hardware STOP</small></dd>
+                </div>
+                <div>
+                  <dt>Board</dt>
+                  <dd>100×90 mm, 4-layer <small>1 oz copper all layers, 5 V fan</small></dd>
+                </div>
+              </dl>
+              <a class="button" href="projects/battery-charger.html"
+                >See the design <span aria-hidden="true">→</span></a
+              >
+            </div>
+            <div class="cad-frame glow">
+              <div class="cad-frame__bar mono">
+                <span>3D · Altium (in progress)</span><span>Top copper · 4-layer PCB</span>
+              </div>
+              <div class="cad-frame__views cad-frame__views--even">
+                <img
+                  src="assets/img/charger-3d-1600.webp"
+                  width="884"
+                  height="776"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="3D view of the Rev B 4-layer smart Li-ion charger PCB in Altium Designer showing USB-C input, power stage, ESP32-S3 sockets and hardware STOP button."
+                />
+                <img
+                  src="assets/img/charger-top-1600.webp"
+                  width="979"
+                  height="870"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="Top copper layer of the 100 by 90 mm 4-layer smart charger PCB with power pours and Kelvin current-sense pads."
+                />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="chapter" id="drone" data-chapter>
+          <div class="chapter__media">
+            <video
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              data-autoplay
+              poster="assets/video/drone-flight-poster.webp"
+              aria-label="The drone hovering above campus buildings."
+            >
+              <source src="assets/video/drone-flight.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="wrap chapter__body">
+            <div class="chapter__content">
+              <p class="chapter__meta mono">
+                <span>Personal project · Jul 2026 – now</span
+                ><span class="status status--live">Flight-tested &amp; iterating</span>
+              </p>
+              <h2 class="chapter__title">Quadcopter Drone</h2>
+              <p class="chapter__lead">
+                A custom quadcopter built around salvaged motors and electronics, where I integrated
+                the IMU/flight controller, ESCs and RC link, wired an HC-05 Bluetooth UART bridge for
+                wireless PID tuning to achieve stable manual and self-leveling flight, and performed
+                Arduino motor and propeller quality-control checks before 3D-printing a stiffer PLA
+                frame to cut vibration.
+              </p>
+              <dl class="specs">
+                <div>
+                  <dt>Flight</dt>
+                  <dd>Manual &amp; self-leveling</dd>
+                </div>
+                <div>
+                  <dt>Tuning</dt>
+                  <dd>HC-05 Bluetooth UART PID</dd>
+                </div>
+                <div>
+                  <dt>Bench QC</dt>
+                  <dd>Arduino motor &amp; prop checks</dd>
+                </div>
+              </dl>
+              <a class="button" href="projects/drone.html"
+                >See the build <span aria-hidden="true">→</span></a
+              >
             </div>
           </div>
         </article>
@@ -271,78 +396,47 @@
                 <span>ISU Lab for Advanced Protective Technology · Sep 2026 – now</span
                 ><span class="status status--live">Ongoing</span>
               </p>
-              <h2 class="chapter__title">Fire and emissions testing</h2>
+              <h2 class="chapter__title">Cone calorimetry and smoke characterization</h2>
               <p class="chapter__lead">
-                I'm a research assistant working with the lab's cone calorimeter, gas analyzers,
-                diluter and impactor, which collects particles from the smoke. I run tests on
-                protective fabrics and lithium-ion cells, and I'm adding thermocouples and bringing
-                the gas readings onto one LabVIEW screen.
+                I'm an undergraduate research assistant supporting cone calorimetry and
+                thermal-hazard testing on protective fabrics and lithium-ion cells, measuring heat
+                release rate, combustion gases and smoke particulates under controlled incident heat
+                flux while building a nine-source LabVIEW/NI DAQ dashboard (G23).
               </p>
               <dl class="specs">
                 <div>
                   <dt>Measures</dt>
-                  <dd>Heat, gases, particles</dd>
+                  <dd>HRR, gases, particulates</dd>
                 </div>
                 <div>
-                  <dt>Data</dt>
-                  <dd>LabVIEW + NI DAQ</dd>
+                  <dt>Software</dt>
+                  <dd>LabVIEW G23 + NI DAQmx</dd>
                 </div>
                 <div>
-                  <dt>I work on</dt>
-                  <dd>DAQ, duct frame</dd>
+                  <dt>Hardware</dt>
+                  <dd>Calorimeter, diluter, impactor</dd>
                 </div>
               </dl>
               <a class="button" href="projects/cone-calorimeter.html"
                 >See the work <span aria-hidden="true">→</span></a
               >
             </div>
-          </div>
-        </article>
-
-        <article class="chapter" id="drone" data-chapter>
-          <div class="chapter__media">
-            <video
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              data-autoplay
-              poster="assets/video/drone-flight-poster.webp"
-              aria-label="The drone hovering above campus buildings."
-            >
-              <source src="assets/video/drone-flight.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="wrap chapter__body">
-            <div class="chapter__content">
-              <p class="chapter__meta mono">
-                <span>Personal project · July 2026 – now</span
-                ><span class="status status--live">Building V2</span>
-              </p>
-              <h2 class="chapter__title">Drone, V1 → V2</h2>
-              <p class="chapter__lead">
-                A quadcopter I built from salvaged parts, with somewhere between 60 and 100 hours of
-                work so far. V1 flew in manual mode but couldn't level itself reliably, which led me
-                to redesign the frame and layout for V2.
-              </p>
-              <dl class="specs">
-                <div>
-                  <dt>Props</dt>
-                  <dd>10 in</dd>
-                </div>
-                <div>
-                  <dt>V1 flight</dt>
-                  <dd>25 m, manual</dd>
-                </div>
-                <div>
-                  <dt>Next</dt>
-                  <dd>GPS + compass</dd>
-                </div>
-              </dl>
-              <a class="button" href="projects/drone.html"
-                >See the build <span aria-hidden="true">→</span></a
-              >
-            </div>
+            <figure class="chapter__aside">
+              <div class="chapter__aside-frame">
+                <img
+                  src="assets/img/labview-g23-diagram-800.webp"
+                  width="800"
+                  height="416"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="Native LabVIEW G23 main block diagram using subVIs for source state updates, overview graphs, control locking and CSV logging."
+                />
+              </div>
+              <figcaption class="chapter__aside-cap mono">
+                Sensors project G23 block diagram · click to zoom
+              </figcaption>
+            </figure>
           </div>
         </article>
       </div>
@@ -473,13 +567,13 @@
           <div class="builds" data-builds>
             <div class="builds__bar">
               <div class="builds__filters" role="group" aria-label="Filter more projects">
-                <button type="button" data-filter="all" aria-pressed="true">All</button>
-                <button type="button" data-filter="hardware" aria-pressed="false">
+                <button type="button" data-filter="all" aria-pressed="false">All</button>
+                <button type="button" data-filter="hardware" aria-pressed="true">
                   Hardware &amp; CAD
                 </button>
                 <button type="button" data-filter="code" aria-pressed="false">Code</button>
               </div>
-              <p class="builds__count" aria-live="polite">9 projects</p>
+              <p class="builds__count" aria-live="polite">7 projects</p>
             </div>
 
             <div class="builds__grid">
@@ -1109,10 +1203,6 @@
               <h2 id="about-title">About me</h2>
             </div>
             <p>
-              I grew up in Da Nang, Vietnam, and I'm now studying mechanical engineering in the
-              Honors Program at Iowa State University. I expect to graduate in May 2029.
-            </p>
-            <p>
               I've explored a lot of interests, including programming, volunteering and event work,
               music, art and theoretical science. I still enjoy learning about different fields,
               though with limited time, I've chosen to go deeper into math, physics and engineering.
@@ -1131,118 +1221,145 @@
               automation, and each project gives me more ideas and necessary skills for what to
               build next.
             </p>
-            <ul class="interests" aria-label="Interests">
-              <li class="is-main">Mechatronics</li>
-              <li>Robotics</li>
-              <li>Automation</li>
-              <li>Machine learning</li>
-              <li>Electronics</li>
-              <li>Manufacturing</li>
-            </ul>
           </div>
           <div class="about__skills">
+            <p class="skills__note">
+              Click any tool or skill below to view matching work and project links.
+            </p>
             <dl class="skills">
               <div>
                 <dt>Design</dt>
                 <dd class="tool-list">
-                  <span class="tool-label"
+                  <button type="button" class="tool-label skill-trigger" data-skill="solidworks"
                     ><img
                       src="assets/icons/solidworks.svg"
                       width="16"
                       height="16"
                       alt=""
                       aria-hidden="true"
-                    />SolidWorks</span
-                  ><span class="tool-label"
+                    />SolidWorks</button
+                  ><button type="button" class="tool-label skill-trigger" data-skill="inventor"
                     ><img
                       src="assets/icons/autodeskinventor.svg"
                       width="16"
                       height="16"
                       alt=""
                       aria-hidden="true"
-                    />Inventor</span
-                  ><span class="tool-label"
+                    />Inventor</button
+                  ><button type="button" class="tool-label skill-trigger" data-skill="altium"
                     ><img
                       src="assets/icons/altiumdesigner.svg"
                       width="16"
                       height="16"
                       alt=""
                       aria-hidden="true"
-                    />Altium Designer</span
-                  ><span class="tool-label"
+                    />Altium Designer</button
+                  ><button type="button" class="tool-label skill-trigger" data-skill="blender"
                     ><img
                       src="assets/icons/blender.svg"
                       width="16"
                       height="16"
                       alt=""
                       aria-hidden="true"
-                    />Blender</span
+                    />Blender</button
+                  ><button type="button" class="tool-label skill-trigger" data-skill="ansys"
+                    ><img
+                      src="assets/icons/ansys.svg"
+                      width="16"
+                      height="16"
+                      alt=""
+                      aria-hidden="true"
+                    />Ansys</button
                   >
                 </dd>
               </div>
               <div>
                 <dt>Test and data</dt>
                 <dd>
-                  <span class="tool-label"
+                  <button type="button" class="tool-label skill-trigger" data-skill="labview"
                     ><img
                       src="assets/icons/labview.svg"
                       width="16"
                       height="16"
                       alt=""
                       aria-hidden="true"
-                    />LabVIEW</span
+                    />LabVIEW</button
                   >
-                  with NI DAQ, sensor integration and calibration, test fixtures, PID tuning, data
-                  processing and plotting
+                  with NI DAQ, sensor integration and calibration,
+                  <button type="button" class="skill-inline-trigger" data-skill="test-fixtures"
+                    >test fixtures</button
+                  >,
+                  <button type="button" class="skill-inline-trigger" data-skill="pid-tuning"
+                    >PID tuning</button
+                  >,
+                  <button type="button" class="skill-inline-trigger" data-skill="data-plotting"
+                    >data processing and plotting</button
+                  >
                 </dd>
               </div>
               <div>
                 <dt>Making</dt>
-                <dd>Metal and wood machining, welding, sheet metal, 3D printing, soldering</dd>
+                <dd>
+                  <button type="button" class="skill-inline-trigger" data-skill="machining"
+                    >Metal and wood machining</button
+                  >,
+                  <button type="button" class="skill-inline-trigger" data-skill="welding"
+                    >welding</button
+                  >,
+                  <button type="button" class="skill-inline-trigger" data-skill="sheet-metal"
+                    >sheet metal</button
+                  >,
+                  <button type="button" class="skill-inline-trigger" data-skill="3d-printing"
+                    >3D printing</button
+                  >,
+                  <button type="button" class="skill-inline-trigger" data-skill="soldering"
+                    >soldering</button
+                  >
+                </dd>
               </div>
               <div>
                 <dt>Code</dt>
                 <dd class="tool-list">
-                  <span class="tool-label"
+                  <button type="button" class="tool-label skill-trigger" data-skill="python"
                     ><img
                       src="assets/icons/python.svg"
                       width="16"
                       height="16"
                       alt=""
                       aria-hidden="true"
-                    />Python</span
-                  ><span class="tool-label"
+                    />Python</button
+                  ><button type="button" class="tool-label skill-trigger" data-skill="cpp-arduino"
                     ><img
                       src="assets/icons/arduino.svg"
                       width="16"
                       height="16"
                       alt=""
                       aria-hidden="true"
-                    />C++ / Arduino</span
-                  ><span class="tool-label"
+                    />C++ / Arduino</button
+                  ><button type="button" class="tool-label skill-trigger" data-skill="html"
                     ><img
                       src="assets/icons/html5.svg"
                       width="16"
                       height="16"
                       alt=""
                       aria-hidden="true"
-                    />HTML</span
-                  ><span class="tool-label"
+                    />HTML</button
+                  ><button type="button" class="tool-label skill-trigger" data-skill="css"
                     ><img
                       src="assets/icons/css3.svg"
                       width="16"
                       height="16"
                       alt=""
                       aria-hidden="true"
-                    />CSS</span
-                  ><span class="tool-label"
+                    />CSS</button
+                  ><button type="button" class="tool-label skill-trigger" data-skill="javascript"
                     ><img
                       src="assets/icons/javascript.svg"
                       width="16"
                       height="16"
                       alt=""
                       aria-hidden="true"
-                    />JavaScript</span
+                    />JavaScript</button
                   >
                 </dd>
               </div>

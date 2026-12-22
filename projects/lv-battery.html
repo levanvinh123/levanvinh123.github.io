@@ -29,9 +29,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=59b4b6b8" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=1323b5c6" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=befc8603" />
     <link rel="stylesheet" href="../assets/css/lv-battery.css?v=1240c6ad" />
-    <script src="../assets/js/site.js?v=956c16db" defer></script>
+    <script src="../assets/js/site.js?v=9b8b5ac4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -142,7 +142,7 @@
             </div>
             <div>
               <dt class="label">Tools</dt>
-              <dd>SolidWorks, Altium Designer</dd>
+              <dd>SolidWorks, Altium Designer, Ansys</dd>
             </div>
             <div>
               <dt class="label">Status</dt>
@@ -163,7 +163,7 @@
 
         <article class="prose lv-design-story" id="project-notes" aria-label="Detailed project notes">
           <section id="problem">
-            <h2>Why the car needs a different LV battery</h2>
+            <h2>Replacing the 22 Wh Milwaukee pack</h2>
             <p>
               The car previously used a 22 Wh Milwaukee power-tool battery. Its capacity was
               limited, and handling it in the car wasn't reliable enough for what we needed. I
@@ -234,53 +234,6 @@
               height. I had not modeled all the wire routing yet, which made the packaging look
               easier than it really was. The next revisions worked through how the cells,
               connections and protection could fit together.
-            </p>
-            <p>
-              The first red print was a fit prototype for the V5 assembly. I used it to check the
-              physical layout, with the CAD showing how the cells, spacers and fuse board fitted
-              inside the case.
-            </p>
-            <div class="prototype-pair lv-story-pair">
-              <figure class="prototype-image">
-                <img
-                  alt="Early printed fit prototype, with the lid removed."
-                  data-zoom=""
-                  decoding="async"
-                  loading="lazy"
-                  sizes="(max-width:900px) 100vw, 65vw"
-                  src="../assets/img/lv-prototype-early-1600.webp"
-                  srcset="
-                    ../assets/img/lv-prototype-early-800.webp   800w,
-                    ../assets/img/lv-prototype-early-1600.webp 1600w
-                  "
-                />
-                <figcaption>
-                  <span class="fig-title">Early printed fit prototype</span>
-                  <span class="fig-desc">Red test print with the lid removed to check cell and board space by hand.</span>
-                </figcaption>
-              </figure>
-              <figure class="prototype-image prototype-image--native">
-                <img
-                  alt="V5 full assembly, with the cells, fuse board and lid shown in their saved arrangement."
-                  data-zoom=""
-                  decoding="async"
-                  loading="lazy"
-                  sizes="(max-width:900px) 100vw, 65vw"
-                  src="../assets/img/lv-v5-fit-reference-1600.webp"
-                  srcset="
-                    ../assets/img/lv-v5-fit-reference-800.webp  800w,
-                    ../assets/img/lv-v5-fit-reference-1600.webp 807w
-                  "
-                />
-                <figcaption>
-                  <span class="fig-title">V5 assembly CAD reference</span>
-                  <span class="fig-desc">Cells, spacers, fuse board and lid shown in their saved layout.</span>
-                </figcaption>
-              </figure>
-            </div>
-            <p>
-              Printing it let me check the lid, cell positions and room for the board and
-              connections by hand.
             </p>
             <h3>Trying a fusible neck in the busbar</h3>
             <p>
@@ -429,6 +382,256 @@
               than the initial 102×104×86 mm concept. That comparison is between those two earlier
               layouts. The later 21700 pack and its mount have different dimensions.
             </p>
+            <h3>Two-sided 1 oz fuse board and thermal simulation</h3>
+            <p>
+              To scale the board down from 2 oz to 1 oz copper and cut cost, since JLCPCB was
+              charging nearly $40 ($36.20 before shipping) for five 2 oz boards compared to $2.00 for
+              1 oz, I routed copper across both sides and added 97 vias so both layers carry
+              current and spread heat. That raised total copper area from 1,305 mm² to 4,368 mm²
+              (3.3×).
+            </p>
+            <p>
+              I also replaced the 1 mm fuse-pad strips with full copper, equalized the top battery
+              pads to 9.8×10.4 mm, added 7 mm copper-free keepouts around the M2.5 mounting holes,
+              moved the B1 to B9 labels off the copper, and corrected the board core thickness from
+              0.32 mm to 1.5 mm for a standard 1.6 mm PCB.
+            </p>
+            <div class="figure-grid figure-grid--trio">
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="3D top view of the revised 1 oz fuse board showing nine 15 A fuses (F1 to F9), equalized battery pads, M2.5 screw keepouts and 97 vias."
+                    data-zoom=""
+                    decoding="async"
+                    height="948"
+                    loading="lazy"
+                    src="../assets/img/lv-fuse-v2-3d-800.webp"
+                    width="475"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Revised 1 oz fuse board (3D top)</span>
+                  <span class="fig-desc">Nine 15 A fuses, equalized 9.8×10.4 mm top pads, 7 mm M2.5 keepouts and 97 vias. The small orange mark near F1 is Altium's cursor.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="Top copper layer of the revised fuse board in Altium, covering 60.6% of the board (1,971 mm squared)."
+                    data-zoom=""
+                    decoding="async"
+                    height="802"
+                    loading="lazy"
+                    src="../assets/img/lv-fuse-v2-top-800.webp"
+                    width="403"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Top 1 oz copper layer</span>
+                  <span class="fig-desc">1,971 mm² (60.6% coverage) with full-copper fuse connections and cleared M2.5 screw pads.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="Bottom copper layer of the revised fuse board in Altium, covering 73.7% of the board (2,397 mm squared)."
+                    data-zoom=""
+                    decoding="async"
+                    height="827"
+                    loading="lazy"
+                    src="../assets/img/lv-fuse-v2-bottom-800.webp"
+                    width="432"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Bottom 1 oz copper layer</span>
+                  <span class="fig-desc">2,397 mm² (73.7% coverage) sharing current and heat through 97 vias (viewed from below, so top-side labels read backwards).</span>
+                </figcaption>
+              </figure>
+            </div>
+            <p>
+              To check whether 1 oz copper could handle the 15 to 20 A load, I wrote a steady-state
+              finite-difference simulation in Python (NumPy and SciPy) that reads the copper, pads
+              and vias directly from the Altium file, splits each layer into 0.2 mm squares (about
+              162,000 total), and iterates coupled current and heat until temperature changes by less
+              than 0.05 °C. Both boards generate about 1.55 W at 20 A, mostly in the fuses, but the
+              two-sided copper lowers the simulated hottest spot from 33.1 °C to 26.0 °C above
+              ambient (21% less).
+            </p>
+            <figure class="figure">
+              <div class="figure__media figure__media--light">
+                <img
+                  alt="Simulated 20 A temperature rise map comparing the original 2 oz board (33.1 °C peak) against the new 1 oz two-sided board (26.0 °C peak)."
+                  data-zoom=""
+                  decoding="async"
+                  height="700"
+                  loading="lazy"
+                  src="../assets/img/lv-fuse-v2-heatmap-800.webp"
+                  width="800"
+                />
+              </div>
+              <figcaption>
+                <span class="fig-title">Simulated temperature rise at 20 A</span>
+                <span class="fig-desc">Peak rise drops from 33.1 °C (left) to 26.0 °C (right) above ambient by spreading the 1.55 W fuse heat across both layers.</span>
+              </figcaption>
+            </figure>
+            <p>
+              The board has not been ordered, built or measured yet, and the simulation omits cell
+              heating, wire conduction and internal fuse temperature while using an average natural
+              convection coefficient. The next step is ordering the boards and measuring real
+              temperatures at 20 A with thermocouples or a thermal camera.
+            </p>
+            <h3>Checking it inside the sealed pack with Ansys</h3>
+            <p>
+              After the redesign, I wanted to see how hot the fuse board runs inside the sealed
+              battery pack rather than in open air. Because the enclosure is sealed against water,
+              there is no forced airflow inside, and because the pack hangs under the LV box and
+              mounting plate, the board stands upright with warm air rising along its 81 mm height.
+            </p>
+            <p>
+              I built the full assembly in Ansys, combining the SolidWorks case, nine cells, cell
+              holders, LV box and mounting plate with both copper layers, pads and 97 vias from the
+              Altium board, plus the surrounding air volume so natural convection is solved directly. Running our 15 A, 25-minute load from 25 °C (0.45 W per cell and
+              0.87 W on the board, mostly in the fuses), the simulated board hot spot reaches
+              <strong>47.3 °C</strong> and the hottest cell reaches <strong>35.5 °C</strong>, well
+              below the cells' 80 °C limit. The light PCB warms quickly (about 41 °C at 5 minutes),
+              while the cells continue warming gradually.
+            </p>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Ansys Icepak 3D thermal model of the sealed battery pack hanging under the LV box and mounting plate."
+                    data-zoom=""
+                    decoding="async"
+                    height="500"
+                    loading="lazy"
+                    src="../assets/img/lv-ansys-model-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Sealed hanging-pack Ansys model</span>
+                  <span class="fig-desc">Full SolidWorks enclosure, cells, LV box, mounting plate and two-sided Altium fuse board inside the air domain.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Simulated temperature contours across the nine cells and fuse board after 25 minutes at 15 A."
+                    data-zoom=""
+                    decoding="async"
+                    height="500"
+                    loading="lazy"
+                    src="../assets/img/lv-ansys-cells-board-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Cells and board after 25 min at 15 A (simulated)</span>
+                  <span class="fig-desc">Simulated peak reaches 47.3 °C on the fuse board and 35.5 °C on the hottest cell from a 25 °C ambient.</span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Midplane temperature slice through the battery pack showing heat collecting at the top of the upright fuse board."
+                    data-zoom=""
+                    decoding="async"
+                    height="500"
+                    loading="lazy"
+                    src="../assets/img/lv-ansys-slice-temp-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Midplane temperature slice (simulated)</span>
+                  <span class="fig-desc">The fuse board is the warmest component inside the pack, with warm air collecting near the top.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Midplane air-speed slice showing internal convection below 0.06 meters per second inside the sealed enclosure."
+                    data-zoom=""
+                    decoding="async"
+                    height="500"
+                    loading="lazy"
+                    src="../assets/img/lv-ansys-slice-air-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Midplane internal air speed (simulated)</span>
+                  <span class="fig-desc">Air speed inside the sealed enclosure stays below 0.06 m/s, confirming weak internal convection.</span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Fuse board surface temperature contour showing the 47.3 °C hot spot around the fuse group after 25 minutes at 15 A."
+                    data-zoom=""
+                    decoding="async"
+                    height="500"
+                    loading="lazy"
+                    src="../assets/img/lv-ansys-board-temp-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Board temperature contour (15 A, 25 min)</span>
+                  <span class="fig-desc">Simulated 47.3 °C peak concentrates around the upper fuse group, matching the upright convection path.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Simulated 25-minute warm-up plot of the fuse board and cell hot spots at 15 A."
+                    data-zoom=""
+                    decoding="async"
+                    height="448"
+                    loading="lazy"
+                    src="../assets/img/lv-ansys-warmup-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">25-minute warm-up curve (simulated)</span>
+                  <span class="fig-desc">The board climbs to ~41 °C within 5 minutes due to low thermal mass while the cells warm steadily.</span>
+                </figcaption>
+              </figure>
+            </div>
+            <p>
+              Under matched cooling and heat load (20 A, 1.55 W), the two-layer 1 oz board reaches a
+              simulated <strong>47.1 °C</strong> peak versus <strong>53.9 °C</strong> for the original
+              one-sided 2 oz board (about 20% less temperature rise, consistent with the 21% Python
+              estimate). To sanity-check the Ansys setup, a plain-board benchmark matched its exact
+              analytical solution within 1.7%, halving the time step changed temperatures by less than
+              0.3 °C, and a hand energy balance landed within ~2 °C. Because cell and fuse
+              resistances (18 mΩ and 3 mΩ) are estimates, I treat the simulated board temperature as
+              ±6 °C until a real board is tested at 15 A for 25 minutes.
+            </p>
+            <figure class="figure">
+              <div class="figure__media figure__media--light">
+                <img
+                  alt="Side-by-side Ansys Icepak comparison of the original 2 oz board (53.9 °C peak) and the revised 1 oz two-sided board (47.1 °C peak)."
+                  data-zoom=""
+                  decoding="async"
+                  height="280"
+                  loading="lazy"
+                  src="../assets/img/lv-ansys-compare-800.webp"
+                  width="800"
+                />
+              </div>
+              <figcaption>
+                <span class="fig-title">Original vs. revised board in Ansys (simulated)</span>
+                <span class="fig-desc">At the same 20 A, 1.55 W load and cooling, the two-layer 97-via layout lowers the simulated peak from 53.9 °C to 47.1 °C.</span>
+              </figcaption>
+            </figure>
             <h3>Choosing thickness for different jobs</h3>
             <p>
               The original proposal used 0.3 mm thick, 15 mm wide nickel-plated steel for the cell
@@ -777,9 +980,9 @@
         <span class="label">← Previous</span>
         <strong>Novel Scraping & Offline Reader</strong>
       </a>
-      <a href="cone-calorimeter.html">
+      <a href="battery-charger.html">
         <span class="label">Next →</span>
-        <strong>Fire and emissions testing</strong>
+        <strong>2–5S Smart Li-ion Charger</strong>
       </a>
     </nav>
     </main>

@@ -304,8 +304,8 @@
 }
 .chapter--cad .chapter__body {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 4.3fr) minmax(0, 6.7fr);
+  gap: clamp(28px, 4vw, 56px);
   align-items: center;
   padding: clamp(96px, 12vh, 140px) 0;
 }
@@ -363,6 +363,17 @@
   grid-template-columns: 3fr 1.2fr;
   background: #dfe1e3;
 }
+.cad-frame__views--trio {
+  grid-template-columns: 1.45fr 0.85fr 1.7fr;
+}
+.cad-frame__views--even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cad-frame__views--even img {
+  object-fit: contain;
+  background: #f8f7f4;
+  padding: 12px;
+}
 .cad-frame__views img {
   width: 100%;
   height: 100%;
@@ -372,7 +383,11 @@
   object-fit: contain;
   background: #f8f7f4;
   border-left: 1px solid var(--line);
-  padding: 14px;
+  padding: 12px;
+}
+.cad-frame__views--trio img:nth-child(3) {
+  background: #fff;
+  padding: 6px;
 }
 
 @media (max-width: 900px) {
@@ -2036,5 +2051,183 @@
   .chapter .specs,
   #drone .specs {
     gap: 18px 32px;
+  }
+}
+
+/* Interactive skill-filtered work gallery in About me */
+.skills__note {
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+button.skill-trigger,
+button.skill-inline-trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent-ink) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.18s var(--ease), text-decoration-color 0.18s var(--ease), text-shadow 0.18s var(--ease);
+}
+button.skill-trigger:hover,
+button.skill-trigger:focus-visible,
+button.skill-inline-trigger:hover,
+button.skill-inline-trigger:focus-visible {
+  color: var(--accent-ink);
+  text-decoration-color: var(--accent-ink);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+button.skill-trigger:focus-visible,
+button.skill-inline-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.skill-dialog {
+  width: min(1040px, 94vw);
+  max-height: 88vh;
+  margin: auto;
+  padding: 24px clamp(18px, 3vw, 32px) 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper-2);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.55);
+  overflow-y: auto;
+}
+.skill-dialog::backdrop {
+  background: rgb(4 6 12 / 0.78);
+  backdrop-filter: blur(6px);
+}
+.skill-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.skill-dialog__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+  font-weight: 600;
+}
+.skill-dialog__sub {
+  margin: 4px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  color: var(--ink-2);
+}
+.skill-dialog__close {
+  flex: none;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.skill-dialog__close:hover,
+.skill-dialog__close:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.skill-dialog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+}
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.skill-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--paper);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.skill-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.skill-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  flex: 1;
+}
+.skill-card__caption {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: 0.94rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+.skill-card__link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.skill-card__link:hover,
+.skill-card__link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Side diagram paired over background video in #cone */
+#cone .chapter__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: center;
+}
+.chapter__aside {
+  margin: 0;
+  min-width: 0;
+}
+.chapter__aside-frame {
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 20px 54px rgb(0 0 0 / 0.52);
+  border: 1px solid rgb(255 255 255 / 0.16);
+}
+.chapter__aside-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+.chapter__aside-cap {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: rgb(248 250 252 / 0.78);
+}
+@media (max-width: 900px) {
+  #cone .chapter__body {
+    grid-template-columns: 1fr;
   }
 }
