@@ -55,7 +55,7 @@
 }
 
 .hero__body {
-  padding: calc(var(--header-h) + 64px) 0 40px;
+  padding: calc(var(--header-h) + 64px) 0 72px;
 }
 .hero h1 {
   font-size: clamp(3.5rem, 1.7rem + 7vw, 8rem);
@@ -430,7 +430,7 @@
   }
 }
 
-/* rail: chapter index on the right, shown only while a chapter is on screen */
+/* rail: chapter index on the right, visible from hero through featured chapters */
 .rail {
   position: sticky;
   top: calc(var(--header-h) + 24px);
@@ -452,9 +452,9 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--glass-hi);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(8px);
+  opacity: 1;
+  visibility: visible;
+  transform: none;
   transition:
     opacity 0.25s,
     transform 0.25s var(--ease),

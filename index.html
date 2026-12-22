@@ -34,7 +34,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="assets/css/site.css?v=59b4b6b8" />
-    <link rel="stylesheet" href="assets/css/home.css?v=1c2fbc1d" />
+    <link rel="stylesheet" href="assets/css/home.css?v=3f6b71e0" />
     <link rel="stylesheet" href="assets/css/project-notes.css?v=243c45b9" />
     <script src="assets/js/site.js?v=9f99b2e3" defer></script>
   </head>
@@ -92,8 +92,29 @@
     </header>
 
     <main id="main">
-      <!-- Hero: shop and build photos crossfade behind the intro -->
-      <section class="hero" aria-labelledby="name">
+      <div class="featured-band">
+        <nav class="rail" aria-label="Featured projects">
+          <ol>
+            <li>
+              <a href="#lv-battery"><span class="mono">01</span>LV battery</a>
+            </li>
+            <li>
+              <a href="#charger"><span class="mono">02</span>Battery charger</a>
+            </li>
+            <li>
+              <a href="#drone"><span class="mono">03</span>Quadcopter</a>
+            </li>
+            <li>
+              <a href="#cone"><span class="mono">04</span>Lab research</a>
+            </li>
+            <li>
+              <a href="#simulation"><span class="mono">05</span>Vehicle simulation</a>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Hero: shop and build photos crossfade behind the intro -->
+        <section class="hero" aria-labelledby="name">
         <div class="hero__slides" aria-hidden="true">
           <img
             class="is-on"
@@ -150,42 +171,11 @@
             <a class="button" href="#lv-battery">See my projects</a>
             <a class="button button--ghost" href="assets/VinhLe-Resume.pdf">Resume (PDF)</a>
           </div>
-          <nav class="now" aria-label="What I'm working on now">
-            <span class="now__label">Right now</span>
-            <a href="#lv-battery">
-              <strong>LV battery pack</strong>
-              <span class="status status--live">Enclosure &amp; Ansys thermal model</span>
-            </a>
-            <a href="#charger">
-              <strong>2–5S Smart Li-ion Charger</strong>
-              <span class="status status--live">4-layer PCB designed</span>
-            </a>
-            <a href="#cone">
-              <strong>Cone calorimetry lab</strong>
-              <span class="status status--live">Multi-sensor LabVIEW G23 dashboard</span>
-            </a>
-          </nav>
         </div>
       </section>
 
       <!-- Featured: the main projects, one screen each -->
       <div class="featured">
-        <nav class="rail" aria-label="Featured projects">
-          <ol>
-            <li>
-              <a href="#lv-battery"><span class="mono">01</span>LV battery</a>
-            </li>
-            <li>
-              <a href="#charger"><span class="mono">02</span>Battery charger</a>
-            </li>
-            <li>
-              <a href="#drone"><span class="mono">03</span>Quadcopter</a>
-            </li>
-            <li>
-              <a href="#cone"><span class="mono">04</span>Lab research</a>
-            </li>
-          </ol>
-        </nav>
 
         <article class="chapter chapter--cad" id="lv-battery" data-chapter>
           <div class="wrap chapter__body">
@@ -442,7 +432,7 @@
       </div>
 
       <!-- Vehicle simulation: team-derived rebuild, with validation limits -->
-      <section class="section sim" id="simulation" aria-labelledby="sim-title">
+      <section class="section sim" id="simulation" data-chapter aria-labelledby="sim-title">
         <div class="wrap sim__body">
           <div class="sim__content">
             <p class="label team-affiliation">
@@ -554,6 +544,7 @@
           </div>
         </div>
       </section>
+      </div><!-- /.featured-band -->
 
       <!-- Side projects: hardware, CAD and code in one filterable grid -->
       <section class="section section--alt" id="projects" aria-labelledby="projects-title">
