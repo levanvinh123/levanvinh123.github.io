@@ -34,7 +34,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="assets/css/site.css?v=59b4b6b8" />
-    <link rel="stylesheet" href="assets/css/home.css?v=3f6b71e0" />
+    <link rel="stylesheet" href="assets/css/home.css?v=9d092d3a" />
     <link rel="stylesheet" href="assets/css/project-notes.css?v=243c45b9" />
     <script src="assets/js/site.js?v=9f99b2e3" defer></script>
   </head>
@@ -194,26 +194,13 @@
               <h2 class="chapter__title">Low-voltage battery pack</h2>
               <p class="chapter__lead">
                 Our 22 Wh Milwaukee tool pack had limited capacity and wasn't reliable to handle in
-                the car. I'm designing a ~162 Wh replacement with a flame-retardant, gasketed
-                enclosure and quick-release mount. My two-layer Altium fuse board moves from 2 oz
-                to 1 oz copper on both sides (97 vias, $36.20 to $2.00 quote), and Ansys sealed-pack
-                thermal simulation predicts a 47.3 °C board hot spot and 35.5 °C cell peak after 25 min
-                at 15 A (~20% cooler than the original board).
+                the car. I'm designing a ~162 Wh replacement (~7.4× the capacity) with a
+                flame-retardant, gasketed enclosure for water resistance and a quick-release mount
+                for quick removal. My two-layer Altium fuse board moves from 2 oz to 1 oz copper on
+                both sides (97 vias, $36.20 to $2.00 quote), and Ansys sealed-pack thermal
+                simulation predicts a 47.3 °C board hot spot and 35.5 °C cell peak after 25 min at
+                15 A (~20% cooler than the original board).
               </p>
-              <dl class="specs specs--impact">
-                <div>
-                  <dt>Energy capacity</dt>
-                  <dd>~7.4× <small>162 Wh vs 22 Wh</small></dd>
-                </div>
-                <div>
-                  <dt>Protection</dt>
-                  <dd>Gasketed enclosure <small>Designed for water resistance</small></dd>
-                </div>
-                <div>
-                  <dt>Servicing</dt>
-                  <dd>Quick-release mount <small>Designed for quick removal</small></dd>
-                </div>
-              </dl>
               <a class="button" href="projects/lv-battery.html"
                 >See the build <span aria-hidden="true">→</span></a
               >
@@ -264,27 +251,14 @@
               </p>
               <h2 class="chapter__title">2–5S Smart Li-ion Charger</h2>
               <p class="chapter__lead">
-                After designing our FSAE low-voltage battery, I wanted to build my own charger so I
-                could understand battery systems from the inside out. Making a basic charger is
+                After designing our FSAE low-voltage battery, I wanted to build my own 2–5S charger
+                so I could understand battery systems from the inside out. Making a basic charger is
                 straightforward, so I'm designing one that is both fast (up to 100 W USB-C PD and
-                7 A) and protected by multiple independent safety layers: fuses, a standalone
+                7 A) and protected by multiple independent cutoff layers: fuses, a standalone
                 BQ76905 cell-monitor cutoff, a hardware STOP button and ESP32 watchdog monitoring,
-                all on a 100×90 mm four-layer board with active cooling for a PLA enclosure.
+                all on a 100×90 mm four-layer 1 oz copper board with a 5 V cooling fan for a PLA
+                enclosure.
               </p>
-              <dl class="specs specs--impact">
-                <div>
-                  <dt>Output</dt>
-                  <dd>2–5S, up to 7 A <small>100 W USB-C PD buck-boost</small></dd>
-                </div>
-                <div>
-                  <dt>Safety</dt>
-                  <dd>3 cutoff layers <small>Fuses, BQ76905, hardware STOP</small></dd>
-                </div>
-                <div>
-                  <dt>Board</dt>
-                  <dd>100×90 mm, 4-layer <small>1 oz copper all layers, 5 V fan</small></dd>
-                </div>
-              </dl>
               <a class="button" href="projects/battery-charger.html"
                 >See the design <span aria-hidden="true">→</span></a
               >
@@ -345,20 +319,6 @@
                 Arduino motor and propeller quality-control checks before 3D-printing a stiffer PLA
                 frame to cut vibration.
               </p>
-              <dl class="specs">
-                <div>
-                  <dt>Flight</dt>
-                  <dd>Manual &amp; self-leveling</dd>
-                </div>
-                <div>
-                  <dt>Tuning</dt>
-                  <dd>HC-05 Bluetooth UART PID</dd>
-                </div>
-                <div>
-                  <dt>Bench QC</dt>
-                  <dd>Arduino motor &amp; prop checks</dd>
-                </div>
-              </dl>
               <a class="button" href="projects/drone.html"
                 >See the build <span aria-hidden="true">→</span></a
               >
@@ -390,23 +350,10 @@
               <p class="chapter__lead">
                 I'm an undergraduate research assistant supporting cone calorimetry and
                 thermal-hazard testing on protective fabrics and lithium-ion cells, measuring heat
-                release rate, combustion gases and smoke particulates under controlled incident heat
-                flux while building a nine-source LabVIEW/NI DAQ dashboard (G23).
+                release rate, combustion gases and smoke particulates across the calorimeter,
+                diluter and impactor under controlled incident heat flux while building a
+                nine-source LabVIEW G23 and NI DAQmx dashboard.
               </p>
-              <dl class="specs">
-                <div>
-                  <dt>Measures</dt>
-                  <dd>HRR, gases, particulates</dd>
-                </div>
-                <div>
-                  <dt>Software</dt>
-                  <dd>LabVIEW G23 + NI DAQmx</dd>
-                </div>
-                <div>
-                  <dt>Hardware</dt>
-                  <dd>Calorimeter, diluter, impactor</dd>
-                </div>
-              </dl>
               <a class="button" href="projects/cone-calorimeter.html"
                 >See the work <span aria-hidden="true">→</span></a
               >

@@ -241,6 +241,7 @@
   font-size: var(--step-1);
   line-height: 1.55;
   color: rgb(242 240 235 / 0.88);
+  margin-bottom: 28px;
 }
 
 .specs {
@@ -304,8 +305,8 @@
 }
 .chapter--cad .chapter__body {
   display: grid;
-  grid-template-columns: minmax(0, 4.3fr) minmax(0, 6.7fr);
-  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: minmax(0, 5.2fr) minmax(0, 5.8fr);
+  gap: clamp(32px, 4.5vw, 64px);
   align-items: center;
   padding: clamp(96px, 12vh, 140px) 0;
 }
@@ -364,7 +365,7 @@
   background: #dfe1e3;
 }
 .cad-frame__views--trio {
-  grid-template-columns: 1.65fr 0.9fr 1.25fr;
+  grid-template-columns: 1.35fr 0.9fr 1.3fr;
 }
 .cad-frame__views--trio img:first-child {
   object-fit: contain;
@@ -391,12 +392,9 @@
   padding: 12px;
 }
 .cad-frame__views--trio img:nth-child(3) {
-  object-fit: cover;
-  object-position: 53% 58%;
-  transform: scale(1.45);
-  transform-origin: 53% 58%;
+  object-fit: contain;
   background: #fff;
-  padding: 0;
+  padding: 8px;
 }
 
 @media (max-width: 900px) {
