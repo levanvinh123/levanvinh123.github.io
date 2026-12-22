@@ -364,7 +364,12 @@
   background: #dfe1e3;
 }
 .cad-frame__views--trio {
-  grid-template-columns: 1.45fr 0.85fr 1.7fr;
+  grid-template-columns: 1.65fr 0.9fr 1.25fr;
+}
+.cad-frame__views--trio img:first-child {
+  object-fit: contain;
+  background: #dfe1e3;
+  padding: 6px;
 }
 .cad-frame__views--even {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -386,8 +391,12 @@
   padding: 12px;
 }
 .cad-frame__views--trio img:nth-child(3) {
+  object-fit: cover;
+  object-position: 53% 58%;
+  transform: scale(1.45);
+  transform-origin: 53% 58%;
   background: #fff;
-  padding: 6px;
+  padding: 0;
 }
 
 @media (max-width: 900px) {
