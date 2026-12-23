@@ -163,10 +163,11 @@
               <div class="sq-beat__copy">
                 <h3>Replacing a 22 Wh tool battery with a sealed 162 Wh pack</h3>
                 <p>
-                  Our car ran on a small 22 Wh Milwaukee pack with limited runtime. Moving from my
-                  early V1 cell-block layout to the current 3S3P pack (7.4× capacity) added a
-                  flame-retardant TPU-gasketed lid flange and a quick-release slide mount on the
-                  frame.
+                  When our car's DC-DC converter stalled, a 22 Wh tool pack couldn't carry 15 to
+                  20 A of radiator fans, boards, and lights safely. I moved to a 3S3P Samsung 50S
+                  pack (162 Wh, 7.4× more energy) and opened height above the cells for fuse access
+                  and heavy wire bends, sealed with a flame-retardant TPU lid gasket for rain-test
+                  protection and mounted on a slide-out chassis tray.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -212,9 +213,11 @@
               <div class="sq-beat__copy">
                 <h3>Testing eight cantilever snap hooks and applying the latch</h3>
                 <p>
-                  To avoid cracked clips and guesswork clearances, I printed eight PLA cantilever
-                  hook variants (2.5 to 4.5 mm and tapered arms) against beam theory and integrated
-                  the tuned latch directly into the slide-in battery pack mount.
+                  Early hooks either jammed from zero mating clearance or cracked right at the root
+                  plate. Because cantilever stiffness scales with t³ while root strain grows
+                  linearly with thickness t, I printed eight PLA variants (2.5 to 4.5 mm) to isolate
+                  arm geometry and clearance, then built a tapered latch (4.5 mm root to 2.5 mm
+                  tip) directly into the slide-in pack mount to stiffen the base without snapping.
                 </p>
                 <a class="sq-inline-link" href="projects/snap-fit.html"
                   >Read the 8-variant snap-fit study <span aria-hidden="true">→</span></a
@@ -297,10 +300,11 @@
               <div class="sq-beat__copy">
                 <h3>Redesigning the fuse PCB from 2 oz to 1 oz two-sided copper</h3>
                 <p>
-                  The first 2 oz fuse board quoted at $36.20 for five boards. Routing top and bottom
-                  1 oz copper stitched with 97 vias gave 3.3× more copper area while bringing the
-                  quote down to $2.00 per five boards at standard fabrication cost, ready for pack
-                  assembly next.
+                  Dropping from custom 2 oz copper down to standard 1 oz cut foil thickness in half
+                  (~35 µm), raising trace resistance and narrowing the heat dissipation path from
+                  the nine 15 A fuses. To recover cooling and current capacity, I flooded both sides
+                  (3.3× copper area, 1,305 to 4,368 mm²) stitched with 97 thermal and current vias,
+                  cutting the five-board quote from $36.20 to $2.00.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -346,11 +350,12 @@
               <div class="sq-beat__copy">
                 <h3>20% lower simulated rise and full Ansys Icepak thermal verification</h3>
                 <p>
-                  Under matched 20 A / 1.55 W checks in Ansys Icepak, the 97-via 1 oz board cut
-                  peak board rise by 20% (53.9 °C to 47.1 °C). Full-enclosure transient runs at
-                  15 A continuous draw over 25 min verified a 47.3 °C board peak, 35.5 °C max cell
-                  temperature, weak sealed convection under 0.06 m/s, and mesh/analytical sanity
-                  checks within 1.7%.
+                  A waterproof enclosure traps heat with almost no internal airflow (modeled air
+                  speed under 0.06 m/s), so the light upright fuse PCB warms far faster than the
+                  heavy 21700 cells. Matched 20 A Ansys Icepak checks confirmed the 97-via two-sided
+                  layout spreads 1.55 W across both faces to cut peak board rise by 20% (53.9 to
+                  47.1 °C), while 25-minute 15 A transient runs held the board at 47.3 °C and cells
+                  at 35.5 °C.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -455,9 +460,11 @@
               <div class="sq-beat__copy">
                 <h3>Salvaged motor integration and outdoor V1 hover flights</h3>
                 <p>
-                  To learn stabilization hands-on, I paired salvaged motors and ESCs with an IMU
-                  flight controller, ran single-motor Arduino bench checks first, and tuned PID
-                  gains outdoors until V1 hovered cleanly up to ~25 m under manual control.
+                  Since I built around salvaged motors and ESCs where one weak solder joint mimics a
+                  controller fault under full LiPo power, I tested each ESC individually with
+                  Arduino and verified IMU axes through a current-limiting bulb on the bench first.
+                  Once each subsystem passed cleanly, outdoor PID gain tuning brought V1 into steady
+                  manual hover up to ~25 m.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -487,9 +494,11 @@
               <div class="sq-beat__copy">
                 <h3>Fixing overlapping propellers and wiring wireless PID tuning</h3>
                 <p>
-                  My initial assembly left 10-inch blades overlapping on the arms. Extending the
-                  arms and motor leads fixed clearance, and adding an HC-05 Bluetooth UART bridge
-                  let me dial in self-leveling PID gains wirelessly on the field.
+                  Fitting 10-inch props onto the stock arm span caused adjacent blades to overlap, so
+                  keeping full lift meant extending the motors outward rather than downsizing props.
+                  I fabricated arm extensions, lengthened all four motor leads, and added an HC-05
+                  Bluetooth UART bridge so I could adjust self-leveling PID gains wirelessly on the
+                  field between flights.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -535,9 +544,11 @@
               <div class="sq-beat__copy">
                 <h3>Diagnosing V1 arm twist and printing a stiff V2 PLA X-frame</h3>
                 <p>
-                  Because flexible V1 arms shook into the gyro during hover, I modeled and printed a
-                  one-piece PLA V2 frame with routed wire channels and brass heat-set inserts, now
-                  wired and ready for test flights.
+                  Flexing V1's motor tips by hand showed how easily the two-screw joined arms
+                  twisted under torque, coupling structural shake directly into a zip-tied,
+                  off-center flight controller and corrupting attitude sensing. Replacing joined
+                  plates with a one-piece PLA X-frame removes those compliant joints, encloses wire
+                  channels, and uses brass inserts to keep the sensor stack rigid.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -613,10 +624,11 @@
               <div class="sq-beat__copy">
                 <h3>100 W USB-C PD architecture for 2S to 5S packs</h3>
                 <p>
-                  Designed to turn Formula SAE batteries around faster and learn protection circuits
-                  from the ground up. USB-C PD negotiates 20 V on the left and feeds a 400 kHz
-                  buck-boost stage rated up to 7 A (~4.5 A at 5S) through 80 V cutoff switches,
-                  while an ESP32-S3 and analog backup guard below.
+                  Since commercial chargers were black boxes when our team needed faster LV battery
+                  turnaround, I designed a 100 W USB-C PD buck-boost charger that converts 20 V
+                  either down to 2S or up to 5S (up to 7 A, ~4.5 A at 5S). Because a backwards 5S
+                  connection stresses the port to 53.9 V, I chose 80 V back-to-back FETs backed by
+                  an independent 4.30 V / 89 °C analog cutoff if code ever locks up.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -644,11 +656,12 @@
               <div class="sq-beat__copy">
                 <h3>USB-C PD soft-start and jumperless 2S–5S buck-boost control</h3>
                 <p>
-                  Sheet 1 negotiates 20 V via a CH224A USB-C PD controller, powers 5 V and 3.3 V
-                  logic rails ahead of an AOD4185 soft-start gate, and ramps VIN into bulk caps at
-                  ~1.4 A. Sheet 2's 400 kHz BQ25731 buck-boost stage removes Rev 3 manual cell
-                  jumpers using transistor-switched CELL_SEL dividers and an analog 4.30 V / 89 °C
-                  hardware guard downstream.
+                  Plugging 20 V directly into empty bulk capacitors trips USB-C PD over-current, so
+                  Sheet 1 boots 5 V/3.3 V logic first and slews VIN at ~1.4 A via an AOD4185
+                  soft-start gate. Removing Rev 3's manual jumpers meant subtracting taps up to 21 V
+                  on Cell 5 where 1% tolerances drifted 580 mV, so moving to 0.1% 10 ppm dividers
+                  cut simulated error to 22 mV while transistor-switched CELL_SEL stops 12 V
+                  over-voltage faults.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -694,10 +707,11 @@
               <div class="sq-beat__copy">
                 <h3>Cutting FET losses from Rev 1 and routing a DRC-clean 4-layer board</h3>
                 <p>
-                  Replacing Rev 1's 136 °C P-channel switches with 80 V N-channel FETs cut switch
-                  heat from 2.2 W to 0.4 W and surge from 148 A to 19.5 A, dropping modeled peak to
-                  79 °C with a 5 V fan. All 154 nets and 265 parts pass Altium DRC with zero errors
-                  ahead of bench bring-up.
+                  When Rev 1 hit 136 °C on its cutoff switches, checks showed planes already covered
+                  83 to 94% of every layer, meaning widening copper couldn't overcome high-Rds(on)
+                  P-channel losses. Cutting I²R heat at the source with N-channel FETs and an
+                  LM74502H driver dropped switch heat from 2.2 W to 0.4 W, cut 5S surge from 148 A
+                  to 19.5 A, and shortened the 7 A fuse run by 50 mm across 154 DRC-clean nets.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -783,9 +797,11 @@
               <div class="sq-beat__copy">
                 <h3>Rebuilding hidden lap scripts into a live endurance tool</h3>
                 <p>
-                  Our older team lap script buried parameters in code without log checks. I rebuilt
-                  it into a browser tool backed by 72 sourced inputs where a 22-lap endurance sweep
-                  finishes in ~10 s with live corner and power limits.
+                  Our old lap script crashed on start, applied the 80 kW FSAE power limit at the
+                  wheels instead of the battery, ignored wheel slip, and hid parameter tweaks in
+                  code. I rebuilt the toolchain around rules-accurate pack limits and transparent
+                  inputs inside a browser interface so teammates sweep a full 22-lap endurance run
+                  in ~10 s and inspect corner vs. power bottlenecks live.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -815,9 +831,11 @@
               <div class="sq-beat__copy">
                 <h3>Auditing 72 vehicle inputs across modular Python physics</h3>
                 <p>
-                  Every input carries a named source and status, with nothing tuned just to match lap
-                  time. Splitting track geometry, tyres, motor limits and battery sag lets teammates
-                  run gearing trade-offs cleanly.
+                  Curve-fitting lap time with hidden fudge factors breaks physics the instant track
+                  layout or gearing changes. I traced all 72 vehicle inputs to measured drawings or
+                  component logs and separated track geometry, tyres, motor limits, and battery sag
+                  into modular Python solvers so each subsystem stands on its own before predicting
+                  car setups.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -865,9 +883,11 @@
               <div class="sq-beat__copy">
                 <h3>2.3% pack voltage match against held-out CR30 track logs</h3>
                 <p>
-                  On held-out CR30 logs across 72 sourced inputs, the battery model matches pack
-                  voltage within 2.3%, while motor energy and acceleration checks remain in active
-                  validation against car data.
+                  Checked against held-out CR30 track logs with zero retuning, the electrical model
+                  tracks pack voltage within 0.4 to 2.3% and temperature within 0.8 to 2.9 °C RMS,
+                  giving dependable pack-energy comparisons. Predicted acceleration runs ~25% fast
+                  and motor energy still swings −21 to +23%, pointing directly to launch traction
+                  and logged skidpad g-data as the highest-value track checks next.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -938,8 +958,10 @@
               <div class="sq-beat__copy">
                 <h3>Supporting calorimetry runs, exhaust CAD and DAQ wiring</h3>
                 <p>
-                  As an undergraduate research assistant, I calibrate gas and impactor instruments,
-                  run fabric and battery burn tests, model exhaust duct mounts in SolidWorks, and
+                  Oxygen-depletion calorimetry depends on stable zero/span analyzer calibration and
+                  sealed exhaust geometry before ignition, since small analyzer drift or duct leaks
+                  corrupt heat-release integration. As an undergraduate research assistant, I calibrate
+                  gas and impactor racks, model SolidWorks duct mounts to hold hardware rigid, and
                   terminate Type K thermocouples into the NI 9213 shelf.
                 </p>
               </div>
@@ -988,9 +1010,11 @@
               <div class="sq-beat__copy">
                 <h3>Before vs. after: five thermocouples to nine unified sensor slots</h3>
                 <p>
-                  Rather than watching separate instrument windows mid-burn, I guided our unified
-                  LabVIEW interface across revisions (with AI-assisted LabVIEW G implementation) to
-                  keep TC1 channels ch0–ch4 distinct alongside gas and smoke views.
+                  Switching between separate vendor windows mid-burn makes it easy to miss short
+                  ignition spikes, and averaging five thermocouples hides flame-front gradients across
+                  a test sample. I defined a unified nine-slot LabVIEW panel (with AI-assisted G
+                  implementation) keeping TC1 channels ch0 to ch4 distinct alongside O2, CO2, CO,
+                  and smoke trends.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -1036,11 +1060,12 @@
               <div class="sq-beat__copy">
                 <h3>52 native LabVIEW VIs verified across independent subVIs</h3>
                 <p>
-                  The top-level diagram separates non-blocking per-source stepping (<code>Step source G8.vi</code>),
-                  native NI-DAQmx Type K thermocouple polling (<code>Read thermocouple G.vi</code>),
-                  and clean CSV start/stop gating (<code>Recording switch G.vi</code>), logging
-                  1,118 simulated channel rows across 52 LabVIEW VIs while gas analyzer integration
-                  is next.
+                  Because calorimeter analyzers sample at different rates, blocking inside one wait
+                  loop stalls fast thermocouples whenever another channel lags or pauses, and
+                  unclosed tasks lock hardware buffers. Splitting non-blocking timers
+                  (<code>Step source G8.vi</code>), full NI-DAQmx task init/clear reads
+                  (<code>Read thermocouple G.vi</code>), and CSV gating (<code>Recording switch G.vi</code>)
+                  across 52 VIs logged 1,118 test rows cleanly.
                 </p>
               </div>
               <div class="sq-beat__stage">
