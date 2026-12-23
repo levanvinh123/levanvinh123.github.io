@@ -150,20 +150,20 @@
             <p>
               Cone calorimetry and battery abuse runs track multiple thermocouple channels
               alongside O2, CO2, CO, and smoke instruments, which normally means watching several
-              separate windows during a test. I set the interface requirements, supplied the lab
-              channel context, and reviewed revisions across builds (with AI-assisted LabVIEW
-              implementation and test runs) to combine nine source slots into one native LabVIEW
-              dashboard (<strong>Sensors project.vi</strong> and 51 support VIs).
+              separate windows during a test. I set the interface requirements and lab channel
+              layout across revisions, using AI-assisted LabVIEW G implementation and simulated test
+              runs to bring nine source slots together in one native dashboard
+              (<strong>Sensors project.vi</strong> and 51 support VIs).
             </p>
             <p>
               Clicking any slot updates the channel inspection pane, while all nine overview plots
-              remain visible together as <strong>TC1</strong> (five distinct channels
-              <code>ch0</code> to <code>ch4</code>, kept separate rather than averaged),
-              <strong>TC2</strong>, <strong>O2</strong>, <strong>CO2</strong>, <strong>CO</strong>,
-              <strong>N2</strong>, <strong>SMOKE</strong>, <strong>HRR</strong>, and
-              <strong>PARTICLES</strong>. In this build, <strong>N2</strong>, <strong>SMOKE</strong>,
-              <strong>PARTICLES</strong>, and <strong>HRR</strong> are simulated placeholders, and
-              <code>HRR</code> is generated independently rather than calculated from O2 depletion.
+              stay visible together as <strong>TC1</strong> (five separate channels
+              <code>ch0</code> to <code>ch4</code> instead of an average), <strong>TC2</strong>,
+              <strong>O2</strong>, <strong>CO2</strong>, <strong>CO</strong>, <strong>N2</strong>,
+              <strong>SMOKE</strong>, <strong>HRR</strong>, and <strong>PARTICLES</strong>. In this
+              build, <strong>N2</strong>, <strong>SMOKE</strong>, <strong>PARTICLES</strong>, and
+              <strong>HRR</strong> are still simulated placeholders, and <code>HRR</code> is
+              generated on its own rather than calculated from O2 depletion.
             </p>
             <div class="figure-grid">
               <figure class="figure">
@@ -200,7 +200,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Controls workflow capture (Simulated data)</span>
-                  <span class="fig-desc">28.5 s native LabVIEW GetPanelImage API capture (1440×1060): starts acquisition, steps across sources, pauses CO while TC1 keeps collecting, resumes CO, and stops CSV saving cleanly.</span>
+                  <span class="fig-desc">28.5 s native LabVIEW capture (1440×1060): starts acquisition, switches across sources, pauses CO while TC1 keeps collecting, resumes CO, and stops CSV saving cleanly.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -237,7 +237,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Full-panel synchronized capture (Simulated data)</span>
-                  <span class="fig-desc">768×960 full-panel API capture across the same 37-frame run, showing live graph updates below as sources are toggled above.</span>
+                  <span class="fig-desc">Full-panel capture (768×960) across the same simulated run, showing the top controls and all nine overview graphs updating together.</span>
                 </figcaption>
               </figure>
             </div>
@@ -370,20 +370,19 @@
             </div>
 
             <p>
-              <strong>Verified test run and current limits:</strong> An automated native LabVIEW
-              <code>GetPanelImage</code> API capture recorded 37 frames over 27.781 s (with local
-              output paths hidden) and saved 1,118 simulated channel rows across all nine source
-              slots. Pausing <code>CO</code> left <code>TC1</code> collecting, resuming
-              <code>CO</code> continued recording, and pressing <code>Stop test</code> ended reads
-              and CSV saving immediately.
+              Before connecting the lab hardware, a 28-second simulated capture in native LabVIEW
+              wrote 1,118 simulated channel rows across all nine source slots. Pausing
+              <code>CO</code> mid-run left <code>TC1</code> collecting as expected, resuming
+              <code>CO</code> picked recording back up cleanly, and hitting <code>Stop test</code>
+              ended reads and CSV logging right away.
             </p>
             <p>
-              <strong>Implemented vs. pending:</strong> The dashboard layout, pause/resume logic,
-              CSV/metadata export, and native NI-DAQmx Type K reader (<code>Read thermocouple
-              G.vi</code>) are implemented in G. Gas analyzer models, communication protocols, and
-              live hardware runs on the lab DAQ remain pending, so no plots or counts shown here
-              represent calibrated measurements, validated calorimetry, or hardware-synchronized
-              sampling.
+              Right now, the dashboard controls, pause/resume logic, CSV/metadata export, and native
+              NI-DAQmx Type K reader (<code>Read thermocouple G.vi</code>) are built in LabVIEW G.
+              Integrating the actual gas analyzers (whose models and serial protocols still need to be
+              wired in) and running calibrated checks on live lab hardware remain next, so the
+              dashboard plots shown here only reflect simulated test inputs rather than physical lab
+              measurements.
             </p>
             <div class="figure-grid">
               <figure class="figure">
