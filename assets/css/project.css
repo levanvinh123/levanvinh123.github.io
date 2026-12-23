@@ -564,9 +564,29 @@
 .figure-grid .figure:has([data-zoom]):hover > .figure__media {
   border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
 }
-.figure-grid .figure > .figure__media--light {
+.figure-grid .figure > .figure__media--light,
+.labview-module-thumbs .figure > .figure__media--light {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid var(--line);
   background: #f4f5f7;
   padding: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s var(--ease);
+}
+.labview-module-thumbs .figure:has([data-zoom]):hover > .figure__media--light {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
+}
+.labview-module-thumbs .figure__media--light img {
+  max-height: 220px;
+  width: 100%;
+  object-fit: contain;
+  border: 0;
+  background: transparent;
+}
+.figure-grid--tall .figure > .figure__media > :is(img, video) {
+  max-height: 500px;
 }
 .figure-grid .figure > .figure__media > :is(img, video) {
   width: 100%;

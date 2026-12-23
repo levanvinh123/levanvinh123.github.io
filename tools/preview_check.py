@@ -201,10 +201,24 @@ def main() -> None:
                     "index",
                     "dark",
                     (1440, 900),
-                    [("lv_battery", "#lv-battery"), ("more_code", "#projects .code-grid"), ("footer", "__FOOTER__")],
+                    [("lv_battery", "#lv-battery"), ("cone", "#cone"), ("more_code", "#projects .code-grid"), ("footer", "__FOOTER__")],
                     out_dir,
                 )
             )
+            page_cone = ctx.new_page()
+            page_cone.goto(f"http://127.0.0.1:{port}/projects/cone-calorimeter.html")
+            reports.append(
+                audit_page(
+                    page_cone,
+                    "cone",
+                    "dark",
+                    (1440, 900),
+                    [("top", None), ("daq_grid", "#daq .figure-grid"), ("arch", "#architecture"), ("subvis", "#subvis"), ("checks", "#checks")],
+                    out_dir,
+                )
+            )
+            reports.append(audit_page(page_cone, "cone", "light", (1440, 900), [("top", None), ("arch", "#architecture")], out_dir))
+            reports.append(audit_page(page_cone, "cone", "dark", (390, 844), [("top", None), ("arch", "#architecture")], out_dir))
             browser.close()
     finally:
         httpd.shutdown()

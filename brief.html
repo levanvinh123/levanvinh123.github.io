@@ -1005,16 +1005,17 @@
               </div>
             </div>
 
-            <!-- Beat 2: Before 5-Ch vs After 9-Source UI Left / Words Right -->
+            <!-- Beat 2: Lab Original UI vs Revamped 1-screen UI Left / Words Right -->
             <div class="sq-beat sq-beat--flip">
               <div class="sq-beat__copy">
-                <h3>Before vs. after: five thermocouples to nine unified sensor slots</h3>
+                <h3>Improving upon the lab's five-thermocouple VI onto one nine-sensor screen</h3>
                 <p>
-                  Switching between separate vendor windows mid-burn makes it easy to miss short
-                  ignition spikes, and averaging five thermocouples hides flame-front gradients across
-                  a test sample. I defined a unified nine-slot LabVIEW panel (with AI-assisted G
-                  implementation) keeping TC1 channels ch0 to ch4 distinct alongside O2, CO2, CO,
-                  and smoke trends.
+                  The lab's original VI (not my own work) logged five thermocouples only, leaving
+                  gas and smoke telemetry in separate vendor windows mid-burn. Working with AI tools
+                  (GPT and Claude wrote the LabVIEW code and checks from my requirements), I rebuilt
+                  and refined our UI past an early scrolling pass into one single screen where
+                  <code>Start test</code> saves all nine slots together and lets faulty channels
+                  pause alone.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -1022,50 +1023,49 @@
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
                       <img
-                        src="assets/img/cone-labview-800.webp"
-                        srcset="assets/img/cone-labview-800.webp 800w, assets/img/cone-labview-1600.webp 1600w"
+                        src="assets/img/labview-v2/original/original-panel-800.webp"
+                        srcset="assets/img/labview-v2/original/original-panel-800.webp 800w, assets/img/labview-v2/original/original-panel-1600.webp 840w"
                         sizes="(max-width: 900px) 100vw, 22vw"
                         width="800"
-                        height="600"
+                        height="469"
                         loading="lazy"
                         decoding="async"
                         data-zoom
-                        alt="Earlier 5-channel LabVIEW front panel for Type K thermocouples before the multi-source expansion."
+                        alt="The lab's original five-thermocouple front panel (not my work) showing settings and a single chart."
                       />
                     </div>
-                    <figcaption class="sq-cap">Before: 5-channel thermocouple panel</figcaption>
+                    <figcaption class="sq-cap">Lab original: 5 thermocouples only</figcaption>
                   </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
                       <img
-                        src="assets/img/labview-sensors-controls-800.webp"
-                        srcset="assets/img/labview-sensors-controls-800.webp 800w, assets/img/labview-sensors-controls-1600.webp 1600w"
+                        src="assets/img/labview-v2/program/02-running-800.webp"
+                        srcset="assets/img/labview-v2/program/02-running-800.webp 800w, assets/img/labview-v2/program/02-running-1600.webp 1460w"
                         sizes="(max-width: 900px) 100vw, 22vw"
                         width="800"
-                        height="544"
+                        height="387"
                         loading="lazy"
                         decoding="async"
                         data-zoom
-                        alt="Sensors project LabVIEW front panel showing nine source slots, channel table and CSV logging (simulated data)."
+                        alt="Revamped single-screen LabVIEW dashboard running TC1 channels and all nine sensor graphs live (simulated data)."
                       />
                     </div>
-                    <figcaption class="sq-cap">After: 9-source unified dashboard</figcaption>
+                    <figcaption class="sq-cap">Rebuilt: 1-screen 9 sensors (simulated)</figcaption>
                   </figure>
                 </div>
               </div>
             </div>
 
-            <!-- Beat 3: Words Left / Independent LabVIEW Sub-VIs & Block Diagram Right -->
+            <!-- Beat 3: Words Left / Lab Original -> 6,019 px V1 -> 1,293 px 5-Step Architecture + SubVI Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>52 native LabVIEW VIs verified across independent subVIs</h3>
+                <h3>Collapsing a 6,019 px wire sprawl into a 1,293 px five-step loop</h3>
                 <p>
-                  Because calorimeter analyzers sample at different rates, blocking inside one wait
-                  loop stalls fast thermocouples whenever another channel lags or pauses, and
-                  unclosed tasks lock hardware buffers. Splitting non-blocking timers
-                  (<code>Step source G8.vi</code>), full NI-DAQmx task init/clear reads
-                  (<code>Read thermocouple G.vi</code>), and CSV gating (<code>Recording switch G.vi</code>)
-                  across 52 VIs logged 1,118 test rows cleanly.
+                  The lab original wired five fixed channels to an Express writer, while my first
+                  nine-sensor draft sprawled across 6,019 px of loose per-widget wires. Bundling
+                  Commands (11 buttons), Fields (13 settings), and Session state through a five-step
+                  50 ms loop compressed the main diagram to 1,293 px across 75 VIs, fixed a
+                  4,294,967 s clock wrap bug, and passed 26/26 simulated checks plus 2,896 subVI runs.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -1073,65 +1073,68 @@
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
                       <img
-                        src="assets/img/labview-sensors-diagram-800.webp"
-                        srcset="assets/img/labview-sensors-diagram-800.webp 800w, assets/img/labview-sensors-diagram-1600.webp 1600w"
+                        src="assets/img/labview-v2/original/original-diagram-800.webp"
+                        srcset="assets/img/labview-v2/original/original-diagram-800.webp 800w, assets/img/labview-v2/original/original-diagram-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="260"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Block diagram of the lab's original five-thermocouple VI (not my work)."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Lab original: fixed 5-TC loop</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/labview-v2/before/old-main-diagram-800.webp"
+                        srcset="assets/img/labview-v2/before/old-main-diagram-800.webp 800w, assets/img/labview-v2/before/old-main-diagram-1600.webp 2400w"
                         sizes="(max-width: 900px) 100vw, 22vw"
                         width="800"
                         height="313"
                         loading="lazy"
                         decoding="async"
                         data-zoom
-                        alt="Full native LabVIEW G main block diagram of Sensors project.vi."
+                        alt="First nine-sensor draft diagram spanning 6,019 pixels wide with loose wires."
                       />
                     </div>
-                    <figcaption class="sq-cap">Main block diagram (Sensors project.vi)</figcaption>
-                  </figure>
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--light sq-frame--contain">
-                      <img
-                        src="assets/img/labview-modules/step-source-g8/diagram.webp"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="1800"
-                        height="403"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="LabVIEW block diagram of Step source G8.vi handling non-blocking source timers, DAQ or simulated routing, and pause state."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Step source G8.vi (per-source timer)</figcaption>
+                    <figcaption class="sq-cap">V1 draft: 6,019 px wire sprawl</figcaption>
                   </figure>
                 </div>
                 <div class="sq-pair sq-pair--dense">
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
                       <img
-                        src="assets/img/labview-modules/read-thermocouple-g/diagram.webp"
+                        src="assets/img/labview-v2/main-diagram/main-diagram-2x-800.webp"
+                        srcset="assets/img/labview-v2/main-diagram/main-diagram-2x-800.webp 800w, assets/img/labview-v2/main-diagram/main-diagram-2x-1600.webp 1600w"
                         sizes="(max-width: 900px) 100vw, 22vw"
-                        width="440"
-                        height="176"
+                        width="800"
+                        height="349"
                         loading="lazy"
                         decoding="async"
                         data-zoom
-                        alt="LabVIEW block diagram of Read thermocouple G.vi with NI-DAQmx Create Virtual Channel (Type K), Read, and Clear Task."
+                        alt="After: 1,293-pixel-wide LabVIEW main diagram organized into three clusters and five loop steps."
                       />
                     </div>
-                    <figcaption class="sq-cap">Read thermocouple G.vi (NI-DAQmx)</figcaption>
+                    <figcaption class="sq-cap">Current: 1,293 px 5-step loop</figcaption>
                   </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
                       <img
-                        src="assets/img/labview-modules/recording-switch-g/diagram.webp"
+                        src="assets/img/labview-v2/subvis/step-source-800.webp"
+                        srcset="assets/img/labview-v2/subvis/step-source-800.webp 800w, assets/img/labview-v2/subvis/step-source-1600.webp 1152w"
                         sizes="(max-width: 900px) 100vw, 22vw"
-                        width="988"
-                        height="447"
+                        width="800"
+                        height="218"
                         loading="lazy"
                         decoding="async"
                         data-zoom
-                        alt="LabVIEW block diagram of Recording switch G.vi gating Start/Stop state and creating fresh CSV paths per run."
+                        alt="Step source subVI breaking one sensor pass into Prepare sensor, Read sensor values, and Store reading."
                       />
                     </div>
-                    <figcaption class="sq-cap">Recording switch G.vi (CSV gating)</figcaption>
+                    <figcaption class="sq-cap">Step source.vi (across 75 VIs)</figcaption>
                   </figure>
                 </div>
               </div>

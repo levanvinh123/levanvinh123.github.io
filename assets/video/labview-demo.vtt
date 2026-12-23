@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.830
+Ready, demo sensors loaded (simulated data)
+
+00:00:01.830 --> 00:00:13.880
+Start test: reading and saving together (simulated data)
+
+00:00:13.880 --> 00:00:17.220
+Click a row to see one channel (simulated data)
+
+00:00:17.220 --> 00:00:22.620
+Choose another sensor (simulated data)
+
+00:00:22.620 --> 00:00:28.050
+Pause one sensor, the others keep saving (simulated data)
+
+00:00:28.050 --> 00:00:30.080
+Resume it (simulated data)
+
+00:00:30.080 --> 00:00:32.860
+Sensor setup (simulated data)
+
+00:00:32.860 --> 00:00:38.330
+All sensors (simulated data)
+
+00:00:38.330 --> 00:00:40.422
+Stop test: the file is finished (simulated data)
+
