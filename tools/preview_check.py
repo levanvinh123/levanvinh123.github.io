@@ -181,6 +181,7 @@ def main() -> None:
                         ("drone_hdr", "#pf-drone"),
                         ("drone_beat3", "#pf-drone .sq-beat:nth-of-type(3)"),
                         ("charger_usb", "#pf-charger .sq-beat:nth-of-type(2)"),
+                        ("lab_hdr", "#pf-lab"),
                         ("lab_subvis", "#pf-lab .sq-beat:nth-of-type(3)"),
                         ("more_builds", "#pf-more"),
                         ("footer", "__FOOTER__"),

@@ -194,10 +194,6 @@
   white-space: nowrap;
 }
 
-.sq-tool--skill {
-  color: var(--sq-ink-sub);
-}
-
 .sq-tool img {
   width: 17px;
   height: 17px;
