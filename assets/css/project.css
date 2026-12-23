@@ -3,6 +3,21 @@
    1. Hero   2. Facts + body layout   3. Prose and figures   4. Pager
    ========================================================================== */
 
+:root {
+  --fig-radius: 4px;
+  --fig-border: rgb(9 11 16 / 0.14);
+  --fig-shadow: 0 8px 20px -16px rgb(9 15 30 / 0.22);
+  --fig-note: rgb(9 11 16 / 0.72);
+}
+
+:root[data-theme="dark"] {
+  --fig-border: rgb(248 250 252 / 0.14);
+  --fig-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 12px 26px -18px rgb(0 0 0 / 0.72);
+  --fig-note: #cbd5e1;
+}
+
 /* 1. Hero: the same photo as the project's chapter on the home page -------- */
 .project-hero {
   position: relative;
@@ -496,54 +511,72 @@
 .figure video {
   display: block;
   width: 100%;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: #0c0e12;
-  transition: border-color 0.2s var(--ease);
+  border-radius: var(--fig-radius);
+  border: 1px solid var(--fig-border);
+  box-shadow: var(--fig-shadow);
+  background: #090c12;
+  transition:
+    transform 0.18s var(--ease),
+    border-color 0.18s var(--ease);
 }
-.figure img[data-zoom]:hover {
-  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
+.figure img[data-zoom]:hover,
+.figure video[data-zoom]:hover,
+.prototype-image img[data-zoom]:hover,
+.snap-media video[data-zoom]:hover,
+.sim-shot img[data-zoom]:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
 }
 .figure figcaption,
 .prototype-image figcaption,
 .snap-media figcaption,
 .sim-shot figcaption,
 .sim-chart figcaption {
-  margin: 12px 0 0;
-  padding: 0;
+  margin: 8px auto 0;
+  padding: 0 6px;
   border: 0;
   background: none;
+  text-align: center;
   font-family: var(--font-sans);
-  font-size: 0.98rem;
+  font-size: 0.84rem;
   font-weight: 400;
-  line-height: 1.62;
+  line-height: 1.44;
   letter-spacing: 0;
-  color: var(--ink-2);
+  color: var(--fig-note);
+  max-width: 64ch;
+}
+.figure figcaption strong,
+.prototype-image figcaption strong,
+.snap-media figcaption strong,
+.sim-shot figcaption strong,
+.sim-chart figcaption strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 .fig-title {
-  font-family: var(--font-display);
-  font-size: 1.02rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink);
+  margin-bottom: 2px;
 }
 .fig-title::after {
-  content: " · ";
-  color: var(--accent);
-  font-weight: 700;
+  content: none;
 }
 .fig-desc {
-  display: inline;
+  display: block;
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 0.98rem;
-  line-height: 1.62;
-  color: var(--ink-2);
+  font-size: 0.83rem;
+  line-height: 1.44;
+  color: var(--fig-note);
 }
 .figure-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 20px;
+  gap: 24px 16px;
   margin: 34px 0;
   align-items: start;
 }
@@ -555,34 +588,44 @@
 .figure-grid .figure > .figure__media {
   display: grid;
   place-items: center;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: #0c0e12;
+  border-radius: var(--fig-radius);
+  border: 1px solid var(--fig-border);
+  box-shadow: var(--fig-shadow);
+  background: #090c12;
   overflow: hidden;
-  transition: border-color 0.2s var(--ease);
+  transition:
+    transform 0.18s var(--ease),
+    border-color 0.18s var(--ease);
 }
-.figure-grid .figure:has([data-zoom]):hover > .figure__media {
-  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
+.figure-grid .figure:has([data-zoom]):hover > .figure__media,
+.figure-grid .figure:has([data-zoom]):hover > .figure__media--light {
+  transform: translateY(-1px);
+  border-color: var(--accent);
 }
 .figure-grid .figure > .figure__media--light,
 .labview-module-thumbs .figure > .figure__media--light {
   display: grid;
   place-items: center;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: #f4f5f7;
-  padding: 10px;
+  border-radius: var(--fig-radius);
+  border: 1px solid var(--fig-border);
+  box-shadow: var(--fig-shadow);
+  background: #ffffff;
+  padding: 0;
   overflow: hidden;
-  transition: border-color 0.2s var(--ease);
+  transition:
+    transform 0.18s var(--ease),
+    border-color 0.18s var(--ease);
 }
 .labview-module-thumbs .figure:has([data-zoom]):hover > .figure__media--light {
-  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
+  transform: translateY(-1px);
+  border-color: var(--accent);
 }
 .labview-module-thumbs .figure__media--light img {
   max-height: 220px;
   width: 100%;
   object-fit: contain;
   border: 0;
+  box-shadow: none;
   background: transparent;
 }
 .figure-grid--tall .figure > .figure__media > :is(img, video) {
@@ -593,6 +636,7 @@
   height: 100%;
   max-height: 360px;
   border: 0;
+  box-shadow: none;
   border-radius: 0;
   object-fit: contain;
   background: transparent;
@@ -714,12 +758,13 @@
   height: 100%;
   max-height: 380px;
   object-fit: contain;
-  background: #f8f7f4;
-  border: 1px solid var(--line);
-  padding: 12px;
+  background: #ffffff;
+  border: 1px solid var(--fig-border);
+  box-shadow: var(--fig-shadow);
+  padding: 0;
 }
 .figure--trio img:nth-of-type(2) {
-  background: #141619;
+  background: #090c12;
 }
 .figure--trio img:last-of-type {
   grid-column: 1 / -1;
@@ -728,7 +773,7 @@
 .figure--quad figcaption,
 .figure--trio figcaption {
   grid-column: 1 / -1;
-  margin-top: 0;
+  margin-top: 4px;
 }
 @media (max-width: 640px) {
   .figure--quad {
@@ -744,8 +789,10 @@
 .figure--contain img {
   object-fit: contain;
   max-height: 560px;
-  border: 1px solid var(--line);
-  background: #f8f7f4;
+  border: 1px solid var(--fig-border);
+  box-shadow: var(--fig-shadow);
+  background: #ffffff;
+  padding: 0;
 }
 
 /* a short "result" call-out: the number the test produced */
@@ -1053,12 +1100,12 @@
   width: 100%;
   aspect-ratio: 3/4;
   object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  transition: border-color 0.2s var(--ease);
-}
-.prototype-image img[data-zoom]:hover {
-  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
+  border-radius: var(--fig-radius);
+  border: 1px solid var(--fig-border);
+  box-shadow: var(--fig-shadow);
+  transition:
+    transform 0.18s var(--ease),
+    border-color 0.18s var(--ease);
 }
 .prototype-image--cad img {
   object-position: 85% 50%;
@@ -1114,9 +1161,10 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16/9;
-  background: #0c0e12;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  background: #090c12;
+  border: 1px solid var(--fig-border);
+  box-shadow: var(--fig-shadow);
+  border-radius: var(--fig-radius);
 }
 .snap-cad-details {
   margin-top: 22px;
@@ -1429,15 +1477,17 @@
   height: auto;
   margin: 0 auto;
   padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--fig-border);
+  box-shadow: var(--fig-shadow);
+  border-radius: var(--fig-radius);
   background: color-mix(in srgb, var(--paper-2) 55%, transparent);
 }
 .codewin + .code-note {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.55;
+  margin-top: 8px;
+  color: var(--fig-note);
+  font-size: 0.84rem;
+  line-height: 1.44;
+  text-align: center;
 }
 .sim-key {
   display: flex;
@@ -1471,12 +1521,12 @@
 .sim-shot img {
   display: block;
   width: 100%;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  transition: border-color 0.2s var(--ease);
-}
-.sim-shot img[data-zoom]:hover {
-  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
+  border-radius: var(--fig-radius);
+  border: 1px solid var(--fig-border);
+  box-shadow: var(--fig-shadow);
+  transition:
+    transform 0.18s var(--ease),
+    border-color 0.18s var(--ease);
 }
 
 /* Code windows: same look as the home page; long lines wrap instead of scrolling sideways. */

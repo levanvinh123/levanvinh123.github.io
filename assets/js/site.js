@@ -13,7 +13,7 @@ function initHeader() {
     : null;
   const update = () => {
     const scrolled = hero
-      ? hero.getBoundingClientRect().bottom <= header.offsetHeight + 2
+      ? hero.getBoundingClientRect().bottom <= header.offsetHeight + 84
       : window.scrollY > 8;
     header.classList.toggle("is-scrolled", scrolled);
   };
@@ -266,6 +266,17 @@ function initSectionSpy(sectionSelector, linkSelector) {
     { rootMargin: "-45% 0px -50% 0px" },
   );
   sections.forEach((section) => observer.observe(section));
+
+  const band = nav?.closest(".featured-band");
+  if (nav && band) {
+    const syncRailVisibility = () => {
+      const box = band.getBoundingClientRect();
+      nav.classList.toggle("is-past", box.bottom < 360);
+    };
+    syncRailVisibility();
+    window.addEventListener("scroll", syncRailVisibility, { passive: true });
+    window.addEventListener("resize", syncRailVisibility);
+  }
 }
 
 // Brief Portfolio: active timeline beat markers on scroll.
@@ -470,8 +481,8 @@ function initMediaGalleries() {
       head.append(count);
     }
     if (slides.length < 2) return;
-    const stage = card.querySelector(".build-card__stage") || card;
-    const cap = card.querySelector(".build-card__cap");
+    const stage = card.querySelector(".build-card__stage, .sq-tile__media") || card;
+    const cap = card.querySelector(".build-card__cap, .sq-tile__copy p");
     let index = 0,
       visible = false,
       hovered = false;
@@ -1131,7 +1142,7 @@ initAutoplayVideos();
 initVideoSoundToggles();
 initProjectSidebar();
 initSkillShowcase();
-initSectionSpy("[data-chapter], .sq-project, .sq-more", ".rail a");
+initSectionSpy("[data-chapter], .sq-project, .sq-more, .sq-before", ".rail a");
 initSectionSpy(".prose section[id]", ".toc a");
 initBriefTimeline();
 initHoverVideos();

@@ -101,7 +101,7 @@ def audit_page(page, name: str, theme: str, viewport: tuple[int, int], captures:
                     if (!m) return 255;
                     return 0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3];
                 };
-                document.querySelectorAll('.sq-beat__copy h3, .sq-beat__copy p, .sq-tile__copy p, .sq-hero__lead').forEach(el => {
+                document.querySelectorAll('.sq-beat__copy h3, .sq-beat__copy p, .sq-tile__copy p, .sq-hero__lead, .sq-before__col p:not(.sq-before__meta), .figure figcaption, .fig-desc').forEach(el => {
                     const col = getComputedStyle(el).color;
                     const lum = luma(col);
                     if (lum < 155) {
@@ -184,14 +184,16 @@ def main() -> None:
                         ("lab_hdr", "#pf-lab"),
                         ("lab_subvis", "#pf-lab .sq-beat:nth-of-type(3)"),
                         ("more_builds", "#pf-more"),
+                        ("before_isu", "#pf-before"),
+                        ("before_ftc", "#pf-before .sq-before__robot-frame"),
                         ("footer", "__FOOTER__"),
                     ],
                     out_dir,
                 )
             )
             reports.append(audit_page(page, "brief", "dark", (1280, 800), [("top", None), ("lv_beat2", "#pf-lv .sq-beat:nth-of-type(2)")], out_dir))
-            reports.append(audit_page(page, "brief", "light", (1440, 900), [("top", None), ("lv_ansys", "#pf-lv .sq-beat:nth-of-type(4)")], out_dir))
-            reports.append(audit_page(page, "brief", "dark", (390, 844), [("top", None), ("lv_beat2", "#pf-lv .sq-beat:nth-of-type(2)"), ("more_builds", "#pf-more")], out_dir))
+            reports.append(audit_page(page, "brief", "light", (1440, 900), [("top", None), ("lv_ansys", "#pf-lv .sq-beat:nth-of-type(4)"), ("before_isu", "#pf-before")], out_dir))
+            reports.append(audit_page(page, "brief", "dark", (390, 844), [("top", None), ("lv_beat2", "#pf-lv .sq-beat:nth-of-type(2)"), ("more_builds", "#pf-more"), ("before_isu", "#pf-before")], out_dir))
 
             page_idx = ctx.new_page()
             page_idx.goto(f"http://127.0.0.1:{port}/index.html")
@@ -201,10 +203,26 @@ def main() -> None:
                     "index",
                     "dark",
                     (1440, 900),
-                    [("lv_battery", "#lv-battery"), ("cone", "#cone"), ("more_code", "#projects .code-grid"), ("footer", "__FOOTER__")],
+                    [("top", None), ("lv_battery", "#lv-battery"), ("cone", "#cone"), ("more_builds", "#projects"), ("before_isu", "#background"), ("before_ftc", "#background .sq-before__robot-frame"), ("about", "#about"), ("footer", "__FOOTER__")],
                     out_dir,
                 )
             )
+            reports.append(audit_page(page_idx, "index", "light", (1440, 900), [("lv_battery", "#lv-battery"), ("about", "#about")], out_dir))
+            reports.append(audit_page(page_idx, "index", "dark", (390, 844), [("top", None), ("lv_battery", "#lv-battery"), ("before_isu", "#background")], out_dir))
+
+            page_lv = ctx.new_page()
+            page_lv.goto(f"http://127.0.0.1:{port}/projects/lv-battery.html")
+            reports.append(
+                audit_page(
+                    page_lv,
+                    "lv",
+                    "dark",
+                    (1440, 900),
+                    [("problem", "#problem"), ("thermal", "#designs .figure-grid")],
+                    out_dir,
+                )
+            )
+
             page_cone = ctx.new_page()
             page_cone.goto(f"http://127.0.0.1:{port}/projects/cone-calorimeter.html")
             reports.append(

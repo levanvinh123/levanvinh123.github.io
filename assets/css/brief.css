@@ -32,6 +32,12 @@
   display: flex;
   justify-content: flex-end;
   padding-right: clamp(10px, 1vw, 14px);
+  transition: opacity 0.2s var(--ease);
+}
+
+.rail.is-past {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .rail ol {
@@ -107,6 +113,10 @@
   display: grid;
   gap: clamp(14px, 2vw, 22px);
   scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.hero + .sq-projects {
+  padding-top: clamp(48px, 6vw, 76px);
 }
 
 .sq-project:first-child {
@@ -483,7 +493,7 @@
 
 /* More Builds & Studies (no top horizontal rules) */
 .sq-more {
-  padding: clamp(48px, 6.5vw, 84px) 0 clamp(64px, 7.5vw, 96px);
+  padding: clamp(48px, 6.5vw, 84px) 0 clamp(44px, 5.5vw, 68px);
   border: 0;
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
@@ -561,6 +571,7 @@
 }
 
 .sq-tile__media {
+  position: relative;
   margin-top: auto;
   border-radius: var(--sq-radius);
   overflow: hidden;
@@ -569,6 +580,63 @@
   box-shadow: var(--sq-frame-shadow);
   aspect-ratio: 16 / 10;
   transition: border-color 0.18s var(--ease);
+}
+
+.sq-tile__media .build-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sq-tile__media .build-slide[hidden] {
+  display: none;
+}
+
+.sq-tile__media .build-slide--contain img {
+  object-fit: contain;
+  background: #090c12;
+}
+
+.sq-tile__media .gallery-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: var(--sq-radius);
+  color: #fff;
+  background: rgb(15 18 22 / 0.42);
+  backdrop-filter: blur(6px);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.18s var(--ease),
+    background 0.18s var(--ease);
+}
+
+.sq-tile__media:hover .gallery-arrow,
+.sq-tile__media:focus-within .gallery-arrow {
+  opacity: 0.92;
+}
+
+.sq-tile__media .gallery-arrow:hover {
+  opacity: 1;
+  background: rgb(15 18 22 / 0.78);
+}
+
+.sq-tile__media .gallery-arrow--prev {
+  left: 6px;
+}
+
+.sq-tile__media .gallery-arrow--next {
+  right: 6px;
 }
 
 .sq-tile__media:has([data-zoom]):hover {
@@ -673,6 +741,89 @@
   }
   .sq-deck,
   .sq-deck--code {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Before Iowa State section (shared by brief.html and index.html) */
+.sq-before {
+  padding: clamp(40px, 5.5vw, 72px) 0 clamp(64px, 7.5vw, 96px);
+  border: 0;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.sq-before__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.6vw, 44px);
+  align-items: start;
+}
+
+.sq-before__col {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+
+.sq-before__mosaic {
+  display: grid;
+  gap: 12px;
+}
+
+.sq-before__lead-frame {
+  aspect-ratio: 4 / 3;
+  max-height: 360px;
+}
+
+.sq-before__meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--sq-ink-sub);
+  margin: 2px 0 -4px;
+}
+
+.sq-before__col h3 {
+  font-size: clamp(1.3rem, 1.12rem + 0.58vw, 1.65rem);
+  line-height: 1.18;
+  letter-spacing: -0.024em;
+  color: var(--ink);
+}
+
+.sq-before__col p:not(.sq-before__meta) {
+  color: var(--sq-ink-body);
+  font-size: 1rem;
+  line-height: 1.66;
+}
+
+.sq-before__video-frame {
+  aspect-ratio: 135 / 71;
+  max-height: 280px;
+}
+
+.sq-before__video-frame video {
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.sq-pair .sq-before__sub-frame,
+.sq-before__robot-frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 10 / 9;
+  max-height: none;
+}
+
+.sq-pair .sq-before__sub-frame img,
+.sq-before__robot-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+}
+
+@media (max-width: 820px) {
+  .sq-before__grid {
     grid-template-columns: 1fr;
   }
 }

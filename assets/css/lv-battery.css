@@ -55,7 +55,7 @@
 }
 .lv-design-story .lv-cad-view img {
   display: block;
-  width: 100%;
+  width: auto;
   max-width: 100%;
   max-height: 520px;
   margin-inline: auto;
