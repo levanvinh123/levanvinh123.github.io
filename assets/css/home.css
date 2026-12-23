@@ -1875,40 +1875,6 @@
   }
 }
 
-.sim-revamp-summary {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 24px;
-  margin: 4px 0 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  overflow: visible;
-}
-.sim-revamp-summary > div {
-  padding: 0;
-}
-.sim-revamp-summary h3 {
-  margin-bottom: 6px;
-  font-family: var(--font-display);
-  font-size: 1.02rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--accent-ink);
-}
-.sim-revamp-summary p {
-  color: var(--ink-2);
-  font-size: 0.94rem;
-  line-height: 1.56;
-}
-@media (max-width: 640px) {
-  .sim-revamp-summary {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-}
-
 /* Confident, warm hero status row (.now) */
 .now {
   display: grid;

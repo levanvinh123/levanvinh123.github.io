@@ -810,11 +810,14 @@ const SKILL_CATALOG = {
   altium: {
     title: "Altium Designer",
     items: [
-      { img: "assets/img/charger-3d-800.webp", caption: "Rev B 4-layer 100 W smart Li-ion charger PCB in Altium Designer.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
-      { img: "assets/img/charger-top-800.webp", caption: "4-layer smart charger top copper pours, Kelvin current-sense pads and UI layout.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
-      { img: "assets/img/charger-mid1-800.webp", caption: "Smart charger inner layer 1 continuous ground plane.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
-      { img: "assets/img/charger-mid2-800.webp", caption: "Smart charger inner layer 2 power copper and telemetry routing.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
-      { img: "assets/img/charger-bottom-800.webp", caption: "Smart charger bottom copper layer and thermal copper spreading.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-3d-800.webp", caption: "Revision D 100×100 mm 4-layer smart Li-ion charger PCB (265 parts, 0 rule errors) in Altium Designer.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-angle-800.webp", caption: "Revision D angled 3D view showing stacked 2S–5S sockets, XT60, press knob and STOP switch.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-top-800.webp", caption: "Revision D top copper layer with power pours, Kelvin current sensing and corner balancing blocks.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-mid1-800.webp", caption: "Revision D Layer 2 solid ground return plane under 400 kHz buck-boost loops.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-mid2-800.webp", caption: "Revision D Layer 3 internal power planes and guarded signal buses.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-bottom-800.webp", caption: "Revision D Layer 4 bottom copper thermal spreading and clean crossings.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-sch-overview-800.webp", caption: "Revision D hierarchical schematic overview linking USB-C PD, buck-boost, cutoff, sensing, analog backup and ESP32-S3.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-sch-backup-800.webp", caption: "Revision D Sheet 5 independent analog 4.30 V / 89 °C backup comparator circuit.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
       { img: "assets/img/lv-fuse-v2-3d-800.webp", caption: "Revised 1 oz two-sided fuse board with nine 15 A fuses, M2.5 keepouts and 97 vias.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
       { img: "assets/img/lv-fuse-v2-top-800.webp", caption: "Top copper layer (60.6% coverage) with full-copper fuse pad connections.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
       { img: "assets/img/lv-fuse-v2-bottom-800.webp", caption: "Bottom copper layer (73.7% coverage) sharing current and heat through 97 vias.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
@@ -845,13 +848,13 @@ const SKILL_CATALOG = {
   labview: {
     title: "LabVIEW & NI DAQ",
     items: [
-      { img: "assets/img/labview-g23-controls-800.webp", caption: "G23 dashboard controls, source list and channel view running generated demonstration data.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/labview-g23-graphs-800.webp", caption: "Nine-source scrolling overview graphs (generated test data, not physical measurements).", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/labview-g23-hardware-800.webp", caption: "Hardware setup state requiring a supported connected NI device before collection.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/labview-g23-diagram-800.webp", caption: "Modular LabVIEW G23 main block diagram with shared overview graph subVI and CSV logging.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/labview-g23-daqmx-800.webp", caption: "NI DAQmx Type K thermocouple create, read and clear task wiring.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/cone-labview-800.webp", caption: "Multi-channel DAQmx thermocouple front panel reading °C.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/cone-daq-800.webp", caption: "NI DAQ hardware and signal wiring for calorimeter instrumentation.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-sensors-controls-800.webp", caption: "Sensors project live controls, channel overview and visible simulated-data banner.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-sensors-all-graphs-800.webp", caption: "All nine source history plots updating together with probe names in legends (simulated data).", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-sensors-diagram-800.webp", caption: "Full native LabVIEW G block diagram for Sensors project.vi (zooms to full 6019×2354 view).", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-modules/read-thermocouple-g/diagram.webp", caption: "Native NI-DAQmx Type K thermocouple create, multi-channel read and clear task subVI.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-modules/build-elapsed-plots-g24b/diagram.webp", caption: "True XY elapsed-time plot builder using retained successful-read timestamps.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/cone-labview-800.webp", caption: "Earlier multi-channel DAQmx thermocouple front panel reading °C.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/cone-daq-800.webp", caption: "NI 9213 thermocouple module and USB-9162 carrier in the lab.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
       { img: "assets/img/lab-daq-wired-800.webp", caption: "Thermocouple and analyzer wiring inside the lab DAQ enclosure.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" }
     ]
   },

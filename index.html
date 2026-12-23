@@ -34,9 +34,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="assets/css/site.css?v=c5b6962a" />
-    <link rel="stylesheet" href="assets/css/home.css?v=07aab56b" />
+    <link rel="stylesheet" href="assets/css/home.css?v=d0501dee" />
     <link rel="stylesheet" href="assets/css/project-notes.css?v=243c45b9" />
-    <script src="assets/js/site.js?v=1cb88030" defer></script>
+    <script src="assets/js/site.js?v=e5198998" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -274,8 +274,9 @@
                 As an undergraduate research assistant, I support cone calorimetry and
                 thermal-hazard testing on protective fabrics and lithium-ion cells across the
                 calorimeter, diluter and impactor. I design duct supports and sensor mounts,
-                calibrate gas and particle instruments, and am building a nine-source LabVIEW and
-                NI DAQmx dashboard. Physical testing is active, with full DAQ integration ongoing.
+                calibrate gas and particle instruments, and define and review our nine-source
+                LabVIEW interface (1,118 simulated rows logged in testing while physical DAQ and
+                analyzer integration continue).
               </p>
               <a class="button" href="projects/cone-calorimeter.html"
                 >See the work <span aria-hidden="true">→</span></a
@@ -284,17 +285,17 @@
             <figure class="chapter__aside">
               <div class="chapter__aside-frame">
                 <img
-                  src="assets/img/labview-g23-diagram-800.webp"
+                  src="assets/img/labview-sensors-controls-800.webp"
                   width="800"
-                  height="416"
+                  height="544"
                   loading="lazy"
                   decoding="async"
                   data-zoom
-                  alt="Native LabVIEW G23 main block diagram using subVIs for source state updates, overview graphs, control locking and CSV logging."
+                  alt="Sensors project LabVIEW front panel showing the nine source slots, Selected sensor history plot, Channel overview table and visible SIMULATION data-source banner."
                 />
               </div>
               <figcaption class="chapter__aside-cap mono">
-                Sensors project G23 block diagram · click to zoom
+                Sensors project live panel (simulated data) · click to zoom
               </figcaption>
             </figure>
           </div>
@@ -357,22 +358,6 @@
               held-out logs. A full race runs in about 10 seconds, while motor energy and
               acceleration validation continue.
             </p>
-            <div class="sim-revamp-summary">
-              <div>
-                <h3>From assumptions to evidence</h3>
-                <p>
-                  All 72 inputs have a source and status, and nothing is tuned to match lap time.
-                  The battery model matches CR30's pack voltage to within 2.3% on held-out logs.
-                </p>
-              </div>
-              <div>
-                <h3>Validation is still in progress</h3>
-                <p>
-                  Motor energy is off by up to about 20%, acceleration times are about 25% shorter
-                  than the real car's, and tyre grip is an estimate waiting on test data.
-                </p>
-              </div>
-            </div>
             <a class="button" href="projects/vehicle-simulation.html"
               >Explore the rebuild <span aria-hidden="true">→</span></a
             >
@@ -456,15 +441,14 @@
           <div class="chapter__content">
             <p class="chapter__meta mono">
               <span>Personal project · Nov 2026 – now</span
-              ><span class="status status--live">4-layer PCB designed</span>
+              ><span class="status status--live">Rev D designed, unbuilt</span>
             </p>
             <h2 class="chapter__title">2–5S Smart Li-ion Charger</h2>
             <p class="chapter__lead">
-              After designing our Formula SAE low-voltage battery, I started designing a 2–5S
-              USB-C PD charger (up to 100 W and 7 A) to learn power electronics at the board level.
-              The 100×90 mm four-layer PCB includes layered hardware cutoff circuits and 5 V fan
-              cooling sized for a PLA enclosure. Rev B is routed and thermally reviewed, with
-              fabrication pending.
+              I'm designing a 100 W USB-C smart charger for 2S to 5S lithium packs at up to 7 A
+              (about 4.5 A at 5S) to speed up Formula SAE battery turnaround. Revision D routes 265
+              parts across a 100×100 mm 4-layer Altium board with jumper-free cell counting and an
+              analog 4.30 V hardware backup. Prototype not built yet.
             </p>
             <a class="button" href="projects/battery-charger.html"
               >See the design <span aria-hidden="true">→</span></a
@@ -472,26 +456,26 @@
           </div>
           <div class="cad-frame glow">
             <div class="cad-frame__bar mono">
-              <span>3D · Altium (in progress)</span><span>Top copper · 4-layer PCB</span>
+              <span>3D · Altium Rev D</span><span>Top copper · 4-layer PCB</span>
             </div>
             <div class="cad-frame__views cad-frame__views--even">
               <img
                 src="assets/img/charger-3d-1600.webp"
-                width="884"
-                height="776"
+                width="880"
+                height="840"
                 loading="lazy"
                 decoding="async"
                 data-zoom
-                alt="3D view of the Rev B 4-layer smart Li-ion charger PCB in Altium Designer showing USB-C input, power stage, ESP32-S3 sockets and hardware STOP button."
+                alt="Top-down 3D render of the Revision D 100×100 mm 4-layer smart Li-ion charger PCB in Altium Designer showing USB-C input, XT60 and four 2S–5S balance sockets, ESP32-S3, knob and STOP button."
               />
               <img
                 src="assets/img/charger-top-1600.webp"
-                width="979"
-                height="870"
+                width="860"
+                height="859"
                 loading="lazy"
                 decoding="async"
                 data-zoom
-                alt="Top copper layer of the 100 by 90 mm 4-layer smart charger PCB with power pours and Kelvin current-sense pads."
+                alt="Layer 1 top copper of the 100×100 mm Revision D smart charger PCB with power copper pours, Kelvin sense routing and five corner balancing stages."
               />
             </div>
           </div>

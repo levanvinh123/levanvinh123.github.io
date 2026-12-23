@@ -6,7 +6,7 @@
     <title>2–5S Smart Li-ion Charger · Vinh Le</title>
     <meta
       name="description"
-      content="Design of a 100 W, 7 A 2–5S Li-ion battery charger with layered hardware cutoff architecture, a four-layer 1 oz Altium PCB and thermal analysis for a PLA enclosure."
+      content="Revision D design (prototype not built yet) of a 100 W, 7 A 2–5S USB-C smart Li-ion charger with jumper-free cell counting, an analog 4.30 V hardware backup, and a 100×100 mm four-layer Altium PCB."
     />
     <meta property="og:title" content="2–5S Smart Li-ion Charger · Vinh Le" />
     <meta
@@ -28,8 +28,8 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=c5b6962a" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=befc8603" />
-    <script src="../assets/js/site.js?v=1cb88030" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=8662399f" />
+    <script src="../assets/js/site.js?v=e5198998" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -92,11 +92,12 @@
           <p class="mono">Personal project · Power electronics &amp; PCB</p>
           <h1>2–5S Smart Li-ion Charger</h1>
           <p class="project-hero__lead">
-            Designed a 2–5S USB-C PD Li-ion charger (up to 100 W and 7 A) after working on our
-            Formula SAE low-voltage battery, covering system architecture, layered cutoff
-            requirements, component selection, four-layer Altium PCB layout and Rev A to Rev B
-            thermal and protection fixes. Rev B is routed and thermally reviewed for a vented PLA
-            enclosure, and has not been ordered, built or measured yet.
+            I'm designing a 100 W USB-C smart charger for 2S to 5S lithium packs at up to 7 A
+            (about 4.5 A at 5S) to speed up battery turnaround during Formula SAE testing and
+            learn lithium pack protection at the circuit level. Through Revision D (100×100 mm,
+            4 layers, 265 parts, 0 Altium rule errors), I eliminated jumper blocks, built an
+            independent 4.30 V / 89 °C analog cutoff backup, and cut modeled disconnect switch
+            losses from 2.2 W to 0.4 W. Design complete. Prototype not built yet.
           </p>
           <a class="project-hero__notes" href="#project-notes">
             Read the design notes <span aria-hidden="true">↓</span>
@@ -121,274 +122,619 @@
             </div>
             <div>
               <dt class="label">Status</dt>
-              <dd><span class="status status--live">Rev B PCB designed, build pending</span></dd>
+              <dd><span class="status status--live">Rev D complete, prototype not built yet</span></dd>
             </div>
           </dl>
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
-              <li><a href="#why">Why design a charger</a></li>
-              <li><a href="#architecture">System &amp; cutoff architecture</a></li>
-              <li><a href="#revb">Rev A to Rev B fixes</a></li>
-              <li><a href="#layout">4-layer PCB layout</a></li>
-              <li><a href="#checks">Thermal limits &amp; next steps</a></li>
+              <li><a href="#why">Why build Rev D</a></li>
+              <li><a href="#counting">Plug-and-charge cell counting</a></li>
+              <li><a href="#backup">Analog hardware backup</a></li>
+              <li><a href="#thermal">Thermal &amp; layout fixes</a></li>
+              <li><a href="#pcb">Schematics &amp; 4-layer PCB</a></li>
+              <li><a href="#checks">Simulation results &amp; test plan</a></li>
             </ol>
           </nav>
         </aside>
 
         <article class="prose" id="project-notes" aria-label="Detailed project notes">
           <section id="why">
-            <h2>Why design a multi-layer protected charger</h2>
+            <h2>Turning packs around faster and evolving to Revision D</h2>
             <p>
-              After designing the 3S3P low-voltage battery pack for Formula SAE, I started
-              designing my own charger to understand charging, cell monitoring and fault protection
-              at the board level. The design targets up to 100 W from USB-C Power Delivery and up to
-              7 A for 2S to 5S packs, with independent cutoff layers intended to disconnect the pack
-              even if firmware fails.
+              I started this charger after building our Formula SAE low-voltage battery because I
+              wanted faster pack turnaround between track tests and wanted to understand lithium
+              battery safety from the schematic up rather than treating off-the-shelf chargers as
+              black boxes. The target is one board powered by a 100 W USB-C PD adapter that charges
+              any 2S to 5S pack at up to 7 A (about 4.5 A on 5S because of the 100 W adapter ceiling,
+              charging an example 162 Wh 3S3P pack in roughly 2.5 hours calculated with taper).
             </p>
             <p>
-              The board measures <strong>100×90 mm</strong> across four 1 oz copper layers (standard
-              0.5 oz inner layers run about 13 °C hotter in the thermal estimate). Netlists, design
-              rules and thermal checks are tracked alongside the Altium layout across revisions.
+              Revision D is the fourth pass on the board and replaces earlier compromises across
+              Rev A to Rev C. Every result below comes from circuit math, heat modeling in a 25 °C
+              room, and automated netlist and rule checks in Altium. Nothing has been ordered, built,
+              powered on, or measured yet.
             </p>
-            <figure class="figure">
-              <div class="figure__media figure__media--light">
-                <img
-                  alt="3D view of the Rev B 4-layer smart charger PCB in Altium Designer, showing USB-C input, power stage, ESP32-S3 sockets, hardware STOP button and battery connectors."
-                  data-zoom=""
-                  decoding="async"
-                  height="702"
-                  loading="lazy"
-                  src="../assets/img/charger-3d-800.webp"
-                  width="800"
-                />
-              </div>
-              <figcaption>
-                <span class="fig-title">Rev B 3D board view (work in progress)</span>
-                <span class="fig-desc">183 of 195 parts carry 3D models, while 12 footprints (power MOSFETs, cell monitor, inductors, knob, XT60 and 7 A fuse) still await models.</span>
-              </figcaption>
-            </figure>
-          </section>
-
-          <section id="architecture">
-            <h2>System architecture and cutoff protection</h2>
-            <p>
-              Three protection layers sit in series, each intended to fail safe. The charger IC is
-              configured to limit total pack voltage and current, an independent BQ76905 cell
-              monitor is wired to watch every cell and open the battery cutoff switches on its own,
-              and the ESP32-S3 is designed to run a watchdog so a crashed or rebooting
-              microcontroller drops the cutoff switches open. A physical <strong>STOP</strong>
-              button on the front edge is wired to open the battery cutoff directly in hardware if
-              firmware locks up. Hardware assembly and firmware validation are still pending.
-            </p>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Top-down 3D render of the Revision D 100×100 mm smart charger PCB in Altium Designer showing USB-C on the left, XT60 and four 2S–5S JST-XH balance sockets on the right edge, ESP32-S3 module, rotary press knob and STOP button."
+                    data-zoom=""
+                    decoding="async"
+                    height="764"
+                    loading="lazy"
+                    src="../assets/img/charger-3d-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Rev D top 3D view (design complete, unbuilt)</span>
+                  <span class="fig-desc">100×100 mm, 265 parts, 364 vias, zero Altium DRC errors. USB-C sits on the left, all five battery plugs sit along the right edge, and controls stay in front.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Angled 3D render of the Revision D smart charger PCB showing the XT60 battery connector, stacked 2S to 5S balance sockets, 4.7 µH buck-boost inductor, rotary encoder knob, STOP switch and 5 V fan header."
+                    data-zoom=""
+                    decoding="async"
+                    height="665"
+                    loading="lazy"
+                    src="../assets/img/charger-angle-800.webp"
+                    width="725"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Rev D angled 3D view</span>
+                  <span class="fig-desc">Shows component clearancing around the power inductor, electrolytic capacitors, press knob, and front-edge STOP switch.</span>
+                </figcaption>
+              </figure>
+            </div>
             <div
               class="table-scroll"
               role="region"
-              aria-label="Smart charger main circuit blocks"
+              aria-label="Design progression from Revision A to Revision D"
+              tabindex="0"
+            >
+              <table class="engineering-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Revision</th>
+                    <th scope="col">Main change</th>
+                    <th scope="col">What it taught me</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Rev A</th>
+                    <td>Initial circuit with P-channel battery disconnect MOSFETs</td>
+                    <td>Heat model hit 136 °C on the cutoff switches before touching copper width</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Rev B</th>
+                    <td>Switched to N-channel FETs + charge-pump driver, added 5 V fan socket</td>
+                    <td>Lowering loss (2.2 W to 0.4 W) matters far more than spreading copper</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Rev C</th>
+                    <td>Four balance sockets, BQ76905 monitor, configuration jumper block, stocked parts</td>
+                    <td>Worked on paper, but moving a jumper for each pack size is easy to get wrong</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Rev D</th>
+                    <td>No jumpers, per-wire ADC measurement, analog 4.30 V / 89 °C backup, soldered ESP32-S3</td>
+                    <td>Removing an integrated monitor chip means explicitly replacing every safeguard it handled</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div
+              class="table-scroll"
+              role="region"
+              aria-label="Revision D main hardware blocks"
               tabindex="0"
             >
               <table class="engineering-table">
                 <thead>
                   <tr>
                     <th scope="col">Block</th>
-                    <th scope="col">Function</th>
+                    <th scope="col">What it does</th>
                     <th scope="col">Key parts</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">USB-C PD input</th>
-                    <td>Negotiates 20 V (100 W) input with fuse and soft start</td>
-                    <td>USB4105 socket, CH224K PD controller</td>
+                    <th scope="row">100 W USB-C input</th>
+                    <td>Requests 20 V PD, adds 8 A fast fuse, TVS clamp, and ~1.4 A soft start (calculated)</td>
+                    <td>USB4105, CH224A, AOD4185 soft start</td>
                   </tr>
                   <tr>
-                    <th scope="row">Power stage</th>
-                    <td>400 kHz buck-boost converting 20 V up or down to 2–5S packs (up to 7 A)</td>
-                    <td>BQ25731, 4 MOSFETs, 15 µH inductor</td>
+                    <th scope="row">Buck-boost stage</th>
+                    <td>Steps 20 V up or down for 2S to 5S packs (up to 7 A below 100 W limit)</td>
+                    <td>BQ25731, 4× AON6354, 4.7 µH 14 A coil</td>
                   </tr>
                   <tr>
                     <th scope="row">Battery cutoff</th>
-                    <td>Back-to-back N-channel switches that disconnect the pack cleanly</td>
-                    <td>2× CSD19502Q5B (80 V), LM74502H driver</td>
+                    <td>Back-to-back 80 V FETs block current both ways plus 20 A fuse right at XT60</td>
+                    <td>2× FDMS039N08B, LM74502H driver</td>
                   </tr>
                   <tr>
-                    <th scope="row">Cell monitor</th>
-                    <td>Reads each cell, current and temp with autonomous OV/OC/OT cutoff</td>
-                    <td>BQ76905</td>
+                    <th scope="row">Plug &amp; charge sensing</th>
+                    <td>Four wired balance sockets, no jumpers, 0.1% 10 ppm dividers read every wire</td>
+                    <td>4× JST-XH, 2× ADS1115 (16-bit), 0.5 A polyfuses</td>
                   </tr>
                   <tr>
                     <th scope="row">Cell balancing</th>
-                    <td>Bleeds high cells through 33 Ω resistors (~130 mA) paired with current control</td>
-                    <td>5× AO3401A, 2 W balancing resistors</td>
+                    <td>Drains high cells at ~126 mA per stage after top balance check</td>
+                    <td>5× 33 Ω 2 W resistors, AO3401A / BSS138</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hardware backup</th>
+                    <td>Disconnects pack at ~4.30 V/cell or ~89 °C without relying on MCU firmware</td>
+                    <td>TLV9004/9001, LM339B, LM393B, TL431B</td>
                   </tr>
                   <tr>
                     <th scope="row">Controller &amp; UI</th>
-                    <td>Reads all telemetry, drives I2C display, press knob, STOP button and case fan</td>
-                    <td>ESP32-S3 DevKit, J7 screen, J8 5 V fan</td>
+                    <td>One USB-C port handles both charging and flashing, drives screen, knob, LEDs, and 5 V fan</td>
+                    <td>ESP32-S3-WROOM-1, STOP switch, J7/J8</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </section>
 
-          <section id="revb">
-            <h2>Design review fixes (Rev A to Rev B)</h2>
+          <section id="counting">
+            <h2>Plug-and-charge cell counting and the 580 mV error problem</h2>
             <p>
-              Reviewing Rev A against thermal, transient-fault and manufacturing checks surfaced
-              several real issues that drove Rev B before ordering boards:
+              In Revision C, I used a BQ76905 battery monitor. That chip requires unused cell inputs
+              to be shorted in a different pattern for each pack size, meaning you had to move a
+              2×6 jumper block by hand every time you switched between 2S, 3S, 4S, and 5S packs. On a
+              shared team bench, one forgotten jumper turns into an immediate user error.
+            </p>
+            <p>
+              Because each cell voltage is just the difference between two neighboring balance wires,
+              I removed the monitor chip and wired all four JST-XH sockets together into per-wire
+              dividers read by two 16-bit ADS1115 ADCs (protected by 0.5 A resettable polyfuses).
+              When you plug one pack in, the missing balance taps tell the ESP32 how many cells are
+              connected with nothing to configure manually (127 of 127 simulated detection and
+              broken-wire fault cases passed).
+            </p>
+            <p>
+              That simplification immediately created a precision problem. Reading Cell 5 means
+              subtracting ~16.8 V from ~21 V, so tiny divider tolerances blow up the small difference.
+              I simulated 20,000 random boards across three resistor grades at 35 °C above calibration
+              temperature and found that resistor drift, rather than divider vs. differential-amp
+              topology, controlled the error. Moving from 1% resistors to 0.1% 10 ppm resistors cut
+              calibrated worst-case simulated error (99.7% bound) from 184 mV down to 22 mV.
+            </p>
+            <p>
+              I also checked the charger chip's hardware cell-count pin (<code>CELL_SEL</code>) in
+              the datasheet: locking it permanently at 2S would trigger a 12 V over-voltage fault on
+              4S and 5S packs. I added two small MOSFET switches (<code>SEL_A</code>,
+              <code>SEL_B</code>) so the ESP32 sets the right cell ratio dynamically while defaulting
+              back to 2S whenever the MCU is off.
             </p>
             <div
               class="table-scroll"
               role="region"
-              aria-label="Rev A to Rev B engineering fixes"
+              aria-label="Simulated worst-case Cell 5 error by resistor grade"
               tabindex="0"
             >
               <table class="engineering-table">
                 <thead>
                   <tr>
-                    <th scope="col">Issue found in Rev A</th>
-                    <th scope="col">Rev B fix</th>
-                    <th scope="col">Simulated / verified result</th>
+                    <th scope="col">Resistor grade (20,000-board Monte Carlo)</th>
+                    <th scope="col">Uncalibrated</th>
+                    <th scope="col">Calibrated (+35 °C drift)</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">P-channel cutoff ran hot (2.2 W at 7 A) and slow</th>
-                    <td>Switched to 2× 80 V N-channel CSD19502Q5B + LM74502H driver</td>
-                    <td>Loss 2.2 W → ~0.4 W, turn-off 630 µs → 64 µs, surge 148 A → 19 A</td>
+                    <th scope="row">1%, 100 ppm</th>
+                    <td>580 mV</td>
+                    <td>184 mV</td>
                   </tr>
                   <tr>
-                    <th scope="row">60 V N-channel FET failed reverse 5S check (53.9 V)</th>
-                    <td>Upgraded to 80 V MOSFETs before layout</td>
-                    <td>Voltage margin for reversed 5S pack</td>
+                    <th scope="row">0.1%, 25 ppm</th>
+                    <td>76 mV</td>
+                    <td>47 mV</td>
                   </tr>
                   <tr>
-                    <th scope="row">Current sense shared power copper</th>
-                    <td>Split-pad (Kelvin) footprints on R29, R32, R42</td>
-                    <td>Sense traces tap only the resistor terminals</td>
+                    <th scope="row">0.1%, 10 ppm (chosen for Rev D)</th>
+                    <td>61 mV</td>
+                    <td>22 mV</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Schematic sheet 4 showing the paralleled 2S–5S balance sockets, 0.5 A resettable polyfuses, 0.1% precision voltage dividers feeding two ADS1115 16-bit ADCs, and five 126 mA cell balancing circuits."
+                    data-zoom=""
+                    decoding="async"
+                    height="567"
+                    loading="lazy"
+                    src="../assets/img/charger-sch-cells-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Sheet 4: balance sockets, ADCs, and balancing</span>
+                  <span class="fig-desc">Four JST-XH plugs share taps protected by 0.5 A polyfuses into two ADS1115 converters, paired with five repeated 33 Ω bleed stages.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Schematic sheet 2 showing the BQ25731 400 kHz buck-boost converter, four N-channel switches, 4.7 µH inductor, Kelvin sense paths, and transistor-switched CELL_SEL divider."
+                    data-zoom=""
+                    decoding="async"
+                    height="567"
+                    loading="lazy"
+                    src="../assets/img/charger-sch-power-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Sheet 2: 2–5S buck-boost power stage</span>
+                  <span class="fig-desc">BQ25731 stage with 4.7 A input limit, Kelvin current-sense resistors (R29, R32), and dual-MOSFET CELL_SEL ratio logic that safely defaults to 2S.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section id="backup">
+            <h2>A hardware backup that does not need code</h2>
+            <p>
+              Dropping the BQ76905 monitor meant losing built-in hardware cutoff protection, so I built
+              a separate analog safety layer in Revision D. Each of the five cells has its own unit-gain
+              difference amplifier and open-drain comparator tied to a TL431B 2.495 V reference. If
+              any cell hits 4.30 V target (4.21 V to 4.39 V calculated across part tolerances) or the
+              NTC thermistor beside the output switches hits ~89 °C, <code>OVP_N</code> pulls low and
+              disconnects the pack in 5 to 59 ms simulated without relying on microcontroller code.
+              Even if the TL431B reference dies, the cutoff opens. Because this analog circuit is my
+              own custom design rather than a standard off-the-shelf protection IC, it needs careful
+              review from an experienced engineer before board ordering.
+            </p>
+            <p>
+              To preserve margin below that tolerance floor (4.21 V), firmware will stop charging at
+              4.15 V per cell, trading a small fraction of pack capacity for clean cutoff headroom. I
+              also caught two circuit hazards before layout: wiring an ESP32 sense pin directly to
+              the cutoff gate line would have let a stuck GPIO high override the analog backup, so I
+              inserted a 1 MΩ series resistor (<code>R206</code>, capping ESP32 pull at 0.3 V against
+              the driver's 1.03 V turn-off threshold). On the power path, simulating a backwards 5S
+              pack showed 53.9 V across a 60 V FET, so I upgraded both back-to-back cutoff switches
+              to 80 V parts (<code>FDMS039N08B</code>).
+            </p>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Schematic sheet 5 showing five per-cell TLV9004/TLV9001 difference amplifiers feeding LM339B/LM393B comparators against a TL431B 4.30 V limit reference plus an 89 °C board over-temperature comparator."
+                    data-zoom=""
+                    decoding="async"
+                    height="567"
+                    loading="lazy"
+                    src="../assets/img/charger-sch-backup-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Sheet 5: analog 4.30 V &amp; 89 °C backup</span>
+                  <span class="fig-desc">Independent per-cell amplifiers and wire-ORed comparators that pull OVP_N low with hysteresis (~4.18 V release) if any cell overcharges or board temperature climbs past 89 °C.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Schematic sheet 3 showing back-to-back 80 V FDMS039N08B cutoff MOSFETs driven by an LM74502H charge-pump driver, 20 A NANO2 fuse at XT60, and series gating logic combining backup, ESP32, and STOP button."
+                    data-zoom=""
+                    decoding="async"
+                    height="567"
+                    loading="lazy"
+                    src="../assets/img/charger-sch-cutoff-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Sheet 3: bidirectional cutoff &amp; gating logic</span>
+                  <span class="fig-desc">Pack only connects while analog backup (OVP_N), ESP32 (CUT_EN), and the STOP switch all agree. A 1 MΩ resistor keeps code from holding the switch shut.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section id="thermal">
+            <h2>Thermal fixes, layout architecture, and pre-fab catches</h2>
+            <p>
+              Revision A's heat model put the P-channel disconnect switches at 136 °C. My first
+              instinct was adding more copper, until checks showed planes already covered 83% to 94%
+              of every layer and even 100% copper would still sit near 120 °C. Replacing P-channel
+              switches with low-RDS(on) N-channel FETs driven by an LM74502H cut calculated switch loss
+              from 2.2 W to 0.4 W, simulated turn-off time from 630 µs to 64 µs, and hot-plug surge on
+              5S from 148 A down to 19.5 A.
+            </p>
+            <p>
+              On the PCB itself, several targeted changes brought heat and resistance down further:
+              placing the five 33 Ω balancing resistors along a quiet edge with expanded copper pads
+              cut their modeled peak from 121 °C, rotating the 5 V buck IC to face its inductor kept
+              fast switching copper on one layer (dropping its 5 A estimate from 93 °C to 81 °C), and
+              moving the 20 A main fuse beside the XT60 shortened the 7 A high-current run by 50 mm
+              (0.15 mΩ calculated segment, 0.25 W total power copper loss at 7 A). Keeping the board at
+              100×100 mm stays inside JLCPCB's low-cost tier while leaving room to separate hot power
+              from precision analog dividers.
+            </p>
+            <p>
+              Because DRC only verifies a board against its own library footprints, I cross-checked
+              manufacturer mechanical drawings directly and caught rotary encoder slots offset by
+              0.9 mm, a mismatched MOSFET footprint, and a mirrored connector pinout before ordering. I
+              also fixed my netlist verification script to check physical copper connectivity rather
+              than net labels alone (catching 12 split islands after redrawing the schematic) and
+              seeded intentional errors onto a copy board to confirm Altium DRC flags real shorts
+              and opens. Finally, swapping out zero-stock ICs dropped unknown catalog parts from 27 to
+              2.
+            </p>
+            <div
+              class="table-scroll"
+              role="region"
+              aria-label="Simulated cutoff switch comparison and board temperature estimates"
+              tabindex="0"
+            >
+              <table class="engineering-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Metric / Operating condition</th>
+                    <th scope="col">Previous / baseline</th>
+                    <th scope="col">Revision D (estimated / simulated)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Disconnect switch heat at 7 A (calculated)</th>
+                    <td>2.2 W (P-channel)</td>
+                    <td>0.4 W (2× N-channel + LM74502H)</td>
                   </tr>
                   <tr>
-                    <th scope="row">C45 filter cap shorted by 5 mΩ sense resistor</th>
-                    <td>Relocated across the 10 Ω filter resistors per BQ25731 datasheet</td>
-                    <td>Restored RC filtering on current-sense input</td>
+                    <th scope="row">Disconnect speed &amp; 5S hot-plug surge (simulated)</th>
+                    <td>630 µs / 148 A</td>
+                    <td>64 µs / 19.5 A</td>
                   </tr>
                   <tr>
-                    <th scope="row">Balancing resistors hit 121 °C on 60 °C board</th>
-                    <td>Grew copper pads into free space and moved R61/R62 to corners</td>
-                    <td>Simulated peak dropped below 95 °C</td>
+                    <th scope="row">Hottest switch, 3S at 7 A in 25 °C open air</th>
+                    <td>136 °C (Rev A)</td>
+                    <td>114 °C (buck-boost FET)</td>
                   </tr>
                   <tr>
-                    <th scope="row">PLA enclosure softens around 55–65 °C</th>
-                    <td>Added default-on 5 V fan socket J8 (stays on if MCU crashes)</td>
-                    <td>Simulated hottest part drops from 154 °C (closed box) to 79 °C at 7 A</td>
+                    <th scope="row">Hottest switch, 3S at 7 A with 5 V case fan</th>
+                    <td>150 °C closed box (not allowed)</td>
+                    <td>79 °C (default-on fan header J8)</td>
                   </tr>
                   <tr>
-                    <th scope="row">Mirrored 2×5 pack-key header found in 3D check</th>
-                    <td>Renumbered footprint to industry standard and rerouted</td>
-                    <td>Standard keyed plug matches the right pins cleanly</td>
+                    <th scope="row">Hottest switch, 3S at 5 A open air (no fan)</th>
+                    <td>93 °C (5 V reg before rotation)</td>
+                    <td>89 °C FET / 81 °C 5 V regulator</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </section>
 
-          <section id="layout">
-            <h2>Four-layer copper layout</h2>
+          <section id="pcb">
+            <h2>System schematics and four-layer copper layout</h2>
             <p>
-              The board uses four 1 oz copper layers across a compact 100×90 mm footprint (standard
-              0.5 oz inner layers run about 13 °C hotter in our thermal estimate). Layer 2 is a
-              continuous ground plane with no signal tracks to keep switching loops tight, while the
-              outer and third layers carry the high-current pours, Kelvin current sensing and
-              isolated I2C/UI routing.
+              Power flows left to right across the top sheets (USB-C PD input, buck-boost power stage,
+              cutoff FETs, and battery sockets), while the soldered ESP32-S3 sits below for
+              monitoring and the analog backup stands guard independently on Sheet 5. One USB-C port
+              powers charging, steps down to 5 V and 3.3 V before the high-power gate opens, and
+              handles ESP32 programming. Layer 2 is kept as a continuous ground return plane underneath
+              all power loops.
             </p>
+            <figure class="figure">
+              <div class="figure__media figure__media--light">
+                <img
+                  alt="Revision D top-level schematic overview showing how Sheet 1 USB Input, Sheet 2 Buck-Boost Charger, Sheet 3 Cutoff Switch, Sheet 4 Cells and Balancing, Sheet 5 Analog Backup, and Sheet 6 ESP32-S3 connect."
+                  data-zoom=""
+                  decoding="async"
+                  height="567"
+                  loading="lazy"
+                  src="../assets/img/charger-sch-overview-800.webp"
+                  width="800"
+                />
+              </div>
+              <figcaption>
+                <span class="fig-title">Sheet 0: top-level system architecture (click to zoom 1980×1404)</span>
+                <span class="fig-desc">High-current power runs left to right across the top blocks while ESP32 telemetry and independent analog protection monitor below.</span>
+              </figcaption>
+            </figure>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Schematic sheet 1 showing USB4105 connector, 8 A fuse, CH224A 20 V PD negotiator, AOD4185 soft-start gate switch, and TPS54202 / TLV1117 5 V and 3.3 V supplies."
+                    data-zoom=""
+                    decoding="async"
+                    height="567"
+                    loading="lazy"
+                    src="../assets/img/charger-sch-usb-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Sheet 1: USB-C PD input &amp; soft start</span>
+                  <span class="fig-desc">Requests 20 V via CH224A, feeds 5 V/3.3 V logic rails immediately so the screen works idle, and ramps VIN into bulk caps at ~1.4 A calculated.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media figure__media--light">
+                  <img
+                    alt="Schematic sheet 6 showing the soldered ESP32-S3-WROOM-1 module, direct USB programming ESD clamp, rotary press knob, OLED header, LEDs, and default-on 5 V fan driver."
+                    data-zoom=""
+                    decoding="async"
+                    height="567"
+                    loading="lazy"
+                    src="../assets/img/charger-sch-esp32-800.webp"
+                    width="800"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Sheet 6: soldered ESP32-S3 &amp; UI</span>
+                  <span class="fig-desc">Shares the main USB-C data lines through ESD protection, drives an I2C OLED and rotary knob, and lets a pull-up keep the case fan on if code crashes.</span>
+                </figcaption>
+              </figure>
+            </div>
             <div class="figure-grid">
               <figure class="figure">
                 <div class="figure__media">
                   <img
-                    alt="Top copper layer of the 4-layer smart charger PCB showing power pours, USB-C input, buck-boost stage and ESP32-S3 headers."
+                    alt="Revision D Layer 1 top copper showing power copper pours, right-edge battery connectors, row of five corner balancing stages, and left-edge ESP32 keepout."
                     data-zoom=""
                     decoding="async"
-                    height="711"
+                    height="799"
                     loading="lazy"
                     src="../assets/img/charger-top-800.webp"
                     width="800"
                   />
                 </div>
                 <figcaption>
-                  <span class="fig-title">Top copper layer</span>
-                  <span class="fig-desc">Component placement, main power copper pours, Kelvin current-sense pads and front-edge UI controls.</span>
+                  <span class="fig-title">Layer 1: top copper</span>
+                  <span class="fig-desc">Component placement, high-current power pours, Kelvin sense routing, and repeated balancing/backup blocks.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
                 <div class="figure__media">
                   <img
-                    alt="Inner layer 1 ground plane of the 4-layer smart charger PCB."
+                    alt="Revision D Layer 2 solid ground return plane covering the entire 100×100 mm PCB under power loops and ESP32 antenna keepout."
                     data-zoom=""
                     decoding="async"
-                    height="711"
+                    height="799"
                     loading="lazy"
                     src="../assets/img/charger-mid1-800.webp"
                     width="800"
                   />
                 </div>
                 <figcaption>
-                  <span class="fig-title">Inner layer 1 (ground plane)</span>
-                  <span class="fig-desc">Continuous return plane with no signal tracks to keep switching loops tight.</span>
+                  <span class="fig-title">Layer 2: solid ground plane</span>
+                  <span class="fig-desc">Unbroken reference plane keeping 400 kHz buck-boost return loops tight and quiet under analog dividers.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
                 <div class="figure__media">
                   <img
-                    alt="Inner layer 2 power copper and signal routing of the 4-layer smart charger PCB."
+                    alt="Revision D Layer 3 internal power planes and bus traces connecting the USB-C power stage, ADC buses, and analog backup wiring."
                     data-zoom=""
                     decoding="async"
-                    height="711"
+                    height="799"
                     loading="lazy"
                     src="../assets/img/charger-mid2-800.webp"
                     width="800"
                   />
                 </div>
                 <figcaption>
-                  <span class="fig-title">Inner layer 2 (power &amp; signals)</span>
-                  <span class="fig-desc">Secondary power distribution pours and low-noise telemetry traces.</span>
+                  <span class="fig-title">Layer 3: inner power &amp; buses</span>
+                  <span class="fig-desc">Internal power distribution and guarded I2C, balance tap, and cutoff signal routing.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
                 <div class="figure__media">
                   <img
-                    alt="Bottom copper layer of the 4-layer smart charger PCB."
+                    alt="Revision D Layer 4 bottom copper layer used for thermal spreading planes and crossing signal routes."
                     data-zoom=""
                     decoding="async"
-                    height="711"
+                    height="799"
                     loading="lazy"
                     src="../assets/img/charger-bottom-800.webp"
                     width="800"
                   />
                 </div>
                 <figcaption>
-                  <span class="fig-title">Bottom copper layer</span>
-                  <span class="fig-desc">Remaining signal routing and thermal copper spreading underneath power components.</span>
+                  <span class="fig-title">Layer 4: bottom copper</span>
+                  <span class="fig-desc">Additional thermal spreading pours underneath power FETs and remaining clean signal crossings.</span>
                 </figcaption>
               </figure>
             </div>
           </section>
 
           <section id="checks">
-            <h2>Thermal limits and next steps</h2>
+            <h2>Simulation results, known limits, and bench test plan</h2>
             <p>
-              Most of the heat (about 6 W of 7.3 W at 100 W) comes from the buck-boost power
-              conversion rather than cell balancing, so thermal design set the layout constraints.
-              In our thermal estimate at 25 °C ambient, Rev B lowers open-air 7 A peak temperatures
-              from 136 °C to 115 °C, and down to 79 °C with the default-on 5 V case fan, confirming
-              active airflow is needed inside a PLA enclosure.
+              All Revision D layout and pre-build checks pass on computer, and parts cost is roughly
+              $36.71 per board (checked 2026-12-22 before bare PCB fabrication, assembly, and shipping).
+              At the same time, design checks do not replace real hardware tests.
+            </p>
+            <div
+              class="table-scroll"
+              role="region"
+              aria-label="Revision D verification summary"
+              tabindex="0"
+            >
+              <table class="engineering-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Check</th>
+                    <th scope="col">Revision D result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Board &amp; routing</th>
+                    <td>100 × 100 mm, 4 layers, 265 parts, 154 nets, 364 vias, 0 Altium rule errors</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">DRC &amp; netlist integrity</th>
+                    <td>0 net differences, planted open/short copy flagged as expected</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pack detection &amp; overcharge (simulated)</th>
+                    <td>127 of 127 cases pass (including broken balance wires and mismatched packs)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Analog backup timing (simulated)</th>
+                    <td>14 of 14 checks pass (5 to 59 ms trip on 4.50 V step, 3 ms middle-tap break)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Battery switch cases (simulated)</th>
+                    <td>154 of 154 cases pass</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Worst calibrated Cell 5 error (simulated)</th>
+                    <td>~22 mV across 99.7% of 20,000 simulated boards (+35 °C drift)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Analog backup range (calculated)</th>
+                    <td>4.21 to 4.39 V across part tolerances (4.30 V target)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <strong>Known limits in the design:</strong> The four balance sockets share one bus so
+              only one pack can ever plug in at a time (marked <code>ONE PACK ONLY</code> on silkscreen).
+              A broken top balance wire is caught by firmware rather than the analog backup, the NTC
+              monitors board temperature near Q8/Q9 rather than battery cell temperature, and open-air
+              passive cooling tops out near 5 A (a closed box at 7 A hits an estimated 150 °C and is
+              not allowed).
             </p>
             <p>
-              Nothing has been ordered, built or measured yet. Next steps are replacing the single
-              pack-key header with four sideways JST-XH balance sockets (2S–5S) selected by one
-              2×6 jumper block, checking fuse headroom at ≤75% rating, finalizing four component
-              footprints (three polymer capacitors and the 15 µH inductor), writing the ESP32-S3
-              firmware, printing the vented PLA enclosure, and testing first power-up on a
-              current-limited bench supply.
+              <strong>Unproven until hardware bring-up:</strong> Real ADC noise, board temperature rise,
+              hot-plug voltage spikes, durability across charge cycles, CH224A 20 V PD negotiation
+              with this pin wiring, and all ESP32-S3 firmware (cell counting, charge state machine,
+              balancing, OLED screen, and rotary encoder) remain unbuilt. Before ordering or powering a
+              battery, the plan is an experienced schematic review followed by a five-step bench bring-up:
+              test USB-C 20 V input alone, verify each cell's analog trip voltage on a bench supply,
+              calibrate ADC dividers against a precision multimeter, run thermal tests into a dummy
+              load with and without the fan, and only then connect a real pack supervised at low
+              current.
+            </p>
+            <p class="reference-note">
+              Two existing open-source designs were studied for background before creating Revision D:
+              one divider per balance wire with paralleled sockets from
+              <a href="https://github.com/AlexKlimaj/LiPow-Hardware">LiPow</a> by Alex Klimaj, and
+              one difference amplifier per cell from the ECO06 (iMAX B6 architecture). All parts,
+              resistor values, power stages, analog backup cutoff circuits, and PCB layout here are
+              newly designed for this board.
             </p>
           </section>
         </article>
