@@ -24,9 +24,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="../assets/css/site.css?v=59b4b6b8" />
+    <link rel="stylesheet" href="../assets/css/site.css?v=c5b6962a" />
     <link rel="stylesheet" href="../assets/css/project.css?v=befc8603" />
-    <script src="../assets/js/site.js?v=9f99b2e3" defer></script>
+    <script src="../assets/js/site.js?v=1cb88030" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -36,6 +36,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
+            <a href="../brief.html">Brief Portfolio</a>
             <a href="../index.html#lv-battery">Current Projects</a>
             <a href="../index.html#projects">More Projects</a>
             <a href="../index.html#about">About</a>
@@ -84,7 +85,7 @@
     <main id="main">
       <section class="project-hero project-hero--plain">
         <div class="wrap project-hero__body">
-          <a class="back mono" href="../index.html#projects">← Back to projects</a>
+          <a class="back mono" href="../index.html#simulation">← Back to all projects</a>
           <p class="mono team-affiliation">
             <img
               class="team-logo"
@@ -97,23 +98,11 @@
           <h1>Vehicle Simulation Revamp</h1>
           <p class="project-hero__lead">
             I rebuilt our FSAE lap and powertrain model into a local web tool for comparing setup
-            changes over a 22-lap endurance.
+            changes over a 22-lap endurance, handling modelling decisions and checks against team
+            data (most code was written with Claude). A full race runs in about 10 seconds and
+            battery-voltage error is 0.4 to 2.3%, while motor energy and acceleration still need
+            work.
           </p>
-          <dl class="project-overview" aria-label="Project overview">
-            <div>
-              <dt>My part</dt>
-              <dd>
-                Modelling decisions and checks against team data. Most code was written with Claude.
-              </dd>
-            </div>
-            <div>
-              <dt>Result so far</dt>
-              <dd>
-                A full race runs in about 10 seconds. Battery-voltage error is 0.4 to 2.3%, while
-                motor energy and acceleration still need work.
-              </dd>
-            </div>
-          </dl>
           <a class="project-hero__notes" href="#project-notes">
             Read the model and checks <span aria-hidden="true">↓</span>
           </a>
@@ -153,13 +142,14 @@
             <ol>
               <li><a href="#site">The sim website</a></li>
               <li><a href="#decide">Using it to make decisions</a></li>
+              <li><a href="#validation-summary">Validation at a glance</a></li>
               <li><a href="#why">Why I rebuilt it</a></li>
               <li><a href="#method">How the model drives a lap</a></li>
               <li><a href="#grip">Tyres, aero and corner speed</a></li>
               <li><a href="#pack">Powertrain and battery</a></li>
               <li><a href="#inputs">Where every input comes from</a></li>
               <li><a href="#race">Driving it like a race</a></li>
-              <li><a href="#checks">How I checked it</a></li>
+              <li><a href="#checks">Full validation charts</a></li>
               <li><a href="#tool">The code behind it</a></li>
               <li><a href="#compare">Old sim vs new</a></li>
               <li><a href="#next">What still needs validation</a></li>
@@ -335,6 +325,53 @@
                 sizes="(max-width:900px) 100vw, 65vw" alt="Points gained per change to the car, split into acceleration, skidpad and endurance plus efficiency, with driver grip and tyre grip at the top" />
               <figcaption>Points gained by one change each. This is the list I'd use to argue design priorities.</figcaption>
             </figure>
+          </section>
+
+          <section id="validation-summary">
+            <h2><span class="mono">02b</span>Validation at a glance</h2>
+            <p>
+              Before diving into the solver equations below, here is what the model currently gets
+              right and where it still misses CR30's held-out logs. Full per-log plots and
+              diagnostics are in <a href="#checks">How I checked it</a>.
+            </p>
+            <div class="table-scroll">
+              <table class="engineering-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Subsystem</th>
+                    <th scope="col">Check against CR30 logs</th>
+                    <th scope="col">Current status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Pack voltage</th>
+                    <td>0.4 to 2.3% average error on held-out logs</td>
+                    <td>Useful for pack comparisons</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pack temperature</th>
+                    <td>0.8 to 2.9 °C RMS, peaks 1 to 3 °C low</td>
+                    <td>Close, tracks warm-up trend</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Motor energy</th>
+                    <td>−21% to +23% across test logs</td>
+                    <td>Needs further work</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Acceleration</th>
+                    <td>Predicted times ~25% shorter (51 runs)</td>
+                    <td>Needs launch/traction calibration</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Tyre grip</th>
+                    <td>Full-grip skidpad beats every 2026 single-motor car</td>
+                    <td>Estimate waiting on test data</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section id="why">
@@ -3720,13 +3757,13 @@ L 215.357148 149.398305
       </div>
 
       <nav class="wrap pager" aria-label="More projects">
-      <a href="cone-calorimeter.html">
+      <a href="drone.html">
         <span class="label">← Previous</span>
-        <strong>Cone calorimetry and smoke characterization</strong>
+        <strong>Quadcopter Drone</strong>
       </a>
-      <a href="test-plates.html">
+      <a href="battery-charger.html">
         <span class="label">Next →</span>
-        <strong>Compression Test Plates</strong>
+        <strong>2–5S Smart Li-ion Charger</strong>
       </a>
     </nav>
     </main>

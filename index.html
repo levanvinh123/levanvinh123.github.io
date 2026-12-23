@@ -15,7 +15,7 @@
     />
     <meta
       property="og:image"
-      content="https://levanvinh123.github.io/assets/img/drone-v2-1600.webp"
+      content="https://levanvinh123.github.io/assets/img/shop-welding-1600.webp"
     />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#06080f" />
@@ -33,10 +33,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="assets/css/site.css?v=59b4b6b8" />
-    <link rel="stylesheet" href="assets/css/home.css?v=9d092d3a" />
+    <link rel="stylesheet" href="assets/css/site.css?v=c5b6962a" />
+    <link rel="stylesheet" href="assets/css/home.css?v=07aab56b" />
     <link rel="stylesheet" href="assets/css/project-notes.css?v=243c45b9" />
-    <script src="assets/js/site.js?v=9f99b2e3" defer></script>
+    <script src="assets/js/site.js?v=1cb88030" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -46,6 +46,7 @@
         <a class="wordmark" href="index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
+            <a href="brief.html">Brief Portfolio</a>
             <a href="#lv-battery">Current Projects</a>
             <a href="#projects">More Projects</a>
             <a href="#about">About</a>
@@ -99,16 +100,16 @@
               <a href="#lv-battery"><span class="mono">01</span>LV battery</a>
             </li>
             <li>
-              <a href="#charger"><span class="mono">02</span>Battery charger</a>
+              <a href="#cone"><span class="mono">02</span>Lab research</a>
             </li>
             <li>
               <a href="#drone"><span class="mono">03</span>Quadcopter</a>
             </li>
             <li>
-              <a href="#cone"><span class="mono">04</span>Lab research</a>
+              <a href="#simulation"><span class="mono">04</span>Vehicle simulation</a>
             </li>
             <li>
-              <a href="#simulation"><span class="mono">05</span>Vehicle simulation</a>
+              <a href="#charger"><span class="mono">05</span>Battery charger</a>
             </li>
           </ol>
         </nav>
@@ -127,8 +128,8 @@
             fetchpriority="high"
           />
           <img
-            src="assets/img/drone-v2-1600.webp"
-            srcset="assets/img/drone-v2-800.webp 800w, assets/img/drone-v2-1600.webp 1600w"
+            src="assets/img/lab-cone-1600.webp"
+            srcset="assets/img/lab-cone-800.webp 800w, assets/img/lab-cone-1600.webp 1600w"
             sizes="100vw"
             width="1600"
             height="1200"
@@ -148,8 +149,11 @@
             loading="lazy"
           />
           <img
-            src="assets/img/shop-mill-1600.webp"
-            srcset="assets/img/shop-mill-800.webp 800w, assets/img/shop-mill-1600.webp 1600w"
+            src="assets/img/snapfit-eight-tests-1600.webp"
+            srcset="
+              assets/img/snapfit-eight-tests-800.webp   800w,
+              assets/img/snapfit-eight-tests-1600.webp 1600w
+            "
             sizes="100vw"
             width="1600"
             height="1200"
@@ -160,17 +164,22 @@
         <div class="wrap hero__body">
           <h1 id="name">Vinh Le</h1>
           <p class="hero__lead">
-            I'm studying mechanical engineering in the Honors Program at Iowa State University,
-            expecting to graduate in May 2029. Outside class, I spend much of my time designing,
-            building and testing, including the low-voltage battery for our Formula SAE car and the
-            cone calorimetry and lab DAQ setup at a campus research lab. I also use this site to
-            document how each build progresses and changes over time, which is why the project pages
-            carry full test notes and revisions.
+            I'm studying mechanical engineering in the Honors Program at Iowa State University
+            (May 2029). Outside class, I design, build and test hardware, including our Formula SAE
+            low-voltage battery pack, campus fire-lab instrumentation and a custom quadcopter.
           </p>
           <div class="hero__actions">
             <a class="button" href="#lv-battery">See my projects</a>
+            <a class="button button--ghost" href="brief.html">Brief portfolio</a>
             <a class="button button--ghost" href="assets/VinhLe-Resume.pdf">Resume (PDF)</a>
           </div>
+          <nav class="hero__jump mono" aria-label="Jump to featured project">
+            <a href="#lv-battery">01 LV battery</a>
+            <a href="#cone">02 Lab research</a>
+            <a href="#drone">03 Quadcopter</a>
+            <a href="#simulation">04 Simulation</a>
+            <a href="#charger">05 Charger</a>
+          </nav>
         </div>
       </section>
 
@@ -193,13 +202,11 @@
               </p>
               <h2 class="chapter__title">Low-voltage battery pack</h2>
               <p class="chapter__lead">
-                Our 22 Wh Milwaukee tool pack had limited capacity and wasn't reliable to handle in
-                the car. I'm designing a ~162 Wh replacement (~7.4× the capacity) with a
-                flame-retardant, gasketed enclosure for water resistance and a quick-release mount
-                for quick removal. My two-layer Altium fuse board moves from 2 oz to 1 oz copper on
-                both sides (97 vias, $36.20 to $2.00 quote), and Ansys sealed-pack thermal
-                simulation predicts a 47.3 °C board hot spot and 35.5 °C cell peak after 25 min at
-                15 A (~20% cooler than the original board).
+                I'm designing a 162 Wh replacement for our Formula SAE car's 22 Wh tool pack,
+                including the gasketed enclosure, removable mount and fuse board. After printing
+                enclosure prototypes, I redesigned the board around two-sided 1 oz copper, cutting
+                the five-board quote from $36.20 to $2.00 and lowering simulated peak temperature
+                rise by 20%. Pack assembly and electrical testing are next.
               </p>
               <a class="button" href="projects/lv-battery.html"
                 >See the build <span aria-hidden="true">→</span></a
@@ -242,90 +249,6 @@
           </div>
         </article>
 
-        <article class="chapter chapter--cad" id="charger" data-chapter>
-          <div class="wrap chapter__body">
-            <div class="chapter__content">
-              <p class="chapter__meta mono">
-                <span>Personal project · Nov 2026 – now</span
-                ><span class="status status--live">4-layer PCB designed</span>
-              </p>
-              <h2 class="chapter__title">2–5S Smart Li-ion Charger</h2>
-              <p class="chapter__lead">
-                After designing our FSAE low-voltage battery, I wanted to build my own 2–5S charger
-                so I could understand battery systems from the inside out. Making a basic charger is
-                straightforward, so I'm designing one that is both fast (up to 100 W USB-C PD and
-                7 A) and protected by multiple independent cutoff layers: fuses, a standalone
-                BQ76905 cell-monitor cutoff, a hardware STOP button and ESP32 watchdog monitoring,
-                all on a 100×90 mm four-layer 1 oz copper board with a 5 V cooling fan for a PLA
-                enclosure.
-              </p>
-              <a class="button" href="projects/battery-charger.html"
-                >See the design <span aria-hidden="true">→</span></a
-              >
-            </div>
-            <div class="cad-frame glow">
-              <div class="cad-frame__bar mono">
-                <span>3D · Altium (in progress)</span><span>Top copper · 4-layer PCB</span>
-              </div>
-              <div class="cad-frame__views cad-frame__views--even">
-                <img
-                  src="assets/img/charger-3d-1600.webp"
-                  width="884"
-                  height="776"
-                  loading="lazy"
-                  decoding="async"
-                  data-zoom
-                  alt="3D view of the Rev B 4-layer smart Li-ion charger PCB in Altium Designer showing USB-C input, power stage, ESP32-S3 sockets and hardware STOP button."
-                />
-                <img
-                  src="assets/img/charger-top-1600.webp"
-                  width="979"
-                  height="870"
-                  loading="lazy"
-                  decoding="async"
-                  data-zoom
-                  alt="Top copper layer of the 100 by 90 mm 4-layer smart charger PCB with power pours and Kelvin current-sense pads."
-                />
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="chapter" id="drone" data-chapter>
-          <div class="chapter__media">
-            <video
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              data-autoplay
-              poster="assets/video/drone-flight-poster.webp"
-              aria-label="The drone hovering above campus buildings."
-            >
-              <source src="assets/video/drone-flight.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="wrap chapter__body">
-            <div class="chapter__content">
-              <p class="chapter__meta mono">
-                <span>Personal project · Jul 2026 – now</span
-                ><span class="status status--live">Flight-tested &amp; iterating</span>
-              </p>
-              <h2 class="chapter__title">Quadcopter Drone</h2>
-              <p class="chapter__lead">
-                A custom quadcopter built around salvaged motors and electronics, where I integrated
-                the IMU/flight controller, ESCs and RC link, wired an HC-05 Bluetooth UART bridge for
-                wireless PID tuning to achieve stable manual and self-leveling flight, and performed
-                Arduino motor and propeller quality-control checks before 3D-printing a stiffer PLA
-                frame to cut vibration.
-              </p>
-              <a class="button" href="projects/drone.html"
-                >See the build <span aria-hidden="true">→</span></a
-              >
-            </div>
-          </div>
-        </article>
-
         <article class="chapter" id="cone" data-chapter>
           <div class="chapter__media">
             <video
@@ -348,11 +271,11 @@
               </p>
               <h2 class="chapter__title">Cone calorimetry and smoke characterization</h2>
               <p class="chapter__lead">
-                I'm an undergraduate research assistant supporting cone calorimetry and
-                thermal-hazard testing on protective fabrics and lithium-ion cells, measuring heat
-                release rate, combustion gases and smoke particulates across the calorimeter,
-                diluter and impactor under controlled incident heat flux while building a
-                nine-source LabVIEW G23 and NI DAQmx dashboard.
+                As an undergraduate research assistant, I support cone calorimetry and
+                thermal-hazard testing on protective fabrics and lithium-ion cells across the
+                calorimeter, diluter and impactor. I design duct supports and sensor mounts,
+                calibrate gas and particle instruments, and am building a nine-source LabVIEW and
+                NI DAQmx dashboard. Physical testing is active, with full DAQ integration ongoing.
               </p>
               <a class="button" href="projects/cone-calorimeter.html"
                 >See the work <span aria-hidden="true">→</span></a
@@ -376,6 +299,41 @@
             </figure>
           </div>
         </article>
+
+        <article class="chapter" id="drone" data-chapter>
+          <div class="chapter__media">
+            <video
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              data-autoplay
+              poster="assets/video/drone-flight-poster.webp"
+              aria-label="The drone hovering above campus buildings."
+            >
+              <source src="assets/video/drone-flight.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="wrap chapter__body">
+            <div class="chapter__content">
+              <p class="chapter__meta mono">
+                <span>Personal project · Jul 2026 – now</span
+                ><span class="status status--live">V1 flight-tested · V2 assembled</span>
+              </p>
+              <h2 class="chapter__title">Quadcopter Drone</h2>
+              <p class="chapter__lead">
+                I built a custom quadcopter from salvaged motors and ESCs, starting with individual
+                Arduino throttle checks and wire extensions. Early frame flex disturbed
+                self-leveling, so I added a Bluetooth UART bridge for wireless PID tuning and
+                achieved stable manual flight to about 25 m and self-leveling flight on V1. A
+                stiffer 3D-printed PLA V2 frame is now assembled for testing.
+              </p>
+              <a class="button" href="projects/drone.html"
+                >See the build <span aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
+        </article>
       </div>
 
       <!-- Vehicle simulation: team-derived rebuild, with validation limits -->
@@ -393,10 +351,11 @@
             </p>
             <h2 id="sim-title">Vehicle Simulation Revamp</h2>
             <p class="sim__lead">
-              I started by debugging our team's Python vehicle simulator, and that grew into
-              rebuilding the lap and powertrain model. Every input now has a source, each part is
-              checked against CR30's test logs, and it runs as a local web app where a full 22-lap
-              endurance takes about 10 seconds.
+              I rebuilt our Formula SAE team's Python lap and powertrain simulator into a local web
+              tool for comparing setup changes over a 22-lap endurance. All 72 inputs carry
+              documented sources, and the battery model matches CR30 pack voltage within 2.3% on
+              held-out logs. A full race runs in about 10 seconds, while motor energy and
+              acceleration validation continue.
             </p>
             <div class="sim-revamp-summary">
               <div>
@@ -491,6 +450,53 @@
           </div>
         </div>
       </section>
+
+      <article class="chapter chapter--cad" id="charger" data-chapter>
+        <div class="wrap chapter__body">
+          <div class="chapter__content">
+            <p class="chapter__meta mono">
+              <span>Personal project · Nov 2026 – now</span
+              ><span class="status status--live">4-layer PCB designed</span>
+            </p>
+            <h2 class="chapter__title">2–5S Smart Li-ion Charger</h2>
+            <p class="chapter__lead">
+              After designing our Formula SAE low-voltage battery, I started designing a 2–5S
+              USB-C PD charger (up to 100 W and 7 A) to learn power electronics at the board level.
+              The 100×90 mm four-layer PCB includes layered hardware cutoff circuits and 5 V fan
+              cooling sized for a PLA enclosure. Rev B is routed and thermally reviewed, with
+              fabrication pending.
+            </p>
+            <a class="button" href="projects/battery-charger.html"
+              >See the design <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <div class="cad-frame glow">
+            <div class="cad-frame__bar mono">
+              <span>3D · Altium (in progress)</span><span>Top copper · 4-layer PCB</span>
+            </div>
+            <div class="cad-frame__views cad-frame__views--even">
+              <img
+                src="assets/img/charger-3d-1600.webp"
+                width="884"
+                height="776"
+                loading="lazy"
+                decoding="async"
+                data-zoom
+                alt="3D view of the Rev B 4-layer smart Li-ion charger PCB in Altium Designer showing USB-C input, power stage, ESP32-S3 sockets and hardware STOP button."
+              />
+              <img
+                src="assets/img/charger-top-1600.webp"
+                width="979"
+                height="870"
+                loading="lazy"
+                decoding="async"
+                data-zoom
+                alt="Top copper layer of the 100 by 90 mm 4-layer smart charger PCB with power pours and Kelvin current-sense pads."
+              />
+            </div>
+          </div>
+        </div>
+      </article>
       </div><!-- /.featured-band -->
 
       <!-- Side projects: hardware, CAD and code in one filterable grid -->

@@ -28,9 +28,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="../assets/css/site.css?v=59b4b6b8" />
+    <link rel="stylesheet" href="../assets/css/site.css?v=c5b6962a" />
     <link rel="stylesheet" href="../assets/css/project.css?v=befc8603" />
-    <script src="../assets/js/site.js?v=9f99b2e3" defer></script>
+    <script src="../assets/js/site.js?v=1cb88030" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -40,6 +40,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
+            <a href="../brief.html">Brief Portfolio</a>
             <a href="../index.html#lv-battery">Current Projects</a>
             <a href="../index.html#projects">More Projects</a>
             <a href="../index.html#about">About</a>
@@ -86,43 +87,21 @@
     </header>
 
     <main id="main">
-      <section class="project-hero">
-        <div class="project-hero__media" aria-hidden="true">
-          <video
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-            data-autoplay
-            poster="../assets/video/speaker-animation-poster.webp"
-          >
-            <source src="../assets/video/speaker-animation.mp4" type="video/mp4" />
-          </video>
-        </div>
+      <section class="project-hero project-hero--plain">
         <div class="wrap project-hero__body">
-          <a class="back mono" href="../index.html#projects">← Back to projects</a>
+          <a class="back mono" href="../index.html#projects">← Back to all projects</a>
           <p class="mono">ME 1700 · Engineering Graphics and Introductory Design · 2026</p>
           <h1>Modular Portable Speakers</h1>
           <p class="project-hero__lead">
-            Final project for ME 1700 at Iowa State University. Portable speaker modules that twist
-            together with a bayonet lock for carrying and split apart around a room.
+            Final group project for ME 1700 at Iowa State University: portable speaker modules that
+            twist together with a bayonet lock for one-handed carrying and separate around a room.
+            I designed the full SolidWorks CAD assembly on my own, made three engineering drawings
+            (including ASME Y14.5-2018 GD&amp;T) and built a 1080p Blender assembly animation. CAD
+            concept only, with physical fit, acoustics and charging untested.
           </p>
-          <dl class="specs" aria-label="Project summary">
-            <div>
-              <dt>Course</dt>
-              <dd>ME 1700 · Iowa State</dd>
-            </div>
-            <div>
-              <dt>My work</dt>
-              <dd>Full CAD, 3 drawings, Blender</dd>
-            </div>
-            <div>
-              <dt>Stage</dt>
-              <dd>CAD concept · untested</dd>
-            </div>
-          </dl>
-          <a class="button" href="#project-notes">See the work <span aria-hidden="true">↓</span></a>
+          <a class="project-hero__notes" href="#project-notes">
+            Read the design notes <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
 
@@ -154,10 +133,10 @@
             <p class="label">On this page</p>
             <ol>
               <li><a href="#overview">Overview</a></li>
+              <li><a href="#cad">Bayonet lock and CAD packaging</a></li>
               <li><a href="#drawings">Engineering drawings</a></li>
-              <li><a href="#cad">CAD model and design</a></li>
               <li><a href="#animation">Blender animation</a></li>
-              <li><a href="#render">Exploded rendering</a></li>
+              <li><a href="#render">Exploded rendering and status</a></li>
             </ol>
           </nav>
         </aside>
@@ -179,8 +158,40 @@
             </p>
           </section>
 
+          <section id="cad">
+            <h2><span class="mono">02</span>Bayonet lock and internal CAD packaging</h2>
+            <p>
+              Each module packs an active driver, passive radiator, Samsung 50S cell, IP5306
+              charging board and XH-A158 Bluetooth amplifier board inside a 3D-printable mainframe
+              with 5 mm walls and 0.15 to 0.2 mm per-side clearance on mating features. Units twist
+              together on a bayonet mount like a camera lens so multiple speakers lock into one
+              stack for carrying, with TPU seals, M2.5 heat-set inserts and proposed pogo-pin
+              charging contacts between stacked units.
+            </p>
+            <figure class="figure">
+              <img
+                src="../assets/img/speaker-cad-1600.webp"
+                srcset="
+                  ../assets/img/speaker-cad-800.webp   800w,
+                  ../assets/img/speaker-cad-1600.webp 1600w
+                "
+                sizes="(max-width:900px) 100vw, 65vw"
+                width="853"
+                height="738"
+                loading="lazy"
+                decoding="async"
+                data-zoom
+                alt="Transparent SolidWorks assembly showing internal speaker packaging."
+              />
+              <figcaption>
+                <span class="fig-title">Internal packaging CAD assembly</span>
+                <span class="fig-desc">Transparent SolidWorks assembly showing the active driver, passive radiator, cell, amplifier and charging boards, and mating clearances.</span>
+              </figcaption>
+            </figure>
+          </section>
+
           <section id="drawings">
-            <h2><span class="mono">02</span>Engineering drawings</h2>
+            <h2><span class="mono">03</span>Engineering drawings</h2>
             <p>
               I created these three drawings directly from my SolidWorks parts. Click any sheet to
               zoom in and read the dimensions.
@@ -272,37 +283,6 @@
             </figure>
           </section>
 
-          <section id="cad">
-            <h2><span class="mono">03</span>CAD model and design</h2>
-            <p>
-              Each module packs an active driver, passive radiator, Samsung 50S cell, IP5306
-              charging board and XH-A158 Bluetooth amplifier board inside a 3D-printable mainframe
-              with 5 mm walls and 0.15 to 0.2 mm per-side clearance on mating features. Units twist
-              together on a bayonet mount like a camera lens, with TPU seals, M2.5 heat-set inserts
-              and proposed pogo-pin charging contacts between stacked speakers.
-            </p>
-            <figure class="figure">
-              <img
-                src="../assets/img/speaker-cad-1600.webp"
-                srcset="
-                  ../assets/img/speaker-cad-800.webp   800w,
-                  ../assets/img/speaker-cad-1600.webp 1600w
-                "
-                sizes="(max-width:900px) 100vw, 65vw"
-                width="853"
-                height="738"
-                loading="lazy"
-                decoding="async"
-                data-zoom
-                alt="Transparent SolidWorks assembly showing internal speaker packaging."
-              />
-              <figcaption>
-                <span class="fig-title">Internal packaging CAD assembly</span>
-                <span class="fig-desc">Transparent SolidWorks assembly showing the active driver, passive radiator, cell, amplifier and charging boards, and mating clearances.</span>
-              </figcaption>
-            </figure>
-          </section>
-
           <section id="animation">
             <h2><span class="mono">04</span>Blender animation</h2>
             <p>
@@ -337,10 +317,10 @@
               <figure class="figure">
                 <div class="figure__media">
                   <img
-                    src="../assets/img/speaker-blender-layout-1600.webp"
+                    src="../assets/img/speaker-blender-bayonet-rig-1600.webp"
                     srcset="
-                      ../assets/img/speaker-blender-layout-800.webp   800w,
-                      ../assets/img/speaker-blender-layout-1600.webp 1600w
+                      ../assets/img/speaker-blender-bayonet-rig-800.webp   800w,
+                      ../assets/img/speaker-blender-bayonet-rig-1600.webp 1600w
                     "
                     sizes="(max-width:680px) 100vw, 33vw"
                     width="1600"
@@ -348,12 +328,12 @@
                     loading="lazy"
                     decoding="async"
                     data-zoom
-                    alt="Blender Layout workspace showing the studio room, area lights, camera frustum and orange 3D camera motion path around the exploded speaker."
+                    alt="Blender viewport showing the camera dipped underneath the speaker along the motion path to frame the bayonet mount."
                   />
                 </div>
                 <figcaption>
-                  <span class="fig-title">Studio lighting and camera rig</span>
-                  <span class="fig-desc">Blender Layout view showing the room backdrop, area lights, camera frustum and orange 3D motion path around the exploded speaker.</span>
+                  <span class="fig-title">Under-housing bayonet framing</span>
+                  <span class="fig-desc">Low-angle camera dip along the motion path to show the bottom bayonet locking tabs before the modules twist together.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -378,6 +358,31 @@
                   <span class="fig-desc">Wireframe overlay on the 48-part SolidWorks export, used to inspect the housing, driver, TPU gaskets and fasteners after mesh cleanup.</span>
                 </figcaption>
               </figure>
+            </div>
+            <h3>Additional Blender workspace captures</h3>
+            <div class="figure-grid figure-grid--16x9">
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    src="../assets/img/speaker-blender-layout-1600.webp"
+                    srcset="
+                      ../assets/img/speaker-blender-layout-800.webp   800w,
+                      ../assets/img/speaker-blender-layout-1600.webp 1600w
+                    "
+                    sizes="(max-width:680px) 100vw, 33vw"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="Blender Layout workspace showing the studio room, area lights, camera frustum and orange 3D camera motion path around the exploded speaker."
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Studio lighting and camera rig</span>
+                  <span class="fig-desc">Blender Layout view showing the room backdrop, area lights, camera frustum and orange 3D motion path.</span>
+                </figcaption>
+              </figure>
               <figure class="figure">
                 <div class="figure__media">
                   <img
@@ -397,7 +402,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">450-frame camera timeline</span>
-                  <span class="fig-desc">Dope Sheet keyframes pacing the 15-second sequence from the exploded assembly reveal through the four-module stack.</span>
+                  <span class="fig-desc">Dope Sheet keyframes pacing the 15-second sequence from the exploded reveal through the four-module stack.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -420,28 +425,6 @@
                 <figcaption>
                   <span class="fig-title">Wavefront Fresnel shader</span>
                   <span class="fig-desc">Shader Editor node graph driving the translucent Fresnel material for the audio-synced sound wavefronts.</span>
-                </figcaption>
-              </figure>
-              <figure class="figure">
-                <div class="figure__media">
-                  <img
-                    src="../assets/img/speaker-blender-bayonet-rig-1600.webp"
-                    srcset="
-                      ../assets/img/speaker-blender-bayonet-rig-800.webp   800w,
-                      ../assets/img/speaker-blender-bayonet-rig-1600.webp 1600w
-                    "
-                    sizes="(max-width:680px) 100vw, 33vw"
-                    width="1600"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Blender viewport showing the camera dipped underneath the speaker along the motion path to frame the bayonet mount."
-                  />
-                </div>
-                <figcaption>
-                  <span class="fig-title">Under-housing bayonet framing</span>
-                  <span class="fig-desc">Low-angle camera dip along the motion path to show the bottom bayonet locking tabs before the modules twist together.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -470,7 +453,7 @@
           </section>
 
           <section id="render">
-            <h2><span class="mono">05</span>Exploded rendering</h2>
+            <h2><span class="mono">05</span>Exploded rendering and status</h2>
             <figure class="figure">
               <img
                 src="../assets/img/speaker-exploded-1600.webp"

@@ -29,9 +29,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link href="../assets/css/site.css?v=59b4b6b8" rel="stylesheet" />
+    <link href="../assets/css/site.css?v=c5b6962a" rel="stylesheet" />
     <link href="../assets/css/project.css?v=befc8603" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=9f99b2e3"></script>
+    <script defer="" src="../assets/js/site.js?v=1cb88030"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -41,6 +41,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
+            <a href="../brief.html">Brief Portfolio</a>
             <a href="../index.html#lv-battery">Current Projects</a>
             <a href="../index.html#projects">More Projects</a>
             <a href="../index.html#about">About</a>
@@ -92,27 +93,12 @@
           <p class="mono">Personal tool · 2026 · Active development</p>
           <h1>Workbench</h1>
           <p class="project-hero__lead">
-            I make videos about my builds, but editing was taking up time I wanted to spend on the
-            projects themselves. So I built a local workspace and AI-assisted pipeline that indexes
-            raw footage, transcribes voiceovers and produces an editable Kdenlive timeline I finish
-            manually.
+            I make videos about my builds, so I built a local Node/TypeScript workspace, Python
+            timeline and audio scripts, and local Qwen vision and OpenCLIP indexing to produce an
+            editable Kdenlive timeline I finish manually. It has been used on the Drone build video
+            (83 raw clips, 395 indexed scenes, 149 rated tracks) while keeping final cuts editable
+            in Kdenlive.
           </p>
-          <dl class="project-overview" aria-label="Project overview">
-            <div>
-              <dt>My part</dt>
-              <dd>
-                Local Node/TypeScript workspace, Python timeline and audio scripts, plus local
-                Qwen vision and OpenCLIP indexing.
-              </dd>
-            </div>
-            <div>
-              <dt>Result so far</dt>
-              <dd>
-                Used on the Drone build video (83 raw clips, 395 indexed scenes, 149 rated tracks)
-                while keeping final cuts editable in Kdenlive.
-              </dd>
-            </div>
-          </dl>
           <a class="project-hero__notes" href="#project-notes">
             Read the pipeline and notes <span aria-hidden="true">↓</span>
           </a>
@@ -141,15 +127,75 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
+              <li><a href="#output">Demonstrated edit output &amp; graphics</a></li>
               <li><a href="#why">Pipeline from source clips to Kdenlive</a></li>
-              <li><a href="#vision">Local Qwen vision to save tokens</a></li>
+              <li><a href="#vision">Local vision indexing and retrieval</a></li>
               <li><a href="#workspace">Inside the Workbench UI</a></li>
-              <li><a href="#output">AI-edited highlight &amp; graphics</a></li>
               <li><a href="#limits">What is still manual</a></li>
             </ol>
           </nav>
         </aside>
         <article class="prose" id="project-notes" aria-label="Detailed project notes">
+          <section id="output">
+            <h2>Demonstrated edit output and generated graphics</h2>
+            <p>
+              Here is a 15-second excerpt from the <code>Vid 3</code> Drone build preview assembled
+              through the pipeline, plus a programmatic signal-chain explainer graphic generated in
+              code to illustrate the Arduino Uno throttle pulse to the 20 A ESC and brushless motor.
+              Original footage stays read-only, and every rough cut exports as a native
+              <code>.kdenlive</code> timeline I finish manually.
+            </p>
+            <figure class="figure">
+              <video
+                aria-label="15-second highlight clip from the AI-assisted Drone build edit with title overlay and flight footage."
+                autoplay=""
+                controls=""
+                data-autoplay=""
+                data-has-audio=""
+                data-poster="../assets/video/workbench-ai-edit-highlight-poster.webp"
+                height="720"
+                loop=""
+                muted=""
+                playsinline=""
+                preload="metadata"
+                width="1280"
+              >
+                <source src="../assets/video/workbench-ai-edit-highlight.mp4" type="video/mp4" />
+              </video>
+              <figcaption>
+                <span class="fig-title">Drone build edit highlight (15 s excerpt)</span>
+                <span class="fig-desc"
+                  >Rendered from the pipeline's Kdenlive assembly with timed cuts, title card and
+                  music ducking (muted by default, sound icon in corner).</span
+                >
+              </figcaption>
+            </figure>
+            <figure class="figure">
+              <video
+                aria-label="Animated signal-chain diagram showing Arduino Uno throttle pulses feeding a 20A ESC and spinning the brushless motor."
+                autoplay=""
+                loop=""
+                muted=""
+                playsinline=""
+                data-autoplay=""
+                data-poster="../assets/video/workbench-signal-chain-poster.webp"
+                height="720"
+                poster="../assets/video/workbench-signal-chain-poster.webp"
+                preload="metadata"
+                width="1280"
+              >
+                <source src="../assets/video/workbench-signal-chain.mp4" type="video/mp4" />
+              </video>
+              <figcaption>
+                <span class="fig-title">Generated explainer graphic</span>
+                <span class="fig-desc"
+                  >Animated hardware diagram rendered for the Drone build video to show PWM throttle
+                  values from the Arduino test sketch.</span
+                >
+              </figcaption>
+            </figure>
+          </section>
+
           <section id="why">
             <h2>Pipeline from source clips to Kdenlive</h2>
             <p>
@@ -187,21 +233,19 @@
           </section>
 
           <section id="vision">
-            <h2>Local Qwen vision to save tokens</h2>
+            <h2>Local vision indexing and retrieval</h2>
             <p>
-              Sending raw video frames to a cloud coding agent is slow and burns through tokens fast.
-              Instead, I downloaded and wired up <code>Qwen3-VL-2B-Instruct</code> locally in
-              <code>bf16</code> (~4.5 GB VRAM on an RTX 5060 8 GB laptop GPU) paired with
-              <code>OpenCLIP ViT-B-32</code> (578 MB). Together they scan every raw clip once, write
-              accurate timestamped scene descriptions and compute image embeddings completely offline.
+              Sending raw video frames to a cloud model is slow and expensive. Instead, I wired up
+              <code>Qwen3-VL-2B-Instruct</code> and <code>OpenCLIP ViT-B-32</code> locally to scan
+              every raw clip once, write timestamped scene descriptions and compute visual
+              embeddings offline.
             </p>
             <p>
-              When the editing agent builds a shot list or looks for a specific moment, it searches
-              the local text log and CLIP index first rather than asking a cloud vision model to
-              inspect raw footage. Adding OpenCLIP visual matching plus BM25 text search over the
-              Qwen scene descriptions doubled top-1 shot search accuracy on our second test video
-              from 16/100 to 32/100 (and 27/100 on Vid 3) at 0 cloud API tokens for the vision pass,
-              keeping total agent usage around 20k to 50k tokens per video.
+              When building a shot list, the pipeline searches the local text log and CLIP index
+              first rather than sending raw frames to the cloud. Combining OpenCLIP visual matching
+              with BM25 text search over the scene log improved top-result retrieval from 16/100 to
+              32/100 on our second test video (and 27/100 on Vid 3). Running both models locally
+              uses about 4.5 GB VRAM on an 8 GB laptop GPU with zero cloud vision tokens.
             </p>
             <figure class="figure">
               <img
@@ -226,12 +270,11 @@
           <section id="workspace">
             <h2>Inside the Workbench UI</h2>
             <p>
-              The browser workspace runs on a local Node and TypeScript server at
-              <code>127.0.0.1:8750</code>. Each tab handles one piece of the edit without touching
-              the original files: project status cards track which draft is ready for review, the
-              music library shows waveform previews for 149 tracks with quick Good, Fine, Mid and
-              Bad ratings, and the tools page documents which Python scripts are allowed to emit
-              native <code>.kdenlive</code> XML.
+              The browser workspace runs on a local Node and TypeScript server. Each tab handles one
+              piece of the edit without touching the original files: project status cards track
+              which draft is ready for review, the music library shows waveform previews for 149
+              tracks with quick Good, Fine, Mid and Bad ratings, and the tools page documents which
+              Python scripts are allowed to emit native <code>.kdenlive</code> XML.
             </p>
             <figure class="figure">
               <img
@@ -287,64 +330,6 @@
                 </figcaption>
               </figure>
             </div>
-          </section>
-
-          <section id="output">
-            <h2>AI-edited highlight &amp; graphics</h2>
-            <p>
-              Here is a 15-second excerpt from the <code>Vid 3</code> Drone build preview assembled
-              through the pipeline, plus a programmatic signal-chain explainer graphic generated in
-              code to illustrate the Arduino Uno throttle pulse to the 20 A ESC and brushless motor.
-            </p>
-            <figure class="figure">
-              <video
-                aria-label="15-second highlight clip from the AI-assisted Drone build edit with title overlay and flight footage."
-                autoplay=""
-                controls=""
-                data-autoplay=""
-                data-has-audio=""
-                data-poster="../assets/video/workbench-ai-edit-highlight-poster.webp"
-                height="720"
-                loop=""
-                muted=""
-                playsinline=""
-                preload="metadata"
-                width="1280"
-              >
-                <source src="../assets/video/workbench-ai-edit-highlight.mp4" type="video/mp4" />
-              </video>
-              <figcaption>
-                <span class="fig-title">Drone build edit highlight (15 s excerpt)</span>
-                <span class="fig-desc"
-                  >Rendered from the pipeline's Kdenlive assembly with timed cuts, title card and
-                  music ducking (muted by default, sound icon in corner).</span
-                >
-              </figcaption>
-            </figure>
-            <figure class="figure">
-              <video
-                aria-label="Animated signal-chain diagram showing Arduino Uno throttle pulses feeding a 20A ESC and spinning the brushless motor."
-                autoplay=""
-                loop=""
-                muted=""
-                playsinline=""
-                data-autoplay=""
-                data-poster="../assets/video/workbench-signal-chain-poster.webp"
-                height="720"
-                poster="../assets/video/workbench-signal-chain-poster.webp"
-                preload="metadata"
-                width="1280"
-              >
-                <source src="../assets/video/workbench-signal-chain.mp4" type="video/mp4" />
-              </video>
-              <figcaption>
-                <span class="fig-title">Generated explainer graphic</span>
-                <span class="fig-desc"
-                  >Animated hardware diagram rendered for the Drone build video to show PWM throttle
-                  values from the Arduino test sketch.</span
-                >
-              </figcaption>
-            </figure>
           </section>
 
           <section id="limits">

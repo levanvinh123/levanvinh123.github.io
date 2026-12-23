@@ -6,7 +6,7 @@
     <title>2–5S Smart Li-ion Charger · Vinh Le</title>
     <meta
       name="description"
-      content="Design of a 100 W, 7 A 2–5S Li-ion battery charger with multi-layer hardware safety protection, a 4-layer Altium PCB, and 154 simulated cutoff checks."
+      content="Design of a 100 W, 7 A 2–5S Li-ion battery charger with layered hardware cutoff architecture, a four-layer 1 oz Altium PCB and thermal analysis for a PLA enclosure."
     />
     <meta property="og:title" content="2–5S Smart Li-ion Charger · Vinh Le" />
     <meta
@@ -27,9 +27,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="../assets/css/site.css?v=59b4b6b8" />
+    <link rel="stylesheet" href="../assets/css/site.css?v=c5b6962a" />
     <link rel="stylesheet" href="../assets/css/project.css?v=befc8603" />
-    <script src="../assets/js/site.js?v=9f99b2e3" defer></script>
+    <script src="../assets/js/site.js?v=1cb88030" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -39,6 +39,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
+            <a href="../brief.html">Brief Portfolio</a>
             <a href="../index.html#lv-battery">Current Projects</a>
             <a href="../index.html#projects">More Projects</a>
             <a href="../index.html#about">About</a>
@@ -91,26 +92,12 @@
           <p class="mono">Personal project · Power electronics &amp; PCB</p>
           <h1>2–5S Smart Li-ion Charger</h1>
           <p class="project-hero__lead">
-            After designing our FSAE low-voltage battery, I wanted to design and build my own fast
-            charger with multiple hardware safety layers so I could understand battery systems
-            inside out.
+            Designed a 2–5S USB-C PD Li-ion charger (up to 100 W and 7 A) after working on our
+            Formula SAE low-voltage battery, covering system architecture, layered cutoff
+            requirements, component selection, four-layer Altium PCB layout and Rev A to Rev B
+            thermal and protection fixes. Rev B is routed and thermally reviewed for a vented PLA
+            enclosure, and has not been ordered, built or measured yet.
           </p>
-          <dl class="project-overview" aria-label="Project overview">
-            <div>
-              <dt>My part</dt>
-              <dd>
-                System architecture, safety requirements, component selection, 4-layer Altium PCB
-                layout, Rev A to Rev B thermal/cutoff fixes and verification.
-              </dd>
-            </div>
-            <div>
-              <dt>Result so far</dt>
-              <dd>
-                Rev B 100×90 mm 4-layer board routed in Altium and thermally reviewed for a PLA
-                enclosure. Not ordered, built or measured yet.
-              </dd>
-            </div>
-          </dl>
           <a class="project-hero__notes" href="#project-notes">
             Read the design notes <span aria-hidden="true">↓</span>
           </a>
@@ -140,30 +127,29 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
-              <li><a href="#why">Why build a charger</a></li>
-              <li><a href="#architecture">System &amp; safety layers</a></li>
-              <li><a href="#layout">4-layer PCB layout</a></li>
+              <li><a href="#why">Why design a charger</a></li>
+              <li><a href="#architecture">System &amp; cutoff architecture</a></li>
               <li><a href="#revb">Rev A to Rev B fixes</a></li>
-              <li><a href="#checks">Checks, thermal model &amp; next steps</a></li>
+              <li><a href="#layout">4-layer PCB layout</a></li>
+              <li><a href="#checks">Thermal limits &amp; next steps</a></li>
             </ol>
           </nav>
         </aside>
 
         <article class="prose" id="project-notes" aria-label="Detailed project notes">
           <section id="why">
-            <h2>Why build a multi-layer protected charger</h2>
+            <h2>Why design a multi-layer protected charger</h2>
             <p>
-              After designing the 3S3P low-voltage battery pack for Formula SAE, I wanted to design
-              and build my own charger so I would be fully aware of how charging, cell monitoring
-              and protection work at the hardware level. Making a basic charger is straightforward,
-              so I pushed this design to be both fast (up to 100 W from USB-C Power Delivery and up
-              to 7 A for 2S to 5S packs) and protected by multiple independent safety layers.
+              After designing the 3S3P low-voltage battery pack for Formula SAE, I started
+              designing my own charger to understand charging, cell monitoring and fault protection
+              at the board level. The design targets up to 100 W from USB-C Power Delivery and up to
+              7 A for 2S to 5S packs, with independent cutoff layers intended to disconnect the pack
+              even if firmware fails.
             </p>
             <p>
-              The board measures <strong>100×90 mm</strong> across four copper layers (1 oz copper on
-              all four layers, since standard 0.5 oz inner layers run about 13 °C hotter in the
-              thermal model). Every revision is generated and checked from scratch in Python and
-              Altium Designer so netlists, design rules and thermal models stay in sync.
+              The board measures <strong>100×90 mm</strong> across four 1 oz copper layers (standard
+              0.5 oz inner layers run about 13 °C hotter in the thermal estimate). Netlists, design
+              rules and thermal checks are tracked alongside the Altium layout across revisions.
             </p>
             <figure class="figure">
               <div class="figure__media figure__media--light">
@@ -185,14 +171,15 @@
           </section>
 
           <section id="architecture">
-            <h2>System architecture and fail-safe protection</h2>
+            <h2>System architecture and cutoff protection</h2>
             <p>
-              Three protection layers sit in series, each designed to fail safe. The charger chip
-              limits total pack voltage and current, an independent cell-monitor IC watches every
-              cell and can open the battery cutoff switches on its own, and the ESP32-S3 runs a
-              watchdog where a crashed or rebooting microcontroller drops the cutoff switches open.
-              A physical <strong>STOP</strong> button on the front edge also opens the battery
-              cutoff directly in hardware even if firmware locks up.
+              Three protection layers sit in series, each intended to fail safe. The charger IC is
+              configured to limit total pack voltage and current, an independent BQ76905 cell
+              monitor is wired to watch every cell and open the battery cutoff switches on its own,
+              and the ESP32-S3 is designed to run a watchdog so a crashed or rebooting
+              microcontroller drops the cutoff switches open. A physical <strong>STOP</strong>
+              button on the front edge is wired to open the battery cutoff directly in hardware if
+              firmware locks up. Hardware assembly and firmware validation are still pending.
             </p>
             <div
               class="table-scroll"
@@ -238,6 +225,67 @@
                     <th scope="row">Controller &amp; UI</th>
                     <td>Reads all telemetry, drives I2C display, press knob, STOP button and case fan</td>
                     <td>ESP32-S3 DevKit, J7 screen, J8 5 V fan</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="revb">
+            <h2>Design review fixes (Rev A to Rev B)</h2>
+            <p>
+              Reviewing Rev A against thermal, transient-fault and manufacturing checks surfaced
+              several real issues that drove Rev B before ordering boards:
+            </p>
+            <div
+              class="table-scroll"
+              role="region"
+              aria-label="Rev A to Rev B engineering fixes"
+              tabindex="0"
+            >
+              <table class="engineering-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Issue found in Rev A</th>
+                    <th scope="col">Rev B fix</th>
+                    <th scope="col">Simulated / verified result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">P-channel cutoff ran hot (2.2 W at 7 A) and slow</th>
+                    <td>Switched to 2× 80 V N-channel CSD19502Q5B + LM74502H driver</td>
+                    <td>Loss 2.2 W → ~0.4 W, turn-off 630 µs → 64 µs, surge 148 A → 19 A</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">60 V N-channel FET failed reverse 5S check (53.9 V)</th>
+                    <td>Upgraded to 80 V MOSFETs before layout</td>
+                    <td>Voltage margin for reversed 5S pack</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Current sense shared power copper</th>
+                    <td>Split-pad (Kelvin) footprints on R29, R32, R42</td>
+                    <td>Sense traces tap only the resistor terminals</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C45 filter cap shorted by 5 mΩ sense resistor</th>
+                    <td>Relocated across the 10 Ω filter resistors per BQ25731 datasheet</td>
+                    <td>Restored RC filtering on current-sense input</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Balancing resistors hit 121 °C on 60 °C board</th>
+                    <td>Grew copper pads into free space and moved R61/R62 to corners</td>
+                    <td>Simulated peak dropped below 95 °C</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PLA enclosure softens around 55–65 °C</th>
+                    <td>Added default-on 5 V fan socket J8 (stays on if MCU crashes)</td>
+                    <td>Simulated hottest part drops from 154 °C (closed box) to 79 °C at 7 A</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Mirrored 2×5 pack-key header found in 3D check</th>
+                    <td>Renumbered footprint to industry standard and rerouted</td>
+                    <td>Standard keyed plug matches the right pins cleanly</td>
                   </tr>
                 </tbody>
               </table>
@@ -325,67 +373,6 @@
             </div>
           </section>
 
-          <section id="revb">
-            <h2>Design review fixes (Rev A to Rev B)</h2>
-            <p>
-              Reviewing Rev A against thermal, transient-fault and manufacturing checks surfaced
-              several real issues that drove Rev B:
-            </p>
-            <div
-              class="table-scroll"
-              role="region"
-              aria-label="Rev A to Rev B engineering fixes"
-              tabindex="0"
-            >
-              <table class="engineering-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Issue found in Rev A</th>
-                    <th scope="col">Rev B fix</th>
-                    <th scope="col">Simulated / verified result</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">P-channel cutoff ran hot (2.2 W at 7 A) and slow</th>
-                    <td>Switched to 2× 80 V N-channel CSD19502Q5B + LM74502H driver</td>
-                    <td>Loss 2.2 W → ~0.4 W, turn-off 630 µs → 64 µs, surge 148 A → 19 A</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">60 V N-channel FET failed reverse 5S check (53.9 V)</th>
-                    <td>Upgraded to 80 V MOSFETs before layout</td>
-                    <td>Safe voltage margin for reversed 5S pack</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Current sense shared power copper</th>
-                    <td>Split-pad (Kelvin) footprints on R29, R32, R42</td>
-                    <td>Sense traces tap only the resistor terminals</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">C45 filter cap shorted by 5 mΩ sense resistor</th>
-                    <td>Relocated across the 10 Ω filter resistors per BQ25731 datasheet</td>
-                    <td>Restored RC filtering on current-sense input</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Balancing resistors hit 121 °C on 60 °C board</th>
-                    <td>Grew copper pads into free space and moved R61/R62 to corners</td>
-                    <td>Simulated peak dropped below 95 °C</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">PLA enclosure softens around 55–65 °C</th>
-                    <td>Added default-on 5 V fan socket J8 (stays on if MCU crashes)</td>
-                    <td>Simulated hottest part drops from 154 °C (closed box) to 79 °C at 7 A</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Mirrored 2×5 pack-key header found in 3D check</th>
-                    <td>Renumbered footprint to industry standard and rerouted</td>
-                    <td>Standard keyed plug matches the right pins cleanly</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
           <section id="checks">
             <h2>Thermal limits and next steps</h2>
             <p>
@@ -409,13 +396,13 @@
     </main>
 
     <nav class="wrap pager" aria-label="More projects">
-      <a href="lv-battery.html">
+      <a href="vehicle-simulation.html">
         <span class="label">← Previous</span>
-        <strong>Low-voltage battery pack</strong>
+        <strong>Vehicle Simulation Revamp</strong>
       </a>
-      <a href="drone.html">
+      <a href="test-plates.html">
         <span class="label">Next →</span>
-        <strong>Drone, V1 → V2</strong>
+        <strong>Compression Test Plates</strong>
       </a>
     </nav>
 

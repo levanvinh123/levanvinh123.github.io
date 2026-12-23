@@ -905,7 +905,7 @@ const SKILL_CATALOG = {
     items: [
       { img: "assets/img/lv-prototype-mounted-800.webp", caption: "Printed LV battery enclosure and quick-release mount prototype.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
       { img: "assets/img/snapfit-eight-tests-800.webp", caption: "Eight PLA cantilever snap-fit variants printed and tested.", project: "Cantilever snap-fit study", href: "projects/snap-fit.html" },
-      { img: "assets/img/drone-v2-front-800.webp", caption: "Printed PLA frame for Quadcopter V2.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" }
+      { img: "assets/img/drone-v2-frame-800.webp", caption: "Printed PLA frame for Quadcopter V2.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" }
     ]
   },
   soldering: {
@@ -1029,10 +1029,43 @@ function initSkillShowcase() {
   });
 }
 
+// Brief portfolio page: filterable overview (defaults to All so every project is visible at once).
+function initBriefGrid() {
+  document.querySelectorAll("[data-brief]").forEach((root) => {
+    const buttons = [...root.querySelectorAll("[data-brief-filter]")];
+    const cards = [...root.querySelectorAll("[data-brief-card]")];
+    const countEl = root.querySelector(".brief__count");
+
+    const applyFilter = (filter) => {
+      let visible = 0;
+      cards.forEach((card) => {
+        const group = card.dataset.briefGroup;
+        const match = filter === "all" || group === filter;
+        card.hidden = !match;
+        if (match) {
+          visible += 1;
+        } else {
+          card.querySelectorAll("video").forEach((v) => v.pause());
+        }
+      });
+      buttons.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.briefFilter === filter)),
+      );
+      if (countEl) countEl.textContent = `${visible} project${visible === 1 ? "" : "s"}`;
+    };
+
+    buttons.forEach((btn) =>
+      btn.addEventListener("click", () => applyFilter(btn.dataset.briefFilter)),
+    );
+    applyFilter("all");
+  });
+}
+
 initHeader();
 initThemeToggle();
 initHeroSlides();
 initBuildsGrid();
+initBriefGrid();
 initTabs();
 initNav();
 initMediaGalleries();

@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>Drone, V1 → V2 · Vinh Le</title>
+    <title>Quadcopter Drone · Vinh Le</title>
     <meta
       content="A quadcopter built from salvaged parts: component checks, PID tuning, why V1 could not self-level, and the V2 redesign."
       name="description"
     />
-    <meta content="Drone, V1 → V2 · Vinh Le" property="og:title" />
+    <meta content="Quadcopter Drone · Vinh Le" property="og:title" />
     <meta
-      content="https://levanvinh123.github.io/assets/img/drone-v2-1600.webp"
+      content="https://levanvinh123.github.io/assets/img/drone-v1-electronics-1600.webp"
       property="og:image"
     />
     <meta content="#06080f" name="theme-color" />
@@ -29,9 +29,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link href="../assets/css/site.css?v=59b4b6b8" rel="stylesheet" />
+    <link href="../assets/css/site.css?v=c5b6962a" rel="stylesheet" />
     <link href="../assets/css/project.css?v=befc8603" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=9f99b2e3"></script>
+    <script defer="" src="../assets/js/site.js?v=1cb88030"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -41,6 +41,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
+            <a href="../brief.html">Brief Portfolio</a>
             <a href="../index.html#lv-battery">Current Projects</a>
             <a href="../index.html#projects">More Projects</a>
             <a href="../index.html#about">About</a>
@@ -90,25 +91,14 @@
         <div class="wrap project-hero__body">
           <a class="back mono" href="../index.html#drone">← Back to all projects</a>
           <p class="mono">Personal project</p>
-          <h1>Drone, V1 → V2</h1>
+          <h1>Quadcopter Drone</h1>
           <p class="project-hero__lead">
-            I'm building a quadcopter from salvaged parts. V1 flew manually. V2 has a frame I
-            designed and printed to work on the leveling problems.
+            I built a custom quadcopter from salvaged motors and ESCs, handling component checks,
+            wiring extensions, flight-controller setup and wireless Bluetooth PID tuning. V1
+            achieved stable manual flight to about 25 m (visual estimate) and self-leveling flight
+            after tuning through early frame-flex issues. A stiffer 3D-printed PLA V2 frame is now
+            assembled around the same electronics for testing, with GPS and compass next.
           </p>
-          <dl class="project-overview" aria-label="Project overview">
-            <div>
-              <dt>My part</dt>
-              <dd>
-                Component checks, CAD, printing, soldering, wiring and flight-controller setup.
-              </dd>
-            </div>
-            <div>
-              <dt>Result so far</dt>
-              <dd>
-                Manual flight to about 25 m (visual estimate). V2 is assembled, and reliable self-leveling still needs testing.
-              </dd>
-            </div>
-          </dl>
           <a class="project-hero__notes" href="#project-notes">
             Read the build notes <span aria-hidden="true">↓</span>
           </a>
@@ -136,24 +126,61 @@
             <div>
               <dt class="label">Status</dt>
               <dd>
-                <span class="status status--live">V2 frame printed; GPS and compass next</span>
+                <span class="status status--live">V1 flight-tested · V2 frame assembled</span>
               </dd>
             </div>
           </dl>
           <nav aria-label="On this page" class="toc">
             <p class="label">On this page</p>
             <ol>
+              <li><a href="#flight">Flight result and tuning</a></li>
               <li><a href="#parts">Parts and frame constraints</a></li>
               <li><a href="#motor-test">Independent motor checks</a></li>
               <li><a href="#controller">Controller and radio</a></li>
               <li><a href="#wiring">Wiring and integration</a></li>
-              <li><a href="#flight">Flight attempts</a></li>
-              <li><a href="#level">Frame and sensor problems</a></li>
-              <li><a href="#v2">V2 redesign</a></li>
+              <li><a href="#level">Early frame and sensor problems</a></li>
+              <li><a href="#v2">V2 PLA frame redesign</a></li>
             </ol>
           </nav>
         </aside>
         <article class="prose" id="project-notes" aria-label="Detailed project notes">
+          <section id="flight">
+            <h2>Flight result and wireless PID tuning</h2>
+            <p>
+              After bench-checking the motors, ESCs, flight controller and radio link separately, I
+              ran repeated hover and tuning sessions outdoors. Early lift-offs were unstable, with
+              damaged propellers and an unreliable receiver connection under vibration. Securing
+              the receiver and wiring an HC-05 Bluetooth UART bridge let me adjust PID gains
+              between flights without reconnecting USB each time.
+            </p>
+            <figure class="figure">
+              <video
+                aria-label="V1 flying outdoors"
+                controls=""
+                data-poster="../assets/video/drone-flight-poster.webp"
+                data-study-video=""
+                height="1080"
+                loop=""
+                muted=""
+                playsinline=""
+                preload="none"
+                width="1920"
+              >
+                <source src="../assets/video/drone-flight.mp4" type="video/mp4" />
+              </video>
+              <figcaption>
+                <span class="fig-title">V1 outdoor flight test</span>
+                <span class="fig-desc">Outdoor flight after bench checks and Bluetooth PID tuning sessions.</span>
+              </figcaption>
+            </figure>
+            <p>
+              V1 eventually achieved stable manual flight to about 25 m (visual estimate) and
+              self-leveling flight, though the joined two-frame structure still flexed noticeably.
+              My early test notes don't link every flight attempt to its exact PID values, so I
+              can't isolate which single parameter produced each improvement. That frame flex and
+              tight wiring access drove the printed PLA V2 redesign below.
+            </p>
+          </section>
           <section id="parts">
             <h2>Starting with the parts I already had</h2>
             <p>
@@ -170,22 +197,22 @@
             </p>
             <figure class="figure">
               <img
-                alt="The original slotted fiberglass frame laid out on the workbench."
+                alt="The original slotted fiberglass frame held above the workbench with salvaged hardware."
                 data-zoom=""
                 decoding="async"
                 height="720"
                 loading="lazy"
                 sizes="(max-width:900px) 100vw, 65vw"
-                src="../assets/img/drone-graded-frame-1280.webp"
+                src="../assets/img/drone-old-frame-1280.webp"
                 srcset="
-                  ../assets/img/drone-graded-frame-800.webp   800w,
-                  ../assets/img/drone-graded-frame-1280.webp 1280w
+                  ../assets/img/drone-old-frame-800.webp   800w,
+                  ../assets/img/drone-old-frame-1280.webp 1280w
                 "
                 width="1280"
               />
               <figcaption>
                 <span class="fig-title">Original V1 fiberglass frame</span>
-                <span class="fig-desc">Slotted center frame laid out on the workbench before adding the salvaged arm extensions.</span>
+                <span class="fig-desc">Slotted center frame from the salvaged parts box before adding the carbon-fiber arm extensions.</span>
               </figcaption>
             </figure>
             <h3>The components behind those choices</h3>
@@ -257,6 +284,52 @@
               >. These ratings do not verify the settings or firmware flashed on my individual
               units.
             </p>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="Close-up of a salvaged SunnySky X2212-13 980 KV brushless motor held by hand."
+                    data-zoom=""
+                    decoding="async"
+                    height="1600"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 35vw"
+                    src="../assets/img/drone-v1-motor-sunnysky-800.webp"
+                    srcset="
+                      ../assets/img/drone-v1-motor-sunnysky-800.webp   800w,
+                      ../assets/img/drone-v1-motor-sunnysky-1600.webp 1200w
+                    "
+                    width="1200"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Salvaged SunnySky X2212-13 motor</span>
+                  <span class="fig-desc">980 KV brushless motor from the original parts box.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="Close-up of a salvaged A2217/9T 950 KV brushless motor with prop adapter."
+                    data-zoom=""
+                    decoding="async"
+                    height="1600"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 35vw"
+                    src="../assets/img/drone-v1-motor-a2217-800.webp"
+                    srcset="
+                      ../assets/img/drone-v1-motor-a2217-800.webp   800w,
+                      ../assets/img/drone-v1-motor-a2217-1600.webp 1200w
+                    "
+                    width="1200"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Salvaged A2217/9T motor</span>
+                  <span class="fig-desc">950 KV motor inspected from the mixed salvaged inventory.</span>
+                </figcaption>
+              </figure>
+            </div>
             <h3>Matching the frame to the propulsion system</h3>
             <p>
               The complete fiberglass frame was too small for the propellers I wanted to use with
@@ -271,6 +344,52 @@
               well enough to continue, but left a flexible connection. My first 10-inch propellers
               still touched each other, and I switched to 9-inch propellers for clearance.
             </p>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="Top-down view of the original fiberglass frame with 10-inch propellers overlapping and touching at the center."
+                    data-zoom=""
+                    decoding="async"
+                    height="1600"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 35vw"
+                    src="../assets/img/drone-v1-props-touch-800.webp"
+                    srcset="
+                      ../assets/img/drone-v1-props-touch-800.webp   800w,
+                      ../assets/img/drone-v1-props-touch-1600.webp 1200w
+                    "
+                    width="1200"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Propeller interference on the stock frame</span>
+                  <span class="fig-desc">The 10-inch blades overlapped at the center when mounted directly on the fiberglass arms.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="Top-down view of the V1 frame with carbon-fiber arm extensions bolted to the fiberglass arms to move the motors outward."
+                    data-zoom=""
+                    decoding="async"
+                    height="1600"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 35vw"
+                    src="../assets/img/drone-v1-arms-extended-800.webp"
+                    srcset="
+                      ../assets/img/drone-v1-arms-extended-800.webp   800w,
+                      ../assets/img/drone-v1-arms-extended-1600.webp 1399w
+                    "
+                    width="1399"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Extended carbon-fiber arms on V1</span>
+                  <span class="fig-desc">Two-screw joints moving the motors outward to separate the propellers.</span>
+                </figcaption>
+              </figure>
+            </div>
             <h3>Propeller options and clearance</h3>
             <p>
               A size such as 9 × 4.7 gives the diameter and nominal pitch in inches. Diameter sets
@@ -329,16 +448,9 @@
             </p>
             <p>
               For this frame, clearance made 9 inches the practical starting point. A matched
-              propeller set still needs current and thrust checks on the actual motors and battery.
-              On the same motor and voltage, increasing diameter or pitch generally increases the
-              load, which can put the motor or ESC beyond its limit even when the blades fit.
-            </p>
-            <p>
-              For a quadcopter to hover, its combined thrust must balance its weight. Tilting
-              redirects part of that thrust horizontally, and changing the thrust between motors
-              controls its attitude. I had to choose the propellers, motors and battery voltage
-              together, while leaving enough clearance between the blades, frame and neighboring
-              propellers.
+              propeller set still needs current and thrust checks on the actual motors and battery,
+              since larger diameter or pitch raises motor and ESC load even when the blades clear
+              the frame.
             </p>
           </section>
           <section id="motor-test">
@@ -354,7 +466,7 @@
                 aria-label="A motor and propeller held in a clamp during a throttle-response check"
                 controls=""
                 data-has-audio=""
-                data-poster="../assets/img/drone-graded-motor-1280.webp"
+                data-poster="../assets/img/drone-motor-clamp-poster-1280.webp"
                 data-study-video=""
                 height="720"
                 loop=""
@@ -371,10 +483,8 @@
               </figcaption>
             </figure>
             <p>
-              The ESC takes electrical power from the battery and switches the motor's three phases.
-              The Arduino supplies the command signal, not the motor's power. The old ESCs used a
-              pulse-width throttle interface, so matching that interface mattered before assuming a
-              newer digital protocol would work.
+              The old Afro SLIM ESCs used a pulse-width throttle interface, so confirming the PWM
+              range with an Arduino mattered before wiring them to the flight controller.
             </p>
             <h3 id="joystick-code">Reading the joystick and commanding the ESC</h3>
             <p>
@@ -426,7 +536,7 @@ esc.writeMicroseconds(pulse);</code></pre>
                 aria-label="Tilting the flight controller while its model moves in the configurator"
                 controls=""
                 data-has-audio=""
-                data-poster="../assets/img/drone-graded-orientation-1280.webp"
+                data-poster="../assets/img/drone-orientation-1280.webp"
                 data-study-video=""
                 height="720"
                 loop=""
@@ -435,7 +545,7 @@ esc.writeMicroseconds(pulse);</code></pre>
                 preload="none"
                 width="1280"
               >
-                <source src="../assets/video/drone-graded-orientation.mp4" type="video/mp4" />
+                <source src="../assets/video/drone-controller-orientation.mp4" type="video/mp4" />
               </video>
               <figcaption>
                 <span class="fig-title">IMU orientation check</span>
@@ -452,7 +562,7 @@ esc.writeMicroseconds(pulse);</code></pre>
                 aria-label="Moving transmitter sticks while the receiver-channel bars respond in the configurator"
                 controls=""
                 data-has-audio=""
-                data-poster="../assets/img/drone-graded-radio-1280.webp"
+                data-poster="../assets/img/drone-radio-check-1280.webp"
                 data-study-video=""
                 height="720"
                 loop=""
@@ -469,10 +579,8 @@ esc.writeMicroseconds(pulse);</code></pre>
               </figcaption>
             </figure>
             <p>
-              The flight controller sits between those inputs and the ESCs. It compares the
-              requested motion with its sensor estimate and changes the motor commands to reduce the
-              error. The radio tells it what I want the drone to do, while the IMU provides feedback
-              about how the drone is actually moving.
+              Checking IMU orientation and transmitter channel response independently ruled out
+              reversed axes or unmapped channels before powering the installed motors.
             </p>
           </section>
           <section id="wiring">
@@ -489,10 +597,10 @@ esc.writeMicroseconds(pulse);</code></pre>
                 height="720"
                 loading="lazy"
                 sizes="(max-width:900px) 100vw, 65vw"
-                src="../assets/img/drone-graded-wires-1280.webp"
+                src="../assets/img/drone-wire-extensions-1280.webp"
                 srcset="
-                  ../assets/img/drone-graded-wires-800.webp   800w,
-                  ../assets/img/drone-graded-wires-1280.webp 1280w
+                  ../assets/img/drone-wire-extensions-800.webp   800w,
+                  ../assets/img/drone-wire-extensions-1280.webp 1280w
                 "
                 width="1280"
               />
@@ -520,10 +628,10 @@ esc.writeMicroseconds(pulse);</code></pre>
                 height="720"
                 loading="lazy"
                 sizes="(max-width:900px) 100vw, 65vw"
-                src="../assets/img/drone-graded-integrated-1280.webp"
+                src="../assets/img/drone-integrated-v1-1280.webp"
                 srcset="
-                  ../assets/img/drone-graded-integrated-800.webp   800w,
-                  ../assets/img/drone-graded-integrated-1280.webp 1280w
+                  ../assets/img/drone-integrated-v1-800.webp   800w,
+                  ../assets/img/drone-integrated-v1-1280.webp 1280w
                 "
                 width="1280"
               />
@@ -532,63 +640,64 @@ esc.writeMicroseconds(pulse);</code></pre>
                 <span class="fig-desc">Assembled frame with distribution wiring, Afro SLIM ESCs and extended motor connections exposed.</span>
               </figcaption>
             </figure>
+            <div class="figure-grid">
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="Top-down view of Drone V1 on the workbench with the top fiberglass plate lifted to expose the CoreWing F405 flight controller, 2200 mAh 3S LiPo battery and Afro SLIM ESCs."
+                    data-zoom=""
+                    decoding="async"
+                    height="1600"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 35vw"
+                    src="../assets/img/drone-v1-electronics-800.webp"
+                    srcset="
+                      ../assets/img/drone-v1-electronics-800.webp   800w,
+                      ../assets/img/drone-v1-electronics-1600.webp 1319w
+                    "
+                    width="1319"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">V1 center bay and flight controller</span>
+                  <span class="fig-desc">CoreWing F405 board, 2200 mAh 3S LiPo battery, Afro SLIM ESCs and receiver wiring on the extended frame.</span>
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__media">
+                  <img
+                    alt="Assembled Drone V1 sitting on white landing skids with top plate mounted, receiver strapped on top and XT60 battery lead ready."
+                    data-zoom=""
+                    decoding="async"
+                    height="2133"
+                    loading="lazy"
+                    sizes="(max-width:900px) 100vw, 35vw"
+                    src="../assets/img/drone-v1-800.webp"
+                    srcset="
+                      ../assets/img/drone-v1-800.webp   800w,
+                      ../assets/img/drone-v1-1600.webp 1600w
+                    "
+                    width="1600"
+                  />
+                </div>
+                <figcaption>
+                  <span class="fig-title">Assembled Drone V1 on skids</span>
+                  <span class="fig-desc">Top plate closed with the receiver strapped on top and extended motor leads zip-tied along the arms.</span>
+                </figcaption>
+              </figure>
+            </div>
             <p>
-              I used an incandescent bulb in series for the first electronics power-up. Its filament
-              can limit current and indicate a high-current fault, although a dark bulb alone can't
-              confirm every connection. This was a check on the electronics before running the
-              motors under load.
-            </p>
-          </section>
-          <section id="flight">
-            <h2>From the bench to flight attempts</h2>
-            <p>
-              After checking the parts separately, I tested the assembled motor outputs through the
-              configurator with the propellers removed. This time the flight controller was
-              commanding the installed motors, rather than an Arduino commanding one ESC.
-            </p>
-            <p>
-              The first lift-offs were unstable. I recorded repeated attempts, adjustments and
-              damaged propellers before the later flights. My notes don't link every attempt to its
-              PID values and configuration, so I can't attribute each improvement to one setting
-              change.
-            </p>
-            <p>
-              The receiver connection also became unreliable under vibration. Securing it helped
-              with that connection, but the frame was still flexing. I needed to deal with the
-              mounting and structure as well as the controller gains.
-            </p>
-            <figure class="figure">
-              <video
-                aria-label="V1 flying outdoors"
-                controls=""
-                data-poster="../assets/video/drone-flight-poster.webp"
-                data-study-video=""
-                height="1080"
-                loop=""
-                muted=""
-                playsinline=""
-                preload="none"
-                width="1920"
-              >
-                <source src="../assets/video/drone-flight.mp4" type="video/mp4" />
-              </video>
-              <figcaption>
-                <span class="fig-title">V1 outdoor manual flight</span>
-                <span class="fig-desc">Flight test after the bench checks and tuning sessions.</span>
-              </figcaption>
-            </figure>
-            <p>
-              I eventually flew V1 manually to about 25 m, based on a visual estimate. Reliable
-              self-leveling was still unresolved.
+              I used an incandescent bulb in series for the first electronics power-up to limit
+              current in case of a short before running the motors under load.
             </p>
           </section>
           <section id="level">
-            <h2>Investigating the frame and mounting problems</h2>
+            <h2>Early V1 frame and mounting problems</h2>
             <p>
-              The two-frame construction flexed easily. Moving an arm near the motor showed how much
-              the joined structure could move, even without the motors running. The mixed materials
-              and two-screw joints had solved the packaging problem without giving me a consistently
-              stiff frame.
+              Earlier in V1 testing, before later tuning sessions settled flight behavior, the
+              two-frame construction flexed easily and made self-leveling unreliable. Moving an arm
+              near the motor showed how much the mixed fiberglass and carbon-fiber two-screw joint
+              could deflect even with the motors off.
             </p>
             <figure class="figure">
               <video
@@ -612,26 +721,10 @@ esc.writeMicroseconds(pulse);</code></pre>
               </figcaption>
             </figure>
             <p>
-              The flight controller was also a little off center. I couldn't secure it well with
-              tape and ended up using zip ties, which gave frame vibration a more direct path into
-              the board. The motors and flexible arms could then disturb the sensors as well as move
-              the drone.
-            </p>
-            <p>
-              The gyroscope measures angular rate, while the accelerometer measures specific force.
-              In self-leveling modes, the controller uses an attitude estimate that includes the
-              gravity direction inferred from the accelerometer. Vibration and frame movement can
-              disturb that estimate, making it harder to tell a mounting problem from a tuning
-              problem.
-            </p>
-            <p>
-              The controller was still stabilizing the drone in manual flight. I was making the
-              leveling corrections through the sticks, rather than relying on the self-leveling mode
-              to return the drone to level.
-            </p>
-            <p>
-              Vibration and the flexible frame are possible causes of the leveling problems. I still
-              need a controlled comparison to separate their effects from the controller settings.
+              The flight controller was also slightly off center and held with zip ties after tape
+              wouldn't hold, giving frame vibration a direct path into the accelerometer used for
+              attitude estimation. Even after later PID tuning stabilized V1, removing the flexible
+              arm joints and crowded wiring remained the clear reason to redesign the frame.
             </p>
           </section>
           <section id="v2">
@@ -686,27 +779,28 @@ esc.writeMicroseconds(pulse);</code></pre>
             </div>
             <figure class="figure">
               <img
-                alt="Drone V2 on a workbench: black printed frame, orange propellers and the radio transmitter beside it."
+                alt="Hand holding the newly printed black PLA V2 quadcopter frame with an internal ribbed center bay."
                 data-zoom=""
                 decoding="async"
-                height="1200"
+                height="2000"
                 loading="lazy"
                 sizes="(max-width: 900px) 100vw, 60vw"
-                src="../assets/img/drone-v2-1600.webp"
+                src="../assets/img/drone-v2-frame-1600.webp"
                 srcset="
-                  ../assets/img/drone-v2-800.webp   800w,
-                  ../assets/img/drone-v2-1600.webp 1600w
+                  ../assets/img/drone-v2-frame-800.webp   800w,
+                  ../assets/img/drone-v2-frame-1600.webp 1500w
                 "
-                width="1600"
+                width="1500"
               />
               <figcaption>
-                <span class="fig-title">Assembled Drone V2</span>
-                <span class="fig-desc">Printed PLA frame with orange propellers beside the radio transmitter.</span>
+                <span class="fig-title">Printed Drone V2 PLA frame</span>
+                <span class="fig-desc">One-piece printed frame designed around the salvaged motors, ESCs and flight controller.</span>
               </figcaption>
             </figure>
             <p>
-              The frame and electronics are assembled. Next I need to check self-leveling, then add
-              GPS and a compass for position holding.
+              The V2 frame and salvaged electronics are assembled. Next I need to run flight tests
+              on the new PLA frame to check whether the stiffer structure and cleaner mounting
+              improve handling compared to V1, then add GPS and a compass for position holding.
             </p>
             <p>
               For the next tests, I want to record the propeller configuration, firmware settings

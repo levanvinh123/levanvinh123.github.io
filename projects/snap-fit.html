@@ -28,9 +28,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="../assets/css/site.css?v=59b4b6b8" />
+    <link rel="stylesheet" href="../assets/css/site.css?v=c5b6962a" />
     <link rel="stylesheet" href="../assets/css/project.css?v=befc8603" />
-    <script src="../assets/js/site.js?v=9f99b2e3" defer></script>
+    <script src="../assets/js/site.js?v=1cb88030" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -40,6 +40,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
+            <a href="../brief.html">Brief Portfolio</a>
             <a href="../index.html#lv-battery">Current Projects</a>
             <a href="../index.html#projects">More Projects</a>
             <a href="../index.html#about">About</a>
@@ -92,25 +93,11 @@
           <p class="mono">For the LV battery mount</p>
           <h1>Snap-Fit Joint Study</h1>
           <p class="project-hero__lead">
-            A cantilever snap-fit study for the removable LV battery mount, using printed prototypes
-            and beam theory to compare how the hooks engage and release.
+            A cantilever snap-fit study for the removable LV battery mount, where I designed and
+            printed eight PLA variants and used beam theory to compare clearance, hook shape, arm
+            thickness and taper. Engagement, flex and failures are documented, while release force
+            and breaking load have not been measured yet.
           </p>
-          <dl class="project-overview" aria-label="Project overview">
-            <div>
-              <dt>My part</dt>
-              <dd>
-                Designed and printed eight PLA variants, then compared clearance, hook shape,
-                thickness and taper.
-              </dd>
-            </div>
-            <div>
-              <dt>Result so far</dt>
-              <dd>
-                Documented engagement, flex and failures. Release force and breaking load have not
-                yet been measured.
-              </dd>
-            </div>
-          </dl>
           <a class="project-hero__notes" href="#project-notes">
             Read the tests and calculations <span aria-hidden="true">↓</span>
           </a>
@@ -174,6 +161,74 @@
               the mating edge through its undercut. The middle locating feature keeps the two plates
               aligned.
             </p>
+            <h3>All eight iterations at a glance</h3>
+            <p>
+              Tests 4–7 share the same baseline geometry (60 × 55 mm envelope, 5 mm out-of-plane
+              width, 35 mm straight shank before fillets, 11 mm hook-face overhang and 30 × 15 mm
+              center opening) so changes isolate arm thickness and taper.
+            </p>
+            <div class="table-scroll" role="region" aria-label="Summary of eight snap-fit tests" tabindex="0">
+              <table class="engineering-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Test</th>
+                    <th scope="col">What changed</th>
+                    <th scope="col">Observed</th>
+                    <th scope="col">Next decision</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><a href="#test-01">Test 1</a></th>
+                    <td>Initial pair with zero clearance</td>
+                    <td>Locked tight and broke on separation</td>
+                    <td>Add mating clearance before testing hooks</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-02">Test 2</a></th>
+                    <td>2.5 mm arms, 6 mm width, thin root plate</td>
+                    <td>Supporting plate cracked around roots</td>
+                    <td>Thicken root support and revise hook shape</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-03">Test 3</a></th>
+                    <td>2.5 mm arms, pull-to-release hook faces</td>
+                    <td>Held plates and released on firm pull</td>
+                    <td>Smooth transitions and tune hook angle</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-04">Test 4</a></th>
+                    <td>2.5 mm arms, smoothed transitions and angle</td>
+                    <td>Consistent engagement and release</td>
+                    <td>Use profile as baseline to vary arm thickness</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-05">Test 5</a></th>
+                    <td>3.5 mm arms (locating-feature clearance error)</td>
+                    <td>Center interference masked arm bending force</td>
+                    <td>Fix center clearance before comparing thickness</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-06">Test 6</a></th>
+                    <td>2.5 mm arms with corrected clearance</td>
+                    <td>Clean engagement, visible arm flex</td>
+                    <td>Test tapered arm to strengthen root</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-07">Test 7</a></th>
+                    <td>Tapered 4.5 mm root to 2.5 mm tip</td>
+                    <td>Spreads bending along arm without stiff tip</td>
+                    <td>Compare against constant 4.5 mm reference</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-08">Test 8</a></th>
+                    <td>Constant 4.5 mm arms</td>
+                    <td>Much stiffer feel and louder snap-back</td>
+                    <td>Measure release/break loads with a force scale</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
           <section id="principles">
             <h2>The cantilever beam relationship</h2>

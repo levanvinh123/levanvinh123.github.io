@@ -29,9 +29,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link href="../assets/css/site.css?v=59b4b6b8" rel="stylesheet" />
+    <link href="../assets/css/site.css?v=c5b6962a" rel="stylesheet" />
     <link href="../assets/css/project.css?v=befc8603" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=9f99b2e3"></script>
+    <script defer="" src="../assets/js/site.js?v=1cb88030"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -41,6 +41,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
+            <a href="../brief.html">Brief Portfolio</a>
             <a href="../index.html#lv-battery">Current Projects</a>
             <a href="../index.html#projects">More Projects</a>
             <a href="../index.html#about">About</a>
@@ -92,24 +93,11 @@
           <p class="mono">Personal project and build notes</p>
           <h1>IR Fan Remote</h1>
           <p class="project-hero__lead">
-            A breadboard remote built by recording my fan's IR commands, replaying them from an
-            Arduino Nano and selecting functions with a joystick.
+            A breadboard remote built by recording my fan's IR commands, replaying the raw timings
+            from an Arduino Nano and mapping fan functions to a joystick. It controlled the fan
+            across about 6 m, though its narrow IR LED requires tighter aiming than the original
+            remote.
           </p>
-          <dl class="project-overview" aria-label="Project overview">
-            <div>
-              <dt>My part</dt>
-              <dd>
-                Captured commands from the original remote, replayed the timings and mapped fan
-                functions to the joystick.
-              </dd>
-            </div>
-            <div>
-              <dt>Result so far</dt>
-              <dd>
-                Controlled the fan across about 6 m from the breadboard remote.
-              </dd>
-            </div>
-          </dl>
           <a class="project-hero__notes" href="#project-notes">
             Read the build notes <span aria-hidden="true">↓</span>
           </a>
@@ -336,8 +324,10 @@ bool hasSentDown = false;</code></pre>
           <section id="results">
             <h2>Result</h2>
             <p>
-              The breadboard remote controlled the fan across my room, about 6 m, when pointed at
-              the fan's receiver.
+              The breadboard remote controlled the fan across my room, about 6 m, when pointed
+              directly at the fan's receiver. The main downside compared to the stock remote is
+              aiming: the inexpensive IR LED emits a tighter beam, so being slightly off-axis drops
+              commands that the original remote still lands.
             </p>
             <figure class="figure">
               <video

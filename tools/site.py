@@ -46,8 +46,16 @@ def for_project_page(block: str) -> str:
     block = block.replace(" site-header--over-hero", "")
     block = block.replace('href="./"', 'href="../index.html"')
     block = block.replace('href="index.html"', 'href="../index.html"')
+    block = block.replace('href="brief.html"', 'href="../brief.html"')
     block = block.replace('href="#', 'href="../index.html#')
     return re.sub(r'(href|src)="assets/', r'\1="../assets/', block)
+
+
+def for_root_subpage(block: str) -> str:
+    """Rewrite a block of index.html for a sibling page at the repo root (e.g. brief.html)."""
+    block = block.replace(" site-header--over-hero", "")
+    block = block.replace('href="#', 'href="index.html#')
+    return block
 
 
 def project_order(index: str) -> list[str]:
@@ -84,7 +92,12 @@ def stamp() -> None:
     import hashlib
 
     root = INDEX.parent
-    pages = [INDEX, root / "tools" / "project_template.html", *sorted(PROJECTS.glob("*.html"))]
+    pages = [
+        INDEX,
+        root / "brief.html",
+        root / "tools" / "project_template.html",
+        *sorted(PROJECTS.glob("*.html")),
+    ]
     for path in pages:
         if not path.exists():
             continue
@@ -121,6 +134,19 @@ def sync() -> None:
         if page != read(path):
             write(path, page)
             print(f"updated  projects/{slug}.html")
+
+    brief_path = ROOT / "brief.html"
+    if brief_path.exists():
+        root_shared = {name: for_root_subpage(rx.search(index).group(0)) for name, rx in BLOCKS.items()}
+        root_shared["header"] = root_shared["header"].replace(
+            '<a href="brief.html">', '<a href="brief.html" aria-current="page">'
+        )
+        brief_page = read(brief_path)
+        for name, rx in BLOCKS.items():
+            brief_page = rx.sub(lambda _m, n=name: root_shared[n], brief_page, count=1)
+        if brief_page != read(brief_path):
+            write(brief_path, brief_page)
+            print("updated  brief.html")
     unlinked = sorted(p.stem for p in PROJECTS.glob("*.html") if p.stem not in order)
     if unlinked:
         print("not linked from index.html (left alone):", ", ".join(unlinked))

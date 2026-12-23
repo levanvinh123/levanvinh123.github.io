@@ -28,10 +28,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="../assets/css/site.css?v=59b4b6b8" />
+    <link rel="stylesheet" href="../assets/css/site.css?v=c5b6962a" />
     <link rel="stylesheet" href="../assets/css/project.css?v=befc8603" />
     <link rel="stylesheet" href="../assets/css/lv-battery.css?v=1240c6ad" />
-    <script src="../assets/js/site.js?v=9f99b2e3" defer></script>
+    <script src="../assets/js/site.js?v=1cb88030" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -41,6 +41,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
+            <a href="../brief.html">Brief Portfolio</a>
             <a href="../index.html#lv-battery">Current Projects</a>
             <a href="../index.html#projects">More Projects</a>
             <a href="../index.html#about">About</a>
@@ -101,24 +102,12 @@
           </p>
           <h1>Low-voltage battery pack</h1>
           <p class="project-hero__lead">
-            I'm designing a replacement for the car's 22 Wh Milwaukee tool pack, with more reserve
-            when the DC-DC supply is unavailable and a serviceable enclosure and mount.
+            I'm designing a 162 Wh 3S3P replacement (~7.4× the capacity) for our Formula SAE car's
+            22 Wh Milwaukee tool pack, including the gasketed enclosure, removable mount and
+            two-sided 1 oz Altium fuse board. Redesigning the board cut the five-board quote from
+            $36.20 to $2.00 and lowered simulated peak temperature rise by 20%. Enclosure
+            prototypes are printed, with pack assembly and electrical testing pending.
           </p>
-          <dl class="project-overview" aria-label="Project overview">
-            <div>
-              <dt>My part</dt>
-              <dd>
-                Pack sizing, fuse-board layout in Altium, enclosure and removable chassis mount.
-              </dd>
-            </div>
-            <div>
-              <dt>Result so far</dt>
-              <dd>
-                Target capacity is about 7.4× the old pack's. Prototypes printed, with pack assembly
-                and electrical validation pending.
-              </dd>
-            </div>
-          </dl>
           <a class="project-hero__notes" href="#project-notes">
             Read the design notes <span aria-hidden="true">↓</span>
           </a>
@@ -166,10 +155,32 @@
             <h2>Replacing the 22 Wh Milwaukee pack</h2>
             <p>
               The car previously used a 22 Wh Milwaukee power-tool battery. Its capacity was
-              limited, and handling it in the car wasn't reliable enough for what we needed. I
-              started by designing a replacement LV battery that would be easier to handle and
-              better suited to the car.
+              limited, and handling it in the car wasn't reliable enough for what we needed. The
+              current 3S3P Samsung 50S design raises stored energy to about 162 Wh inside a
+              gasketed enclosure with a quick-release mount and a two-sided 1 oz Altium fuse board
+              that cuts the five-board quote from $36.20 to $2.00 while lowering simulated 20 A
+              peak temperature rise by 20%.
             </p>
+            <figure class="figure lv-cad-view">
+              <img
+                alt="Current CAD render of the 3S3P low-voltage battery pack: black enclosure with orange lid flange, fuse board above the cells and side chassis mount."
+                data-zoom=""
+                decoding="async"
+                height="742"
+                loading="lazy"
+                sizes="(max-width:900px) 100vw, 65vw"
+                src="../assets/img/lv-battery-v8-1600.webp"
+                srcset="
+                  ../assets/img/lv-battery-v8-800.webp   800w,
+                  ../assets/img/lv-battery-v8-1600.webp 1600w
+                "
+                width="887"
+              />
+              <figcaption>
+                <span class="fig-title">Current 3S3P battery pack assembly</span>
+                <span class="fig-desc">SolidWorks assembly showing the enclosure, lid flange, fuse board and removable side mount before full electrical integration.</span>
+              </figcaption>
+            </figure>
             <p>
               The need for more capacity came from the team's DC-DC converter not working reliably.
               It normally steps down power from the high-voltage traction battery for the
@@ -382,7 +393,7 @@
               than the initial 102×104×86 mm concept. That comparison is between those two earlier
               layouts. The later 21700 pack and its mount have different dimensions.
             </p>
-            <h3>Two-sided 1 oz fuse board and thermal simulation</h3>
+            <h3>Why the two-sided 1 oz board ran cooler and cost less</h3>
             <p>
               To scale the board down from 2 oz to 1 oz copper and cut cost, since JLCPCB was
               charging nearly $40 ($36.20 before shipping) for five 2 oz boards compared to $2.00 for
@@ -483,10 +494,11 @@
             </p>
             <h3>Checking it inside the sealed pack with Ansys</h3>
             <p>
-              After the redesign, I wanted to see how hot the fuse board runs inside the sealed
-              battery pack rather than in open air. Because the enclosure is sealed against water,
-              there is no forced airflow inside, and because the pack hangs under the LV box and
-              mounting plate, the board stands upright with warm air rising along its 81 mm height.
+              After the redesign, I wanted to see how hot the fuse board runs inside the enclosed
+              battery pack rather than in open air. Because the enclosure is modeled as a sealed
+              case for the intended rain-test protection, there is no forced airflow inside, and
+              because the pack hangs under the LV box and mounting plate, the board stands upright
+              with warm air rising along its 81 mm height.
             </p>
             <p>
               I built the full assembly in Ansys, combining the SolidWorks case, nine cells, cell
@@ -676,11 +688,20 @@
                     </td>
                   </tr>
                   <tr>
-                    <th scope="row">Fuse-board copper</th>
-                    <td>2 oz copper, about 70 µm on each side</td>
+                    <th scope="row">Earlier fuse-board copper</th>
+                    <td>2 oz copper, about 70 µm per side (earlier revision)</td>
                     <td>
-                      More copper section for the current paths. This is copper thickness, not the
-                      total PCB thickness.
+                      Initial single-sided routing choice for current capacity before the board
+                      cost quote pushed a redesign. This is copper thickness, not total PCB
+                      thickness.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Current fuse-board copper</th>
+                    <td>1 oz copper on both sides (~35 µm each), 4,368 mm² total with 97 vias</td>
+                    <td>
+                      Cut the five-board JLCPCB quote from $36.20 to $2.00 while lowering simulated
+                      20 A peak temperature rise by about 20%.
                     </td>
                   </tr>
                 </tbody>
@@ -693,10 +714,11 @@
               needed enough cross-section to carry the load with less heat and voltage drop.
             </p>
             <p>
-              The Altium stack lists 2.7559 mil of copper on the top and bottom layers, about 70 µm
-              each, matching the 2 oz choice in the presentation. Trace width, length, pads and
-              joints also affect the current path, and I still need to check the completed board's
-              temperature rise under load.
+              The earlier 2 oz Altium stack listed 2.7559 mil of copper on the top and bottom
+              layers (about 70 µm each). The current revision uses standard 1 oz copper (~35 µm)
+              shared across both sides through 97 vias. Trace width, length, pads and solder joints
+              all affect the real current path, and the completed board's temperature rise still
+              needs physical measurement under load.
             </p>
           </section>
           <section id="enclosure">
@@ -980,9 +1002,9 @@
         <span class="label">← Previous</span>
         <strong>Novel Scraping & Offline Reader</strong>
       </a>
-      <a href="battery-charger.html">
+      <a href="cone-calorimeter.html">
         <span class="label">Next →</span>
-        <strong>2–5S Smart Li-ion Charger</strong>
+        <strong>Cone calorimetry and smoke characterization</strong>
       </a>
     </nav>
     </main>

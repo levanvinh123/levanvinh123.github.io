@@ -29,9 +29,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link href="../assets/css/site.css?v=59b4b6b8" rel="stylesheet" />
+    <link href="../assets/css/site.css?v=c5b6962a" rel="stylesheet" />
     <link href="../assets/css/project.css?v=befc8603" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=9f99b2e3"></script>
+    <script defer="" src="../assets/js/site.js?v=1cb88030"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -41,6 +41,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
+            <a href="../brief.html">Brief Portfolio</a>
             <a href="../index.html#lv-battery">Current Projects</a>
             <a href="../index.html#projects">More Projects</a>
             <a href="../index.html#about">About</a>
@@ -92,25 +93,10 @@
           <p class="mono">Personal project and build notes</p>
           <h1>Novel Scraping & Offline Reader</h1>
           <p class="project-hero__lead">
-            I made Python scripts that collect chapter text and bundle it into one HTML file I can
-            read on my phone.
+            Python scrapers and a single-file offline HTML reader built for my phone, keeping a
+            searchable chapter list, saved chapter position and display controls in one standalone
+            file with a sample-text demo online.
           </p>
-          <dl class="project-overview" aria-label="Project overview">
-            <div>
-              <dt>My part</dt>
-              <dd>
-                Text extraction, chapter parsing and a browser reader with saved settings and a
-                chapter list.
-              </dd>
-            </div>
-            <div>
-              <dt>Result so far</dt>
-              <dd>
-                2,664 chapters scraped (2,842,187 words, 15.4 MB of UTF-8 text) and packed into a
-                single 15.2 MB offline HTML reader for my phone, with a sample-text demo online.
-              </dd>
-            </div>
-          </dl>
           <a class="project-hero__notes" href="#project-notes">
             Read the code and notes <span aria-hidden="true">↓</span>
           </a>
@@ -150,17 +136,15 @@
           <section id="purpose">
             <h2>An offline reader for my phone</h2>
             <p>
-              I read novels online and wanted a more convenient way to keep the chapters together
-              and read them on my phone. I made a few Python scripts to collect the text, turn it
-              into chapters and bundle it into a single HTML reader. On the full run, the pipeline
-              pulled 2,664 chapters (2,842,187 words, 15.4 MB of raw UTF-8 text) and compiled them
-              into one 15.2 MB standalone HTML file that opens directly in a phone browser with no
-              server or internet connection needed.
+              The browser file opens directly on my phone with no server or internet connection: one
+              chapter at a time, a searchable chapter list, saved current chapter and display
+              controls (font, text size, reading width and spacing). On the full personal run, my
+              Python pipeline collected <strong>2,664 chapters</strong> (2,842,187 words, 15.4 MB
+              of UTF-8 text) and bundled them into one <strong>15.2 MB</strong> HTML file.
             </p>
             <p>
-              I wanted to open the result on my phone without running Python or going back through
-              each webpage. The HTML file keeps the text, chapter list and reading controls
-              together. The demo below uses sample text in the same interface.
+              The demo below uses sample text in the same interface so the reader works online
+              without publishing third-party book text.
             </p>
             <p><a class="button" href="../demos/offline-reader.html">Open the reader demo →</a></p>
             <figure class="figure">
