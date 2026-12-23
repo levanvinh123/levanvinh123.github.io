@@ -6,16 +6,16 @@
     <title>Brief Portfolio · Vinh Le</title>
     <meta
       name="description"
-      content="All of Vinh Le's engineering projects packed onto one page with each project's main video or image and links to full build notes."
+      content="Brief engineering portfolio of Vinh Le: a tight 50/50 chronological timeline of revisions and hardware comparisons across LV battery, Quadcopter drone, Smart Li-ion charger, Vehicle simulation and LabVIEW calorimeter."
     />
     <meta property="og:title" content="Brief Portfolio · Vinh Le" />
     <meta
       property="og:description"
-      content="One-page visual overview of Vinh Le's mechanical design, electronics, research and software projects."
+      content="Visual engineering portfolio of Vinh Le tracking design iterations, before-and-after hardware comparisons and results."
     />
     <meta
       property="og:image"
-      content="https://levanvinh123.github.io/assets/img/shop-welding-1600.webp"
+      content="https://levanvinh123.github.io/assets/img/lv-battery-v8-1600.webp"
     />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#06080f" />
@@ -33,9 +33,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="assets/css/site.css?v=c5b6962a" />
-    <link rel="stylesheet" href="assets/css/brief.css?v=cccd0327" />
-    <script src="assets/js/site.js?v=17a1894a" defer></script>
+    <link rel="stylesheet" href="assets/css/site.css?v=831eabbb" />
+    <link rel="stylesheet" href="assets/css/brief.css?v=f4e8db41" />
+    <script src="assets/js/site.js?v=5102c71d" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -92,343 +92,1048 @@
     </header>
 
     <main id="main">
-      <section class="brief-hero" aria-labelledby="brief-title">
-        <div class="wrap brief-hero__inner">
-          <a class="brief-hero__back mono" href="index.html">← Back to full portfolio</a>
-          <div class="brief-hero__row">
-            <div class="brief-hero__copy">
-              <h1 id="brief-title">Brief Portfolio</h1>
-              <p class="brief-hero__lead">
-                Mechanical engineering student at Iowa State (Honors Program, May 2029). All 13
-                projects on one page for quick review. Click any image or video to zoom, or open a
-                project for full notes.
-              </p>
+      <nav class="rail" aria-label="Brief sections">
+        <ol>
+          <li>
+            <a href="#pf-lv"><span class="mono">01</span>LV battery</a>
+          </li>
+          <li>
+            <a href="#pf-drone"><span class="mono">02</span>Quadcopter</a>
+          </li>
+          <li>
+            <a href="#pf-charger"><span class="mono">03</span>Smart charger</a>
+          </li>
+          <li>
+            <a href="#pf-sim"><span class="mono">04</span>Vehicle simulation</a>
+          </li>
+          <li>
+            <a href="#pf-lab"><span class="mono">05</span>Lab research</a>
+          </li>
+          <li>
+            <a href="#pf-more"><span class="mono">06</span>More builds</a>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- 5 Major Projects: LV Battery -> Drone -> Charger -> Simulation -> Laboratory -->
+      <section class="sq-projects" aria-label="Major engineering projects">
+        <div class="wrap">
+          <!-- =================================================================
+               1. LOW-VOLTAGE BATTERY PACK
+               ================================================================= -->
+          <article class="sq-project" id="pf-lv">
+            <header class="sq-project__head">
+              <div class="sq-project__title-group">
+                <h1 class="sq-project__title">
+                  <a href="projects/lv-battery.html">Low-Voltage Battery Pack</a>
+                </h1>
+                <p class="sq-project__sub">
+                  <img
+                    class="sq-project__logo"
+                    src="assets/icons/isu-formula-sae.jpg"
+                    width="24"
+                    height="24"
+                    alt=""
+                  />
+                  <span>Iowa State Formula SAE</span>
+                </p>
+                <ul class="sq-tools" aria-label="Skills and software">
+                  <li class="sq-tool">
+                    <img src="assets/icons/solidworks.svg" width="17" height="17" alt="" />SolidWorks
+                  </li>
+                  <li class="sq-tool">
+                    <img src="assets/icons/altiumdesigner.svg" width="17" height="17" alt="" />Altium
+                    Designer
+                  </li>
+                  <li class="sq-tool">
+                    <img src="assets/icons/ansys.svg" width="17" height="17" alt="" />Ansys Icepak
+                  </li>
+                  <li class="sq-tool sq-tool--skill">3D Printing</li>
+                  <li class="sq-tool sq-tool--skill">Snap-Fit &amp; Thermal Design</li>
+                </ul>
+              </div>
+              <a class="sq-cta" href="projects/lv-battery.html"
+                >Full build notes <span aria-hidden="true">→</span></a
+              >
+            </header>
+
+            <!-- Beat 1: Words Left / V1 vs Current Pack CAD Right -->
+            <div class="sq-beat">
+              <div class="sq-beat__copy">
+                <h3>Replacing a 22 Wh tool battery with a sealed 162 Wh pack</h3>
+                <p>
+                  Our car ran on a small 22 Wh Milwaukee pack with limited runtime. Moving from my
+                  early V1 cell-block layout to the current 3S3P pack (7.4× capacity) added a
+                  flame-retardant TPU-gasketed lid flange and a quick-release slide mount on the
+                  frame.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair">
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--cad sq-frame--contain">
+                      <img
+                        src="assets/img/lv-battery-v1-800.webp"
+                        srcset="assets/img/lv-battery-v1-800.webp 800w, assets/img/lv-battery-v1-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="472"
+                        loading="eager"
+                        decoding="async"
+                        data-zoom
+                        alt="Early V1 SolidWorks layout of the 3S3P battery enclosure."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">V1 open-block SolidWorks layout</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--cad sq-frame--contain">
+                      <img
+                        src="assets/img/lv-battery-v8-800.webp"
+                        srcset="assets/img/lv-battery-v8-800.webp 800w, assets/img/lv-battery-v8-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="669"
+                        loading="eager"
+                        decoding="async"
+                        data-zoom
+                        alt="Current SolidWorks render of the 3S3P low-voltage battery pack enclosure, orange lid flange, fuse board and side mount."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Sealed 3S3P case and slide mount</figcaption>
+                  </figure>
+                </div>
+              </div>
             </div>
-            <div class="brief-hero__actions">
-              <a class="button" href="index.html">Full portfolio</a>
-              <a class="button button--ghost" href="assets/VinhLe-Resume.pdf">Resume (PDF)</a>
+
+            <!-- Beat 2: Cantilever Snap-Hook Study + Mounted Application Left / Words Right -->
+            <div class="sq-beat sq-beat--flip">
+              <div class="sq-beat__copy">
+                <h3>Testing eight cantilever snap hooks and applying the latch</h3>
+                <p>
+                  To avoid cracked clips and guesswork clearances, I printed eight PLA cantilever
+                  hook variants (2.5 to 4.5 mm and tapered arms) against beam theory and integrated
+                  the tuned latch directly into the slide-in battery pack mount.
+                </p>
+                <a class="sq-inline-link" href="projects/snap-fit.html"
+                  >Read the 8-variant snap-fit study <span aria-hidden="true">→</span></a
+                >
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair sq-pair--wide-43">
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <img
+                        src="assets/img/snapfit-eight-tests-800.webp"
+                        srcset="assets/img/snapfit-eight-tests-800.webp 800w, assets/img/snapfit-eight-tests-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 28vw"
+                        width="800"
+                        height="600"
+                        loading="eager"
+                        decoding="async"
+                        data-zoom
+                        alt="Eight printed PLA cantilever snap-fit test variants labeled Tests 1 through 8."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Eight PLA hook prints (Tests 1 to 8)</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--cad sq-frame--cad-tight">
+                      <img
+                        src="assets/img/snapfit-cad-07-800.webp"
+                        srcset="assets/img/snapfit-cad-07-800.webp 800w, assets/img/snapfit-cad-07-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 18vw"
+                        width="800"
+                        height="600"
+                        loading="eager"
+                        decoding="async"
+                        data-zoom
+                        alt="SolidWorks CAD model of the Test 7 tapered cantilever snap-fit variant (4.5 mm root to 2.5 mm tip)."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Test 7 CAD (4.5 to 2.5 mm)</figcaption>
+                  </figure>
+                </div>
+                <div class="sq-pair sq-pair--portrait">
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <img
+                        src="assets/img/lv-prototype-mounted-800.webp"
+                        srcset="assets/img/lv-prototype-mounted-800.webp 800w, assets/img/lv-prototype-mounted-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="600"
+                        height="800"
+                        loading="eager"
+                        decoding="async"
+                        data-zoom
+                        alt="Revised 3D-printed low-voltage battery enclosure prototype fitted onto the vehicle frame mount with the cantilever snap-fit latch."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Printed pack seated in frame mount</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <img
+                        src="assets/img/lv-prototype-mount-side-800.webp"
+                        srcset="assets/img/lv-prototype-mount-side-800.webp 800w, assets/img/lv-prototype-mount-side-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="600"
+                        height="800"
+                        loading="eager"
+                        decoding="async"
+                        data-zoom
+                        alt="Close underside view showing the slide-in battery enclosure engaged with the cantilever snap-fit latch."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Cantilever latch engagement under pack</figcaption>
+                  </figure>
+                </div>
+              </div>
             </div>
-          </div>
+
+            <!-- Beat 3: Words Left / Before vs After Fuse Board Right -->
+            <div class="sq-beat">
+              <div class="sq-beat__copy">
+                <h3>Redesigning the fuse PCB from 2 oz to 1 oz two-sided copper</h3>
+                <p>
+                  The first 2 oz fuse board quoted at $36.20 for five boards. Routing top and bottom
+                  1 oz copper stitched with 97 vias gave 3.3× more copper area while bringing the
+                  quote down to $2.00 per five boards at standard fabrication cost, ready for pack
+                  assembly next.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair sq-pair--tall">
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/lv-fuse-board-800.webp"
+                        srcset="assets/img/lv-fuse-board-800.webp 800w, assets/img/lv-fuse-board-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="472"
+                        height="802"
+                        loading="eager"
+                        decoding="async"
+                        data-zoom
+                        alt="First-revision 2 oz Altium fuse board layout."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Before: 2 oz 1-layer ($36.20 / 5)</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/lv-fuse-v2-3d-800.webp"
+                        srcset="assets/img/lv-fuse-v2-3d-800.webp 800w, assets/img/lv-fuse-v2-3d-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="475"
+                        height="948"
+                        loading="eager"
+                        decoding="async"
+                        data-zoom
+                        alt="Revised two-sided 1 oz Altium fuse board with nine 15 A fuses and 97 vias."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">After: 1 oz 2-layer + 97 vias ($2.00 / 5)</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <!-- Beat 4: Expanded Ansys Icepak Simulation Suite Left / Words Right -->
+            <div class="sq-beat sq-beat--flip">
+              <div class="sq-beat__copy">
+                <h3>20% lower simulated rise and full Ansys Icepak thermal verification</h3>
+                <p>
+                  Under matched 20 A / 1.55 W checks in Ansys Icepak, the 97-via 1 oz board cut
+                  peak board rise by 20% (53.9 °C to 47.1 °C). Full-enclosure transient runs at
+                  15 A continuous draw over 25 min verified a 47.3 °C board peak, 35.5 °C max cell
+                  temperature, weak sealed convection under 0.06 m/s, and mesh/analytical sanity
+                  checks within 1.7%.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair sq-pair--wide-left">
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/lv-ansys-compare-brief-800.webp"
+                        srcset="assets/img/lv-ansys-compare-brief-800.webp 800w, assets/img/lv-ansys-compare-brief-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 28vw"
+                        width="800"
+                        height="259"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Side-by-side Ansys Icepak comparison of before and after fuse board temperatures at 20 A."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">20 A comparison: 53.9 °C down to 47.1 °C</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/lv-ansys-cells-board-800.webp"
+                        srcset="assets/img/lv-ansys-cells-board-800.webp 800w, assets/img/lv-ansys-cells-board-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="500"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Ansys Icepak simulated thermal contour of the nine cells and fuse board inside the sealed hanging pack after 25 minutes at 15 A."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Cells &amp; board at 15 A</figcaption>
+                  </figure>
+                </div>
+                <div class="sq-pair sq-pair--dense">
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/lv-ansys-slice-air-800.webp"
+                        srcset="assets/img/lv-ansys-slice-air-800.webp 800w, assets/img/lv-ansys-slice-air-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="500"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Midplane air-speed slice showing internal convection below 0.06 meters per second inside the sealed enclosure."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Midplane natural airflow (&lt; 0.06 m/s)</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/lv-ansys-warmup-800.webp"
+                        srcset="assets/img/lv-ansys-warmup-800.webp 800w, assets/img/lv-ansys-warmup-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="448"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Simulated 25-minute warm-up plot of the fuse board and cell hot spots at 15 A."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">15 A warm-up over 25 minutes</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- =================================================================
+               2. QUADCOPTER DRONE
+               ================================================================= -->
+          <article class="sq-project" id="pf-drone">
+            <header class="sq-project__head">
+              <div class="sq-project__title-group">
+                <h2 class="sq-project__title">
+                  <a href="projects/drone.html">Quadcopter Drone</a>
+                </h2>
+                <p class="sq-project__sub">Personal Project</p>
+                <ul class="sq-tools" aria-label="Skills and software">
+                  <li class="sq-tool">
+                    <img src="assets/icons/arduino.svg" width="17" height="17" alt="" />Arduino / C++
+                  </li>
+                  <li class="sq-tool">
+                    <img src="assets/icons/solidworks.svg" width="17" height="17" alt="" />SolidWorks
+                  </li>
+                  <li class="sq-tool sq-tool--skill">3D Printing</li>
+                  <li class="sq-tool sq-tool--skill">PID Flight Control</li>
+                </ul>
+              </div>
+              <a class="sq-cta" href="projects/drone.html"
+                >Full build notes <span aria-hidden="true">→</span></a
+              >
+            </header>
+
+            <!-- Beat 1: Words Left / Outdoor Hover Video Right -->
+            <div class="sq-beat">
+              <div class="sq-beat__copy">
+                <h3>Salvaged motor integration and outdoor V1 hover flights</h3>
+                <p>
+                  To learn stabilization hands-on, I paired salvaged motors and ESCs with an IMU
+                  flight controller, ran single-motor Arduino bench checks first, and tuned PID
+                  gains outdoors until V1 hovered cleanly up to ~25 m under manual control.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <figure class="sq-fig">
+                  <div class="sq-frame sq-frame--wide169">
+                    <video
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      data-autoplay
+                      data-zoom
+                      poster="assets/video/drone-flight-poster.webp"
+                      aria-label="Quadcopter V1 hovering outdoors above campus buildings."
+                    >
+                      <source src="assets/video/drone-flight.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+                  <figcaption class="sq-cap">V1 outdoor hover flight (~25 m)</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Beat 2: Before/After Prop Clearance Left / Words Right -->
+            <div class="sq-beat sq-beat--flip">
+              <div class="sq-beat__copy">
+                <h3>Fixing overlapping propellers and wiring wireless PID tuning</h3>
+                <p>
+                  My initial assembly left 10-inch blades overlapping on the arms. Extending the
+                  arms and motor leads fixed clearance, and adding an HC-05 Bluetooth UART bridge
+                  let me dial in self-leveling PID gains wirelessly on the field.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair">
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <img
+                        src="assets/img/drone-v1-props-touch-800.webp"
+                        srcset="assets/img/drone-v1-props-touch-800.webp 800w, assets/img/drone-v1-props-touch-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Initial quadcopter V1 propeller clearance overlap before extending arms."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Before: 10-inch blades overlapping</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <img
+                        src="assets/img/drone-v1-arms-extended-800.webp"
+                        srcset="assets/img/drone-v1-arms-extended-800.webp 800w, assets/img/drone-v1-arms-extended-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Extended quadcopter V1 arms resolving propeller clearance."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">After: extended arms clearing props</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <!-- Beat 3: Words Left / V1 Flex vs V2 Frame Right -->
+            <div class="sq-beat">
+              <div class="sq-beat__copy">
+                <h3>Diagnosing V1 arm twist and printing a stiff V2 PLA X-frame</h3>
+                <p>
+                  Because flexible V1 arms shook into the gyro during hover, I modeled and printed a
+                  one-piece PLA V2 frame with routed wire channels and brass heat-set inserts, now
+                  wired and ready for test flights.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair sq-pair--tall">
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <video
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        preload="metadata"
+                        data-autoplay
+                        data-zoom
+                        poster="assets/img/drone-arm-end-flex-800.webp"
+                        aria-label="Flex test at the end of the V1 quadcopter arm."
+                      >
+                        <source src="assets/video/drone-arm-end-flex.mp4" type="video/mp4" />
+                      </video>
+                    </div>
+                    <figcaption class="sq-cap">Before: V1 joined-arm flex</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <video
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        preload="metadata"
+                        data-autoplay
+                        data-zoom
+                        poster="assets/video/drone-v2-bench-poster.webp"
+                        aria-label="Vertical bench view of the flight controller, XT60 lead and brass heat-set inserts inside the assembled V2 PLA quadcopter frame."
+                      >
+                        <source src="assets/video/drone-v2-bench.mp4" type="video/mp4" />
+                      </video>
+                    </div>
+                    <figcaption class="sq-cap">After: rigid one-piece V2 PLA frame</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- =================================================================
+               3. 2–5S SMART LI-ION CHARGER (REV 4)
+               ================================================================= -->
+          <article class="sq-project" id="pf-charger">
+            <header class="sq-project__head">
+              <div class="sq-project__title-group">
+                <h2 class="sq-project__title">
+                  <a href="projects/battery-charger.html">2–5S Smart Li-ion Charger (Rev 4)</a>
+                </h2>
+                <p class="sq-project__sub">Personal Project</p>
+                <ul class="sq-tools" aria-label="Skills and software">
+                  <li class="sq-tool">
+                    <img src="assets/icons/altiumdesigner.svg" width="17" height="17" alt="" />Altium
+                    Designer
+                  </li>
+                  <li class="sq-tool sq-tool--skill">4-Layer PCB &amp; Power Electronics</li>
+                  <li class="sq-tool sq-tool--skill">USB-C PD &amp; Analog Protection</li>
+                  <li class="sq-tool sq-tool--skill">ESP32-S3</li>
+                </ul>
+              </div>
+              <a class="sq-cta" href="projects/battery-charger.html"
+                >Full design notes <span aria-hidden="true">→</span></a
+              >
+            </header>
+
+            <!-- Beat 1: Words Left / Sheet 0 Overview Right -->
+            <div class="sq-beat">
+              <div class="sq-beat__copy">
+                <h3>100 W USB-C PD architecture for 2S to 5S packs</h3>
+                <p>
+                  Designed to turn Formula SAE batteries around faster and learn protection circuits
+                  from the ground up. USB-C PD negotiates 20 V on the left and feeds a 400 kHz
+                  buck-boost stage rated up to 7 A (~4.5 A at 5S) through 80 V cutoff switches,
+                  while an ESP32-S3 and analog backup guard below.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <figure class="sq-fig">
+                  <div class="sq-frame sq-frame--light sq-frame--contain">
+                    <img
+                      src="assets/img/charger-sch-overview-800.webp"
+                      srcset="assets/img/charger-sch-overview-800.webp 800w, assets/img/charger-sch-overview-1600.webp 1600w"
+                      sizes="(max-width: 900px) 100vw, 44vw"
+                      width="800"
+                      height="567"
+                      loading="lazy"
+                      decoding="async"
+                      data-zoom
+                      alt="Rev 4 top-level schematic overview showing how USB-C PD, buck-boost, cutoff, sensing, analog backup and ESP32-S3 connect."
+                    />
+                  </div>
+                  <figcaption class="sq-cap">Top-level Rev 4 system block schematic</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Beat 2: USB-C PD & Power Stage Schematics Left / Words Right -->
+            <div class="sq-beat sq-beat--flip">
+              <div class="sq-beat__copy">
+                <h3>USB-C PD soft-start and jumperless 2S–5S buck-boost control</h3>
+                <p>
+                  Sheet 1 negotiates 20 V via a CH224A USB-C PD controller, powers 5 V and 3.3 V
+                  logic rails ahead of an AOD4185 soft-start gate, and ramps VIN into bulk caps at
+                  ~1.4 A. Sheet 2's 400 kHz BQ25731 buck-boost stage removes Rev 3 manual cell
+                  jumpers using transistor-switched CELL_SEL dividers and an analog 4.30 V / 89 °C
+                  hardware guard downstream.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair">
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/charger-sch-usb-800.webp"
+                        srcset="assets/img/charger-sch-usb-800.webp 800w, assets/img/charger-sch-usb-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="567"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Schematic sheet 1 showing USB4105 connector, 8 A fuse, CH224A 20 V PD negotiator, AOD4185 soft-start gate switch, and TPS54202 / TLV1117 5 V and 3.3 V supplies."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Sheet 1: CH224A PD &amp; soft-start rails</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/charger-sch-power-800.webp"
+                        srcset="assets/img/charger-sch-power-800.webp 800w, assets/img/charger-sch-power-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="567"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Schematic sheet 2 showing the BQ25731 400 kHz buck-boost converter, four N-channel switches, 4.7 µH inductor, Kelvin sense paths, and transistor-switched CELL_SEL divider."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Sheet 2: BQ25731 &amp; CELL_SEL</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <!-- Beat 3: Words Left / 3D PCB + Copper Right -->
+            <div class="sq-beat">
+              <div class="sq-beat__copy">
+                <h3>Cutting FET losses from Rev 1 and routing a DRC-clean 4-layer board</h3>
+                <p>
+                  Replacing Rev 1's 136 °C P-channel switches with 80 V N-channel FETs cut switch
+                  heat from 2.2 W to 0.4 W and surge from 148 A to 19.5 A, dropping modeled peak to
+                  79 °C with a 5 V fan. All 154 nets and 265 parts pass Altium DRC with zero errors
+                  ahead of bench bring-up.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair">
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/charger-3d-800.webp"
+                        srcset="assets/img/charger-3d-800.webp 800w, assets/img/charger-3d-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="764"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Top-down 3D render of the Rev 4 100×100 mm 4-layer smart Li-ion charger PCB in Altium Designer."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Rev 4 100×100 mm 3D assembly</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <img
+                        src="assets/img/charger-top-800.webp"
+                        srcset="assets/img/charger-top-800.webp 800w, assets/img/charger-top-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="799"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Layer 1 top copper of the 100×100 mm Rev 4 smart charger PCB with power copper pours, Kelvin sense routing and five balancing stages."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Layer 1 pours &amp; Kelvin routing</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- =================================================================
+               4. VEHICLE SIMULATION REVAMP
+               ================================================================= -->
+          <article class="sq-project" id="pf-sim">
+            <header class="sq-project__head">
+              <div class="sq-project__title-group">
+                <h2 class="sq-project__title">
+                  <a href="projects/vehicle-simulation.html">Vehicle Simulation Revamp</a>
+                </h2>
+                <p class="sq-project__sub">
+                  <img
+                    class="sq-project__logo"
+                    src="assets/icons/isu-formula-sae.jpg"
+                    width="24"
+                    height="24"
+                    alt=""
+                  />
+                  <span>Iowa State Formula SAE</span>
+                </p>
+                <ul class="sq-tools" aria-label="Skills and software">
+                  <li class="sq-tool">
+                    <img src="assets/icons/python.svg" width="17" height="17" alt="" />Python
+                  </li>
+                  <li class="sq-tool">
+                    <img src="assets/icons/html5.svg" width="17" height="17" alt="" />HTML
+                  </li>
+                  <li class="sq-tool">
+                    <img src="assets/icons/css3.svg" width="17" height="17" alt="" />CSS
+                  </li>
+                  <li class="sq-tool">
+                    <img src="assets/icons/javascript.svg" width="17" height="17" alt="" />JavaScript
+                  </li>
+                  <li class="sq-tool sq-tool--skill">Lap Physics &amp; Telemetry</li>
+                </ul>
+              </div>
+              <a class="sq-cta" href="projects/vehicle-simulation.html"
+                >Explore rebuild <span aria-hidden="true">→</span></a
+              >
+            </header>
+
+            <!-- Beat 1: Words Left / Endurance Replay Right -->
+            <div class="sq-beat">
+              <div class="sq-beat__copy">
+                <h3>Rebuilding hidden lap scripts into a live endurance tool</h3>
+                <p>
+                  Our older team lap script buried parameters in code without log checks. I rebuilt
+                  it into a browser tool backed by 72 sourced inputs where a 22-lap endurance sweep
+                  finishes in ~10 s with live corner and power limits.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <figure class="sq-fig">
+                  <div class="sq-frame sq-frame--wide169">
+                    <video
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      data-autoplay
+                      data-zoom
+                      poster="assets/video/sim-track-replay-poster.webp"
+                      aria-label="CR30 endurance simulation replaying a full lap with speed, power and g-loads."
+                    >
+                      <source src="assets/video/sim-track-replay.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+                  <figcaption class="sq-cap">Live 22-lap CR30 endurance replay</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Beat 2: Flowmap + Solver Left / Words Right -->
+            <div class="sq-beat sq-beat--flip">
+              <div class="sq-beat__copy">
+                <h3>Auditing 72 vehicle inputs across modular Python physics</h3>
+                <p>
+                  Every input carries a named source and status, with nothing tuned just to match lap
+                  time. Splitting track geometry, tyres, motor limits and battery sag lets teammates
+                  run gearing trade-offs cleanly.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair">
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <video
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        preload="metadata"
+                        data-autoplay
+                        data-zoom
+                        poster="assets/video/sim-flowmap-poster.webp"
+                        aria-label="Animated system architecture map showing data flow across solver, parameters, powertrain and validation modules."
+                      >
+                        <source src="assets/video/sim-flowmap.mp4" type="video/mp4" />
+                      </video>
+                    </div>
+                    <figcaption class="sq-cap">Modular solver architecture flow</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <img
+                        src="assets/img/sim-code-solver-800.webp"
+                        srcset="assets/img/sim-code-solver-800.webp 800w, assets/img/sim-code-solver-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="556"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Built-in Python code explorer showing lapsim/solver.py."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Python code view (lapsim/solver.py)</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <!-- Beat 3: Words Left / Validation Plots Right -->
+            <div class="sq-beat">
+              <div class="sq-beat__copy">
+                <h3>2.3% pack voltage match against held-out CR30 track logs</h3>
+                <p>
+                  On held-out CR30 logs across 72 sourced inputs, the battery model matches pack
+                  voltage within 2.3%, while motor energy and acceleration checks remain in active
+                  validation against car data.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair">
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <img
+                        src="assets/img/sim-ui-checks-800.webp"
+                        srcset="assets/img/sim-ui-checks-800.webp 800w, assets/img/sim-ui-checks-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="500"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Validation checks view comparing simulated battery and powertrain outputs against CR30 logs."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Pack voltage validation vs. track logs</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <img
+                        src="assets/img/sim-ui-energy-800.webp"
+                        srcset="assets/img/sim-ui-energy-800.webp 800w, assets/img/sim-ui-energy-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="500"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Energy consumption breakdown screen across a lap."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Lap energy &amp; motor limit breakdown</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- =================================================================
+               5. CONE CALORIMETRY & LABVIEW DASHBOARD
+               ================================================================= -->
+          <article class="sq-project" id="pf-lab">
+            <header class="sq-project__head">
+              <div class="sq-project__title-group">
+                <h2 class="sq-project__title">
+                  <a href="projects/cone-calorimeter.html">Cone Calorimetry &amp; LabVIEW Dashboard</a>
+                </h2>
+                <p class="sq-project__sub">ISU Lab for Advanced Protective Technology</p>
+                <ul class="sq-tools" aria-label="Skills and software">
+                  <li class="sq-tool">
+                    <img src="assets/icons/labview.svg" width="17" height="17" alt="" />LabVIEW G
+                  </li>
+                  <li class="sq-tool">
+                    <img src="assets/icons/solidworks.svg" width="17" height="17" alt="" />SolidWorks
+                  </li>
+                  <li class="sq-tool sq-tool--skill">NI DAQ &amp; Thermocouples</li>
+                  <li class="sq-tool sq-tool--skill">Gas &amp; Particle Instrumentation</li>
+                </ul>
+              </div>
+              <a class="sq-cta" href="projects/cone-calorimeter.html"
+                >Full lab notes <span aria-hidden="true">→</span></a
+              >
+            </header>
+
+            <!-- Beat 1: Words Left / Live Lab Video + Wired DAQ Right -->
+            <div class="sq-beat">
+              <div class="sq-beat__copy">
+                <h3>Supporting calorimetry runs, exhaust CAD and DAQ wiring</h3>
+                <p>
+                  As an undergraduate research assistant, I calibrate gas and impactor instruments,
+                  run fabric and battery burn tests, model exhaust duct mounts in SolidWorks, and
+                  terminate Type K thermocouples into the NI 9213 shelf.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair">
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <video
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        preload="metadata"
+                        data-autoplay
+                        data-zoom
+                        poster="assets/video/lab-labview-poster.webp"
+                        aria-label="Cone calorimeter rig, LabVIEW plotting on a laptop and gas analyzer desk."
+                      >
+                        <source src="assets/video/lab-labview.mp4" type="video/mp4" />
+                      </video>
+                    </div>
+                    <figcaption class="sq-cap">Calorimeter test rig &amp; bench setup</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame">
+                      <img
+                        src="assets/img/lab-daq-wired-800.webp"
+                        srcset="assets/img/lab-daq-wired-800.webp 800w, assets/img/lab-daq-wired-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="NI thermocouple module wired to leads on the aluminum frame shelf next to the exhaust duct."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">NI 9213 Type K thermocouple wiring</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <!-- Beat 2: Before 5-Ch vs After 9-Source UI Left / Words Right -->
+            <div class="sq-beat sq-beat--flip">
+              <div class="sq-beat__copy">
+                <h3>Before vs. after: five thermocouples to nine unified sensor slots</h3>
+                <p>
+                  Rather than watching separate instrument windows mid-burn, I guided our unified
+                  LabVIEW interface across revisions (with AI-assisted LabVIEW G implementation) to
+                  keep TC1 channels ch0–ch4 distinct alongside gas and smoke views.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair">
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/cone-labview-800.webp"
+                        srcset="assets/img/cone-labview-800.webp 800w, assets/img/cone-labview-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Earlier 5-channel LabVIEW front panel for Type K thermocouples before the multi-source expansion."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Before: 5-channel thermocouple panel</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/labview-sensors-controls-800.webp"
+                        srcset="assets/img/labview-sensors-controls-800.webp 800w, assets/img/labview-sensors-controls-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="544"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Sensors project LabVIEW front panel showing nine source slots, channel table and CSV logging (simulated data)."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">After: 9-source unified dashboard</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <!-- Beat 3: Words Left / Independent LabVIEW Sub-VIs & Block Diagram Right -->
+            <div class="sq-beat">
+              <div class="sq-beat__copy">
+                <h3>52 native LabVIEW VIs verified across independent subVIs</h3>
+                <p>
+                  The top-level diagram separates non-blocking per-source stepping (<code>Step source G8.vi</code>),
+                  native NI-DAQmx Type K thermocouple polling (<code>Read thermocouple G.vi</code>),
+                  and clean CSV start/stop gating (<code>Recording switch G.vi</code>), logging
+                  1,118 simulated channel rows across 52 LabVIEW VIs while gas analyzer integration
+                  is next.
+                </p>
+              </div>
+              <div class="sq-beat__stage">
+                <div class="sq-pair sq-pair--dense">
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/labview-sensors-diagram-800.webp"
+                        srcset="assets/img/labview-sensors-diagram-800.webp 800w, assets/img/labview-sensors-diagram-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="800"
+                        height="313"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="Full native LabVIEW G main block diagram of Sensors project.vi."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Main block diagram (Sensors project.vi)</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/labview-modules/step-source-g8/diagram.webp"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="1800"
+                        height="403"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="LabVIEW block diagram of Step source G8.vi handling non-blocking source timers, DAQ or simulated routing, and pause state."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Step source G8.vi (per-source timer)</figcaption>
+                  </figure>
+                </div>
+                <div class="sq-pair sq-pair--dense">
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/labview-modules/read-thermocouple-g/diagram.webp"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="440"
+                        height="176"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="LabVIEW block diagram of Read thermocouple G.vi with NI-DAQmx Create Virtual Channel (Type K), Read, and Clear Task."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Read thermocouple G.vi (NI-DAQmx)</figcaption>
+                  </figure>
+                  <figure class="sq-fig">
+                    <div class="sq-frame sq-frame--light sq-frame--contain">
+                      <img
+                        src="assets/img/labview-modules/recording-switch-g/diagram.webp"
+                        sizes="(max-width: 900px) 100vw, 22vw"
+                        width="988"
+                        height="447"
+                        loading="lazy"
+                        decoding="async"
+                        data-zoom
+                        alt="LabVIEW block diagram of Recording switch G.vi gating Start/Stop state and creating fresh CSV paths per run."
+                      />
+                    </div>
+                    <figcaption class="sq-cap">Recording switch G.vi (CSV gating)</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="brief-section" aria-label="All projects overview">
-        <div class="wrap" data-brief>
-          <div class="brief__bar">
-            <div class="brief__filters" role="group" aria-label="Filter projects">
-              <button type="button" data-brief-filter="all" aria-pressed="true">All</button>
-              <button type="button" data-brief-filter="featured" aria-pressed="false">
-                Featured work
-              </button>
-              <button type="button" data-brief-filter="hardware" aria-pressed="false">
-                Other hardware &amp; CAD
-              </button>
-              <button type="button" data-brief-filter="code" aria-pressed="false">Software</button>
-            </div>
-            <p class="brief__count" aria-live="polite">13 projects</p>
+      <!-- 4-column editorial index for More Builds & Studies -->
+      <section class="sq-more" id="pf-more" aria-labelledby="pf-more-title">
+        <div class="wrap">
+          <div class="sq-more__head">
+            <h2 id="pf-more-title">More Builds &amp; Studies</h2>
+            <p>Supporting fixture work, CAD concepts, bench electronics and software tools.</p>
           </div>
 
-          <div class="brief-grid">
-            <!-- Featured work (aligned with homepage order) -->
-            <article
-              class="brief-card brief-card--detail glow"
-              data-brief-card
-              data-brief-group="featured"
-            >
-              <div class="brief-card__media brief-card__media--trio">
-                <img
-                  src="assets/img/lv-battery-v8-800.webp"
-                  srcset="
-                    assets/img/lv-battery-v8-800.webp   800w,
-                    assets/img/lv-battery-v8-1600.webp 1600w
-                  "
-                  sizes="(max-width: 680px) 40vw, 14vw"
-                  width="887"
-                  height="742"
-                  loading="eager"
-                  decoding="async"
-                  data-zoom
-                  alt="CAD render of the 3S3P low-voltage battery pack enclosure, orange lid flange, fuse board and mount."
-                />
-                <img
-                  src="assets/img/lv-fuse-v2-3d-800.webp"
-                  srcset="
-                    assets/img/lv-fuse-v2-3d-800.webp   800w,
-                    assets/img/lv-fuse-v2-3d-1600.webp 1600w
-                  "
-                  sizes="(max-width: 680px) 25vw, 9vw"
-                  width="475"
-                  height="948"
-                  loading="eager"
-                  decoding="async"
-                  data-zoom
-                  alt="3D view of the revised two-sided 1 oz Altium fuse board with nine 15 A fuses and 97 vias."
-                />
-                <img
-                  src="assets/img/lv-ansys-cells-board-800.webp"
-                  srcset="
-                    assets/img/lv-ansys-cells-board-800.webp   800w,
-                    assets/img/lv-ansys-cells-board-1600.webp 1600w
-                  "
-                  sizes="(max-width: 680px) 35vw, 13vw"
-                  width="1600"
-                  height="1000"
-                  loading="eager"
-                  decoding="async"
-                  data-zoom
-                  alt="Ansys simulated thermal contour of the nine cells and fuse board inside the sealed hanging pack after 25 minutes at 15 A."
-                />
+          <div class="sq-deck">
+            <article class="sq-tile">
+              <div class="sq-tile__copy">
+                <h3><a href="projects/test-plates.html">Compression Test Plates</a></h3>
+                <p>Basket compression-strength testing</p>
               </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>Iowa State Formula SAE · LV battery</span>
-                  <span class="brief-card__tag">Designing</span>
-                </p>
-                <h2 class="brief-card__title">
-                  <a href="projects/lv-battery.html">Low-voltage battery pack</a>
-                </h2>
-                <p class="brief-card__summary">
-                  I designed a 162 Wh Formula SAE pack, gasketed enclosure and removable mount to
-                  replace a 22 Wh tool battery. Moving to two-sided 1 oz copper cut the board quote
-                  from $36.20 to $2.00 and lowered simulated peak temperature rise by 20%.
-                  Prototypes printed, assembly pending.
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">
-                    <img src="assets/icons/solidworks.svg" width="13" height="13" alt="" aria-hidden="true" />SolidWorks
-                  </li>
-                  <li class="brief-skill">
-                    <img src="assets/icons/altiumdesigner.svg" width="13" height="13" alt="" aria-hidden="true" />Altium Designer
-                  </li>
-                  <li class="brief-skill">
-                    <img src="assets/icons/ansys.svg" width="13" height="13" alt="" aria-hidden="true" />Ansys
-                  </li>
-                  <li class="brief-skill">3D Printing</li>
-                </ul>
-                <a class="brief-card__link" href="projects/lv-battery.html"
-                  >View full build <span aria-hidden="true">→</span></a
-                >
-              </div>
-            </article>
-
-            <article
-              class="brief-card brief-card--detail glow"
-              data-brief-card
-              data-brief-group="featured"
-            >
-              <div class="brief-card__media">
-                <video
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  data-autoplay
-                  data-zoom
-                  poster="assets/video/lab-labview-poster.webp"
-                  aria-label="Cone calorimeter rig, LabVIEW plotting on a laptop and gas analyzer desk."
-                >
-                  <source src="assets/video/lab-labview.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>ISU Research Lab · Undergrad RA</span>
-                  <span class="brief-card__tag">Ongoing</span>
-                </p>
-                <h2 class="brief-card__title">
-                  <a href="projects/cone-calorimeter.html"
-                    >Cone calorimetry and smoke characterization</a
-                  >
-                </h2>
-                <p class="brief-card__summary">
-                  I support cone calorimetry and smoke testing on protective fabrics and Li-ion
-                  cells, calibrate gas and particle instruments, design duct mounts, and direct our
-                  native LabVIEW G dashboard (1,118 simulated rows in API testing, physical sensor
-                  integration pending).
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">
-                    <img src="assets/icons/labview.svg" width="13" height="13" alt="" aria-hidden="true" />LabVIEW
-                  </li>
-                  <li class="brief-skill">NI DAQmx</li>
-                  <li class="brief-skill">
-                    <img src="assets/icons/solidworks.svg" width="13" height="13" alt="" aria-hidden="true" />SolidWorks
-                  </li>
-                  <li class="brief-skill">Calibration</li>
-                </ul>
-                <a class="brief-card__link" href="projects/cone-calorimeter.html"
-                  >View full work <span aria-hidden="true">→</span></a
-                >
-              </div>
-            </article>
-
-            <article
-              class="brief-card brief-card--detail glow"
-              data-brief-card
-              data-brief-group="featured"
-            >
-              <div class="brief-card__media">
-                <video
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  data-autoplay
-                  data-zoom
-                  poster="assets/video/drone-flight-poster.webp"
-                  aria-label="Quadcopter V1 hovering outdoors above campus buildings."
-                >
-                  <source src="assets/video/drone-flight.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>Personal project · Hardware &amp; control</span>
-                  <span class="brief-card__tag">V1 tested · V2 assembled</span>
-                </p>
-                <h2 class="brief-card__title">
-                  <a href="projects/drone.html">Quadcopter Drone</a>
-                </h2>
-                <p class="brief-card__summary">
-                  Custom quadcopter built from salvaged motors and ESCs with Arduino bench checks
-                  and wireless Bluetooth PID tuning. V1 achieved stable manual flight to ~25 m and
-                  self-leveling flight despite arm flex. A stiffer printed PLA V2 frame is assembled
-                  for testing.
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">
-                    <img src="assets/icons/solidworks.svg" width="13" height="13" alt="" aria-hidden="true" />SolidWorks
-                  </li>
-                  <li class="brief-skill">
-                    <img src="assets/icons/arduino.svg" width="13" height="13" alt="" aria-hidden="true" />Arduino
-                  </li>
-                  <li class="brief-skill">3D Printing</li>
-                  <li class="brief-skill">PID Tuning</li>
-                </ul>
-                <a class="brief-card__link" href="projects/drone.html"
-                  >View full build <span aria-hidden="true">→</span></a
-                >
-              </div>
-            </article>
-
-            <article
-              class="brief-card brief-card--detail glow"
-              data-brief-card
-              data-brief-group="featured"
-            >
-              <div class="brief-card__media">
-                <video
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  data-autoplay
-                  data-zoom
-                  poster="assets/video/sim-track-replay-poster.webp"
-                  aria-label="CR30 endurance simulation replaying a full lap with speed, power and g-loads."
-                >
-                  <source src="assets/video/sim-track-replay.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>Iowa State Formula SAE · Model &amp; checks</span>
-                  <span class="brief-card__tag">Validating</span>
-                </p>
-                <h2 class="brief-card__title">
-                  <a href="projects/vehicle-simulation.html">Vehicle Simulation Revamp</a>
-                </h2>
-                <p class="brief-card__summary">
-                  Rebuilt our Formula SAE Python lap and powertrain simulator into a local web tool
-                  with 72 sourced inputs. A 22-lap race runs in ~10 s and pack voltage matches
-                  held-out CR30 logs within 2.3%, while motor energy and acceleration checks
-                  continue.
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">
-                    <img src="assets/icons/python.svg" width="13" height="13" alt="" aria-hidden="true" />Python
-                  </li>
-                  <li class="brief-skill">Web UI</li>
-                  <li class="brief-skill">Data Plotting</li>
-                </ul>
-                <a class="brief-card__link" href="projects/vehicle-simulation.html"
-                  >Explore rebuild <span aria-hidden="true">→</span></a
-                >
-              </div>
-            </article>
-
-            <article
-              class="brief-card brief-card--detail glow"
-              data-brief-card
-              data-brief-group="featured"
-            >
-              <div class="brief-card__media brief-card__media--pair">
-                <img
-                  src="assets/img/charger-3d-800.webp"
-                  srcset="
-                    assets/img/charger-3d-800.webp   800w,
-                    assets/img/charger-3d-1600.webp 1600w
-                  "
-                  sizes="(max-width: 680px) 50vw, 17vw"
-                  width="800"
-                  height="764"
-                  loading="lazy"
-                  decoding="async"
-                  data-zoom
-                  alt="Top-down 3D render of the Rev 4 100×100 mm 4-layer smart Li-ion charger PCB in Altium Designer."
-                />
-                <img
-                  src="assets/img/charger-top-800.webp"
-                  srcset="
-                    assets/img/charger-top-800.webp   800w,
-                    assets/img/charger-top-1600.webp 1600w
-                  "
-                  sizes="(max-width: 680px) 50vw, 17vw"
-                  width="800"
-                  height="799"
-                  loading="lazy"
-                  decoding="async"
-                  data-zoom
-                  alt="Layer 1 top copper of the 100×100 mm Rev 4 smart charger PCB with power copper pours, Kelvin sense routing and five balancing stages."
-                />
-              </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>Personal project · Power electronics</span>
-                  <span class="brief-card__tag">Rev 4 layout complete</span>
-                </p>
-                <h2 class="brief-card__title">
-                  <a href="projects/battery-charger.html">2–5S Smart Li-ion Charger</a>
-                </h2>
-                <p class="brief-card__summary">
-                  I'm designing a 100 W, 7 A USB-C charger for 2S to 5S packs on a 100×100 mm
-                  4-layer Altium PCB with jumper-free cell counting, an analog 4.30 V backup, and
-                  N-channel thermal fixes. All 154 nets pass DRC in Rev 4, ready for bench
-                  bring-up.
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">
-                    <img src="assets/icons/altiumdesigner.svg" width="13" height="13" alt="" aria-hidden="true" />Altium Designer
-                  </li>
-                  <li class="brief-skill">4-Layer PCB</li>
-                  <li class="brief-skill">Analog Cutoff</li>
-                </ul>
-                <a class="brief-card__link" href="projects/battery-charger.html"
-                  >View full design <span aria-hidden="true">→</span></a
-                >
-              </div>
-            </article>
-
-            <!-- Other hardware & CAD -->
-            <article
-              class="brief-card brief-card--detail glow"
-              data-brief-card
-              data-brief-group="hardware"
-            >
-              <div class="brief-card__media">
+              <div class="sq-tile__media">
                 <video
                   autoplay
                   muted
@@ -443,82 +1148,94 @@
                   <source src="assets/video/plates-press.mp4" type="video/mp4" />
                 </video>
               </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>Iowa State Formula SAE · HV test support</span>
-                  <span>Used at 18 kN</span>
-                </p>
-                <h2 class="brief-card__title">
-                  <a href="projects/test-plates.html">Compression Test Plates</a>
-                </h2>
-                <p class="brief-card__summary">
-                  Designed and machined 0.5-in aluminum load-distribution plates for the HV team's
-                  accumulator basket compression test. Bandsaw-cut, drilled and tapped, then used at
-                  18 kN against a 16 kN target.
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">Machining</li>
-                  <li class="brief-skill">Test Fixtures</li>
-                </ul>
-                <a class="brief-card__link" href="projects/test-plates.html"
-                  >View full notes <span aria-hidden="true">→</span></a
-                >
+              <div class="sq-tile__foot">
+                <span class="sq-tile__tag">Machining · 18 kN</span>
+                <a class="sq-tile__arrow" href="projects/test-plates.html" aria-label="View Compression Test Plates">→</a>
               </div>
             </article>
 
-            <article
-              class="brief-card brief-card--detail glow"
-              data-brief-card
-              data-brief-group="hardware"
-            >
-              <div class="brief-card__media">
-                <img
-                  src="assets/img/snapfit-eight-tests-1600.webp"
-                  srcset="
-                    assets/img/snapfit-eight-tests-800.webp   800w,
-                    assets/img/snapfit-eight-tests-1600.webp 1600w
-                  "
-                  sizes="(max-width: 680px) 100vw, (max-width: 1080px) 50vw, 33vw"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
+            <article class="sq-tile">
+              <div class="sq-tile__copy">
+                <h3>Electromagnetic Induction Experiment</h3>
+                <p>Spinning magnets, lighting an LED</p>
+              </div>
+              <div class="sq-tile__media">
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  data-autoplay
                   data-zoom
-                  alt="All eight labelled printed PLA snap-fit latch test variants arranged on a desk."
-                />
-              </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>Formula SAE · LV battery mount study</span>
-                  <span>8 variants printed</span>
-                </p>
-                <h2 class="brief-card__title">
-                  <a href="projects/snap-fit.html">Snap-Fit Joint Study</a>
-                </h2>
-                <p class="brief-card__summary">
-                  Supporting study for the LV battery mount. Printed eight PLA cantilever-hook
-                  variants comparing clearance, root support, arm thickness (2.5 to 4.5 mm) and
-                  taper against beam theory to lock in a hand-removable clip.
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">
-                    <img src="assets/icons/solidworks.svg" width="13" height="13" alt="" aria-hidden="true" />SolidWorks
-                  </li>
-                  <li class="brief-skill">3D Printing</li>
-                  <li class="brief-skill">Beam Theory</li>
-                </ul>
-                <a class="brief-card__link" href="projects/snap-fit.html"
-                  >View full study <span aria-hidden="true">→</span></a
+                  poster="assets/video/coil-led-poster.webp"
+                  aria-label="Turning a magnet rod between two copper coils to light an LED."
                 >
+                  <source src="assets/video/coil-led.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="sq-tile__foot">
+                <span class="sq-tile__tag">Hand-wound coils</span>
               </div>
             </article>
 
-            <article
-              class="brief-card brief-card--detail glow"
-              data-brief-card
-              data-brief-group="hardware"
-            >
-              <div class="brief-card__media">
+            <article class="sq-tile">
+              <div class="sq-tile__copy">
+                <h3><a href="projects/ir-fan-remote.html">IR Fan Remote</a></h3>
+                <p>Breadboard prototype</p>
+              </div>
+              <div class="sq-tile__media">
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  data-autoplay
+                  data-zoom
+                  poster="assets/video/ir-fan-poster.webp"
+                  aria-label="Breadboard Arduino IR remote switching a wall fan on and off."
+                >
+                  <source src="assets/video/ir-fan.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="sq-tile__foot">
+                <span class="sq-tile__tag">Arduino · Electronics</span>
+                <a class="sq-tile__arrow" href="projects/ir-fan-remote.html" aria-label="View IR Fan Remote">→</a>
+              </div>
+            </article>
+
+            <article class="sq-tile">
+              <div class="sq-tile__copy">
+                <h3>Arduino Car</h3>
+                <p>Doing a wheelie</p>
+              </div>
+              <div class="sq-tile__media">
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  data-autoplay
+                  data-zoom
+                  poster="assets/video/bluetooth-car-poster.webp"
+                  aria-label="Phone-steered Arduino car doing a wheelie across a tiled floor."
+                >
+                  <source src="assets/video/bluetooth-car.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="sq-tile__foot">
+                <span class="sq-tile__tag">Arduino · Motor driver</span>
+              </div>
+            </article>
+
+            <article class="sq-tile">
+              <div class="sq-tile__copy">
+                <h3><a href="projects/speakers.html">Modular Portable Speakers</a></h3>
+                <p>Blender animation</p>
+              </div>
+              <div class="sq-tile__media">
                 <video
                   autoplay
                   muted
@@ -534,154 +1251,25 @@
                   <source src="assets/video/speaker-animation.mp4" type="video/mp4" />
                 </video>
               </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>ME 1700 Group 6 · Full CAD &amp; animation</span>
-                  <span>CAD concept</span>
-                </p>
-                <h2 class="brief-card__title">
-                  <a href="projects/speakers.html">Modular Portable Speakers</a>
-                </h2>
-                <p class="brief-card__summary">
-                  Class design concept for bayonet twist-lock speakers that stack for one-handed
-                  carrying. I modeled the full SolidWorks assembly, three part drawings with GD&amp;T
-                  and a 1080p Blender animation.
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">
-                    <img src="assets/icons/solidworks.svg" width="13" height="13" alt="" aria-hidden="true" />SolidWorks
-                  </li>
-                  <li class="brief-skill">
-                    <img src="assets/icons/blender.svg" width="13" height="13" alt="" aria-hidden="true" />Blender
-                  </li>
-                  <li class="brief-skill">GD&amp;T Drawings</li>
-                </ul>
-                <a class="brief-card__link" href="projects/speakers.html"
-                  >View full project <span aria-hidden="true">→</span></a
-                >
+              <div class="sq-tile__foot">
+                <span class="sq-tile__tag">SolidWorks · Blender</span>
+                <a class="sq-tile__arrow" href="projects/speakers.html" aria-label="View Modular Portable Speakers">→</a>
               </div>
             </article>
+          </div>
 
-            <article
-              class="brief-card brief-card--detail glow"
-              data-brief-card
-              data-brief-group="hardware"
-            >
-              <div class="brief-card__media">
-                <video
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  data-autoplay
-                  data-zoom
-                  poster="assets/video/ir-fan-poster.webp"
-                  aria-label="Breadboard Arduino IR remote switching a wall fan on and off."
-                >
-                  <source src="assets/video/ir-fan.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>Personal project · Electronics</span>
-                  <span>Working prototype</span>
+          <div class="sq-deck sq-deck--code">
+            <article class="sq-tile">
+              <div class="sq-tile__copy">
+                <h3><a href="projects/workbench.html">Workbench</a></h3>
+                <p>
+                  I make videos about my builds, but editing was taking up time I wanted to spend on
+                  the projects themselves. So I built a local workspace and AI-assisted pipeline
+                  that indexes raw clips with local Qwen vision and OpenCLIP models, transcribes my
+                  voice and produces an editable Kdenlive timeline I finish manually.
                 </p>
-                <h2 class="brief-card__title">
-                  <a href="projects/ir-fan-remote.html">IR Fan Remote</a>
-                </h2>
-                <p class="brief-card__summary">
-                  Arduino Nano and joystick breadboard prototype that records and replays raw
-                  microsecond IR timing arrays to switch a wall fan across ~6 m, requiring tighter
-                  aiming than the original remote.
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">
-                    <img src="assets/icons/arduino.svg" width="13" height="13" alt="" aria-hidden="true" />Arduino
-                  </li>
-                  <li class="brief-skill">Soldering</li>
-                </ul>
-                <a class="brief-card__link" href="projects/ir-fan-remote.html"
-                  >View full notes <span aria-hidden="true">→</span></a
-                >
               </div>
-            </article>
-
-            <article class="brief-card glow" data-brief-card data-brief-group="hardware">
-              <div class="brief-card__media">
-                <video
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  data-autoplay
-                  data-zoom
-                  poster="assets/video/coil-led-poster.webp"
-                  aria-label="Turning a magnet rod between two copper coils to light an LED."
-                >
-                  <source src="assets/video/coil-led.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>Personal build</span>
-                  <span>Demonstrated</span>
-                </p>
-                <h2 class="brief-card__title">Electromagnetic Induction Experiment</h2>
-                <p class="brief-card__summary">
-                  Benchtop Faraday's law test using two stacked hand-wound copper coils and a
-                  spinning magnet rod to light an LED without a battery.
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">Hardware Build</li>
-                  <li class="brief-skill">Soldering</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="brief-card glow" data-brief-card data-brief-group="hardware">
-              <div class="brief-card__media">
-                <video
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  data-autoplay
-                  data-zoom
-                  poster="assets/video/bluetooth-car-poster.webp"
-                  aria-label="Phone-steered Arduino car doing a wheelie across a tiled floor."
-                >
-                  <source src="assets/video/bluetooth-car.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>Personal build</span>
-                  <span>Working</span>
-                </p>
-                <h2 class="brief-card__title">Arduino Car</h2>
-                <p class="brief-card__summary">
-                  Phone-steered Bluetooth Arduino car built on a compact chassis to practice
-                  motor-driver control, with enough rear torque to pop a wheelie.
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">
-                    <img src="assets/icons/arduino.svg" width="13" height="13" alt="" aria-hidden="true" />Arduino
-                  </li>
-                  <li class="brief-skill">Soldering</li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- Software -->
-            <article
-              class="brief-card brief-card--detail glow"
-              data-brief-card
-              data-brief-group="code"
-            >
-              <div class="brief-card__media">
+              <div class="sq-tile__media">
                 <video
                   autoplay
                   muted
@@ -696,79 +1284,38 @@
                   <source src="assets/video/workbench-flow.mp4" type="video/mp4" />
                 </video>
               </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>Personal tool · Video pipeline</span>
-                  <span>Active development</span>
-                </p>
-                <h2 class="brief-card__title">
-                  <a href="projects/workbench.html">Workbench</a>
-                </h2>
-                <p class="brief-card__summary">
-                  Local Node/TypeScript and Python video-editing workspace using Qwen vision and
-                  OpenCLIP to index raw clips and export editable Kdenlive timelines. Used on my
-                  Drone video (83 clips, 395 scenes).
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">
-                    <img src="assets/icons/python.svg" width="13" height="13" alt="" aria-hidden="true" />Python
-                  </li>
-                  <li class="brief-skill">TypeScript</li>
-                  <li class="brief-skill">Local Vision</li>
-                </ul>
-                <a class="brief-card__link" href="projects/workbench.html"
-                  >View full project <span aria-hidden="true">→</span></a
-                >
+              <div class="sq-tile__foot">
+                <span class="sq-tile__tag">Python · TypeScript</span>
+                <a class="sq-tile__arrow" href="projects/workbench.html" aria-label="View Workbench">→</a>
               </div>
             </article>
 
-            <article
-              class="brief-card brief-card--detail glow"
-              data-brief-card
-              data-brief-group="code"
-            >
-              <div class="brief-card__media brief-card__media--contain">
+            <article class="sq-tile">
+              <div class="sq-tile__copy">
+                <h3><a href="projects/web-scraping-reader.html">Novel Scraping &amp; Offline Reader</a></h3>
+                <p>
+                  I made a few scripts to collect novel chapters for my own use, then bundled 2,664
+                  chapters (about 2.84 million words, 15.4 MB of text) into a single 15.2 MB HTML
+                  reader for my phone. It includes a chapter list, saved reading progress and
+                  display controls, plus the extraction and parsing code on the project page.
+                </p>
+              </div>
+              <div class="sq-tile__media sq-tile__media--contain">
                 <img
                   src="assets/img/novel-reader-preview-1600.webp"
-                  srcset="
-                    assets/img/novel-reader-preview-800.webp   800w,
-                    assets/img/novel-reader-preview-1600.webp 1440w
-                  "
-                  sizes="(max-width: 680px) 100vw, (max-width: 1080px) 50vw, 33vw"
+                  srcset="assets/img/novel-reader-preview-800.webp 800w, assets/img/novel-reader-preview-1600.webp 1440w"
+                  sizes="(max-width: 580px) 100vw, 44vw"
                   width="1440"
-                  height="510"
+                  height="900"
                   loading="lazy"
                   decoding="async"
                   data-zoom
-                  alt="Offline HTML novel reader showing chapter list, sample text and display controls."
+                  alt="Offline HTML reader showing Chapter 4: Gu Yue Fang Yuan of Reverend Insanity, searchable chapter sidebar and reading controls."
                 />
               </div>
-              <div class="brief-card__body">
-                <p class="brief-card__meta mono">
-                  <span>Personal project · Scripts &amp; web reader</span>
-                  <span>Working</span>
-                </p>
-                <h2 class="brief-card__title">
-                  <a href="projects/web-scraping-reader.html"
-                    >Novel Scraping &amp; Offline Reader</a
-                  >
-                </h2>
-                <p class="brief-card__summary">
-                  Python scrapers and parser bundling 2,664 chapters (~2.84 million words) into a
-                  single 15.2 MB offline HTML reader with saved chapter and display settings, plus a
-                  sample demo online.
-                </p>
-                <ul class="brief-card__skills" aria-label="Skills and software">
-                  <li class="brief-skill">
-                    <img src="assets/icons/python.svg" width="13" height="13" alt="" aria-hidden="true" />Python
-                  </li>
-                  <li class="brief-skill">
-                    <img src="assets/icons/html5.svg" width="13" height="13" alt="" aria-hidden="true" />HTML / CSS / JS
-                  </li>
-                </ul>
-                <a class="brief-card__link" href="projects/web-scraping-reader.html"
-                  >View full project <span aria-hidden="true">→</span></a
-                >
+              <div class="sq-tile__foot">
+                <span class="sq-tile__tag">Python · HTML / JS</span>
+                <a class="sq-tile__arrow" href="projects/web-scraping-reader.html" aria-label="View Novel Scraping &amp; Offline Reader">→</a>
               </div>
             </article>
           </div>

@@ -703,7 +703,7 @@ h4 {
   font-family: var(--font-mono);
 }
 .site-footer {
-  padding: clamp(40px, 5vw, 64px) 0 24px;
+  padding: clamp(28px, 3.6vw, 42px) 0 14px;
 }
 .site-footer > .wrap {
   display: grid;
@@ -765,13 +765,14 @@ h4 {
   display: block;
 }
 .site-footer__mail {
-  margin-top: 24px;
+  margin-top: 16px;
 }
 .site-footer__links {
-  margin-top: 20px;
+  margin-top: 14px;
 }
 .site-footer__base {
-  margin-top: 40px;
+  margin-top: 20px;
+  padding-top: 12px;
 }
 /* Text glows wherever it is hovered, including headings and navigation. */
 @media (hover: hover) and (pointer: fine) {
@@ -837,30 +838,62 @@ h4 {
   line-height: 1.72;
 }
 
-/* Deep space nebula gradient field: cobalt blue into stellar cyan. */
+/* Deep space nebula gradient field & crisp starfield layers that fade cleanly behind content. */
 :root {
-  --ambient-cool: rgb(37 99 235 / 0.075);
-  --ambient-warm: rgb(56 189 248 / 0.055);
+  --ambient-cool: rgb(37 99 235 / 0.085);
+  --ambient-warm: rgb(56 189 248 / 0.06);
   --ambient-line: rgb(9 11 16 / 0.02);
+  --content-star-veil: linear-gradient(transparent, transparent);
+  --stars-1: radial-gradient(1px 1px at 0 0, transparent 0, transparent);
+  --stars-2: radial-gradient(1px 1px at 0 0, transparent 0, transparent);
 }
 :root[data-theme="dark"] {
-  --ambient-cool: rgb(29 78 216 / 0.075);
-  --ambient-warm: rgb(14 165 233 / 0.038);
-  --ambient-line: rgb(248 250 252 / 0.014);
+  --ambient-cool: rgb(29 78 216 / 0.13);
+  --ambient-warm: rgb(14 165 233 / 0.085);
+  --ambient-line: rgb(248 250 252 / 0.015);
+  --content-star-veil: linear-gradient(
+    to right,
+    transparent 0%,
+    rgb(4 5 9 / 0.96) calc(50% - 540px),
+    rgb(4 5 9 / 0.96) calc(50% + 540px),
+    transparent 100%
+  );
+  --stars-1:
+    radial-gradient(1px 1px at 24px 36px, rgb(255 255 255 / 0.56) 50%, transparent),
+    radial-gradient(1px 1px at 92px 68px, rgb(186 230 253 / 0.48) 50%, transparent),
+    radial-gradient(1.5px 1.5px at 156px 28px, rgb(255 255 255 / 0.65) 50%, transparent),
+    radial-gradient(1px 1px at 208px 114px, rgb(147 197 253 / 0.42) 50%, transparent),
+    radial-gradient(1px 1px at 48px 168px, rgb(255 255 255 / 0.38) 50%, transparent),
+    radial-gradient(1.5px 1.5px at 132px 196px, rgb(224 242 254 / 0.54) 50%, transparent),
+    radial-gradient(1px 1px at 198px 218px, rgb(255 255 255 / 0.46) 50%, transparent);
+  --stars-2:
+    radial-gradient(1.5px 1.5px at 64px 82px, rgb(125 211 252 / 0.58) 50%, transparent),
+    radial-gradient(1px 1px at 184px 42px, rgb(255 255 255 / 0.48) 50%, transparent),
+    radial-gradient(1.5px 1.5px at 292px 154px, rgb(224 242 254 / 0.6) 50%, transparent),
+    radial-gradient(1px 1px at 118px 276px, rgb(255 255 255 / 0.42) 50%, transparent),
+    radial-gradient(1.5px 1.5px at 336px 312px, rgb(147 197 253 / 0.52) 50%, transparent),
+    radial-gradient(1px 1px at 228px 344px, rgb(255 255 255 / 0.44) 50%, transparent);
 }
 body {
   background-color: var(--paper);
   background-image:
-    radial-gradient(ellipse 85% 700px at 0 25%, var(--ambient-cool), transparent 75%),
-    radial-gradient(ellipse 75% 800px at 100% 72%, var(--ambient-warm), transparent 75%);
-  background-repeat: no-repeat;
+    radial-gradient(ellipse 75% 680px at 0 24%, var(--ambient-cool), transparent 74%),
+    radial-gradient(ellipse 68% 760px at 100% 70%, var(--ambient-warm), transparent 74%),
+    var(--content-star-veil),
+    var(--stars-1),
+    var(--stars-2);
+  background-size: auto, auto, auto, 240px 240px, 373px 373px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
 }
 .site-footer {
-  background-image: radial-gradient(
-    ellipse 80% 100% at 100% 100%,
-    var(--ambient-cool),
-    transparent 75%
-  );
+  background-image:
+    radial-gradient(ellipse 75% 110% at 95% 100%, var(--ambient-cool), transparent 74%),
+    radial-gradient(ellipse 55% 85% at 5% 10%, var(--ambient-warm), transparent 74%),
+    var(--content-star-veil),
+    var(--stars-1),
+    var(--stars-2);
+  background-size: auto, auto, auto, 240px 240px, 373px 373px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
 }
 
 /* Contact uses the active theme rather than fixed night colors. */
@@ -893,8 +926,8 @@ body {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 18px clamp(32px, 4vw, 64px);
-  margin-top: 26px;
+  gap: 16px clamp(32px, 4vw, 64px);
+  margin-top: 16px;
 }
 .contact-actions .site-footer__mail,
 .contact-actions .site-footer__links {

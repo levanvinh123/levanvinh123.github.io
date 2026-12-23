@@ -268,6 +268,57 @@ function initSectionSpy(sectionSelector, linkSelector) {
   sections.forEach((section) => observer.observe(section));
 }
 
+// Brief Portfolio: active timeline beat markers on scroll.
+function initBriefTimeline() {
+  const beats = [...document.querySelectorAll(".sq-beat")];
+  if (!beats.length) return;
+  let ticking = false;
+
+  const syncScrollState = () => {
+    ticking = false;
+    const vh = window.innerHeight || 800;
+    const focusY = vh * 0.38;
+
+    let activeIdx = -1;
+    let closestDist = Infinity;
+    beats.forEach((beat, i) => {
+      const rect = beat.getBoundingClientRect();
+      if (rect.top <= vh * 0.72 && rect.bottom >= vh * 0.16) {
+        const centerDist = Math.abs(rect.top + Math.min(rect.height, 260) * 0.45 - focusY);
+        if (centerDist < closestDist) {
+          closestDist = centerDist;
+          activeIdx = i;
+        }
+      }
+    });
+    if (activeIdx === -1 && window.scrollY < 160) activeIdx = 0;
+
+    const activeBeat = activeIdx >= 0 ? beats[activeIdx] : null;
+    const activeProject = activeBeat ? activeBeat.closest(".sq-project") : null;
+    beats.forEach((beat) => {
+      const sameProject = activeProject && beat.closest(".sq-project") === activeProject;
+      const isCurrent = beat === activeBeat;
+      const rect = beat.getBoundingClientRect();
+      const isPassed = Boolean(
+        sameProject && !isCurrent && activeBeat && rect.top < activeBeat.getBoundingClientRect().top,
+      );
+      beat.classList.toggle("is-active", isCurrent);
+      beat.classList.toggle("is-passed", isPassed);
+    });
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(syncScrollState);
+    }
+  };
+
+  syncScrollState();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+}
+
 // Tile videos play while hovered or focused.
 function initHoverVideos() {
   document.querySelectorAll("[data-hover-play]").forEach((tile) => {
@@ -1051,6 +1102,10 @@ function initBriefGrid() {
           card.querySelectorAll("video").forEach((v) => v.pause());
         }
       });
+      root.querySelectorAll("[data-brief-group-section]").forEach((sec) => {
+        const anyVisible = [...sec.querySelectorAll("[data-brief-card]")].some((c) => !c.hidden);
+        sec.hidden = !anyVisible;
+      });
       buttons.forEach((b) =>
         b.setAttribute("aria-pressed", String(b.dataset.briefFilter === filter)),
       );
@@ -1076,7 +1131,8 @@ initAutoplayVideos();
 initVideoSoundToggles();
 initProjectSidebar();
 initSkillShowcase();
-initSectionSpy("[data-chapter]", ".rail a");
+initSectionSpy("[data-chapter], .sq-project, .sq-more", ".rail a");
 initSectionSpy(".prose section[id]", ".toc a");
+initBriefTimeline();
 initHoverVideos();
 initLightbox();

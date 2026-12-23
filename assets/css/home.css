@@ -384,12 +384,13 @@
   background: #dfe1e3;
 }
 .cad-frame__views--trio {
-  grid-template-columns: 1.35fr 0.9fr 1.3fr;
+  grid-template-columns: 1.5fr 0.85fr 1.25fr;
 }
 .cad-frame__views--trio img:first-child {
-  object-fit: contain;
-  background: #dfe1e3;
-  padding: 6px;
+  object-fit: cover;
+  object-position: 57% 49%;
+  background: #5b5e63;
+  padding: 0;
 }
 .cad-frame__views--even {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -455,7 +456,7 @@
   height: 0;
   display: flex;
   justify-content: flex-end;
-  padding-right: var(--gutter);
+  padding-right: clamp(10px, 1vw, 14px);
 }
 .rail ol {
   list-style: none;
@@ -503,6 +504,13 @@
 }
 .rail a[aria-current="true"] .mono {
   color: var(--accent-ink);
+}
+@media (min-width: 1101px) and (max-width: 1620px) {
+  .featured-band .wrap {
+    width: min(1140px, calc(100% - 240px));
+    margin-left: clamp(40px, 4vw, 64px);
+    margin-right: auto;
+  }
 }
 @media (max-width: 1100px) {
   .rail {
@@ -1652,25 +1660,36 @@
   margin-left: 0;
 }
 
-/* Broad, subdued light fields; the photos and video chapters keep their own backgrounds. */
+/* Subdued deep space fields with stars fading out cleanly behind the content band. */
 .section--alt,
 .chapter--cad {
   background-image:
-    radial-gradient(ellipse 70% 65% at 0 12%, var(--ambient-cool), transparent 80%),
-    radial-gradient(ellipse 65% 65% at 100% 90%, var(--ambient-warm), transparent 80%),
+    radial-gradient(ellipse 70% 65% at 0 12%, var(--ambient-cool), transparent 76%),
+    radial-gradient(ellipse 65% 65% at 100% 90%, var(--ambient-warm), transparent 76%),
     linear-gradient(to right, var(--ambient-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--ambient-line) 1px, transparent 1px);
+    linear-gradient(to bottom, var(--ambient-line) 1px, transparent 1px),
+    var(--content-star-veil),
+    var(--stars-1),
+    var(--stars-2);
   background-size:
     auto,
     auto,
     72px 72px,
-    72px 72px;
-  background-repeat: no-repeat, no-repeat, repeat, repeat;
+    72px 72px,
+    auto,
+    240px 240px,
+    373px 373px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat, repeat, repeat;
 }
 .section:not(.section--alt):not(.sim) {
   background-image:
-    radial-gradient(ellipse 70% 75% at 100% 40%, var(--ambient-cool), transparent 80%),
-    radial-gradient(ellipse 60% 70% at 0 80%, var(--ambient-warm), transparent 80%);
+    radial-gradient(ellipse 70% 75% at 100% 35%, var(--ambient-cool), transparent 76%),
+    radial-gradient(ellipse 60% 70% at 0 82%, var(--ambient-warm), transparent 76%),
+    var(--content-star-veil),
+    var(--stars-1),
+    var(--stars-2);
+  background-size: auto, auto, auto, 240px 240px, 373px 373px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
 }
 
 .sim-panel {
@@ -1754,8 +1773,13 @@
   color: var(--ink);
   padding: clamp(64px, 8vh, 96px) 0;
   background-image:
-    radial-gradient(ellipse 75% 80% at 0 15%, var(--ambient-cool), transparent 78%),
-    radial-gradient(ellipse 65% 70% at 100% 85%, var(--ambient-warm), transparent 78%);
+    radial-gradient(ellipse 72% 76% at 0 15%, var(--ambient-cool), transparent 76%),
+    radial-gradient(ellipse 64% 70% at 100% 85%, var(--ambient-warm), transparent 76%),
+    var(--content-star-veil),
+    var(--stars-1),
+    var(--stars-2);
+  background-size: auto, auto, auto, 240px 240px, 373px 373px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
 }
 .sim__body {
   display: grid;
