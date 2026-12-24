@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="assets/css/home.css?v=0fb16826" />
     <link rel="stylesheet" href="assets/css/brief.css?v=fee0063c" />
     <link rel="stylesheet" href="assets/css/project-notes.css?v=243c45b9" />
-    <script src="assets/js/site.js?v=63e4111f" defer></script>
+    <script src="assets/js/site.js?v=3e4ece11" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -171,9 +171,9 @@
           <h1 id="name">Vinh Le</h1>
           <p class="hero__lead">
             I'm studying mechanical engineering in the Honors Program at Iowa State University
-            (expected graduation May 2029). Nothing beats taking an idea from CAD to something
-            that runs and holds up in real testing, so I design, prototype, test and improve
-            hardware across Formula SAE, fire-lab instrumentation and a custom quadcopter.
+            (expected graduation May 2029). I enjoy taking an idea from CAD to a real part and
+            testing whether it works. Right now, I'm working on a battery pack for Formula SAE, a
+            sensor system for a fire research lab and a custom quadcopter.
           </p>
           <div class="hero__actions">
             <a class="button" href="#lv-battery">See my projects</a>
@@ -238,11 +238,10 @@
               <div class="sq-beat__copy">
                 <h3>Replacing a 22 Wh tool battery with a sealed 162 Wh pack</h3>
                 <p>
-                  When our car's DC-DC converter stalled, a 22 Wh tool pack couldn't carry 15 to
-                  20 A of radiator fans, boards, and lights safely. I moved to a 3S3P Samsung 50S
-                  pack (162 Wh, 7.4× more energy) and opened height above the cells for fuse access
-                  and heavy wire bends, sealed with a flame-retardant TPU lid gasket for rain-test
-                  protection and mounted on a slide-out chassis tray.
+                  The car's 22 Wh tool battery left very little reserve when the DC-DC converter
+                  stopped working. I'm designing a 162 Wh pack to replace it, with a gasketed
+                  enclosure and a mount that slides out for service. I left space above the cells so
+                  the fuses and wiring stay easy to reach.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -286,13 +285,13 @@
             <!-- Beat 2: Cantilever Snap-Hook Study + Mounted Application Left / Words Right -->
             <div class="sq-beat sq-beat--flip">
               <div class="sq-beat__copy">
-                <h3>Testing eight cantilever snap hooks and applying the latch</h3>
+                <h3>Testing eight snap-fit hooks for the pack mount</h3>
                 <p>
-                  Early hooks either jammed from zero mating clearance or cracked right at the root
-                  plate. Because cantilever stiffness scales with t³ while root strain grows
-                  linearly with thickness t, I printed eight PLA variants (2.5 to 4.5 mm) to isolate
-                  arm geometry and clearance, then built a tapered latch (4.5 mm root to 2.5 mm
-                  tip) directly into the slide-in pack mount to stiffen the base without snapping.
+                  My first hooks failed because I left no clearance between the parts and the base
+                  around them was too weak. I printed eight PLA versions to compare arm shape and
+                  thickness, and used beam theory to understand the differences. The printed mount
+                  uses a tapered arm, 4.5 mm at the root and 2.5 mm at the tip, which keeps more
+                  material where the bending is highest.
                 </p>
                 <a class="sq-inline-link" href="projects/snap-fit.html"
                   >Read the 8-variant snap-fit study <span aria-hidden="true">→</span></a
@@ -371,13 +370,12 @@
             <!-- Beat 3: Words Left / Before vs After Fuse Board Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>Redesigning the fuse PCB from 2 oz to 1 oz two-sided copper</h3>
+                <h3>Redesigning the fuse board for cheaper 1 oz copper</h3>
                 <p>
-                  Dropping from custom 2 oz copper down to standard 1 oz cut foil thickness in half
-                  (~35 µm), raising trace resistance and narrowing the heat dissipation path from
-                  the nine 15 A fuses. I flooded both sides with ~4,400 mm² of copper
-                  (~3.3× more area) stitched by 97 thermal and current vias, bringing the five-board
-                  quote down from $36 to $2.
+                  Five boards with 2 oz copper were quoted at about $36, while standard 1 oz boards
+                  cost $2. Thinner copper has more resistance and spreads less heat, so I routed
+                  copper on both sides and connected the layers with 97 vias. The new board has
+                  about 3.3 times the copper area of the first one.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -421,13 +419,12 @@
             <!-- Beat 4: Expanded Ansys Icepak Suite Left / Words Right -->
             <div class="sq-beat sq-beat--flip">
               <div class="sq-beat__copy">
-                <h3>Checking pack heat inside the sealed enclosure</h3>
+                <h3>Checking the heat inside the sealed enclosure</h3>
                 <p>
-                  A waterproof enclosure traps heat with almost no internal airflow (modeled air
-                  speed under 0.06 m/s), so the light upright fuse PCB warms faster than the heavy
-                  21700 cells (~47 °C on the board vs. ~36 °C on the cells at 15 A over 25 min).
-                  Sharing ~1.6 W across both copper faces through 97 vias cuts peak board rise by
-                  about 20% (from ~54 down to 47 °C at 20 A).
+                  A sealed enclosure has almost no airflow, so I modeled the full pack in Ansys
+                  before ordering the board. After 25 minutes at 15 A, the model puts the fuse board
+                  at about 47 °C and the cells at about 36 °C. At 20 A, the two-sided board has
+                  about 20% less temperature rise than the original.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -530,13 +527,12 @@
             <!-- Beat 1: Words Left / Outdoor Hover Video Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>Salvaged motor integration and outdoor V1 hover flights</h3>
+                <h3>Building V1 from salvaged motors</h3>
                 <p>
-                  Since I built around salvaged motors and ESCs where one weak solder joint mimics a
-                  controller fault under full LiPo power, I tested each ESC individually with
-                  Arduino and verified IMU axes through a current-limiting bulb on the bench first.
-                  Once each subsystem passed cleanly, outdoor PID gain tuning brought V1 into steady
-                  manual hover up to ~25 m.
+                  I built V1 around salvaged motors and ESCs. Since a weak solder joint and a
+                  controller fault can look the same, I tested the motors, IMU and radio separately
+                  before putting them together. After tuning the PID gains outdoors, V1 flew
+                  steadily in manual mode up to about 25 m.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -563,13 +559,12 @@
             <!-- Beat 2: Before/After Prop Clearance Left / Words Right -->
             <div class="sq-beat sq-beat--flip">
               <div class="sq-beat__copy">
-                <h3>Fixing overlapping propellers and wiring wireless PID tuning</h3>
+                <h3>Making room for larger propellers</h3>
                 <p>
-                  Fitting 10-inch props onto the stock arm span caused adjacent blades to overlap, so
-                  keeping full lift meant extending the motors outward rather than downsizing props.
-                  I fabricated arm extensions, lengthened all four motor leads, and added an HC-05
-                  Bluetooth UART bridge so I could adjust self-leveling PID gains wirelessly on the
-                  field between flights.
+                  The salvaged motors needed large propellers, but 10-inch blades overlapped on the
+                  original frame. I extended the arms with carbon fiber, lengthened the motor wires
+                  and switched to 9-inch propellers for clearance. I also added a Bluetooth module
+                  so I could adjust the PID gains between flights without a USB cable.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -604,7 +599,7 @@
                         alt="Extended quadcopter V1 arms resolving propeller clearance."
                       />
                     </div>
-                    <figcaption class="sq-cap">After: extended arms clearing props</figcaption>
+                    <figcaption class="sq-cap">After: extended arms</figcaption>
                   </figure>
                 </div>
               </div>
@@ -613,13 +608,13 @@
             <!-- Beat 3: Words Left / V1 Flex vs V2 Frame Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>Diagnosing V1 arm twist and printing a stiff V2 PLA X-frame</h3>
+                <h3>Redesigning the frame for V2</h3>
                 <p>
-                  Flexing V1's motor tips by hand showed how easily the two-screw joined arms
-                  twisted under torque, coupling structural shake directly into a zip-tied,
-                  off-center flight controller and corrupting attitude sensing. Replacing joined
-                  plates with a one-piece PLA X-frame removes those compliant joints, encloses wire
-                  channels, and uses brass inserts to keep the sensor stack rigid.
+                  V1 could fly manually, but it couldn't level itself reliably. Its arms were joined
+                  with only two screws each, so they twisted easily and passed vibration to the
+                  flight controller. For V2, I designed a one-piece PLA frame that removes those
+                  joints and gives the electronics a more secure mount. It's assembled, with flight
+                  tests next.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -658,7 +653,7 @@
                         <source src="assets/video/drone-v2-bench.mp4" type="video/mp4" />
                       </video>
                     </div>
-                    <figcaption class="sq-cap">After: rigid one-piece V2 PLA frame</figcaption>
+                    <figcaption class="sq-cap">After: one-piece V2 PLA frame</figcaption>
                   </figure>
                 </div>
               </div>
@@ -693,13 +688,12 @@
             <!-- Beat 1: Words Left / Sheet 0 Overview Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>100 W USB-C PD architecture for 2S to 5S packs</h3>
+                <h3>One charger for 2S to 5S packs</h3>
                 <p>
-                  Since commercial chargers were black boxes when our team needed faster LV battery
-                  turnaround, I designed a 100 W USB-C PD buck-boost charger that converts 20 V
-                  either down to 2S or up to 5S (up to 7 A, ~4.5 A at 5S). Because a backwards 5S
-                  connection stresses the port near 54 V, I chose 80 V back-to-back FETs backed by
-                  an independent ~4.3 V / ~89 °C analog cutoff if code ever locks up.
+                  After designing our team's battery, I wanted to understand how lithium packs are
+                  charged and protected. I'm designing a board that runs from a 100 W USB-C adapter
+                  and charges 2S to 5S packs at up to 7 A. A separate analog circuit is designed to
+                  disconnect the pack if a cell reaches about 4.3 V, even if the code freezes.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -725,14 +719,13 @@
             <!-- Beat 2: USB-C PD & Power Stage Schematics Left / Words Right -->
             <div class="sq-beat sq-beat--flip">
               <div class="sq-beat__copy">
-                <h3>USB-C PD soft-start and jumperless 2S–5S buck-boost control</h3>
+                <h3>Counting the cells without a jumper</h3>
                 <p>
-                  Plugging 20 V directly into empty bulk capacitors trips USB-C PD over-current, so
-                  Sheet 1 boots 5 V/3.3 V logic first and slews VIN at ~1.4 A via an AOD4185
-                  soft-start gate. Removing Rev 3's manual jumpers meant subtracting taps up to 21 V
-                  on Cell 5 where 1% tolerances drifted up to ~580 mV, so moving to 0.1% 10 ppm
-                  dividers brought calibrated error down near ~22 mV while transistor-switched
-                  CELL_SEL stops 12 V over-voltage faults.
+                  Rev 3 needed a jumper block moved by hand for every pack size, which is easy to
+                  forget on a shared bench. Rev 4 measures each balance wire and works out the cell
+                  count on its own. The fifth cell is a small difference between two large voltages,
+                  and with more precise resistors and calibration, its calculated error drops from
+                  about 580 mV to 22 mV.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -776,13 +769,12 @@
             <!-- Beat 3: Words Left / 3D PCB + Copper Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>Cutting FET losses from Rev 1 and routing a DRC-clean 4-layer board</h3>
+                <h3>Reducing heat in the cutoff switches</h3>
                 <p>
-                  When Rev 1 hit 136 °C on its cutoff switches, checks showed planes already covered
-                  83 to 94% of every layer, meaning widening copper couldn't overcome high-Rds(on)
-                  P-channel losses. Cutting I²R heat at the source with N-channel FETs and an
-                  LM74502H driver dropped switch heat from 2.2 W to 0.4 W, cut 5S surge from ~150 A
-                  to ~20 A, and shortened the 7 A fuse run by 50 mm across 154 nets cleanly.
+                  The heat model for Rev 1 put the cutoff switches at 136 °C. Copper already covered
+                  most of the board, so adding more would not have solved the problem. I switched to
+                  N-channel FETs, which cut the calculated loss from 2.2 W to 0.4 W. The four-layer
+                  Rev 4 layout is complete and ready for review.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -866,13 +858,12 @@
             <!-- Beat 1: Words Left / Endurance Replay Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>Rebuilding hidden lap scripts into a live endurance tool</h3>
+                <h3>Rebuilding the team's lap simulator</h3>
                 <p>
-                  Our old lap script crashed on start, applied the 80 kW FSAE power limit at the
-                  wheels instead of the battery, ignored wheel slip, and hid parameter tweaks in
-                  code. I rebuilt the toolchain around rules-accurate pack limits and transparent
-                  inputs inside a browser interface so teammates sweep a full 22-lap endurance run
-                  in ~10 s and inspect corner vs. power bottlenecks live.
+                  Our old simulator crashed on startup, and reading through it showed bigger
+                  problems, such as the 80 kW power limit being applied at the wheels instead of the
+                  battery. I rebuilt it as a local web tool that anyone on the team can use without
+                  reading code. A full 22-lap endurance run takes about 10 seconds.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -899,13 +890,12 @@
             <!-- Beat 2: Flowmap + Solver Left / Words Right -->
             <div class="sq-beat sq-beat--flip">
               <div class="sq-beat__copy">
-                <h3>Auditing 72 vehicle inputs across modular Python physics</h3>
+                <h3>Giving every input a source</h3>
                 <p>
-                  Curve-fitting lap time with hidden fudge factors breaks physics the instant track
-                  layout or gearing changes. I traced all 72 vehicle inputs to measured drawings or
-                  component logs and separated track geometry, tyres, motor limits, and battery sag
-                  into modular Python solvers so each subsystem stands on its own before predicting
-                  car setups.
+                  An uncertain input can matter more than the design change being studied, so all 72
+                  inputs now have a recorded source and status. I also split the track, tyres, motor
+                  and battery into separate modules, and each one is checked against what that part
+                  did on the car. Nothing is tuned just to make the lap time match.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -950,13 +940,13 @@
             <!-- Beat 3: Words Left / Validation Plots Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>2.3% pack voltage match against held-out CR30 track logs</h3>
+                <h3>Checking the model against real track logs</h3>
                 <p>
-                  Checked against held-out CR30 track logs with zero retuning, the electrical model
-                  tracks pack voltage within 0.4 to 2.3% and temperature within 0.8 to 2.9 °C RMS,
-                  giving dependable pack-energy comparisons. Predicted acceleration runs ~25% fast
-                  and motor energy still swings −21 to +23%, pointing directly to launch traction
-                  and logged skidpad g-data as the highest-value track checks next.
+                  I compared the model with CR30 test logs that weren't used to set it up. Pack
+                  voltage error averages 0.4 to 2.3%, which is close enough to compare battery
+                  setups. Acceleration times are still about 25% too short and motor energy is off
+                  by up to about 23%, so a run with GPS or wheel speed data is the most useful next
+                  test.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -1025,13 +1015,13 @@
             <!-- Beat 1: Words Left / Live Lab Video + Wired DAQ Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>Supporting calorimetry runs, exhaust CAD and DAQ wiring</h3>
+                <h3>Supporting cone calorimeter tests</h3>
                 <p>
-                  Oxygen-depletion calorimetry depends on stable zero/span analyzer calibration and
-                  sealed exhaust geometry before ignition, since small analyzer drift or duct leaks
-                  corrupt heat-release integration. As an undergraduate research assistant, I calibrate
-                  gas and impactor racks, model SolidWorks duct mounts to hold hardware rigid, and
-                  terminate Type K thermocouples into the NI 9213 shelf.
+                  As an undergraduate research assistant, I help run cone calorimeter tests on
+                  protective fabrics and lithium-ion cells. I calibrate the gas analyzers before
+                  tests, since a small drift changes the heat release results. I'm also helping
+                  design the frame that holds the exhaust duct and wiring thermocouples into the
+                  data acquisition system.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -1076,13 +1066,12 @@
             <!-- Beat 2: Lab Original UI vs Revamped 1-screen UI Left / Words Right -->
             <div class="sq-beat sq-beat--flip">
               <div class="sq-beat__copy">
-                <h3>Improving upon the lab's five-thermocouple VI onto one nine-sensor screen</h3>
+                <h3>Bringing nine sensors onto one screen</h3>
                 <p>
-                  The lab's original VI (not my own work) logged five thermocouples only, leaving
-                  gas and smoke telemetry in separate vendor windows mid-burn. I rebuilt and
-                  refined our UI past an early scrolling pass into one single screen where
-                  <code>Start test</code> saves all nine slots together and lets faulty channels
-                  pause alone.
+                  The lab's original LabVIEW program, which I didn't write, read only five
+                  thermocouples, so gas and smoke had to be watched in separate windows. I rebuilt
+                  it to show nine sensor groups on one screen and save them together with one
+                  button. It runs on simulated signals for now, with live thermocouples next.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -1126,13 +1115,12 @@
             <!-- Beat 3: Words Left / Lab Original -> Early V1 -> Clean 5-Step Architecture + SubVI Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>Cleaning up the wiring into five clear steps</h3>
+                <h3>Cleaning up the block diagram</h3>
                 <p>
-                  The lab's old VI wired five fixed channels to an Express file writer, while my
-                  first nine-sensor draft left individual control wires tangled across screens
-                  whenever anything moved. Grouping buttons, settings, and runtime state into three
-                  clusters let everything run in a five-step 50 ms loop across subVIs, fixing an
-                  elapsed-timer wrap bug while logging cleanly to one CSV.
+                  My first nine-sensor version worked, but its wires were tangled across several
+                  screens and hard to follow. I grouped the buttons, settings and running data into
+                  three clusters, then split the main loop into five clear steps. While testing it,
+                  I also fixed a bug in the elapsed timer.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -1459,9 +1447,9 @@
                 <h3><a href="projects/workbench.html">Workbench</a></h3>
                 <p>
                   I make videos about my builds, but editing was taking up time I wanted to spend on
-                  the projects themselves. So I built a local workspace and AI-assisted pipeline
-                  that indexes raw clips with local Qwen vision and OpenCLIP models, transcribes my
-                  voice and produces an editable Kdenlive timeline I finish manually.
+                  the projects themselves. I built a local workspace that indexes my raw clips with
+                  AI vision models, transcribes my voice and produces a Kdenlive timeline that I
+                  finish manually.
                 </p>
               </div>
               <div class="sq-tile__media">
@@ -1489,10 +1477,10 @@
               <div class="sq-tile__copy">
                 <h3><a href="projects/web-scraping-reader.html">Novel Scraping &amp; Offline Reader</a></h3>
                 <p>
-                  I made a few scripts to collect novel chapters for my own use, then bundled ~2,660
-                  chapters (~2.8 million words) into a ~15 MB HTML reader for my phone. It includes a
-                  chapter list, saved reading progress and display controls, plus the extraction and
-                  parsing code on the project page.
+                  I made a few scripts to collect novel chapters for my own use, then bundled about
+                  2,660 of them into a single HTML reader for my phone. It has a chapter list,
+                  remembers my place and lets me adjust the display. The extraction and parsing code
+                  is on the project page.
                 </p>
               </div>
               <div class="sq-tile__media sq-tile__media--contain">

@@ -30,7 +30,7 @@
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=831eabbb" />
     <link rel="stylesheet" href="../assets/css/project.css?v=6c6e5aa7" />
-    <script src="../assets/js/site.js?v=63e4111f" defer></script>
+    <script src="../assets/js/site.js?v=3e4ece11" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -92,12 +92,11 @@
           <p class="mono">ISU Lab for Advanced Protective Technology</p>
           <h1>Cone calorimetry and LabVIEW sensor system</h1>
           <p class="project-hero__lead">
-            A cone calorimeter burns a small sample under controlled heat to track ignition, gases,
-            and heat release. In the lab, I support physical burns, gas calibration, and duct
-            hardware while rebuilding our acquisition software beyond the lab's original
-            five-thermocouple VI. The rebuilt program puts all nine sensor groups on one screen and
-            logs them to a single CSV using built-in demo signals for development, with live Type K
-            DAQ hardware tests next.
+            A cone calorimeter burns a small sample under controlled heat to measure ignition, gases
+            and heat release. I help run the tests, calibrate the gas analyzers and support the
+            design of the duct frame. I'm also rebuilding the lab's LabVIEW program, which read only
+            five thermocouples, so that all nine sensor groups are on one screen and saved to one
+            file. It runs on simulated signals for now, with live thermocouples next.
           </p>
           <a class="project-hero__notes" href="#project-notes">
             Read the rebuild notes <span aria-hidden="true">↓</span>
@@ -148,13 +147,12 @@
           <section id="daq">
             <h2>Bringing nine sensors onto one screen</h2>
             <p>
-              The lab already had a simple LabVIEW VI that read five thermocouples onto one chart
-              (I did not write that original program). Because calorimetry runs generate temperature,
-              O₂, CO₂, CO, N₂, smoke opacity, heat release rate, and particle counts together, we
-              needed all sensors unified on one screen instead of watching disconnected vendor
-              windows mid-burn. Every reading shown in the UI captures and walkthrough video below is
-              <strong>simulated</strong> so I could build and verify the entire flow before
-              instruments are wired in.
+              The lab already had a simple LabVIEW program that read five thermocouples onto one
+              chart, which I did not write. A cone calorimeter test also produces gas, smoke, heat
+              release and particle data, and we had to watch those in separate windows during a
+              burn. I wanted all of it on one screen. Every reading in the images and video below is
+              <strong>simulated</strong>, so I could build and check the whole program before the
+              instruments are connected.
             </p>
             <figure class="figure figure--contain">
               <video
@@ -189,12 +187,11 @@
               burn.
             </p>
             <p>
-              If one instrument drifts or drops out mid-run, pressing <code>Pause sensor</code>
-              freezes that sensor on its last value and marks its state paused while the remaining
-              eight sensors keep plotting and writing to disk. Because the gas and particle models
-              are not finalized yet, simulation mode runs the exact same buttons, graphs, and file
-              writers while labeling every saved row <code>Simulated</code> and keeping a clear
-              banner across the top of the panel.
+              If one instrument has a problem during a test, <code>Pause sensor</code> holds its
+              last value and marks it as paused while the other eight keep recording. The gas and
+              particle instruments aren't finalized yet, so the simulation mode uses the same
+              buttons, graphs and file saving. Every saved row is labeled <code>Simulated</code>,
+              and a banner stays across the top of the panel.
             </p>
             <div class="figure-grid">
               <figure class="figure">
@@ -275,21 +272,18 @@
               </figure>
             </div>
             <p>
-              I structured the interface around what a calorimetry run needs and kept simplifying
-              cluttered layouts and wiring until both the operator screen and block diagram were
-              readable.
+              I designed the interface around what a test needs, and kept simplifying the layout and
+              wiring until both the screen and the block diagram were easy to read.
             </p>
           </section>
 
           <section id="architecture">
             <h2>How it evolved: lab original to five-step rebuild</h2>
             <p>
-              Comparing the three generations shows why both features and internal wiring had to
-              change. The lab's original VI (shown first below, not my own work) wired five
-              fixed Type K channels directly into a single loop and dumped waveforms to an Express
-              file writer. Expanding that to nine multi-rate sensors in my first draft worked for
-              basic plotting, but forced operators down a scrolling window and stretched loose
-              per-control wires across screens whenever anything moved.
+              The lab's original program (shown first below, not my own work) read five fixed
+              thermocouple channels in a single loop and saved them to one file. My first version
+              with nine sensors worked for basic plotting, but it needed a long scrolling window,
+              and its loose wires stretched across several screens whenever anything moved.
             </p>
             <div class="figure-grid">
               <figure class="figure">
@@ -452,12 +446,12 @@
               </table>
             </div>
             <p>
-              To eliminate wire sprawl cleanly, all 11 front-panel actions bundle straight into one
-              pink cluster (<strong>Commands</strong>), all 13 settings and selections bundle into a
-              second (<strong>Fields</strong>), and persistent runtime state circulates through a
-              third (<strong>Session</strong>). <code>START</code> loads saved probe names and
-              configuration, then the acquisition loop repeats five ordered stages with a 50 ms wait
-              until <code>Close app</code> fires:
+              For the current version, I grouped the wires into three clusters.
+              <strong>Commands</strong> holds the 11 button actions, <strong>Fields</strong> holds
+              the 13 settings and selections, and <strong>Session</strong> holds the data that
+              changes while the program runs. <code>START</code> loads the saved probe names and
+              configuration, then the main loop repeats five steps with a 50 ms wait until
+              <code>Close app</code> is pressed:
             </p>
             <div class="table-scroll" role="region" aria-label="Main loop five-stage sequence" tabindex="0">
               <table class="engineering-table">
@@ -551,13 +545,12 @@
           <section id="subvis">
             <h2>Core subVIs, clock-order fix, and fail-safe CSV saving</h2>
             <p>
-              Just like the main canvas, the earlier <code>Step source</code> diagram mixed setup
-              checks, timing, acquisition, history trimming, and CSV formatting on one sheet. In the
-              rebuild, each question lives in its own subVI: <code>Prepare sensor</code> decides
-              whether a channel should run and whether a read is due, <code>Read sensor values</code>
-              pulls demo waveforms or hardware inputs, and <code>Store reading</code> trims charts
-              to the most recent 240 points while keeping every sample row for the CSV (or stops
-              that sensor on read failure rather than saving bad numbers).
+              The earlier <code>Step source</code> diagram had the same problem, with setup checks,
+              timing, readings and file formatting all on one sheet. In the rebuild, each job has
+              its own subVI. <code>Prepare sensor</code> decides whether a reading is due,
+              <code>Read sensor values</code> gets it from the simulator or the hardware, and
+              <code>Store reading</code> keeps the last 240 points for the chart and every row for
+              the file. If a reading fails, that sensor stops instead of saving bad numbers.
             </p>
             <div class="figure-grid">
               <figure class="figure">
@@ -675,12 +668,11 @@
               </figure>
             </div>
             <p>
-              Two details fixed real bugs found while testing the interface. Reading the clock
-              <em>after</em> sensors finish rather than before fixed an unsigned integer wrap where a
-              timestamp slightly ahead of the loop tick rolled over to days in the future. Also,
-              <code>Recording switch.vi</code> and <code>Write test file.vi</code> create a new
-              date-time filename for every test so runs cannot overwrite earlier data, and stop the
-              run right away if disk saving fails so graphs never keep scrolling unsaved.
+              Testing the interface showed a bug in the elapsed timer. A reading could be stamped
+              slightly ahead of the clock, and the unsigned counter then rolled over to days in the
+              future. Reading the clock after the sensors finish fixed it. I also made every test
+              create a new file with its date and time, so a run can't overwrite earlier data, and
+              the test stops right away if saving fails.
             </p>
           </section>
 

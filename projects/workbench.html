@@ -31,7 +31,7 @@
     />
     <link href="../assets/css/site.css?v=831eabbb" rel="stylesheet" />
     <link href="../assets/css/project.css?v=6c6e5aa7" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=63e4111f"></script>
+    <script defer="" src="../assets/js/site.js?v=3e4ece11"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -92,11 +92,10 @@
           <p class="mono">Personal tool · 2026 · Active development</p>
           <h1>Workbench</h1>
           <p class="project-hero__lead">
-            I make videos about my builds, so I built a local Node/TypeScript workspace, Python
-            timeline and audio scripts, and local Qwen vision and OpenCLIP indexing to produce an
-            editable Kdenlive timeline I finish manually. I used it on the Drone build video (~80 raw
-            clips indexed locally alongside a library of background music) while keeping final cuts
-            editable in Kdenlive.
+            I make videos about my builds, but editing was taking up time I wanted to spend on the
+            projects themselves. I built a local workspace that indexes my raw clips with vision
+            models that run on my laptop, then produces a Kdenlive timeline that I finish manually.
+            I used it on my drone build video, which had about 80 raw clips.
           </p>
           <a class="project-hero__notes" href="#project-notes">
             Read the pipeline and notes <span aria-hidden="true">↓</span>
@@ -138,11 +137,9 @@
           <section id="output">
             <h2>Demonstrated edit output and generated graphics</h2>
             <p>
-              Here is a 15-second excerpt from the <code>Vid 3</code> Drone build preview assembled
-              through the pipeline, plus a programmatic signal-chain explainer graphic generated in
-              code to illustrate the Arduino Uno throttle pulse to the 20 A ESC and brushless motor.
-              Original footage stays read-only, and every rough cut exports as a native
-              <code>.kdenlive</code> timeline I finish manually.
+              This 15-second excerpt comes from the drone video preview that was assembled through
+              the pipeline. The second clip is a graphic generated in code, showing how the
+              Arduino's throttle pulse reaches the 20 A ESC and the brushless motor.
             </p>
             <figure class="figure">
               <video
@@ -198,11 +195,11 @@
           <section id="why">
             <h2>Pipeline from source clips to Kdenlive</h2>
             <p>
-              Editing build videos from dozens of bench clips takes hours before any creative work
-              starts: scrubbing through raw MP4 files, syncing voice recordings, auditioning music
-              and wiring up rough timelines. Workbench keeps original footage read-only on the left
-              and tracks every stage through to an editable <code>.kdenlive</code> project file and
-              checked preview renders on the right.
+              Editing a build video takes hours before any creative work starts. I have to go
+              through dozens of raw clips, sync voice recordings, try different music and set up a
+              rough timeline. Workbench tracks each of those stages, from the original footage,
+              which stays read-only, to an editable <code>.kdenlive</code> project and a checked
+              preview.
             </p>
             <figure class="figure">
               <video
@@ -234,17 +231,15 @@
           <section id="vision">
             <h2>Local vision indexing and retrieval</h2>
             <p>
-              Sending raw video frames to a cloud model is slow and expensive. Instead, I wired up
-              <code>Qwen3-VL-2B-Instruct</code> and <code>OpenCLIP ViT-B-32</code> locally to scan
-              every raw clip once, write timestamped scene descriptions and compute visual
-              embeddings offline.
+              Sending raw video frames to a cloud model is slow and expensive, so I run
+              Qwen3-VL-2B-Instruct and OpenCLIP ViT-B-32 on my own laptop. They scan each clip once,
+              write a description with timestamps and save the data needed to search it later.
             </p>
             <p>
-              When building a shot list, the pipeline searches the local text log and CLIP index
-              first rather than sending raw frames to the cloud. Combining OpenCLIP visual matching
-              with BM25 text search over the scene log improved top-result retrieval from 16/100 to
-              32/100 on our second test video (and 27/100 on Vid 3). Running both models locally
-              uses about 4.5 GB VRAM on an 8 GB laptop GPU with zero cloud vision tokens.
+              When I plan a shot list, the pipeline searches that local index first. Combining image
+              matching with a text search of the descriptions raised the number of correct first
+              results from 16 to 32 out of 100 on our second test video, and it got 27 out of 100 on
+              the drone video. Both models use about 4.5 GB of the 8 GB on my laptop GPU.
             </p>
             <figure class="figure">
               <img
@@ -268,11 +263,10 @@
           <section id="workspace">
             <h2>Inside the Workbench UI</h2>
             <p>
-              The browser workspace runs on a local Node and TypeScript server. Each tab handles one
-              piece of the edit without touching the original files: project status cards track
-              which draft is ready for review, the music library shows waveform previews for 149
-              tracks with quick Good, Fine, Mid and Bad ratings, and the tools page documents which
-              Python scripts are allowed to emit native <code>.kdenlive</code> XML.
+              The workspace opens in a browser and runs on a local Node and TypeScript server.
+              Status cards show which draft is ready for review, and the music library has waveform
+              previews and quick ratings for 149 tracks. A tools page lists which Python scripts are
+              allowed to write Kdenlive files, and none of the tabs change the original footage.
             </p>
             <figure class="figure">
               <img

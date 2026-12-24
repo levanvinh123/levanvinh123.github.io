@@ -932,7 +932,7 @@ const SKILL_CATALOG = {
   "pid-tuning": {
     title: "PID Tuning",
     items: [
-      { img: "assets/img/drone-v1-800.webp", caption: "V1 quadcopter tuned to stable manual and self-leveling flight.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" },
+      { img: "assets/img/drone-v1-800.webp", caption: "V1 quadcopter tuned to stable manual flight.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" },
       { img: "assets/img/drone-orientation-800.webp", hi: "assets/img/drone-orientation-800.webp", caption: "Flight controller orientation and response verification on the bench.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" }
     ]
   },

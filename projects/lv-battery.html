@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="../assets/css/site.css?v=831eabbb" />
     <link rel="stylesheet" href="../assets/css/project.css?v=6c6e5aa7" />
     <link rel="stylesheet" href="../assets/css/lv-battery.css?v=859a19af" />
-    <script src="../assets/js/site.js?v=63e4111f" defer></script>
+    <script src="../assets/js/site.js?v=3e4ece11" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -101,11 +101,11 @@
           </p>
           <h1>Low-voltage battery pack</h1>
           <p class="project-hero__lead">
-            I'm designing a 162 Wh 3S3P replacement (over 7× the capacity) for our Formula SAE
-            car's 22 Wh Milwaukee tool pack, including the gasketed enclosure, removable mount and
-            two-sided 1 oz Altium fuse board. Redesigning the board cut the five-board quote from
-            $36 to $2 and lowered modeled peak temperature rise by 20%. Enclosure
-            prototypes are printed, with pack assembly and electrical testing pending.
+            I'm designing a 162 Wh battery pack to replace the 22 Wh Milwaukee tool battery in our
+            Formula SAE car, including the gasketed enclosure, removable mount and fuse board.
+            Redesigning the board reduced the quote for five from $36 to $2 and lowered the modeled
+            temperature rise by about 20%. Enclosure prototypes are printed, with pack assembly and
+            electrical testing next.
           </p>
           <a class="project-hero__notes" href="#project-notes">
             Read the design notes <span aria-hidden="true">↓</span>
@@ -155,10 +155,8 @@
             <p>
               The car previously used a 22 Wh Milwaukee power-tool battery. Its capacity was
               limited, and handling it in the car wasn't reliable enough for what we needed. The
-              current 3S3P Samsung 50S design raises stored energy to about 162 Wh inside a
-              gasketed enclosure with a quick-release mount and a two-sided 1 oz Altium fuse board
-              that cuts the five-board quote from $36 to $2 while lowering modeled 20 A
-              peak temperature rise by 20%.
+              current design uses nine Samsung 50S cells in a 3S3P layout, which stores about 162
+              Wh, inside a gasketed enclosure with a quick-release mount.
             </p>
             <figure class="figure lv-cad-view">
               <img
@@ -394,11 +392,10 @@
             </p>
             <h3>Why the two-sided 1 oz board ran cooler and cost less</h3>
             <p>
-              To scale the board down from 2 oz to 1 oz copper and cut cost, since JLCPCB was
-              charging ~$36 before shipping for five 2 oz boards compared to $2 for
-              1 oz, I routed copper across both sides and added 97 vias so both layers carry
-              current and spread heat. That raised total copper area from ~1,300 mm² to ~4,400 mm²
-              (3.3×).
+              JLCPCB quoted about $36 before shipping for five boards with 2 oz copper, compared to
+              $2 with 1 oz. To use the thinner copper, I routed both sides of the board and added 97
+              vias so both layers carry current and spread heat. That raised the total copper area
+              from about 1,300 mm² to 4,400 mm², or 3.3 times as much.
             </p>
             <p>
               I also replaced the 1 mm fuse-pad strips with full copper, equalized the top battery
@@ -492,11 +489,10 @@
             </p>
             <h3>Checking it inside the sealed pack with Ansys</h3>
             <p>
-              After the redesign, I wanted to see how hot the fuse board runs inside the enclosed
-              battery pack rather than in open air. Because the enclosure is modeled as a sealed
-              case for the intended rain-test protection, there is no forced airflow inside, and
-              because the pack hangs under the LV box and mounting plate, the board stands upright
-              with warm air rising along its 81 mm height.
+              After the redesign, I wanted to see how hot the fuse board runs inside the closed
+              battery pack. The enclosure is modeled as sealed for the rain test, so there is no
+              forced airflow inside. The pack hangs under the LV box and mounting plate, which
+              leaves the board standing upright with warm air rising along its 81 mm height.
             </p>
             <p>
               I built the full assembly in Ansys, combining the SolidWorks case, nine cells, cell

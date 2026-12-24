@@ -31,7 +31,7 @@
     />
     <link href="../assets/css/site.css?v=831eabbb" rel="stylesheet" />
     <link href="../assets/css/project.css?v=6c6e5aa7" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=63e4111f"></script>
+    <script defer="" src="../assets/js/site.js?v=3e4ece11"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -92,11 +92,11 @@
           <p class="mono">Personal project</p>
           <h1>Quadcopter Drone</h1>
           <p class="project-hero__lead">
-            I built a custom quadcopter from salvaged motors and ESCs, handling component checks,
-            wiring extensions, flight-controller setup and wireless Bluetooth PID tuning. V1
-            achieved stable manual flight to about 25 m (visual estimate) and self-leveling flight
-            after tuning through early frame-flex issues. A stiffer 3D-printed PLA V2 frame is now
-            assembled around the same electronics for testing, with GPS and compass next.
+            I built a custom quadcopter from salvaged motors and ESCs, and handled the component
+            checks, wiring, flight-controller setup and wireless PID tuning. V1 flew steadily in
+            manual mode up to about 25 m (visual estimate), but it never leveled itself reliably on
+            its flexible frame. V2 uses a stiffer 3D-printed PLA frame, which is now assembled for
+            testing, with GPS and compass next.
           </p>
           <a class="project-hero__notes" href="#project-notes">
             Read the build notes <span aria-hidden="true">↓</span>
@@ -172,11 +172,11 @@
               </figcaption>
             </figure>
             <p>
-              V1 eventually achieved stable manual flight to about 25 m (visual estimate) and
-              self-leveling flight, though the joined two-frame structure still flexed noticeably.
-              My early test notes don't link every flight attempt to its exact PID values, so I
-              can't isolate which single parameter produced each improvement. That frame flex and
-              tight wiring access drove the printed PLA V2 redesign below.
+              V1 eventually achieved stable manual flight to about 25 m (visual estimate).
+              Self-leveling never became reliable, and the joined two-frame structure still flexed
+              noticeably. My early test notes don't link every flight attempt to its exact PID
+              values, so I can't isolate which single parameter produced each improvement. The frame
+              flex and tight wiring access led to the printed PLA V2 redesign below.
             </p>
           </section>
           <section id="parts">
@@ -687,10 +687,9 @@ esc.writeMicroseconds(pulse);</code></pre>
           <section id="level">
             <h2>Early V1 frame and mounting problems</h2>
             <p>
-              Earlier in V1 testing, before later tuning sessions settled flight behavior, the
-              two-frame construction flexed easily and made self-leveling unreliable. Moving an arm
-              near the motor showed how much the mixed fiberglass and carbon-fiber two-screw joint
-              could deflect even with the motors off.
+              Self-leveling was unreliable throughout V1 testing, and the frame was one likely
+              reason. Moving an arm near the motor showed how much the two-screw joint between the
+              fiberglass and carbon fiber could deflect, even with the motors off.
             </p>
             <figure class="figure">
               <video
@@ -716,8 +715,8 @@ esc.writeMicroseconds(pulse);</code></pre>
             <p>
               The flight controller was also slightly off center and held with zip ties after tape
               wouldn't hold, giving frame vibration a direct path into the accelerometer used for
-              attitude estimation. Even after later PID tuning stabilized V1, removing the flexible
-              arm joints and crowded wiring remained the clear reason to redesign the frame.
+              attitude estimation. PID tuning made V1 steady enough to fly manually, but the
+              flexible arm joints and crowded wiring were still clear reasons to redesign the frame.
             </p>
           </section>
           <section id="v2">
@@ -793,7 +792,8 @@ esc.writeMicroseconds(pulse);</code></pre>
             <p>
               The V2 frame and salvaged electronics are assembled. Next I need to run flight tests
               on the new PLA frame to check whether the stiffer structure and cleaner mounting
-              improve handling compared to V1, then add GPS and a compass for position holding.
+              improve handling and self-leveling compared to V1, then add GPS and a compass for
+              position holding.
             </p>
             <p>
               For the next tests, I want to record the propeller configuration, firmware settings

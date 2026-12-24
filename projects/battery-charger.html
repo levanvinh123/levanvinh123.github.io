@@ -29,7 +29,7 @@
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=831eabbb" />
     <link rel="stylesheet" href="../assets/css/project.css?v=6c6e5aa7" />
-    <script src="../assets/js/site.js?v=63e4111f" defer></script>
+    <script src="../assets/js/site.js?v=3e4ece11" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -91,13 +91,11 @@
           <p class="mono">Personal project · Power electronics &amp; PCB</p>
           <h1>2–5S Smart Li-ion Charger</h1>
           <p class="project-hero__lead">
-            I'm designing a 100 W USB-C smart charger for 2S to 5S lithium packs at up to 7 A
-            (about 4.5 A at 5S) to speed up battery turnaround during Formula SAE testing and
-            learn lithium pack protection at the circuit level. Across four revisions down to Rev 4
-            (100×100 mm, 4 layers, 265 parts, 0 Altium rule errors), I removed jumper blocks,
-            built an independent ~4.3 V / ~89 °C analog cutoff backup, and cut modeled disconnect
-            switch losses from 2.2 W to 0.4 W. The schematic and layout pass Altium DRC, ready for
-            review and bench bring-up.
+            I'm designing a 100 W USB-C charger for 2S to 5S lithium packs at up to 7 A. I want
+            faster battery turnaround during Formula SAE testing, and I also want to understand how
+            lithium packs are charged and protected. Rev 4 finds the cell count without a jumper and
+            has a separate analog cutoff that doesn't depend on code. The layout passes Altium's
+            rule checks and is ready for review and bench testing.
           </p>
           <a class="project-hero__notes" href="#project-notes">
             Read the design notes <span aria-hidden="true">↓</span>
@@ -128,10 +126,10 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
-              <li><a href="#why">System concept &amp; Rev 1–4</a></li>
+              <li><a href="#why">Rev 1 to Rev 4</a></li>
               <li><a href="#counting">Plug-and-charge cell counting</a></li>
               <li><a href="#backup">Analog hardware backup</a></li>
-              <li><a href="#thermal">Thermal &amp; layout fixes</a></li>
+              <li><a href="#thermal">Heat &amp; layout checks</a></li>
               <li><a href="#pcb">Input, ESP32 &amp; 4-layer PCB</a></li>
               <li><a href="#checks">Design summary &amp; test plan</a></li>
             </ol>
@@ -140,23 +138,22 @@
 
         <article class="prose" id="project-notes" aria-label="Detailed project notes">
           <section id="why">
-            <h2>System concept and evolution to Rev 4</h2>
+            <h2>How the design reached Rev 4</h2>
             <p>
-              I started this charger after building our Formula SAE low-voltage battery because I
-              wanted faster pack turnaround between track tests and wanted to understand lithium
-              battery safety from the schematic up rather than treating off-the-shelf chargers as
-              black boxes. The target is one board powered by a 100 W USB-C PD adapter that charges
-              any 2S to 5S pack at up to 7 A (about 4.5 A on 5S because of the 100 W adapter ceiling,
-              charging an example 162 Wh 3S3P pack in roughly 2.5 hours calculated with taper).
+              I started this charger after designing our Formula SAE low-voltage battery. I wanted
+              packs to be ready faster between track tests, and I wanted to understand lithium
+              battery safety from the schematic up instead of treating a store-bought charger as a
+              black box. One board runs from a 100 W USB-C adapter and charges any 2S to 5S pack at
+              up to 7 A. The adapter limits a 5S pack to about 4.5 A, and a 162 Wh 3S3P pack would
+              take roughly 2.5 hours by calculation.
             </p>
             <p>
-              At the system level, power flows left to right across the top four schematic blocks:
-              USB-C negotiates 20 V PD on the left, steps up or down through a 400 kHz buck-boost
-              stage to match any 2S to 5S pack, and feeds the XT60 and paralleled JST-XH balance
-              sockets through back-to-back cutoff switches and fuses on the right. Below that main
-              power path, a soldered ESP32-S3 handles cell counting, balancing, and the user
-              interface, while an independent analog backup sheet watches every cell voltage and board
-              temperature on its own so the pack still disconnects if code ever freezes.
+              Power flows from left to right across the top four blocks of the schematic. The USB-C
+              input negotiates 20 V, and a 400 kHz buck-boost stage steps it up or down to match the
+              pack. From there, it passes through the cutoff switches and fuse to the XT60 battery
+              connector. Below that path, an ESP32-S3 handles cell counting, balancing and the user
+              interface. A separate analog circuit watches every cell voltage and the board
+              temperature, so it can still disconnect the pack if the code freezes.
             </p>
             <figure class="figure">
               <div class="figure__media figure__media--light">
@@ -176,10 +173,9 @@
               </figcaption>
             </figure>
             <p>
-              Rev 4 is the fourth pass on the board and replaces earlier compromises across Rev 1 to
-              Rev 3. Every thermal, fault, and accuracy number below comes from circuit math, heat
-              modeling in a 25 °C room, and automated netlist and rule checks in Altium ahead of
-              building the first prototype.
+              Rev 4 replaces the compromises I made in the first three revisions. No prototype has
+              been built yet, so every heat, fault and accuracy number below comes from circuit
+              calculations, a heat model in a 25 °C room or automated checks in Altium.
             </p>
             <div class="figure-grid">
               <figure class="figure">
@@ -313,32 +309,30 @@
           <section id="counting">
             <h2>Plug-and-charge cell counting and the 580 mV error problem</h2>
             <p>
-              In Rev 3, I used a BQ76905 battery monitor. That chip requires unused cell inputs
-              to be shorted in a different pattern for each pack size, meaning you had to move a
-              2×6 jumper block by hand every time you switched between 2S, 3S, 4S, and 5S packs. On a
-              shared team bench, one forgotten jumper turns into an immediate user error.
+              Rev 3 used a BQ76905 battery monitor. That chip needs its unused inputs shorted in a
+              different pattern for each pack size, so a jumper block had to be moved by hand every
+              time the pack changed. On a shared team bench, that is an easy step to forget.
             </p>
             <p>
-              Because each cell voltage is just the difference between two neighboring balance wires,
-              I removed the monitor chip and wired all four JST-XH sockets together into per-wire
-              dividers read by two 16-bit ADS1115 ADCs (protected by 0.5 A resettable polyfuses).
-              When you plug one pack in, the missing balance taps tell the ESP32 how many cells are
-              connected with nothing to configure manually.
+              The voltage of a cell is the difference between two neighboring balance wires. For Rev
+              4, I removed the monitor chip and connected all four balance sockets to dividers that
+              measure each wire separately, read by two 16-bit ADS1115 converters. When a pack is
+              plugged in, the missing wires tell the ESP32 how many cells it has, with nothing to
+              set by hand.
             </p>
             <p>
-              That simplification immediately created a precision problem. Reading Cell 5 means
-              subtracting ~17 V from ~21 V, so tiny divider tolerances blow up the small difference.
-              Checking resistor tolerance stack-ups at 35 °C above calibration temperature showed
-              that resistor drift, rather than divider vs. differential-amp topology, controlled the
-              error. Moving from 1% resistors to 0.1% 10 ppm resistors brought the calibrated worst
-              Cell 5 error bound down from ~180 mV to ~22 mV.
+              This created a precision problem. Reading the fifth cell means subtracting about 17 V
+              from about 21 V, so a small resistor error becomes a large cell error. I compared
+              resistor grades at 35 °C above the calibration temperature, and resistor drift turned
+              out to matter more than the choice of circuit. Moving from 1% resistors to 0.1%, 10
+              ppm resistors reduced the calculated worst-case error after calibration from about 180
+              mV to 22 mV.
             </p>
             <p>
-              I also checked the charger chip's hardware cell-count pin (<code>CELL_SEL</code>) in
-              the datasheet: locking it permanently at 2S would trigger a 12 V over-voltage fault on
-              4S and 5S packs. I added two small MOSFET switches (<code>SEL_A</code>,
-              <code>SEL_B</code>) so the ESP32 sets the right cell ratio dynamically while defaulting
-              back to 2S whenever the MCU is off.
+              The charger chip also has a pin that sets the number of cells (<code>CELL_SEL</code>).
+              Leaving it fixed at 2S would trigger a 12 V over-voltage fault on 4S and 5S packs. Two
+              small MOSFET switches (<code>SEL_A</code>, <code>SEL_B</code>) let the ESP32 choose
+              the right setting, and the pin returns to 2S whenever the ESP32 is off.
             </p>
             <div
               class="table-scroll"
@@ -414,25 +408,23 @@
           <section id="backup">
             <h2>A hardware backup that does not need code</h2>
             <p>
-              Dropping the BQ76905 monitor meant losing built-in hardware cutoff protection, so I built
-              a separate analog safety layer in Rev 4. Each of the five cells has its own unit-gain
-              difference amplifier and open-drain comparator tied to a TL431B 2.495 V reference. If
-              any cell hits ~4.3 V (4.2 to 4.4 V across part tolerances) or the
-              NTC thermistor beside the output switches hits ~89 °C, <code>OVP_N</code> pulls low and
-              disconnects the pack without waiting on microcontroller code.
-              Even if the TL431B reference dies, the cutoff opens. Because this analog circuit is my
-              own custom design rather than a standard off-the-shelf protection IC, it needs careful
-              review from an experienced engineer before board ordering.
+              Removing the BQ76905 also removed its built-in protection, so Rev 4 needed a separate
+              analog safety circuit. Each of the five cells has its own amplifier and comparator,
+              which check it against a 2.495 V reference. If a cell reaches about 4.3 V (4.2 to 4.4
+              V across part tolerances), or the thermistor beside the output switches reaches about
+              89 °C, <code>OVP_N</code> goes low and the pack disconnects without waiting for code.
+              The cutoff is also designed to open if the reference itself fails. This isn't a
+              standard protection chip, so an experienced engineer needs to review it before I order
+              the boards.
             </p>
             <p>
-              To preserve margin below that tolerance floor (~4.2 V), firmware will stop charging at
-              4.15 V per cell, trading a small fraction of pack capacity for cutoff headroom. I
-              also caught two circuit hazards before layout: wiring an ESP32 sense pin directly to
-              the cutoff gate line would have let a stuck GPIO high override the analog backup, so I
-              inserted a 1 MΩ series resistor (<code>R206</code>, capping ESP32 pull at 0.3 V against
-              the driver's 1.0 V turn-off threshold). On the power path, a backwards 5S pack
-              stresses the port near 54 V across a 60 V FET, so I upgraded both back-to-back cutoff
-              switches to 80 V parts (<code>FDMS039N08B</code>).
+              The firmware will stop charging at 4.15 V per cell, which gives up a little capacity
+              to stay below the lowest cutoff voltage. Two hazards also came up before layout. An
+              ESP32 pin connected directly to the cutoff gate line could have overridden the analog
+              backup if it got stuck high, so a 1 MΩ resistor (<code>R206</code>) now keeps its pull
+              at 0.3 V, below the driver's 1.0 V threshold. A 5S pack connected backwards would also
+              put about 54 V across a 60 V FET, so both cutoff switches are now 80 V parts
+              (<code>FDMS039N08B</code>).
             </p>
             <div class="figure-grid">
               <figure class="figure">
@@ -473,34 +465,30 @@
           </section>
 
           <section id="thermal">
-            <h2>Thermal fixes, layout architecture, and pre-fab catches</h2>
+            <h2>Reducing heat and checking the layout</h2>
             <p>
-              Rev 1's heat model put the P-channel disconnect switches at 136 °C. My first
-              instinct was adding more copper, until checks showed planes already covered 83% to 94%
-              of every layer and even 100% copper would still sit near 120 °C. Replacing P-channel
-              switches with low-RDS(on) N-channel FETs driven by an LM74502H cut calculated switch loss
-              from 2.2 W to 0.4 W, sped up disconnect timing from ~630 µs to ~64 µs, and cut hot-plug surge on
-              5S from ~150 A down to ~20 A.
+              Rev 1's heat model put the P-channel cutoff switches at 136 °C. My first instinct was
+              to add more copper, but planes already covered 83% to 94% of every layer, and even
+              full coverage would have left the switches near 120 °C. I switched to N-channel FETs
+              with an LM74502H driver instead. The calculated loss dropped from 2.2 W to 0.4 W, and
+              the surge when a 5S pack is plugged in dropped from about 150 A to 20 A.
             </p>
             <p>
-              On the PCB itself, several targeted changes brought heat and resistance down further:
-              placing the five 33 Ω balancing resistors along a quiet edge with expanded copper pads
-              cut their modeled peak from ~120 °C, rotating the 5 V buck IC to face its inductor kept
-              fast switching copper on one layer (dropping its 5 A estimate from 93 °C to 81 °C), and
-              moving the 20 A main fuse beside the XT60 shortened the 7 A high-current run by 50 mm
-              (~0.25 W copper loss at 7 A). Keeping the board at
-              100×100 mm stays inside JLCPCB's low-cost tier while leaving room to separate hot power
-              from precision analog dividers.
+              The layout also changed to manage heat. The five balancing resistors moved to a quiet
+              edge with larger copper pads, since the model had them peaking near 120 °C. Turning
+              the 5 V converter to face its inductor lowered its estimate at 5 A from 93 °C to 81
+              °C, and moving the 20 A fuse beside the XT60 made the high-current path 50 mm shorter.
+              The board stays at 100×100 mm, which keeps it in JLCPCB's low-cost tier and still
+              leaves space between the hot parts and the precision dividers.
             </p>
             <p>
-              Because DRC only verifies a board against its own library footprints, I cross-checked
-              manufacturer mechanical drawings directly and caught rotary encoder slots offset by
-              0.9 mm, a mismatched MOSFET footprint, and a mirrored connector pinout before ordering. I
-              also fixed my netlist verification script to check physical copper connectivity rather
-              than net labels alone (catching 12 split islands after redrawing the schematic) and
-              seeded intentional errors onto a copy board to confirm Altium DRC flags real shorts
-              and opens. Finally, swapping out zero-stock ICs dropped unknown catalog parts from 27 to
-              2.
+              Altium's rule check only compares the board with its own library, so it can't tell
+              when a footprint is wrong. Comparing the footprints with the manufacturer drawings
+              caught encoder slots that were 0.9 mm off, a mismatched MOSFET footprint and a
+              mirrored connector. A second check of the physical copper found 12 connections that
+              were split after a schematic change. I also wanted to know that the rule check itself
+              could be trusted, so errors were added to a copy of the board to confirm that it flags
+              real shorts and opens.
             </p>
             <div
               class="table-scroll"
@@ -550,11 +538,10 @@
           <section id="pcb">
             <h2>USB-C input, ESP32 control, and four-layer copper layout</h2>
             <p>
-              One USB-C port handles both 20 V power delivery and ESP32 programming, stepping down
-              to 5 V and 3.3 V immediately so the screen and controller power up before the main
-              high-power gate opens. Underneath those circuits, Layer 2 stays a solid ground return
-              plane across the entire 100×100 mm board to keep 400 kHz buck-boost loops tight and
-              quiet beneath the analog dividers.
+              One USB-C port handles both charging power and ESP32 programming. The 5 V and 3.3 V
+              supplies start first, so the screen and controller are running before the main power
+              path opens. Layer 2 is a solid ground plane across the whole board, which keeps the
+              noisy 400 kHz current loops small beneath the precision dividers.
             </p>
             <div class="figure-grid">
               <figure class="figure">
@@ -667,9 +654,8 @@
           <section id="checks">
             <h2>Design summary, known limits, and bench test plan</h2>
             <p>
-              The Rev 4 layout passes Altium design rule checks, and parts cost roughly $37 per board
-              before bare PCB fabrication and shipping. At the same time, schematic calculations and
-              DRC do not replace real hardware testing.
+              The Rev 4 layout passes Altium's rule checks, and the parts cost roughly $37 per board
+              before fabrication and shipping. These checks don't replace testing on real hardware.
             </p>
             <div
               class="table-scroll"
@@ -705,22 +691,20 @@
               </table>
             </div>
             <p>
-              Because the four balance sockets share one bus, only one pack can plug in at a time
-              (marked <code>ONE PACK ONLY</code> on the silkscreen). A broken top balance wire is
-              caught by firmware rather than the analog backup, the thermistor watches board
-              temperature near Q8 and Q9 rather than the battery cells directly, and passive cooling
-              in open air tops out near 5 A (a closed box at 7 A hits an estimated 150 °C, so the
-              5 V fan header is default-on).
+              The four balance sockets share the same wires, so only one pack can be plugged in at a
+              time (marked <code>ONE PACK ONLY</code> on the board). A broken top balance wire is
+              caught by firmware, not by the analog backup. The thermistor also measures the board
+              near the cutoff switches instead of the battery cells. Without a fan, the board should
+              stay near 5 A in open air. A closed box at 7 A reaches an estimated 150 °C, which is
+              why the fan is on by default.
             </p>
             <p>
-              Real ADC noise, board heating, hot-plug spikes, CH224A 20 V PD negotiation with this
-              pin wiring, and the ESP32-S3 firmware (cell counting, charge control, balancing, OLED
-              screen, and knob) still have to be built and measured on physical hardware. Before
-              plugging in a real battery, the plan is an experienced schematic review followed by
-              five bench steps: check USB-C 20 V negotiation alone, verify every cell's analog trip
-              voltage on a bench supply, calibrate the ADC dividers against a precision multimeter,
-              log thermal rise into a dummy load with and without the fan, and then move to
-              supervised low-current pack charging.
+              The converter noise, board heating, plug-in spikes, USB-C negotiation and ESP32
+              firmware all still have to be tested on a real board. After an experienced review, I
+              plan to check the 20 V input alone, then test each cell's cutoff voltage on a bench
+              supply and calibrate the measurements with a multimeter. Next comes a heat test into a
+              dummy load, with and without the fan. Only after that will I charge a real pack,
+              supervised and at low current.
             </p>
             <p class="reference-note">
               Two existing open-source designs were studied for background before creating Rev 4:
