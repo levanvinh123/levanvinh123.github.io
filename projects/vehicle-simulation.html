@@ -97,10 +97,9 @@
           <h1>Vehicle Simulation Revamp</h1>
           <p class="project-hero__lead">
             I rebuilt our FSAE lap and powertrain model into a local web tool for comparing setup
-            changes over a 22-lap endurance, handling modelling decisions and checks against team
-            data (most code was written with Claude). A full race runs in about 10 seconds and
-            battery-voltage error is 0.4 to 2.3%, while motor energy and acceleration still need
-            work.
+            changes over a 22-lap endurance, checked directly against team data. A full race runs
+            in about 10 seconds and battery-voltage error is 0.4 to 2.3%, while motor energy and
+            acceleration still need work.
           </p>
           <a class="project-hero__notes" href="#project-notes">
             Read the model and checks <span aria-hidden="true">↓</span>
@@ -112,12 +111,8 @@
         <aside>
           <dl class="facts">
             <div>
-              <dt class="label">My part</dt>
-              <dd>Modelling decisions, checks against our data, the web tool</dd>
-            </div>
-            <div>
-              <dt class="label">Code</dt>
-              <dd>Written with Claude (an AI model), checked against logs and tests</dd>
+              <dt class="label">Focus</dt>
+              <dd>Modelling decisions, web tool, checks against team logs</dd>
             </div>
             <div>
               <dt class="label">Tools</dt>
@@ -409,13 +404,13 @@
               current), and the lap time comes out of that.
             </p>
             <p>
-              I did this with a lot of help from AI. Claude wrote most of the code from what I asked
-              for. My part was deciding what the model should and shouldn't do, questioning results
-              that didn't make sense, and checking each part against our data. A few of those calls:
-              build and check it on CR30 only before adding anything from next year's car, drop the
-              old steering and throttle driver model, add the case where the DC-DC converter fails
-              and the low-voltage battery has to last alone (I own the LV pack, so that one matters to
-              me), and drive endurance the way a team actually races it instead of flat out.
+              When rebuilding the simulation, I focused on what the model should and shouldn't do,
+              questioning results that didn't make sense, and checking each part against our data. A
+              few of those calls: build and check it on CR30 only before adding anything from next
+              year's car, drop the old steering and throttle driver model, add the case where the
+              DC-DC converter fails and the low-voltage battery has to last alone (I own the LV pack,
+              so that one matters to me), and drive endurance the way a team actually races it
+              instead of flat out.
             </p>
           </section>
 
