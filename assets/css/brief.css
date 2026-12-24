@@ -280,11 +280,6 @@
   bottom: 50%;
 }
 
-/* A project with a single beat (Brief) has no line to draw */
-.sq-project__head + .sq-beat:last-child::before {
-  display: none;
-}
-
 /* Circular milestone node vertically centered on each beat */
 .sq-beat::after {
   content: "";
@@ -344,15 +339,6 @@
 
 .sq-beat--flip .sq-beat__stage {
   order: 1;
-}
-
-/* Date or revision above each beat, plain text rather than a chip */
-.sq-beat__copy .sq-beat__when {
-  margin: 0 0 -5px;
-  color: var(--sq-ink-sub);
-  font-size: 0.86rem;
-  font-weight: 600;
-  line-height: 1.3;
 }
 
 /* Bright high-contrast copy column */
@@ -503,6 +489,51 @@
 
 .sq-frame--wide169 {
   aspect-ratio: 16 / 9;
+}
+
+/* Brief summary: context and role beside the reasoning, then the process in pictures */
+.sq-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 20px clamp(28px, 4vw, 56px);
+  align-items: start;
+  padding-top: clamp(8px, 1.2vw, 14px);
+}
+
+.sq-sum__col {
+  display: grid;
+  gap: 20px;
+}
+
+.sq-sum h3 {
+  margin: 0 0 5px;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  color: var(--accent-ink);
+}
+
+.sq-sum p {
+  margin: 0;
+  color: var(--sq-ink-body);
+  font-size: 1rem;
+  line-height: 1.66;
+}
+
+.sq-process {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 16px;
+  padding-top: clamp(8px, 1.2vw, 14px);
+}
+
+.sq-process .sq-frame {
+  aspect-ratio: 4 / 3;
+  max-height: none;
+}
+
+.sq-process--wide .sq-frame {
+  aspect-ratio: 16 / 10;
 }
 
 /* More Builds & Studies (no top horizontal rules) */
@@ -739,7 +770,24 @@
   }
 }
 
+@media (max-width: 760px) {
+  .sq-sum {
+    grid-template-columns: 1fr;
+  }
+  .sq-process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  /* three pictures: let the last one fill the row instead of leaving a gap */
+  .sq-process .sq-fig:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 580px) {
+  .sq-process--wide {
+    grid-template-columns: 1fr;
+  }
   .sq-pair,
   .sq-pair--wide-43,
   .sq-pair--wide-left {
