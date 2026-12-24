@@ -29,7 +29,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=831eabbb" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=6c6e5aa7" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=eda5f7c7" />
     <script src="../assets/js/site.js?v=3e4ece11" defer></script>
   </head>
   <body>
@@ -175,7 +175,7 @@
               </video>
               <figcaption>
                 <span class="fig-title">Panel walkthrough (Demo signals)</span>
-                <span class="fig-desc">Runs through starting acquisition and saving together, isolating one probe, pausing CO while other sensors keep logging, checking setup, and stopping cleanly.</span>
+                <span class="fig-desc">Starting a test, viewing one probe, pausing CO while the others keep recording, then stopping.</span>
               </figcaption>
             </figure>
             <p>
@@ -210,7 +210,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Test running (Simulated data)</span>
-                  <span class="fig-desc">Five temperature channels plot in the center while all nine sensors update on the right and save together.</span>
+                  <span class="fig-desc">Five temperature channels in the center, with all nine sensors updating on the right.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -229,7 +229,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Single-channel inspection (Simulated data)</span>
-                  <span class="fig-desc">Clicking a row in the table isolates that single probe cleanly without interrupting background logging.</span>
+                  <span class="fig-desc">Clicking a table row shows one probe while the others keep recording.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -248,7 +248,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">One sensor paused (Simulated data)</span>
-                  <span class="fig-desc">Carbon monoxide (CO) keeps its last value while the other eight sensor slots stay live and saving.</span>
+                  <span class="fig-desc">CO holds its last value while the other eight sensors keep recording.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -267,7 +267,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Hardware setup guard</span>
-                  <span class="fig-desc">With no hardware connected, <code>Start test</code> stays off until a supported sensor and adapter are configured and enabled.</span>
+                  <span class="fig-desc">Start test stays off until a supported sensor is set up.</span>
                 </figcaption>
               </figure>
             </div>
@@ -321,7 +321,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Step 1 (Lab original diagram, not my work)</span>
-                  <span class="fig-desc">Reads five thermocouples into one graph and saves them with an Express file block, without per-sensor control or gas channels.</span>
+                  <span class="fig-desc">Reads five thermocouples into one graph and saves them to a file.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -340,7 +340,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Step 2: First 9-sensor UI (Simulated data)</span>
-                  <span class="fig-desc">Part of my earlier scrolling panel, leaving the lower sensor graphs out of sight during a run.</span>
+                  <span class="fig-desc">My earlier panel had to be scrolled, which hid the lower graphs during a run.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -359,7 +359,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Step 2: Loose per-control wiring</span>
-                  <span class="fig-desc">Almost every button, field, and chart carried its own loose wire across multiple screens.</span>
+                  <span class="fig-desc">Almost every button and chart had its own loose wire.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -378,7 +378,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Step 3: Current single-screen UI (Simulated data)</span>
-                  <span class="fig-desc">All nine mini-charts, active channel table, and finished CSV status fit on one monitor.</span>
+                  <span class="fig-desc">All nine sensors, the channel table and the file status fit on one screen.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -397,7 +397,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Step 3: Clustered five-step main diagram</span>
-                  <span class="fig-desc">Start, five ordered loop steps over three thick clusters, and shutdown on one screen.</span>
+                  <span class="fig-desc">The start, five loop steps and shutdown fit on one screen.</span>
                 </figcaption>
               </figure>
             </div>
@@ -499,7 +499,7 @@
               />
               <figcaption>
                 <span class="fig-title">Five loop stages</span>
-                <span class="fig-desc">Steps 1 to 5 in order, with the Session cluster routing cleanly through every subVI.</span>
+                <span class="fig-desc">Steps 1 to 5 in order, sharing the Session cluster.</span>
               </figcaption>
             </figure>
             <div class="figure-grid figure-grid--tall">
@@ -518,7 +518,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Input clusters</span>
-                  <span class="fig-desc">11 buttons (Commands) and 13 settings (Fields) merge immediately into two clusters on loop entry.</span>
+                  <span class="fig-desc">11 buttons and 13 settings join into two clusters before the loop.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -536,7 +536,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Output unbundling</span>
-                  <span class="fig-desc">Results unpack right beside the status bar, mini-charts, and numeric summaries on the right edge.</span>
+                  <span class="fig-desc">Results are unpacked next to the displays that use them.</span>
                 </figcaption>
               </figure>
             </div>
@@ -569,7 +569,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Before: old Step source diagram</span>
-                  <span class="fig-desc">Timing rules, fault checks, and CSV formatting crowded inside one large block.</span>
+                  <span class="fig-desc">Timing, fault checks and file formatting were all in one large block.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -588,7 +588,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">After: Step source.vi</span>
-                  <span class="fig-desc">One sensor, one pass broken cleanly into prepare, read, and store.</span>
+                  <span class="fig-desc">One pass for one sensor, split into prepare, read and store.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -607,7 +607,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Prepare sensor.vi</span>
-                  <span class="fig-desc">Decides whether the sensor should be running and if a reading is due.</span>
+                  <span class="fig-desc">Checks whether a sensor should run and if a reading is due.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -626,7 +626,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Store reading.vi</span>
-                  <span class="fig-desc">Keeps the last 240 points for the graph while formatting every good sample for the file.</span>
+                  <span class="fig-desc">Keeps the last 240 points for the graph and formats each good reading for the file.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -663,7 +663,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Recording switch.vi</span>
-                  <span class="fig-desc">Opens a timestamped CSV and sidecar metadata JSON per run and stops immediately if file writes fail.</span>
+                  <span class="fig-desc">Creates a dated CSV and JSON file for each run, and stops if saving fails.</span>
                 </figcaption>
               </figure>
             </div>

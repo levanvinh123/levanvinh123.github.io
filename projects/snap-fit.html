@@ -29,7 +29,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=831eabbb" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=6c6e5aa7" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=eda5f7c7" />
     <script src="../assets/js/site.js?v=3e4ece11" defer></script>
   </head>
   <body>
@@ -147,10 +147,9 @@
           <section id="question">
             <h2>Why I made eight versions</h2>
             <p>
-              I wanted to print as many useful prototypes as I could and learn quickly before
-              choosing a snap-fit for the LV battery mount. I made and tested these eight versions
-              over three weekdays while still going to class. The schedule was a bit cramped, and I
-              made mistakes in the fit and support geometry.
+              I wanted to learn quickly before choosing a snap-fit for the LV battery mount, so I
+              printed and tested eight versions over three weekdays between classes. The schedule
+              was tight, and I made some mistakes in the fit and the support geometry.
             </p>
             <p>
               I intentionally made the hook heads large so the cantilever arms would have to bend
@@ -162,9 +161,8 @@
             </p>
             <h3>All eight iterations at a glance</h3>
             <p>
-              Tests 4–7 share the same baseline geometry (60 × 55 mm envelope, 5 mm out-of-plane
-              width, 35 mm straight shank before fillets, 11 mm hook-face overhang and 30 × 15 mm
-              center opening) so changes isolate arm thickness and taper.
+              Tests 4 to 7 keep the same overall shape, so the main differences come from the arm
+              thickness and taper. Test 5 is the exception, because it also had a clearance mistake.
             </p>
             <div class="table-scroll" role="region" aria-label="Summary of eight snap-fit tests" tabindex="0">
               <table class="engineering-table">
@@ -224,6 +222,96 @@
                     <td>Constant 4.5 mm arms</td>
                     <td>Much stiffer feel and louder snap-back</td>
                     <td>Measure release/break loads with a force scale</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Dimensions of each version</h3>
+            <div class="table-scroll" role="region" aria-label="Dimensions of the eight snap-fit tests in millimeters" tabindex="0">
+              <table class="engineering-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Test</th>
+                    <th scope="col">Arm thickness (mm)</th>
+                    <th scope="col">Width (mm)</th>
+                    <th scope="col">Overall size (mm)</th>
+                    <th scope="col">Straight arm (mm)</th>
+                    <th scope="col">Hook overhang (mm)</th>
+                    <th scope="col">Center opening (mm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><a href="#test-01">Test 1</a></th>
+                    <td>Not recorded</td>
+                    <td>Not recorded</td>
+                    <td>60 × 50</td>
+                    <td>Not recorded</td>
+                    <td>Not recorded</td>
+                    <td>Not recorded</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-02">Test 2</a></th>
+                    <td>2.5</td>
+                    <td>6</td>
+                    <td>60 × 50</td>
+                    <td>35</td>
+                    <td>10</td>
+                    <td>Not recorded</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-03">Test 3</a></th>
+                    <td>2.5</td>
+                    <td>5</td>
+                    <td>60 × 55</td>
+                    <td>35</td>
+                    <td>10</td>
+                    <td>Not recorded</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-04">Test 4</a></th>
+                    <td>2.5</td>
+                    <td>5</td>
+                    <td>60 × 55</td>
+                    <td>35</td>
+                    <td>11</td>
+                    <td>30 × 15</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-05">Test 5</a></th>
+                    <td>3.5</td>
+                    <td>5</td>
+                    <td>60 × 55</td>
+                    <td>35</td>
+                    <td>11</td>
+                    <td>30 × 15</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-06">Test 6</a></th>
+                    <td>2.5</td>
+                    <td>5</td>
+                    <td>60 × 55</td>
+                    <td>35</td>
+                    <td>11</td>
+                    <td>30 × 15</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-07">Test 7</a></th>
+                    <td>4.5 to 2.5</td>
+                    <td>5</td>
+                    <td>60 × 55</td>
+                    <td>35</td>
+                    <td>11</td>
+                    <td>30 × 15</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#test-08">Test 8</a></th>
+                    <td>4.5</td>
+                    <td>5</td>
+                    <td>60 × 55</td>
+                    <td>Not recorded</td>
+                    <td>Not recorded</td>
+                    <td>Not recorded</td>
                   </tr>
                 </tbody>
               </table>
@@ -290,9 +378,9 @@
             <article class="snap-test" id="test-01">
               <h3>Test 1: No clearance</h3>
               <p>
-                I didn't leave clearance between the mating parts, so the first pair couldn't move
-                properly once engaged and broke when I tried to take it apart. I needed to sort out
-                the fit before I could learn much about the hook.
+                I didn't leave any clearance between the parts, so the first pair locked together
+                and broke when I tried to separate it. I had to fix the fit before I could learn
+                much about the hook.
               </p>
               <div class="snap-media">
                 <figure>
@@ -315,8 +403,7 @@
                 </figure>
               </div>
               <details class="snap-cad-details">
-                <summary>CAD and dimensions</summary>
-                <p>Base / planar mesh envelope: 60 × 50 mm.</p>
+                <summary>CAD model</summary>
                 <figure class="figure">
                   <img
                     alt="Mesh geometry reference for the Test 1 hook coupon."
@@ -364,12 +451,7 @@
                 </figure>
               </div>
               <details class="snap-cad-details">
-                <summary>CAD and dimensions</summary>
-                <p>
-                  Bending thickness t: 2.5 mm. Out-of-plane width b: 6 mm. Base / planar mesh
-                  envelope: 60 × 50 mm. Straight shank before fillets: 35 mm. Hook-face horizontal
-                  overhang: 10 mm.
-                </p>
+                <summary>CAD model</summary>
                 <figure class="figure">
                   <img
                     alt="SolidWorks geometry reference for the Test 2 hook coupon."
@@ -392,10 +474,10 @@
             <article class="snap-test" id="test-03">
               <h3>Test 3: A hook that releases with a pull</h3>
               <p>
-                This version was better. I was looking for a hook shape I could print easily that
-                would hold the plates together but release when I pulled firmly, without needing a
-                separate release tab. The 2.5 mm arms and revised hook faces gave me a more useful
-                shape to work from.
+                This was the first version that held the plates together and still released with a
+                firm pull. I chose a pull-to-release shape because it is easy to print and doesn't
+                need a separate release tab. The 2.5 mm arms and revised hook faces gave me a useful
+                shape to build on.
               </p>
               <div class="snap-media">
                 <figure>
@@ -418,12 +500,7 @@
                 </figure>
               </div>
               <details class="snap-cad-details">
-                <summary>CAD and dimensions</summary>
-                <p>
-                  Bending thickness t: 2.5 mm. Out-of-plane width b: 5 mm. Base / planar mesh
-                  envelope: 60 × 55 mm. Straight shank before fillets: 35 mm. Hook-face horizontal
-                  overhang: 10 mm.
-                </p>
+                <summary>CAD model</summary>
                 <figure class="figure">
                   <img
                     alt="SolidWorks geometry reference for the Test 3 hook coupon."
@@ -447,8 +524,8 @@
               <h3>Test 4: Smoothing the shape</h3>
               <p>
                 I smoothed the transitions and changed the hook angle, keeping the same
-                pull-to-release idea. I wanted the hooks to engage and release properly before
-                comparing the arm thicknesses.
+                pull-to-release idea. I wanted the hooks to engage and release consistently first,
+                so that later tests would only compare the arms.
               </p>
               <div class="snap-media">
                 <figure>
@@ -471,12 +548,7 @@
                 </figure>
               </div>
               <details class="snap-cad-details">
-                <summary>CAD and dimensions</summary>
-                <p>
-                  Bending thickness t: 2.5 mm. Out-of-plane width b: 5 mm. Base / planar mesh
-                  envelope: 60 × 55 mm. Straight shank before fillets: 35 mm. Hook-face horizontal
-                  overhang: 11 mm. Center opening: 30 × 15 mm.
-                </p>
+                <summary>CAD model</summary>
                 <figure class="figure">
                   <img
                     alt="SolidWorks geometry reference for the Test 4 hook coupon."
@@ -551,12 +623,7 @@
                 although the interference here prevents a clean comparison by hand.
               </p>
               <details class="snap-cad-details">
-                <summary>CAD and dimensions</summary>
-                <p>
-                  Bending thickness t: 3.5 mm. Out-of-plane width b: 5 mm. Base / planar mesh
-                  envelope: 60 × 55 mm. Straight shank before fillets: 35 mm. Hook-face horizontal
-                  overhang: 11 mm. Center opening: 30 × 15 mm.
-                </p>
+                <summary>CAD model</summary>
                 <figure class="figure">
                   <img
                     alt="SolidWorks geometry reference for the Test 5 hook coupon."
@@ -579,8 +646,9 @@
             <article class="snap-test" id="test-06">
               <h3>Test 6: Thinner 2.5 mm arms</h3>
               <p>
-                I reduced the arm thickness to 2.5 mm while keeping the later hook profile. I
-                recorded the flexing from the side as well as the assembly and release.
+                I went back to 2.5 mm arms and fixed the center clearance, so this test shows the
+                bending without the extra resistance from Test 5. I also recorded the arms flexing
+                from the side.
               </p>
               <div class="snap-media snap-media--pair">
                 <figure>
@@ -628,12 +696,7 @@
                 still depends on the catch geometry and fit.
               </p>
               <details class="snap-cad-details">
-                <summary>CAD and dimensions</summary>
-                <p>
-                  Bending thickness t: 2.5 mm. Out-of-plane width b: 5 mm. Base / planar mesh
-                  envelope: 60 × 55 mm. Straight shank before fillets: 35 mm. Hook-face horizontal
-                  overhang: 11 mm. Center opening: 30 × 15 mm.
-                </p>
+                <summary>CAD model</summary>
                 <figure class="figure">
                   <img
                     alt="SolidWorks geometry reference for the Test 6 hook coupon."
@@ -689,12 +752,7 @@
                 deflection and support behavior before calculating a strain value for this print.
               </p>
               <details class="snap-cad-details">
-                <summary>CAD and dimensions</summary>
-                <p>
-                  Bending thickness t: 4.5 → 2.5 mm. Out-of-plane width b: 5 mm. Base / planar mesh
-                  envelope: 60 × 55 mm. Straight shank before fillets: 35 mm. Hook-face horizontal
-                  overhang: 11 mm. Center opening: 30 × 15 mm.
-                </p>
+                <summary>CAD model</summary>
                 <figure class="figure">
                   <img
                     alt="SolidWorks geometry reference for the Test 7 hook coupon."
@@ -750,11 +808,7 @@
                 breaking load.
               </p>
               <details class="snap-cad-details">
-                <summary>CAD and dimensions</summary>
-                <p>
-                  Bending thickness t: 4.5 mm. Out-of-plane width b: 5 mm. Base / planar mesh
-                  envelope: 60 × 55 mm.
-                </p>
+                <summary>CAD model</summary>
                 <figure class="figure">
                   <img
                     alt="Mesh geometry reference for the Test 8 hook coupon."

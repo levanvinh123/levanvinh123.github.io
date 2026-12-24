@@ -1061,6 +1061,9 @@
   border: 0;
   vertical-align: top;
 }
+.engineering-table tbody th[scope="row"] > a {
+  white-space: nowrap;
+}
 .engineering-table tbody td {
   padding: 13px 16px;
   color: var(--ink-2);

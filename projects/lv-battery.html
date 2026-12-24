@@ -29,7 +29,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=831eabbb" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=6c6e5aa7" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=eda5f7c7" />
     <link rel="stylesheet" href="../assets/css/lv-battery.css?v=859a19af" />
     <script src="../assets/js/site.js?v=3e4ece11" defer></script>
   </head>
@@ -141,6 +141,7 @@
             <p class="label">Design development</p>
             <ol>
               <li><a href="#problem">Initial requirements</a></li>
+              <li><a href="#stages">How the pack changed</a></li>
               <li><a href="#designs">Connections and first prototype</a></li>
               <li><a href="#enclosure">Enclosure refinement</a></li>
               <li><a href="#connector-mounts">Connectors and cell retention</a></li>
@@ -234,6 +235,48 @@
                 <span class="fig-desc">Initial layout with a toggle latch before the chassis mounting arrangement was settled.</span>
               </figcaption>
             </figure>
+            <h3 id="stages">How the pack changed</h3>
+            <p>
+              Each stage fixed a problem that the previous one showed.
+            </p>
+            <div class="table-scroll" role="region" aria-label="Main design stages of the low-voltage battery pack" tabindex="0">
+              <table class="engineering-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Stage</th>
+                    <th scope="col">What I tried</th>
+                    <th scope="col">What led to the next step</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">First layout, Sep 2026</th>
+                    <td>Hinged enclosure with a toggle latch and separate fuses</td>
+                    <td>It opened quickly, but the fuses and wires took too much height.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Fusible neck</th>
+                    <td>A narrow nickel strip that melts under excess current</td>
+                    <td>It saved more than 10 mm, but our tools could not make it reliably.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Fuse board</th>
+                    <td>Nine fuses on a PCB above the cells</td>
+                    <td>It protected each cell separately, so the case could be built around it.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Case and mount, from Oct 2026</th>
+                    <td>A gasketed case with a separate removable mount</td>
+                    <td>The chassis space was clearer by then, so the pack no longer needed the latch.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Revised fuse board, Dec 2026</th>
+                    <td>Standard 1 oz copper on both sides</td>
+                    <td>The quote for the first board was too high. The new one still has to be ordered and tested.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
           <section id="designs">
             <h2>Making room for the connections and fuses</h2>
@@ -297,10 +340,11 @@
               develop my own, but they still left the question of where the fuses should go.
             </p>
             <p>
-              A board above the cells gave each cell connection its own 10 A fast-acting SMD fuse. I
-              laid out the two-layer PCB in Altium with 2 oz copper and wide traces, plus the
-              balance connections and positive output. Wires from the nickel tabs connect through
-              the board, with a JST-XH for balance leads and an XT60 for the output.
+              A board above the cells gave each cell its own fuse, so one bad cell can be cut off
+              from the rest. I laid out the first two-layer PCB in Altium with 10 A fast-acting SMD
+              fuses, 2 oz copper and wide traces, plus the balance connections and positive output.
+              Wires from the nickel tabs connect through the board, with a JST-XH for balance leads
+              and an XT60 for the output.
             </p>
             <p>
               Wires from the spot-welded nickel tabs run up to through-hole pads on the fuse board.
@@ -398,10 +442,11 @@
               from about 1,300 mm² to 4,400 mm², or 3.3 times as much.
             </p>
             <p>
-              I also replaced the 1 mm fuse-pad strips with full copper, equalized the top battery
-              pads to 9.8×10.4 mm, added 7 mm copper-free keepouts around the M2.5 mounting holes,
-              moved the B1 to B9 labels off the copper, and corrected the board core thickness from
-              0.32 mm to 1.5 mm for a standard 1.6 mm PCB.
+              I also fixed smaller problems from the first layout. The 1 mm copper strips at the
+              fuse pads were a bottleneck, so I replaced them with full copper. The top battery pads
+              are now all 9.8×10.4 mm, and 7 mm copper-free areas around the M2.5 mounting holes
+              keep the screw heads away from live copper. I moved the B1 to B9 labels off the copper
+              and corrected the board core from 0.32 mm to 1.5 mm for a standard 1.6 mm PCB.
             </p>
             <div class="figure-grid figure-grid--trio">
               <figure class="figure">
@@ -458,11 +503,12 @@
             </div>
             <p>
               To check whether 1 oz copper could handle the 15 to 20 A load, I wrote a steady-state
-              finite-difference thermal solver in Python (NumPy and SciPy) that reads the copper,
-              pads and vias directly from the Altium file on a 0.2 mm grid (~160,000 elements) and
-              iterates coupled current and heat to convergence. Both boards generate ~1.6 W at
-              20 A, mostly in the fuses, but the two-sided copper lowers the modeled hottest spot
-              from ~33 °C to 26 °C above ambient (~21% less).
+              thermal solver in Python (NumPy and SciPy). It reads the copper, pads and vias
+              directly from the Altium file on a 0.2 mm grid and repeats the current and heat
+              calculations until they agree. Both boards generate about 1.6 W at 20 A, mostly in the
+              fuses, but the two-sided copper lowers the modeled hottest spot from about 33 °C to 26
+              °C above ambient. Using both sides mattered, since the same copper on one side only
+              would still have reached about 32 °C.
             </p>
             <figure class="figure">
               <div class="figure__media figure__media--light">
@@ -496,12 +542,12 @@
             </p>
             <p>
               I built the full assembly in Ansys, combining the SolidWorks case, nine cells, cell
-              holders, LV box and mounting plate with both copper layers, pads and 97 vias from the
-              Altium board, plus the surrounding air volume so natural convection is solved directly. Running our 15 A, 25-minute load from 25 °C (0.45 W per cell and
-              0.87 W on the board, mostly in the fuses), the simulated board hot spot reaches
-              <strong>~47 °C</strong> and the hottest cell reaches <strong>~36 °C</strong>, well
-              below the cells' 80 °C limit. The light PCB warms quickly (about 41 °C at 5 minutes),
-              while the cells continue warming gradually.
+              holders, LV box and mounting plate with the copper, pads and 97 vias from the Altium
+              board. The model also includes the air around the parts, so it solves natural
+              convection directly. I ran our 15 A, 25-minute load from 25 °C, with 0.45 W per cell
+              and 0.87 W on the board. The simulated board hot spot reaches <strong>~47 °C</strong>
+              and the hottest cell reaches <strong>~36 °C</strong>, well below the cells' 80 °C
+              limit. The light PCB warms quickly, while the cells keep warming gradually.
             </p>
             <div class="figure-grid">
               <figure class="figure">
@@ -535,7 +581,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Cells and board after 25 min at 15 A (simulated)</span>
-                  <span class="fig-desc">Modeled peak reaches ~47 °C on the fuse board and ~36 °C on the hottest cell from a 25 °C ambient.</span>
+                  <span class="fig-desc">The fuse board is the hottest part, from a 25 °C start.</span>
                 </figcaption>
               </figure>
             </div>
@@ -571,7 +617,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Midplane internal air speed (simulated)</span>
-                  <span class="fig-desc">Air speed inside the sealed enclosure stays below 0.06 m/s, confirming weak internal convection.</span>
+                  <span class="fig-desc">Air inside the sealed case barely moves, staying below 0.06 m/s.</span>
                 </figcaption>
               </figure>
             </div>
@@ -590,7 +636,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Board temperature contour (15 A, 25 min)</span>
-                  <span class="fig-desc">~47 °C modeled peak concentrates around the upper fuse group, matching the upright convection path.</span>
+                  <span class="fig-desc">The hottest area is around the upper fuses, where the warm air collects.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -607,19 +653,18 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">25-minute warm-up curve (simulated)</span>
-                  <span class="fig-desc">The board climbs to ~41 °C within 5 minutes due to low thermal mass while the cells warm steadily.</span>
+                  <span class="fig-desc">The light board warms within minutes, while the cells warm steadily.</span>
                 </figcaption>
               </figure>
             </div>
             <p>
-              Under matched cooling and heat load (20 A, ~1.6 W), the two-layer 1 oz board reaches a
-              modeled <strong>47 °C</strong> peak versus <strong>54 °C</strong> for the original
-              one-sided 2 oz board (about 20% less temperature rise, consistent with the Python
-              estimate). To sanity-check the Ansys setup, a plain-board benchmark matched its exact
-              analytical solution within 2%, halving the time step changed temperatures by less than
-              0.3 °C, and a hand energy balance landed within ~2 °C. Because cell and fuse
-              resistances (18 mΩ and 3 mΩ) are estimates, I treat the modeled board temperature as
-              ±6 °C until a real board is tested at 15 A for 25 minutes.
+              With the same cooling and 20 A load, the new board reaches a modeled 47 °C peak, while
+              the original reaches 54 °C. That agrees with the Python estimate. To check the Ansys
+              setup, I compared a plain-board case with its exact solution, which matched within 2%.
+              Halving the time step changed temperatures by less than 0.3 °C, and a hand energy
+              balance landed within about 2 °C. The cell and fuse resistances (18 mΩ and 3 mΩ) are
+              estimates, so I treat the board temperature as ±6 °C until a real board is tested at
+              15 A for 25 minutes.
             </p>
             <figure class="figure">
               <div class="figure__media figure__media--light">
@@ -635,7 +680,7 @@
               </div>
               <figcaption>
                 <span class="fig-title">Original vs. revised board in Ansys (simulated)</span>
-                <span class="fig-desc">At the same 20 A, ~1.6 W load and cooling, the two-layer 97-via layout lowers the modeled peak from ~54 °C to 47 °C.</span>
+                <span class="fig-desc">Same load and cooling for both boards. The peak drops from ~54 °C to ~47 °C.</span>
               </figcaption>
             </figure>
             <h3>Choosing thickness for different jobs</h3>
@@ -685,17 +730,16 @@
                     <th scope="row">Earlier fuse-board copper</th>
                     <td>2 oz copper, about 70 µm per side (earlier revision)</td>
                     <td>
-                      Initial single-sided routing choice for current capacity before the board
-                      cost quote pushed a redesign. This is copper thickness, not total PCB
-                      thickness.
+                      Chosen first to carry the current, before the quote came back. This is copper
+                      thickness, not total PCB thickness.
                     </td>
                   </tr>
                   <tr>
                     <th scope="row">Current fuse-board copper</th>
                     <td>1 oz copper on both sides (~35 µm each), ~4,400 mm² total with 97 vias</td>
                     <td>
-                      Cut the five-board JLCPCB quote from $36 to $2 while lowering modeled
-                      20 A peak temperature rise by about 20%.
+                      Standard 1 oz copper is much cheaper, and using both sides makes up for the
+                      thinner layer.
                     </td>
                   </tr>
                 </tbody>
@@ -708,11 +752,9 @@
               needed enough cross-section to carry the load with less heat and voltage drop.
             </p>
             <p>
-              The earlier 2 oz Altium stack listed ~2.8 mil of copper on the top and bottom
-              layers (about 70 µm each). The current revision uses standard 1 oz copper (~35 µm)
-              shared across both sides through 97 vias. Trace width, length, pads and solder joints
-              all affect the real current path, and the completed board's temperature rise still
-              needs physical measurement under load.
+              Copper thickness is only one part of this. Trace width, length, pads and solder joints
+              all affect the real current path, so the finished board's temperature rise still has
+              to be measured under load.
             </p>
           </section>
           <section id="enclosure">

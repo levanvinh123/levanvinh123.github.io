@@ -28,7 +28,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=831eabbb" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=6c6e5aa7" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=eda5f7c7" />
     <script src="../assets/js/site.js?v=3e4ece11" defer></script>
   </head>
   <body>
@@ -169,7 +169,7 @@
               </div>
               <figcaption>
                 <span class="fig-title">Sheet 0: top-level system concept (click to zoom 1980×1404)</span>
-                <span class="fig-desc">High-current power runs left to right across the top four blocks, while ESP32 telemetry and independent analog protection monitor below.</span>
+                <span class="fig-desc">High-current power runs left to right across the top. The ESP32 and the analog backup sit below it.</span>
               </figcaption>
             </figure>
             <p>
@@ -192,7 +192,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Rev 4 top 3D view</span>
-                  <span class="fig-desc">100×100 mm, 265 parts, 364 vias, zero Altium DRC errors. USB-C sits on the left, all five battery plugs sit along the right edge, and controls stay in front.</span>
+                  <span class="fig-desc">USB-C is on the left, the battery connectors are on the right edge, and the controls stay in front.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -209,14 +209,14 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Rev 4 angled 3D view</span>
-                  <span class="fig-desc">Shows component clearancing around the power inductor, electrolytic capacitors, press knob, and front-edge STOP switch.</span>
+                  <span class="fig-desc">Space around the inductor, capacitors, knob and STOP switch.</span>
                 </figcaption>
               </figure>
             </div>
             <div
               class="table-scroll"
               role="region"
-              aria-label="Design progression from Rev 1 to Rev 4"
+              aria-label="Design progression from Rev 1 to Rev 5"
               tabindex="0"
             >
               <table class="engineering-table">
@@ -231,26 +231,90 @@
                   <tr>
                     <th scope="row">Rev 1</th>
                     <td>Initial circuit with P-channel battery disconnect MOSFETs</td>
-                    <td>Heat model hit 136 °C on the cutoff switches before touching copper width</td>
+                    <td>The heat model put the cutoff switches at 136 °C, and more copper would not have fixed it</td>
                   </tr>
                   <tr>
                     <th scope="row">Rev 2</th>
                     <td>Switched to N-channel FETs + charge-pump driver, added 5 V fan socket</td>
-                    <td>Lowering loss (2.2 W to 0.4 W) matters far more than spreading copper</td>
+                    <td>Making less heat (2.2 W down to 0.4 W) helps far more than spreading it</td>
                   </tr>
                   <tr>
                     <th scope="row">Rev 3</th>
                     <td>Four balance sockets, BQ76905 monitor, configuration jumper block, stocked parts</td>
-                    <td>Worked on paper, but moving a jumper for each pack size is easy to get wrong</td>
+                    <td>It worked on paper, but moving a jumper for each pack size is easy to forget</td>
                   </tr>
                   <tr>
                     <th scope="row">Rev 4</th>
                     <td>No jumpers, per-wire ADC measurement, analog ~4.3 V / ~89 °C backup, soldered ESP32-S3</td>
-                    <td>Removing an integrated monitor chip means explicitly replacing every safeguard it handled</td>
+                    <td>Without the monitor chip, I had to replace every protection it used to handle</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Rev 5</th>
+                    <td>A fuse on every balance socket pin and 17 test pads, with no changes to the power section</td>
+                    <td>The Rev 4 sockets join before their fuses, so two packs plugged in together have no fuse between them</td>
                   </tr>
                 </tbody>
               </table>
             </div>
+            <p>
+              Rev 5 is designed and checked on the computer, but the schematics and renders on this
+              page still show Rev 4.
+            </p>
+            <h3>Why I chose each part of the design</h3>
+            <p>
+              Buying a finished charger would have been much easier, but then I wouldn't have learned
+              how one works. Most of the choices below came down to safety, or to removing a step that
+              someone could get wrong.
+            </p>
+            <div class="table-scroll" role="region" aria-label="Reasons and trade-offs behind the main design choices" tabindex="0">
+              <table class="engineering-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Choice</th>
+                    <th scope="col">Why I chose it</th>
+                    <th scope="col">What it costs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">100 W USB-C input</th>
+                    <td>The adapter handles the wall voltage, so nothing on my board goes above about 21 V.</td>
+                    <td>Power stops at 100 W, which limits a 5S pack to about 4.5 A.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Measuring every balance wire</th>
+                    <td>One circuit works for every pack size, with no jumper or switch to set wrong.</td>
+                    <td>The monitor chip's built-in protection had to be replaced.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">0.1%, 10 ppm resistors</th>
+                    <td>Even after calibration, 1% resistors could still read the fifth cell about 184 mV wrong.</td>
+                    <td>They cost more, and each board still has to be calibrated.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Analog backup at about 4.3 V</th>
+                    <td>Code can freeze. A lower limit could stop a good charge, and a higher one would protect the cells less.</td>
+                    <td>It isn't a standard protection chip, so it needs an experienced review.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Charging to 4.15 V instead of 4.20 V</th>
+                    <td>It leaves room for measurement error before the backup trips.</td>
+                    <td>A little less capacity per charge.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">N-channel cutoff switches</th>
+                    <td>They waste less power, which fixes the cause of the heat instead of spreading it.</td>
+                    <td>They need their own driver chip.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Soldered ESP32-S3 module</th>
+                    <td>A plug-in development board would repeat the USB port and regulator, and make the charger taller.</td>
+                    <td>It can't be swapped by hand.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>What each block does</h3>
             <div
               class="table-scroll"
               role="region"
@@ -382,7 +446,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Sheet 4: balance sockets, ADCs, and balancing</span>
-                  <span class="fig-desc">Four JST-XH plugs share taps protected by 0.5 A polyfuses into two ADS1115 converters, paired with five repeated 33 Ω bleed stages.</span>
+                  <span class="fig-desc">The four sockets share fused balance wires, which feed the two converters and five balancing circuits. The fuses reset on their own after a wiring mistake.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -399,7 +463,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Sheet 2: 2–5S buck-boost power stage</span>
-                  <span class="fig-desc">BQ25731 stage with 4.7 A input limit, Kelvin current-sense resistors (R29, R32), and dual-MOSFET CELL_SEL ratio logic that safely defaults to 2S.</span>
+                  <span class="fig-desc">The charger stage, its current sensing and the small switches that set the cell count.</span>
                 </figcaption>
               </figure>
             </div>
@@ -418,13 +482,11 @@
               the boards.
             </p>
             <p>
-              The firmware will stop charging at 4.15 V per cell, which gives up a little capacity
-              to stay below the lowest cutoff voltage. Two hazards also came up before layout. An
-              ESP32 pin connected directly to the cutoff gate line could have overridden the analog
-              backup if it got stuck high, so a 1 MΩ resistor (<code>R206</code>) now keeps its pull
-              at 0.3 V, below the driver's 1.0 V threshold. A 5S pack connected backwards would also
-              put about 54 V across a 60 V FET, so both cutoff switches are now 80 V parts
-              (<code>FDMS039N08B</code>).
+              I also found two hazards before layout. An ESP32 pin connected directly to the cutoff
+              gate line could have overridden the analog backup if it got stuck high, so a 1 MΩ
+              resistor (<code>R206</code>) now keeps its pull at 0.3 V, below the driver's 1.0 V
+              threshold. A 5S pack connected backwards would also put about 54 V across a 60 V FET,
+              so both cutoff switches are now 80 V parts (<code>FDMS039N08B</code>).
             </p>
             <div class="figure-grid">
               <figure class="figure">
@@ -441,7 +503,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Sheet 5: analog ~4.3 V &amp; ~89 °C backup</span>
-                  <span class="fig-desc">Independent per-cell amplifiers and wire-ORed comparators that pull OVP_N low with hysteresis (~4.2 V release) if any cell overcharges or board temperature climbs past ~89 °C.</span>
+                  <span class="fig-desc">Each cell has its own amplifier and comparator, so any one of them can disconnect the pack.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -483,11 +545,11 @@
             </p>
             <p>
               Altium's rule check only compares the board with its own library, so it can't tell
-              when a footprint is wrong. Comparing the footprints with the manufacturer drawings
-              caught encoder slots that were 0.9 mm off, a mismatched MOSFET footprint and a
+              when a footprint is wrong. I compared the footprints with the manufacturer drawings
+              and found encoder slots that were 0.9 mm off, a mismatched MOSFET footprint and a
               mirrored connector. A second check of the physical copper found 12 connections that
               were split after a schematic change. I also wanted to know that the rule check itself
-              could be trusted, so errors were added to a copy of the board to confirm that it flags
+              could be trusted, so I added errors to a copy of the board and confirmed that it flags
               real shorts and opens.
             </p>
             <div
@@ -558,7 +620,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Sheet 1: USB-C PD input &amp; soft start</span>
-                  <span class="fig-desc">Requests 20 V via CH224A, feeds 5 V/3.3 V logic rails immediately so the screen works idle, and ramps VIN into bulk caps at ~1.4 A calculated.</span>
+                  <span class="fig-desc">Requests 20 V, powers the screen and controller first, then lets the main power rise slowly.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -575,7 +637,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Sheet 6: soldered ESP32-S3 &amp; UI</span>
-                  <span class="fig-desc">Shares the main USB-C data lines through ESD protection, drives an I2C OLED and rotary knob, and lets a pull-up keep the case fan on if code crashes.</span>
+                  <span class="fig-desc">One USB-C port for charging and programming. The fan stays on if the code crashes.</span>
                 </figcaption>
               </figure>
             </div>
@@ -594,7 +656,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Layer 1: top copper</span>
-                  <span class="fig-desc">Component placement, high-current power pours, Kelvin sense routing, and repeated balancing/backup blocks.</span>
+                  <span class="fig-desc">Parts, wide power areas and the repeated balancing and backup blocks.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -611,7 +673,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Layer 2: solid ground plane</span>
-                  <span class="fig-desc">Unbroken reference plane keeping 400 kHz buck-boost return loops tight and quiet under analog dividers.</span>
+                  <span class="fig-desc">One unbroken ground layer that keeps converter noise away from the precision dividers.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -628,7 +690,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Layer 3: inner power &amp; buses</span>
-                  <span class="fig-desc">Internal power distribution and guarded I2C, balance tap, and cutoff signal routing.</span>
+                  <span class="fig-desc">Power, balance wires and control signals.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -645,7 +707,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Layer 4: bottom copper</span>
-                  <span class="fig-desc">Additional thermal spreading pours underneath power FETs and remaining clean signal crossings.</span>
+                  <span class="fig-desc">More copper under the power FETs to spread heat, plus the remaining signals.</span>
                 </figcaption>
               </figure>
             </div>
@@ -692,11 +754,12 @@
             </div>
             <p>
               The four balance sockets share the same wires, so only one pack can be plugged in at a
-              time (marked <code>ONE PACK ONLY</code> on the board). A broken top balance wire is
-              caught by firmware, not by the analog backup. The thermistor also measures the board
-              near the cutoff switches instead of the battery cells. Without a fan, the board should
-              stay near 5 A in open air. A closed box at 7 A reaches an estimated 150 °C, which is
-              why the fan is on by default.
+              time (marked <code>ONE PACK ONLY</code> on the board). Rev 5 adds a fuse on every
+              socket pin in case someone plugs in two anyway. A broken top balance wire is caught by
+              firmware, not by the analog backup. The thermistor also measures the board near the
+              cutoff switches instead of the battery cells. Without a fan, the board should stay
+              near 5 A in open air. A closed box at 7 A reaches an estimated 150 °C, which is why
+              the fan is on by default.
             </p>
             <p>
               The converter noise, board heating, plug-in spikes, USB-C negotiation and ESP32
@@ -707,12 +770,10 @@
               supervised and at low current.
             </p>
             <p class="reference-note">
-              Two existing open-source designs were studied for background before creating Rev 4:
-              one divider per balance wire with paralleled sockets from
-              <a href="https://github.com/AlexKlimaj/LiPow-Hardware">LiPow</a> by Alex Klimaj, and
-              one difference amplifier per cell from the ECO06 (iMAX B6 architecture). All parts,
-              resistor values, power stages, analog backup cutoff circuits, and PCB layout here are
-              newly designed for this board.
+              I studied two open-source designs for background before creating Rev 4. LiPow by Alex
+              Klimaj uses one divider per balance wire with paralleled sockets, and the ECO06 (iMAX
+              B6 architecture) uses one difference amplifier per cell. The parts, resistor values,
+              power stage, analog backup and PCB layout here are newly designed for this board.
             </p>
           </section>
         </article>

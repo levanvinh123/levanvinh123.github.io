@@ -30,7 +30,7 @@
       rel="stylesheet"
     />
     <link href="../assets/css/site.css?v=831eabbb" rel="stylesheet" />
-    <link href="../assets/css/project.css?v=6c6e5aa7" rel="stylesheet" />
+    <link href="../assets/css/project.css?v=eda5f7c7" rel="stylesheet" />
     <script defer="" src="../assets/js/site.js?v=3e4ece11"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
@@ -95,8 +95,8 @@
             I built a custom quadcopter from salvaged motors and ESCs, and handled the component
             checks, wiring, flight-controller setup and wireless PID tuning. V1 flew steadily in
             manual mode up to about 25 m (visual estimate), but it never leveled itself reliably on
-            its flexible frame. V2 uses a stiffer 3D-printed PLA frame, which is now assembled for
-            testing, with GPS and compass next.
+            its flexible frame. I designed and printed a stiffer PLA frame for V2, with assembly and
+            flight tests planned for January 2027.
           </p>
           <a class="project-hero__notes" href="#project-notes">
             Read the build notes <span aria-hidden="true">↓</span>
@@ -125,7 +125,7 @@
             <div>
               <dt class="label">Status</dt>
               <dd>
-                <span class="status status--live">V1 flight-tested · V2 frame assembled</span>
+                <span class="status status--live">V1 flight-tested · V2 frame printed</span>
               </dd>
             </div>
           </dl>
@@ -137,8 +137,8 @@
               <li><a href="#motor-test">Independent motor checks</a></li>
               <li><a href="#controller">Controller and radio</a></li>
               <li><a href="#wiring">Wiring and integration</a></li>
-              <li><a href="#level">Early frame and sensor problems</a></li>
-              <li><a href="#v2">V2 PLA frame redesign</a></li>
+              <li><a href="#level">Why V1 couldn't level itself</a></li>
+              <li><a href="#v2">Designing V2</a></li>
             </ol>
           </nav>
         </aside>
@@ -183,9 +183,10 @@
             <h2>Starting with the parts I already had</h2>
             <p>
               I started with a box of old drone parts and wanted to see how much I could reuse to
-              build something that flew. That meant working around the motors, ESCs and incomplete
-              frames available, then buying the flight controller, radio and the smaller parts I was
-              missing.
+              build something that flew. My budget was limited, and buying a full set of matched
+              parts would have made the build too easy to learn much from. I worked around the
+              motors, ESCs and incomplete frames I had, then bought the flight controller, radio and
+              the smaller parts I was missing.
             </p>
             <p>
               The build became a series of smaller problems. Before putting everything together, I
@@ -329,11 +330,11 @@
             </div>
             <h3>Matching the frame to the propulsion system</h3>
             <p>
-              The complete fiberglass frame was too small for the propellers I wanted to use with
-              the salvaged motors. Keeping the original arm length would leave the larger blades
-              hitting the body or neighboring propellers. I went through the incomplete frames to
-              find arms that could move the motors farther out, rather than buying a whole new
-              frame.
+              The salvaged motors turn slowly for their size, so small propellers wouldn't give
+              enough thrust to lift this build. They needed large ones, and the only complete frame
+              was too small for them. The blades would have hit the body or each other. I went
+              through the incomplete frames to find arms that could move the motors farther out,
+              rather than buying a whole new frame.
             </p>
             <p>
               I joined carbon-fiber extensions to the fiberglass main frame. Only two diagonal screw
@@ -685,7 +686,7 @@ esc.writeMicroseconds(pulse);</code></pre>
             </p>
           </section>
           <section id="level">
-            <h2>Early V1 frame and mounting problems</h2>
+            <h2>Why V1 couldn't level itself</h2>
             <p>
               Self-leveling was unreliable throughout V1 testing, and the frame was one likely
               reason. Moving an arm near the motor showed how much the two-screw joint between the
@@ -722,10 +723,49 @@ esc.writeMicroseconds(pulse);</code></pre>
           <section id="v2">
             <h2>Designing V2 around the actual components</h2>
             <p>
-              For V2, I designed the frame myself and printed it in PLA. It feels much stiffer when
-              I handle it than the old joined frames, and I can arrange the electronics around my
-              own components. I haven't measured its stiffness or vibration response yet.
+              For V2, I wanted to remove those joints instead of tuning around them, so I designed
+              the frame myself and printed it in PLA as one piece. It feels much stiffer when I
+              handle it than the old joined frames, and I can arrange the electronics around my own
+              components. I haven't measured its stiffness or vibration response yet.
             </p>
+            <div class="table-scroll" role="region" aria-label="Main differences between drone V1 and V2" tabindex="0">
+              <table class="engineering-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Part</th>
+                    <th scope="col">V1</th>
+                    <th scope="col">V2</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Frame</th>
+                    <td>Fiberglass center with carbon-fiber arms from another frame</td>
+                    <td>One-piece printed PLA</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Arm joints</th>
+                    <td>Two screws each, and they visibly flexed</td>
+                    <td>None</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Flight controller</th>
+                    <td>Slightly off center, held with zip ties</td>
+                    <td>Planned mount in the center bay</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Self-leveling</th>
+                    <td>Never reliable</td>
+                    <td>To be tested</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Status</th>
+                    <td>Flew manually to about 25 m</td>
+                    <td>Frame printed, assembly planned for January 2027</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <p>
               I'm also working out where the electronics sit, how much wire they need and how I can
               reach the connections before closing the frame's center bay.
@@ -765,7 +805,7 @@ esc.writeMicroseconds(pulse);</code></pre>
                 </div>
                 <figcaption>
                   <span class="fig-title">Center-bay wiring fit</span>
-                  <span class="fig-desc">Routing and checking connections inside the printed PLA frame's center bay before closing the housing.</span>
+                  <span class="fig-desc">Checking how the wiring fits inside the printed center bay.</span>
                 </figcaption>
               </figure>
             </div>
@@ -790,10 +830,10 @@ esc.writeMicroseconds(pulse);</code></pre>
               </figcaption>
             </figure>
             <p>
-              The V2 frame and salvaged electronics are assembled. Next I need to run flight tests
-              on the new PLA frame to check whether the stiffer structure and cleaner mounting
-              improve handling and self-leveling compared to V1, then add GPS and a compass for
-              position holding.
+              The frame is printed, and I plan to assemble V2 in January 2027. The first flights
+              will show whether the stiffer frame and cleaner mounting improve handling and
+              self-leveling compared to V1. After that, I want to add GPS and a compass for position
+              holding. I also still need to buy a Remote ID module.
             </p>
             <p>
               For the next tests, I want to record the propeller configuration, firmware settings

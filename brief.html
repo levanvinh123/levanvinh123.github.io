@@ -34,7 +34,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="assets/css/site.css?v=831eabbb" />
-    <link rel="stylesheet" href="assets/css/brief.css?v=fee0063c" />
+    <link rel="stylesheet" href="assets/css/brief.css?v=4832e649" />
     <script src="assets/js/site.js?v=3e4ece11" defer></script>
   </head>
   <body>
@@ -160,35 +160,17 @@
               >
             </header>
 
-            <!-- Beat 1: Words Left / V1 vs Current Pack CAD Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>Replacing a 22 Wh tool battery with a sealed 162 Wh pack</h3>
+                <h3>A larger, sealed battery for the race car</h3>
                 <p>
-                  The car's 22 Wh tool battery left very little reserve when the DC-DC converter
-                  stopped working. I'm designing a 162 Wh pack to replace it, with a gasketed
-                  enclosure and a mount that slides out for service. I left space above the cells so
-                  the fuses and wiring stay easy to reach.
+                  I'm replacing the car's 22 Wh tool battery with a sealed 162 Wh pack, so there is a reserve when the DC-DC converter stops working. I designed the enclosure, the
+                  slide-out mount and a fuse board that protects each cell separately. The enclosure
+                  prototypes are printed, and the pack still has to be assembled and tested.
                 </p>
               </div>
               <div class="sq-beat__stage">
                 <div class="sq-pair">
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--cad sq-frame--contain">
-                      <img
-                        src="assets/img/lv-battery-v1-800.webp"
-                        srcset="assets/img/lv-battery-v1-800.webp 800w, assets/img/lv-battery-v1-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="472"
-                        loading="eager"
-                        decoding="async"
-                        data-zoom
-                        alt="Early V1 SolidWorks layout of the 3S3P battery enclosure."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">V1 open-block SolidWorks layout</figcaption>
-                  </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--cad sq-frame--contain">
                       <img
@@ -205,124 +187,6 @@
                     </div>
                     <figcaption class="sq-cap">Sealed 3S3P case and slide mount</figcaption>
                   </figure>
-                </div>
-              </div>
-            </div>
-
-            <!-- Beat 2: Cantilever Snap-Hook Study + Mounted Application Left / Words Right -->
-            <div class="sq-beat sq-beat--flip">
-              <div class="sq-beat__copy">
-                <h3>Testing eight snap-fit hooks for the pack mount</h3>
-                <p>
-                  My first hooks failed because I left no clearance between the parts and the base
-                  around them was too weak. I printed eight PLA versions to compare arm shape and
-                  thickness, and used beam theory to understand the differences. The printed mount
-                  uses a tapered arm, 4.5 mm at the root and 2.5 mm at the tip, which keeps more
-                  material where the bending is highest.
-                </p>
-                <a class="sq-inline-link" href="projects/snap-fit.html"
-                  >Read the 8-variant snap-fit study <span aria-hidden="true">→</span></a
-                >
-              </div>
-              <div class="sq-beat__stage">
-                <div class="sq-pair sq-pair--wide-43">
-                  <figure class="sq-fig">
-                    <div class="sq-frame">
-                      <img
-                        src="assets/img/snapfit-eight-tests-800.webp"
-                        srcset="assets/img/snapfit-eight-tests-800.webp 800w, assets/img/snapfit-eight-tests-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 28vw"
-                        width="800"
-                        height="600"
-                        loading="eager"
-                        decoding="async"
-                        data-zoom
-                        alt="Eight printed PLA cantilever snap-fit test variants labeled Tests 1 through 8."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Eight PLA hook prints (Tests 1 to 8)</figcaption>
-                  </figure>
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--cad sq-frame--cad-tight">
-                      <img
-                        src="assets/img/snapfit-cad-07-800.webp"
-                        srcset="assets/img/snapfit-cad-07-800.webp 800w, assets/img/snapfit-cad-07-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 18vw"
-                        width="800"
-                        height="600"
-                        loading="eager"
-                        decoding="async"
-                        data-zoom
-                        alt="SolidWorks CAD model of the Test 7 tapered cantilever snap-fit variant (4.5 mm root to 2.5 mm tip)."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Test 7 CAD (4.5 to 2.5 mm)</figcaption>
-                  </figure>
-                </div>
-                <div class="sq-pair sq-pair--portrait">
-                  <figure class="sq-fig">
-                    <div class="sq-frame">
-                      <img
-                        src="assets/img/lv-prototype-mounted-800.webp"
-                        srcset="assets/img/lv-prototype-mounted-800.webp 800w, assets/img/lv-prototype-mounted-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="600"
-                        height="800"
-                        loading="eager"
-                        decoding="async"
-                        data-zoom
-                        alt="Revised 3D-printed low-voltage battery enclosure prototype fitted onto the vehicle frame mount with the cantilever snap-fit latch."
-                      />
-                    </div>
-                  </figure>
-                  <figure class="sq-fig">
-                    <div class="sq-frame">
-                      <img
-                        src="assets/img/lv-prototype-mount-side-800.webp"
-                        srcset="assets/img/lv-prototype-mount-side-800.webp 800w, assets/img/lv-prototype-mount-side-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="600"
-                        height="800"
-                        loading="eager"
-                        decoding="async"
-                        data-zoom
-                        alt="Close underside view showing the slide-in battery enclosure engaged with the cantilever snap-fit latch."
-                      />
-                    </div>
-                  </figure>
-                </div>
-              </div>
-            </div>
-
-            <!-- Beat 3: Words Left / Before vs After Fuse Board Right -->
-            <div class="sq-beat">
-              <div class="sq-beat__copy">
-                <h3>Redesigning the fuse board for cheaper 1 oz copper</h3>
-                <p>
-                  Five boards with 2 oz copper were quoted at about $36, while standard 1 oz boards
-                  cost $2. Thinner copper has more resistance and spreads less heat, so I routed
-                  copper on both sides and connected the layers with 97 vias. The new board has
-                  about 3.3 times the copper area of the first one.
-                </p>
-              </div>
-              <div class="sq-beat__stage">
-                <div class="sq-pair sq-pair--tall">
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--light sq-frame--contain">
-                      <img
-                        src="assets/img/lv-fuse-board-800.webp"
-                        srcset="assets/img/lv-fuse-board-800.webp 800w, assets/img/lv-fuse-board-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="472"
-                        height="802"
-                        loading="eager"
-                        decoding="async"
-                        data-zoom
-                        alt="First-revision 2 oz Altium fuse board layout."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Before: 2 oz 1-layer ($36 / 5)</figcaption>
-                  </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
                       <img
@@ -337,90 +201,7 @@
                         alt="Revised two-sided 1 oz Altium fuse board with nine 15 A fuses and 97 vias."
                       />
                     </div>
-                    <figcaption class="sq-cap">After: 1 oz 2-layer + 97 vias ($2 / 5)</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-
-            <!-- Beat 4: Expanded Ansys Icepak Suite Left / Words Right -->
-            <div class="sq-beat sq-beat--flip">
-              <div class="sq-beat__copy">
-                <h3>Checking the heat inside the sealed enclosure</h3>
-                <p>
-                  A sealed enclosure has almost no airflow, so I modeled the full pack in Ansys
-                  before ordering the board. After 25 minutes at 15 A, the model puts the fuse board
-                  at about 47 °C and the cells at about 36 °C. At 20 A, the two-sided board has
-                  about 20% less temperature rise than the original.
-                </p>
-              </div>
-              <div class="sq-beat__stage">
-                <div class="sq-pair sq-pair--wide-left">
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--light sq-frame--contain">
-                      <img
-                        src="assets/img/lv-ansys-compare-brief-800.webp"
-                        srcset="assets/img/lv-ansys-compare-brief-800.webp 800w, assets/img/lv-ansys-compare-brief-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 28vw"
-                        width="800"
-                        height="259"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="Side-by-side Ansys Icepak comparison of before and after fuse board temperatures at 20 A."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">20 A comparison: ~54 °C down to ~47 °C</figcaption>
-                  </figure>
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--light sq-frame--contain">
-                      <img
-                        src="assets/img/lv-ansys-cells-board-800.webp"
-                        srcset="assets/img/lv-ansys-cells-board-800.webp 800w, assets/img/lv-ansys-cells-board-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="500"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="Ansys Icepak simulated thermal contour of the nine cells and fuse board inside the sealed hanging pack after 25 minutes at 15 A."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Cells &amp; board at 15 A</figcaption>
-                  </figure>
-                </div>
-                <div class="sq-pair sq-pair--dense">
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--light sq-frame--contain">
-                      <img
-                        src="assets/img/lv-ansys-slice-air-800.webp"
-                        srcset="assets/img/lv-ansys-slice-air-800.webp 800w, assets/img/lv-ansys-slice-air-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="500"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="Midplane air-speed slice showing internal convection below 0.06 meters per second inside the sealed enclosure."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Midplane natural airflow (&lt; 0.06 m/s)</figcaption>
-                  </figure>
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--light sq-frame--contain">
-                      <img
-                        src="assets/img/lv-ansys-warmup-800.webp"
-                        srcset="assets/img/lv-ansys-warmup-800.webp 800w, assets/img/lv-ansys-warmup-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="448"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="Simulated 25-minute warm-up plot of the fuse board and cell hot spots at 15 A."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">15 A warm-up over 25 minutes</figcaption>
+                    <figcaption class="sq-cap">Two-sided fuse board</figcaption>
                   </figure>
                 </div>
               </div>
@@ -451,101 +232,18 @@
               >
             </header>
 
-            <!-- Beat 1: Words Left / Outdoor Hover Video Right -->
-            <div class="sq-beat">
-              <div class="sq-beat__copy">
-                <h3>Building V1 from salvaged motors</h3>
-                <p>
-                  I built V1 around salvaged motors and ESCs. Since a weak solder joint and a
-                  controller fault can look the same, I tested the motors, IMU and radio separately
-                  before putting them together. After tuning the PID gains outdoors, V1 flew
-                  steadily in manual mode up to about 25 m.
-                </p>
-              </div>
-              <div class="sq-beat__stage">
-                <figure class="sq-fig">
-                  <div class="sq-frame sq-frame--wide169">
-                    <video
-                      autoplay
-                      muted
-                      loop
-                      playsinline
-                      preload="metadata"
-                      data-autoplay
-                      data-zoom
-                      poster="assets/video/drone-flight-poster.webp"
-                      aria-label="Quadcopter V1 hovering outdoors above campus buildings."
-                    >
-                      <source src="assets/video/drone-flight.mp4" type="video/mp4" />
-                    </video>
-                  </div>
-                </figure>
-              </div>
-            </div>
-
-            <!-- Beat 2: Before/After Prop Clearance Left / Words Right -->
             <div class="sq-beat sq-beat--flip">
               <div class="sq-beat__copy">
-                <h3>Making room for larger propellers</h3>
+                <h3>A quadcopter built from salvaged parts</h3>
                 <p>
-                  The salvaged motors needed large propellers, but 10-inch blades overlapped on the
-                  original frame. I extended the arms with carbon fiber, lengthened the motor wires
-                  and switched to 9-inch propellers for clearance. I also added a Bluetooth module
-                  so I could adjust the PID gains between flights without a USB cable.
+                  I built V1 around old motors and ESCs, and it flew steadily in manual mode up to
+                  about 25 m. It couldn't level itself reliably because its joined frame flexed too
+                  much. I designed and printed a stiffer one-piece frame for V2, which I plan to
+                  assemble and fly in January.
                 </p>
               </div>
               <div class="sq-beat__stage">
                 <div class="sq-pair">
-                  <figure class="sq-fig">
-                    <div class="sq-frame">
-                      <img
-                        src="assets/img/drone-v1-props-touch-800.webp"
-                        srcset="assets/img/drone-v1-props-touch-800.webp 800w, assets/img/drone-v1-props-touch-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="600"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="Initial quadcopter V1 propeller clearance overlap before extending arms."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Before: 10-inch blades overlapping</figcaption>
-                  </figure>
-                  <figure class="sq-fig">
-                    <div class="sq-frame">
-                      <img
-                        src="assets/img/drone-v1-arms-extended-800.webp"
-                        srcset="assets/img/drone-v1-arms-extended-800.webp 800w, assets/img/drone-v1-arms-extended-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="600"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="Extended quadcopter V1 arms resolving propeller clearance."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">After: extended arms</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-
-            <!-- Beat 3: Words Left / V1 Flex vs V2 Frame Right -->
-            <div class="sq-beat">
-              <div class="sq-beat__copy">
-                <h3>Redesigning the frame for V2</h3>
-                <p>
-                  V1 could fly manually, but it couldn't level itself reliably. Its arms were joined
-                  with only two screws each, so they twisted easily and passed vibration to the
-                  flight controller. For V2, I designed a one-piece PLA frame that removes those
-                  joints and gives the electronics a more secure mount. It's assembled, with flight
-                  tests next.
-                </p>
-              </div>
-              <div class="sq-beat__stage">
-                <div class="sq-pair sq-pair--tall">
                   <figure class="sq-fig">
                     <div class="sq-frame">
                       <video
@@ -562,7 +260,7 @@
                         <source src="assets/video/drone-arm-end-flex.mp4" type="video/mp4" />
                       </video>
                     </div>
-                    <figcaption class="sq-cap">Before: V1 joined-arm flex</figcaption>
+                    <figcaption class="sq-cap">V1 joined arms flexing</figcaption>
                   </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame">
@@ -575,12 +273,12 @@
                         data-autoplay
                         data-zoom
                         poster="assets/video/drone-v2-bench-poster.webp"
-                        aria-label="Vertical bench view of the flight controller, XT60 lead and brass heat-set inserts inside the assembled V2 PLA quadcopter frame."
+                        aria-label="Vertical bench view of the flight controller, XT60 lead and brass heat-set inserts inside the V2 PLA quadcopter frame."
                       >
                         <source src="assets/video/drone-v2-bench.mp4" type="video/mp4" />
                       </video>
                     </div>
-                    <figcaption class="sq-cap">After: one-piece V2 PLA frame</figcaption>
+                    <figcaption class="sq-cap">V2 one-piece PLA frame</figcaption>
                   </figure>
                 </div>
               </div>
@@ -612,47 +310,15 @@
               >
             </header>
 
-            <!-- Beat 1: Words Left / Sheet 0 Overview Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>One charger for 2S to 5S packs</h3>
+                <h3>A charger that finds the cell count itself</h3>
                 <p>
-                  After designing our team's battery, I wanted to understand how lithium packs are
-                  charged and protected. I'm designing a board that runs from a 100 W USB-C adapter
-                  and charges 2S to 5S packs at up to 7 A. A separate analog circuit is designed to
-                  disconnect the pack if a cell reaches about 4.3 V, even if the code freezes.
-                </p>
-              </div>
-              <div class="sq-beat__stage">
-                <figure class="sq-fig">
-                  <div class="sq-frame sq-frame--light sq-frame--contain">
-                    <img
-                      src="assets/img/charger-sch-overview-800.webp"
-                      srcset="assets/img/charger-sch-overview-800.webp 800w, assets/img/charger-sch-overview-1600.webp 1600w"
-                      sizes="(max-width: 900px) 100vw, 44vw"
-                      width="800"
-                      height="567"
-                      loading="lazy"
-                      decoding="async"
-                      data-zoom
-                      alt="Rev 4 top-level schematic overview showing how USB-C PD, buck-boost, cutoff, sensing, analog backup and ESP32-S3 connect."
-                    />
-                  </div>
-                  <figcaption class="sq-cap">Top-level Rev 4 system block schematic</figcaption>
-                </figure>
-              </div>
-            </div>
-
-            <!-- Beat 2: USB-C PD & Power Stage Schematics Left / Words Right -->
-            <div class="sq-beat sq-beat--flip">
-              <div class="sq-beat__copy">
-                <h3>Counting the cells without a jumper</h3>
-                <p>
-                  Rev 3 needed a jumper block moved by hand for every pack size, which is easy to
-                  forget on a shared bench. Rev 4 measures each balance wire and works out the cell
-                  count on its own. The fifth cell is a small difference between two large voltages,
-                  and with more precise resistors and calibration, its calculated error drops from
-                  about 580 mV to 22 mV.
+                  I'm designing a USB-C charger for 2S to 5S packs to understand how lithium
+                  batteries are charged and protected. It measures every balance wire, so there is
+                  no jumper to set by hand. A separate analog circuit is designed to disconnect the
+                  pack even if the code freezes. The Rev 4 layout is complete, and no board has been
+                  built yet.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -660,52 +326,19 @@
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
                       <img
-                        src="assets/img/charger-sch-usb-800.webp"
-                        srcset="assets/img/charger-sch-usb-800.webp 800w, assets/img/charger-sch-usb-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
+                        src="assets/img/charger-sch-overview-800.webp"
+                        srcset="assets/img/charger-sch-overview-800.webp 800w, assets/img/charger-sch-overview-1600.webp 1600w"
+                        sizes="(max-width: 900px) 100vw, 44vw"
                         width="800"
                         height="567"
                         loading="lazy"
                         decoding="async"
                         data-zoom
-                        alt="Schematic sheet 1 showing USB4105 connector, 8 A fuse, CH224A 20 V PD negotiator, AOD4185 soft-start gate switch, and TPS54202 / TLV1117 5 V and 3.3 V supplies."
+                        alt="Rev 4 top-level schematic overview showing how USB-C PD, buck-boost, cutoff, sensing, analog backup and ESP32-S3 connect."
                       />
                     </div>
-                    <figcaption class="sq-cap">Sheet 1: CH224A PD &amp; soft-start rails</figcaption>
+                    <figcaption class="sq-cap">Top-level Rev 4 system block schematic</figcaption>
                   </figure>
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--light sq-frame--contain">
-                      <img
-                        src="assets/img/charger-sch-power-800.webp"
-                        srcset="assets/img/charger-sch-power-800.webp 800w, assets/img/charger-sch-power-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="567"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="Schematic sheet 2 showing the BQ25731 400 kHz buck-boost converter, four N-channel switches, 4.7 µH inductor, Kelvin sense paths, and transistor-switched CELL_SEL divider."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Sheet 2: BQ25731 &amp; CELL_SEL</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-
-            <!-- Beat 3: Words Left / 3D PCB + Copper Right -->
-            <div class="sq-beat">
-              <div class="sq-beat__copy">
-                <h3>Reducing heat in the cutoff switches</h3>
-                <p>
-                  The heat model for Rev 1 put the cutoff switches at 136 °C. Copper already covered
-                  most of the board, so adding more would not have solved the problem. I switched to
-                  N-channel FETs, which cut the calculated loss from 2.2 W to 0.4 W. The four-layer
-                  Rev 4 layout is complete and ready for review.
-                </p>
-              </div>
-              <div class="sq-beat__stage">
-                <div class="sq-pair">
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
                       <img
@@ -721,22 +354,6 @@
                       />
                     </div>
                     <figcaption class="sq-cap">Rev 4 100×100 mm 3D assembly</figcaption>
-                  </figure>
-                  <figure class="sq-fig">
-                    <div class="sq-frame">
-                      <img
-                        src="assets/img/charger-top-800.webp"
-                        srcset="assets/img/charger-top-800.webp 800w, assets/img/charger-top-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="799"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="Layer 1 top copper of the 100×100 mm Rev 4 smart charger PCB with power copper pours, Kelvin sense routing and five balancing stages."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Layer 1 pours &amp; Kelvin routing</figcaption>
                   </figure>
                 </div>
               </div>
@@ -782,53 +399,20 @@
               >
             </header>
 
-            <!-- Beat 1: Words Left / Endurance Replay Right -->
-            <div class="sq-beat">
-              <div class="sq-beat__copy">
-                <h3>Rebuilding the team's lap simulator</h3>
-                <p>
-                  Our old simulator crashed on startup, and reading through it showed bigger
-                  problems, such as the 80 kW power limit being applied at the wheels instead of the
-                  battery. I rebuilt it as a local web tool that anyone on the team can use without
-                  reading code. A full 22-lap endurance run takes about 10 seconds.
-                </p>
-              </div>
-              <div class="sq-beat__stage">
-                <figure class="sq-fig">
-                  <div class="sq-frame sq-frame--wide169">
-                    <video
-                      autoplay
-                      muted
-                      loop
-                      playsinline
-                      preload="metadata"
-                      data-autoplay
-                      data-zoom
-                      poster="assets/video/sim-track-replay-poster.webp"
-                      aria-label="CR30 endurance simulation replaying a full lap with speed, power and g-loads."
-                    >
-                      <source src="assets/video/sim-track-replay.mp4" type="video/mp4" />
-                    </video>
-                  </div>
-                </figure>
-              </div>
-            </div>
-
-            <!-- Beat 2: Flowmap + Solver Left / Words Right -->
             <div class="sq-beat sq-beat--flip">
               <div class="sq-beat__copy">
-                <h3>Giving every input a source</h3>
+                <h3>A lap simulator with a source for every input</h3>
                 <p>
-                  An uncertain input can matter more than the design change being studied, so all 72
-                  inputs now have a recorded source and status. I also split the track, tyres, motor
-                  and battery into separate modules, and each one is checked against what that part
-                  did on the car. Nothing is tuned just to make the lap time match.
+                  I rebuilt our team's lap simulator after finding errors in how the old one handled
+                  power and wheel slip. Every input now has a recorded source, and the model is
+                  checked against real track logs. Pack voltage error averages 0.4 to 2.3%, while
+                  acceleration still needs work.
                 </p>
               </div>
               <div class="sq-beat__stage">
                 <div class="sq-pair">
                   <figure class="sq-fig">
-                    <div class="sq-frame">
+                    <div class="sq-frame sq-frame--wide169">
                       <video
                         autoplay
                         muted
@@ -837,47 +421,13 @@
                         preload="metadata"
                         data-autoplay
                         data-zoom
-                        poster="assets/video/sim-flowmap-poster.webp"
-                        aria-label="Animated system architecture map showing data flow across solver, parameters, powertrain and validation modules."
+                        poster="assets/video/sim-track-replay-poster.webp"
+                        aria-label="CR30 endurance simulation replaying a full lap with speed, power and g-loads."
                       >
-                        <source src="assets/video/sim-flowmap.mp4" type="video/mp4" />
+                        <source src="assets/video/sim-track-replay.mp4" type="video/mp4" />
                       </video>
                     </div>
                   </figure>
-                  <figure class="sq-fig">
-                    <div class="sq-frame">
-                      <img
-                        src="assets/img/sim-code-solver-800.webp"
-                        srcset="assets/img/sim-code-solver-800.webp 800w, assets/img/sim-code-solver-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="556"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="Built-in Python code explorer showing lapsim/solver.py."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Python code view (lapsim/solver.py)</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-
-            <!-- Beat 3: Words Left / Validation Plots Right -->
-            <div class="sq-beat">
-              <div class="sq-beat__copy">
-                <h3>Checking the model against real track logs</h3>
-                <p>
-                  I compared the model with CR30 test logs that weren't used to set it up. Pack
-                  voltage error averages 0.4 to 2.3%, which is close enough to compare battery
-                  setups. Acceleration times are still about 25% too short and motor energy is off
-                  by up to about 23%, so a run with GPS or wheel speed data is the most useful next
-                  test.
-                </p>
-              </div>
-              <div class="sq-beat__stage">
-                <div class="sq-pair">
                   <figure class="sq-fig">
                     <div class="sq-frame">
                       <img
@@ -893,22 +443,6 @@
                       />
                     </div>
                     <figcaption class="sq-cap">Pack voltage validation vs. track logs</figcaption>
-                  </figure>
-                  <figure class="sq-fig">
-                    <div class="sq-frame">
-                      <img
-                        src="assets/img/sim-ui-energy-800.webp"
-                        srcset="assets/img/sim-ui-energy-800.webp 800w, assets/img/sim-ui-energy-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="500"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="Energy consumption breakdown screen across a lap."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Lap energy &amp; motor limit breakdown</figcaption>
                   </figure>
                 </div>
               </div>
@@ -939,16 +473,14 @@
               >
             </header>
 
-            <!-- Beat 1: Words Left / Live Lab Video + Wired DAQ Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>Supporting cone calorimeter tests</h3>
+                <h3>Fire testing and one-screen data logging</h3>
                 <p>
-                  As an undergraduate research assistant, I help run cone calorimeter tests on
-                  protective fabrics and lithium-ion cells. I calibrate the gas analyzers before
-                  tests, since a small drift changes the heat release results. I'm also helping
-                  design the frame that holds the exhaust duct and wiring thermocouples into the
-                  data acquisition system.
+                  I help run cone calorimeter tests on protective fabrics and lithium-ion cells. The
+                  lab had to watch gas and smoke in separate windows, so I built a LabVIEW program
+                  that shows and saves nine sensor groups together. It runs on simulated signals for
+                  now, with live thermocouples next.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -971,55 +503,6 @@
                     </div>
                   </figure>
                   <figure class="sq-fig">
-                    <div class="sq-frame">
-                      <img
-                        src="assets/img/lab-daq-wired-800.webp"
-                        srcset="assets/img/lab-daq-wired-800.webp 800w, assets/img/lab-daq-wired-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="600"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="NI thermocouple module wired to leads on the aluminum frame shelf next to the exhaust duct."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">NI 9213 Type K thermocouple wiring</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-
-            <!-- Beat 2: Lab Original UI vs Revamped 1-screen UI Left / Words Right -->
-            <div class="sq-beat sq-beat--flip">
-              <div class="sq-beat__copy">
-                <h3>Bringing nine sensors onto one screen</h3>
-                <p>
-                  The lab's original LabVIEW program, which I didn't write, read only five
-                  thermocouples, so gas and smoke had to be watched in separate windows. I rebuilt
-                  it to show nine sensor groups on one screen and save them together with one
-                  button. It runs on simulated signals for now, with live thermocouples next.
-                </p>
-              </div>
-              <div class="sq-beat__stage">
-                <div class="sq-pair">
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--light sq-frame--contain">
-                      <img
-                        src="assets/img/labview-v2/original/original-panel-800.webp"
-                        srcset="assets/img/labview-v2/original/original-panel-800.webp 800w, assets/img/labview-v2/original/original-panel-1600.webp 840w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="469"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="The lab's original five-thermocouple front panel (not my work) showing settings and a single chart."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Lab original: 5 thermocouples only</figcaption>
-                  </figure>
-                  <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
                       <img
                         src="assets/img/labview-v2/program/02-running-800.webp"
@@ -1034,89 +517,6 @@
                       />
                     </div>
                     <figcaption class="sq-cap">Rebuilt: 1-screen 9 sensors (simulated)</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-
-            <!-- Beat 3: Words Left / Lab Original -> Early V1 -> Clean 5-Step Architecture + SubVI Right -->
-            <div class="sq-beat">
-              <div class="sq-beat__copy">
-                <h3>Cleaning up the block diagram</h3>
-                <p>
-                  My first nine-sensor version worked, but its wires were tangled across several
-                  screens and hard to follow. I grouped the buttons, settings and running data into
-                  three clusters, then split the main loop into five clear steps. While testing it,
-                  I also fixed a bug in the elapsed timer.
-                </p>
-              </div>
-              <div class="sq-beat__stage">
-                <div class="sq-pair sq-pair--dense">
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--light sq-frame--contain">
-                      <img
-                        src="assets/img/labview-v2/original/original-diagram-800.webp"
-                        srcset="assets/img/labview-v2/original/original-diagram-800.webp 800w, assets/img/labview-v2/original/original-diagram-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="260"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="Block diagram of the lab's original five-thermocouple VI (not my work)."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Lab original: 5-TC loop</figcaption>
-                  </figure>
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--light sq-frame--contain">
-                      <img
-                        src="assets/img/labview-v2/before/old-main-diagram-800.webp"
-                        srcset="assets/img/labview-v2/before/old-main-diagram-800.webp 800w, assets/img/labview-v2/before/old-main-diagram-1600.webp 2400w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="313"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="First nine-sensor draft diagram stretched wide with loose wires."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Early draft: loose wires</figcaption>
-                  </figure>
-                </div>
-                <div class="sq-pair sq-pair--dense">
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--light sq-frame--contain">
-                      <img
-                        src="assets/img/labview-v2/main-diagram/main-diagram-2x-800.webp"
-                        srcset="assets/img/labview-v2/main-diagram/main-diagram-2x-800.webp 800w, assets/img/labview-v2/main-diagram/main-diagram-2x-1600.webp 1600w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="349"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="After: rebuilt LabVIEW main diagram organized into three clusters and five loop steps."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Current: 5-step clustered loop</figcaption>
-                  </figure>
-                  <figure class="sq-fig">
-                    <div class="sq-frame sq-frame--light sq-frame--contain">
-                      <img
-                        src="assets/img/labview-v2/subvis/step-source-800.webp"
-                        srcset="assets/img/labview-v2/subvis/step-source-800.webp 800w, assets/img/labview-v2/subvis/step-source-1600.webp 1152w"
-                        sizes="(max-width: 900px) 100vw, 22vw"
-                        width="800"
-                        height="218"
-                        loading="lazy"
-                        decoding="async"
-                        data-zoom
-                        alt="Step source subVI breaking one sensor pass into Prepare sensor, Read sensor values, and Store reading."
-                      />
-                    </div>
-                    <figcaption class="sq-cap">Step source.vi: one sensor pass</figcaption>
                   </figure>
                 </div>
               </div>

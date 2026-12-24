@@ -1760,20 +1760,6 @@
   text-underline-offset: 3px;
 }
 
-/* Simulation: compact 1-screen 2-column layout matching LV battery / Drone */
-#simulation {
-  background-color: var(--paper);
-  color: var(--ink);
-  padding: clamp(64px, 8vh, 96px) 0;
-  background-image:
-    radial-gradient(ellipse 72% 76% at 0 15%, var(--ambient-cool), transparent 76%),
-    radial-gradient(ellipse 64% 70% at 100% 85%, var(--ambient-warm), transparent 76%),
-    var(--content-star-veil),
-    var(--stars-1),
-    var(--stars-2);
-  background-size: auto, auto, auto, 240px 240px, 373px 373px;
-  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
-}
 .sim__body {
   display: grid;
   grid-template-columns: minmax(0, 4.6fr) minmax(0, 6.4fr);
