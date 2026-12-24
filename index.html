@@ -238,11 +238,20 @@
               <div class="sq-beat__copy">
                 <h3>Replacing a 22 Wh tool battery with a sealed 162 Wh pack</h3>
                 <p>
-                  The car's 22 Wh tool battery left very little reserve when the DC-DC converter
-                  stopped working. I'm designing a 162 Wh pack to replace it, with three cells in
-                  parallel in each group because two came in below our 50 Wh requirement. The
-                  enclosure is gasketed for the rain test, and the mount slides out so the pack is
-                  easy to service.
+                  The car ran on a 22&nbsp;Wh tool battery, which left very little
+                  reserve when the DC-DC converter stopped working. We needed at
+                  least 50&nbsp;Wh. My first estimate gave about 43&nbsp;Wh of
+                  usable energy with two cells in parallel and 73&nbsp;Wh with
+                  three, which decided the layout.
+                </p>
+                <p>
+                  Fitting everything in was harder. The separate fuses and wires
+                  took too much height, and I tried replacing them with thin nickel
+                  necks that melt under too much current, but our tools couldn't
+                  make those reliably. I moved the fuses onto a board above the
+                  cells instead. The current design stores about 162&nbsp;Wh, 7.4
+                  times the old battery, in a case that is gasketed for the rain
+                  test and slides out for service.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -288,11 +297,20 @@
               <div class="sq-beat__copy">
                 <h3>Testing eight snap-fit hooks for the pack mount</h3>
                 <p>
-                  My first hooks failed because I left no clearance between the parts and the base
-                  around them was too weak. I printed eight PLA versions to compare arm shape and
-                  thickness, and used beam theory to understand the differences. The printed mount
-                  uses a tapered arm, 4.5 mm at the root and 2.5 mm at the tip, because it keeps
-                  more material where the bending is highest.
+                  The mount has to hold the pack securely and still release with a
+                  firm pull. My first printed joint had no clearance, so it locked
+                  tight and broke when I pulled it apart. The second one cracked
+                  because the plate around the hooks was too weak.
+                </p>
+                <p>
+                  I fixed those two problems first, then printed more versions to
+                  compare arm shape and thickness. Beam theory explained why they
+                  felt so different, since a 4.5&nbsp;mm arm takes about 5.8 times
+                  the force of a 2.5&nbsp;mm arm to bend the same distance. The
+                  printed mount uses a taper from 4.5&nbsp;mm at the root to
+                  2.5&nbsp;mm at the tip, which keeps material where the bending is
+                  highest and still lets the arm flex. Measuring the release force
+                  comes next.
                 </p>
                 <a class="sq-inline-link" href="projects/snap-fit.html"
                   >Read the 8-variant snap-fit study <span aria-hidden="true">→</span></a
@@ -371,12 +389,22 @@
             <!-- Beat 3: Words Left / Before vs After Fuse Board Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>Redesigning the fuse board for cheaper 1 oz copper</h3>
+                <h3>Cutting the fuse board quote from $36 to $2</h3>
                 <p>
-                  Each of the nine cells has its own fuse, so one bad cell can be cut off from the
-                  rest. Five boards with 2 oz copper were quoted at about $36, while standard 1 oz
-                  boards cost $2. Thinner copper has more resistance and spreads less heat, so I
-                  routed copper on both sides and connected the layers with 97 vias.
+                  Each of the nine cells has its own fuse, so one bad cell can be
+                  cut off from the rest. My first board used 2&nbsp;oz copper to
+                  carry the current, and five of them were quoted at about $36.
+                  Standard 1&nbsp;oz boards cost $2, but thinner copper has more
+                  resistance and spreads less heat.
+                </p>
+                <p>
+                  To make up for that, I routed copper on both sides and joined the
+                  layers with 97 vias, which gave 3.3 times the copper area. I also
+                  widened the 1&nbsp;mm strips at the fuse pads, which were a
+                  bottleneck. Before ordering, I wrote a thermal solver in Python
+                  that reads the copper directly from the Altium file. At 20&nbsp;A,
+                  it puts the hottest spot about 26&nbsp;°C above the surrounding
+                  air, down from 33&nbsp;°C on the first board.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -422,10 +450,19 @@
               <div class="sq-beat__copy">
                 <h3>Checking the heat inside the sealed enclosure</h3>
                 <p>
-                  A sealed enclosure has almost no airflow, so I modeled the full pack in Ansys
-                  before ordering the board. After 25 minutes at 15 A, the model puts the fuse board
-                  at about 47 °C and the cells at about 36 °C. At 20 A, the two-sided board has
-                  about 20% less temperature rise than the original.
+                  Sealing the pack for the rain test also means there is almost no
+                  airflow to cool it. My Python model only covered the board by
+                  itself, so I built the full pack in Ansys, including the case, the
+                  cells and the air around them.
+                </p>
+                <p>
+                  After 25 minutes at 15&nbsp;A, the model puts the fuse board at
+                  about 47&nbsp;°C and the cells at about 36&nbsp;°C, well below the
+                  cells' 80&nbsp;°C limit. At 20&nbsp;A, the new board peaks at
+                  about 47&nbsp;°C instead of 54&nbsp;°C, which agrees with my
+                  Python estimate. I also tested the Ansys setup on a simple case
+                  with an exact solution, and it matched within 2%. Some resistances
+                  are still estimates, so I need to measure a real board next.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -530,12 +567,19 @@
               <div class="sq-beat__copy">
                 <h3>Building V1 from salvaged motors</h3>
                 <p>
-                  I had a box of old drone parts and a small budget, so I built V1 around its
-                  salvaged motors and ESCs. Buying everything new would have been easier, but I
-                  wouldn't have learned as much. Since a weak solder joint and a controller fault
-                  can look the same, I tested the motors, IMU and radio separately before putting
-                  them together. After tuning the PID gains outdoors, V1 flew steadily in manual
-                  mode up to about 25 m.
+                  I had a box of old drone parts and a small budget, so I built V1
+                  around its motors and ESCs. Buying everything new would have been
+                  easier, but I wouldn't have learned as much. It also meant that
+                  any part could be the one that was broken, and a bad solder joint
+                  can look the same as a wrong command.
+                </p>
+                <p>
+                  I tested one motor and ESC at a time with an Arduino, then checked
+                  the flight controller and the radio separately before connecting
+                  everything. The first flights were still unstable. Propellers got
+                  damaged, and the receiver connection was unreliable under
+                  vibration. After I secured the receiver and tuned the PID gains
+                  outdoors, V1 flew steadily in manual mode up to about 25&nbsp;m.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -564,11 +608,19 @@
               <div class="sq-beat__copy">
                 <h3>Making room for larger propellers</h3>
                 <p>
-                  Small propellers didn't give the salvaged motors enough thrust, but 10-inch blades
-                  overlapped on the only complete frame I had. I extended the arms with carbon
-                  fiber, lengthened the motor wires and switched to 9-inch propellers for clearance.
-                  I also added a Bluetooth module so I could adjust the PID gains between flights
-                  without a USB cable.
+                  The salvaged motors turn slowly for their size, and small
+                  propellers wouldn't give them enough thrust. They needed large
+                  ones, but 10-inch blades overlapped on the only complete frame I
+                  had.
+                </p>
+                <p>
+                  Instead of buying a new frame, I used carbon fiber arms from an
+                  incomplete one to move the motors farther out. The blades still
+                  touched, so I switched to 9-inch propellers. The motor wires no
+                  longer reached either, and I had to solder and insulate extensions
+                  for all of them. I also added a Bluetooth module, which let me
+                  adjust the PID gains between flights without reconnecting a USB
+                  cable. That was enough to get V1 flying, but the extended arms became the next problem.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -614,11 +666,20 @@
               <div class="sq-beat__copy">
                 <h3>Redesigning the frame for V2</h3>
                 <p>
-                  V1 could fly manually, but it couldn't level itself reliably. Its arms were joined
-                  with only two screws each, so they flexed and passed vibration to the flight
-                  controller, which PID tuning alone couldn't fix. For V2, I designed and printed a
-                  one-piece PLA frame that removes those joints and gives the electronics a more
-                  secure mount. Assembly and flight tests are planned for January.
+                  V1 could fly manually, but self-leveling never became reliable.
+                  When I moved an arm by hand, I could see it bend at the joint,
+                  where only two screws lined up. The flight controller was also
+                  held slightly off center with zip ties, which gave the vibration a
+                  direct path to its accelerometer.
+                </p>
+                <p>
+                  PID tuning made V1 steady enough to fly, but it couldn't fix a
+                  flexible frame. For V2, I designed and printed a one-piece PLA
+                  frame that removes those joints, with a center bay planned around
+                  my battery, wiring and flight controller. It feels much stiffer by
+                  hand, although I haven't measured it yet. Assembly and flight
+                  tests are planned for January, and they will show whether V2 can
+                  level itself.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -694,11 +755,20 @@
               <div class="sq-beat__copy">
                 <h3>One charger for 2S to 5S packs</h3>
                 <p>
-                  After designing our team's battery, I wanted to understand how lithium packs are
-                  charged and protected, so I'm designing a charger instead of buying one. It runs
-                  from a 100 W USB-C adapter, which keeps wall voltage off my board, and charges 2S
-                  to 5S packs at up to 7 A. Since code can freeze, a separate analog circuit is
-                  designed to disconnect the pack if a cell reaches about 4.3 V.
+                  After designing our team's battery, I wanted to understand how
+                  lithium packs are charged and protected, so I'm designing a
+                  charger instead of buying one. I also want packs to be ready
+                  faster between track tests. It runs from a 100&nbsp;W USB-C
+                  adapter, which keeps wall voltage off my board, and charges 2S to
+                  5S packs at up to 7&nbsp;A.
+                </p>
+                <p>
+                  Code can freeze while a pack is charging, so protection can't
+                  depend on it alone. I designed a separate analog circuit that
+                  checks every cell and disconnects the pack at about 4.3&nbsp;V.
+                  Before starting the layout, I found that one processor pin stuck
+                  high could have overridden that backup. I added a resistor that
+                  keeps the pin too weak to hold the switch on.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -726,11 +796,19 @@
               <div class="sq-beat__copy">
                 <h3>Reducing heat in the cutoff switches</h3>
                 <p>
-                  The heat model for Rev 1 put the cutoff switches at 136 °C. My first idea was to
-                  spread the heat with more copper, but it already covered most of the board, and
-                  even full coverage only brought them down to about 120 °C. The heat came from the
-                  switches themselves, so I changed to N-channel FETs, which cut the calculated loss
-                  from 2.2 W to 0.4 W.
+                  The heat model for Rev 1 put the cutoff switches at 136&nbsp;°C.
+                  My first idea was to spread the heat with more copper, but it
+                  already covered most of every layer, and even full coverage would
+                  only bring them down to about 120&nbsp;°C.
+                </p>
+                <p>
+                  The heat came from the switches themselves, so I changed to
+                  N-channel FETs with their own driver. The calculated loss dropped
+                  from 2.2&nbsp;W to 0.4&nbsp;W, and the current surge when a 5S
+                  pack is plugged in dropped from about 150&nbsp;A to 20&nbsp;A. I
+                  also turned the 5&nbsp;V converter to face its inductor, which
+                  lowered its estimated temperature from 93&nbsp;°C to 81&nbsp;°C.
+                  Making less heat helped far more than spreading it.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -776,12 +854,20 @@
               <div class="sq-beat__copy">
                 <h3>Counting the cells without a jumper</h3>
                 <p>
-                  Rev 3 used a monitor chip that needed a jumper block moved by hand for every pack
-                  size, which is easy to forget on a shared bench. Rev 4 measures each balance wire
-                  instead and works out the cell count on its own. The fifth cell is a small
-                  difference between two large voltages, so I chose more precise resistors, which
-                  keep its calculated error to about 22 mV after calibration. The Rev 4 layout is
-                  complete and ready for review.
+                  Rev 3 used a monitor chip that needed a jumper block moved by hand
+                  for every pack size, which is easy to forget on a shared bench.
+                  Rev 4 measures each balance wire instead and works out the cell
+                  count on its own.
+                </p>
+                <p>
+                  That created a precision problem. Reading the fifth cell means
+                  subtracting about 17&nbsp;V from 21&nbsp;V, where a small resistor
+                  error becomes a large cell error. I compared three resistor
+                  grades, and the most precise one cut the calculated error after
+                  calibration from 184&nbsp;mV to 22&nbsp;mV. I also compared the
+                  footprints with the manufacturer drawings and found three mistakes
+                  that Altium's rule check can't see. The Rev 4 layout is complete
+                  and ready for review.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -867,10 +953,19 @@
               <div class="sq-beat__copy">
                 <h3>Rebuilding the team's lap simulator</h3>
                 <p>
-                  Our old simulator crashed on startup, and reading through it showed bigger
-                  problems, such as the 80 kW power limit being applied at the wheels instead of the
-                  battery. I rebuilt it as a local web tool that anyone on the team can use without
-                  reading code. A full 22-lap endurance run takes about 10 seconds.
+                  Our old simulator crashed on startup, and fixing that only showed
+                  bigger problems. The 80&nbsp;kW power limit was applied at the
+                  wheels instead of the battery, wheel slip was always zero, and
+                  none of the inputs had a recorded source.
+                </p>
+                <p>
+                  There were too many problems to fix one at a time, so I rebuilt
+                  it. The old version used a virtual driver that had to be tuned,
+                  and the results changed with the tuning. Mine works out the car's
+                  limits every 0.5&nbsp;m along the track, and the same inputs
+                  always give the same answer. It runs as a local web tool that
+                  anyone on the team can use without reading code, and a full 22-lap
+                  endurance run takes about 10 seconds.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -899,10 +994,19 @@
               <div class="sq-beat__copy">
                 <h3>Giving every input a source</h3>
                 <p>
-                  An uncertain input can matter more than the design change being studied, so all 72
-                  inputs now have a recorded source and status. I also split the track, tyres, motor
-                  and battery into separate modules, and each one is checked against what that part
-                  did on the car. Nothing is tuned just to make the lap time match.
+                  When two designs are compared, an uncertain input can matter more
+                  than the change being studied. I recorded where all 72 inputs come
+                  from and how sure I am about each one. Nothing is tuned just to
+                  make the lap time match, and 13 inputs are still marked as
+                  estimates waiting for data.
+                </p>
+                <p>
+                  I also questioned how the model was driving. At first it drove
+                  flat out the whole race, which would need about 60% more energy
+                  than the pack holds. No team drives endurance like that. The model
+                  now uses the amount of grip measured from an earlier car's GPS
+                  log, then finds the highest power limit that still finishes all 22
+                  laps with 10% charge left.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -949,11 +1053,19 @@
               <div class="sq-beat__copy">
                 <h3>Checking the model against real track logs</h3>
                 <p>
-                  I compared the model with CR30 test logs that weren't used to set it up. Pack
-                  voltage error averages 0.4 to 2.3%, which is close enough to compare battery
-                  setups. Acceleration times are still about 25% too short and motor energy is off
-                  by up to about 23%, so a run with GPS or wheel speed data is the most useful next
-                  test.
+                  Errors in different parts can cancel out over a full lap, so I
+                  checked each part separately against CR30 logs that weren't used
+                  to set up the model. Pack voltage error averages 0.4 to 2.3%,
+                  which is close enough to compare battery setups.
+                </p>
+                <p>
+                  The motor and launch still need work. Motor energy is off by up to
+                  about 23%, and acceleration times are about 25% too short. The
+                  logs have no speed or GPS data to show why, so the tool states
+                  that limit next to its results. It can already rank which changes
+                  would score the most points, with tyre grip ahead of drag,
+                  downforce and mass. I use that as a direction for what to test on
+                  the car.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -1024,11 +1136,19 @@
               <div class="sq-beat__copy">
                 <h3>Supporting cone calorimeter tests</h3>
                 <p>
-                  As an undergraduate research assistant, I help run cone calorimeter tests on
-                  protective fabrics and lithium-ion cells. I calibrate the gas analyzers before
-                  tests, since a small drift changes the heat release results. I'm also helping
-                  design the frame that holds the exhaust duct and wiring thermocouples into the
-                  data acquisition system.
+                  A cone calorimeter burns a small sample under controlled heat to
+                  measure ignition, gases and heat release. As an undergraduate
+                  research assistant, I help run these tests on protective fabrics
+                  and lithium-ion cells.
+                </p>
+                <p>
+                  A lot of the work happens before the burn. I calibrate the gas
+                  analyzers before tests, since a small drift changes the heat
+                  release results. I'm also helping design the frame that holds the
+                  exhaust duct and the piping to the gas analyzers, and wiring
+                  thermocouples into the data acquisition system. Those
+                  thermocouples will be the first live signals for the LabVIEW
+                  program I'm rebuilding.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -1075,10 +1195,19 @@
               <div class="sq-beat__copy">
                 <h3>Bringing nine sensors onto one screen</h3>
                 <p>
-                  The lab's original LabVIEW program, which I didn't write, read only five
-                  thermocouples, so gas and smoke had to be watched in separate windows. I rebuilt
-                  it to show nine sensor groups on one screen and save them together with one
-                  button. It runs on simulated signals for now, with live thermocouples next.
+                  The lab's original LabVIEW program, which I didn't write, read
+                  only five thermocouples. Gas, smoke and heat release had to be
+                  watched in separate windows during a burn. My first version with
+                  nine sensors needed a long scrolling window, which hid some of the
+                  graphs.
+                </p>
+                <p>
+                  I redesigned it to fit on one screen. One button starts the test
+                  and the recording together, so there is no separate save step to
+                  forget. If one instrument has a problem, it can be paused while
+                  the other eight keep recording. Every test creates its own dated
+                  file, and the program stops right away if saving fails. It runs on
+                  simulated signals for now, with live thermocouples next.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -1122,12 +1251,20 @@
             <!-- Beat 3: Words Left / Lab Original -> Early V1 -> Clean 5-Step Architecture + SubVI Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>Cleaning up the block diagram</h3>
+                <h3>Making the program easier to follow and fix</h3>
                 <p>
-                  My first nine-sensor version worked, but its wires were tangled across several
-                  screens and hard to follow. I grouped the buttons, settings and running data into
-                  three clusters, then split the main loop into five clear steps. While testing it,
-                  I also fixed a bug in the elapsed timer.
+                  My first nine-sensor version worked, but almost every button and
+                  graph had its own loose wire. The diagram stretched across several
+                  screens and was hard to follow.
+                </p>
+                <p>
+                  I grouped the buttons, settings and running data into three
+                  clusters, split the main loop into five clear steps, and gave each
+                  job its own smaller program. While testing it, I found that the
+                  elapsed timer sometimes jumped days into the future. A reading
+                  could be stamped slightly ahead of the clock, which made the
+                  counter roll over. Reading the clock after the sensors finish
+                  fixed it.
                 </p>
               </div>
               <div class="sq-beat__stage">
