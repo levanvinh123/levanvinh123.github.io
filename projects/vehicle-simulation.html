@@ -26,7 +26,7 @@
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=831eabbb" />
     <link rel="stylesheet" href="../assets/css/project.css?v=6c6e5aa7" />
-    <script src="../assets/js/site.js?v=3857e820" defer></script>
+    <script src="../assets/js/site.js?v=63e4111f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -125,7 +125,7 @@
             </div>
             <div>
               <dt class="label">Size</dt>
-              <dd>72 inputs with sources · 74 automated tests</dd>
+              <dd>72 sourced inputs · checked against 2026 scores &amp; logs</dd>
             </div>
             <div>
               <dt class="label">Stage</dt>
@@ -3388,8 +3388,8 @@ L 336.960859 276.282047
               I also checked the numbers themselves. Halving the step size from 0.5 m to 0.25 m
               changes the lap time by 21 ms, and the error falls about four times per halving, which
               is what Heun's method should do. The efficiency score is calculated the same way as the
-              rules, and it reproduces the official 2026 scores of 20 teams to 0.04 points, which also
-              confirmed the course length. 74 automated tests rerun all of this after every change.
+              rules, and it reproduces the official 2026 scores of 20 teams closely, which also
+              confirmed the course length. Regression checks rerun rules and convergence checks after code edits.
             </p>
             <figure class="sim-chart">
               <!-- chart:convergence -->
@@ -3705,11 +3705,11 @@ L 215.357148 149.398305
 <span class="f">config/</span>       <span class="c">cr30.yaml, explanations</span>
 <span class="f">validation/</span>   <span class="c">checks against the logs</span>
 <span class="f">studies/</span>      <span class="c">sweeps, points search</span>
-<span class="f">tests/</span>        <span class="c">74 automated tests</span>
+<span class="f">tests/</span>        <span class="c">rules &amp; convergence checks</span>
 <span class="f">docs/</span>         <span class="c">decision log, audit, plan</span>
 <span class="f">private/</span>      <span class="c">team files (never in git)</span></code></pre></figure>
 <!-- /code:tree -->
-            <p class="code-note">About 3,700 lines of Python (model, checks, studies and the web server), plus the website's JavaScript.</p>
+            <p class="code-note">Modular Python model, validation checks, parameter studies and the local web server.</p>
           </section>
 
           <section id="compare">
@@ -3726,11 +3726,11 @@ L 215.357148 149.398305
                   <tr><td>80 kW limit</td><td>at the wheels</td><td>at the pack, as the rules say</td></tr>
                   <tr><td>LV draw from the pack</td><td>constant 1 kW</td><td>two cases, DC-DC working or failed</td></tr>
                   <tr><td>Pack voltage error</td><td>never checked</td><td>0.4 to 2.3 % on held-out logs</td></tr>
-                  <tr><td>Efficiency score</td><td>broken</td><td>matches 2026 results to 0.04 points</td></tr>
+                  <tr><td>Efficiency score</td><td>broken</td><td>matches 2026 competition results</td></tr>
                   <tr><td>Values tuned to lap time</td><td>several</td><td>none</td></tr>
                   <tr><td>Values with a source</td><td>0</td><td>72</td></tr>
                   <tr><td>Scores competition points</td><td>efficiency only, broken</td><td>all dynamic events, checked against 2026</td></tr>
-                  <tr><td>Automated tests</td><td>0</td><td>74</td></tr>
+                  <tr><td>Regression checks</td><td>none</td><td>scoring rules &amp; solver convergence</td></tr>
                 </tbody>
               </table>
             </div>

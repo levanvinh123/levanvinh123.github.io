@@ -31,7 +31,7 @@
     />
     <link href="../assets/css/site.css?v=831eabbb" rel="stylesheet" />
     <link href="../assets/css/project.css?v=6c6e5aa7" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=3857e820"></script>
+    <script defer="" src="../assets/js/site.js?v=63e4111f"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=243c45b9" />
   </head>
   <body>
@@ -94,9 +94,9 @@
           <p class="project-hero__lead">
             I make videos about my builds, so I built a local Node/TypeScript workspace, Python
             timeline and audio scripts, and local Qwen vision and OpenCLIP indexing to produce an
-            editable Kdenlive timeline I finish manually. It has been used on the Drone build video
-            (83 raw clips, 395 indexed scenes, 149 rated tracks) while keeping final cuts editable
-            in Kdenlive.
+            editable Kdenlive timeline I finish manually. I used it on the Drone build video (~80 raw
+            clips indexed locally alongside a library of background music) while keeping final cuts
+            editable in Kdenlive.
           </p>
           <a class="project-hero__notes" href="#project-notes">
             Read the pipeline and notes <span aria-hidden="true">↓</span>
@@ -248,7 +248,7 @@
             </p>
             <figure class="figure">
               <img
-                alt="Workbench Scenes view listing raw video files with scene counts totaling 395 indexed scenes across 83 clips."
+                alt="Workbench Scenes view listing raw video files with timestamped scene breakdowns."
                 data-zoom=""
                 decoding="async"
                 height="933"
@@ -257,10 +257,9 @@
                 width="1600"
               />
               <figcaption>
-                <span class="fig-title">395 indexed scenes across 83 raw clips</span>
+                <span class="fig-title">Offline Qwen scene index</span>
                 <span class="fig-desc"
-                  >Timestamped scene breakdowns generated offline by Qwen3-VL-2B-Instruct and
-                  indexed for shot selection.</span
+                  >Timestamped scene breakdowns generated locally and indexed for shot selection.</span
                 >
               </figcaption>
             </figure>
@@ -334,7 +333,7 @@
           <section id="limits">
             <h2>What is still manual</h2>
             <p>
-              Workbench handles indexing, rough-cut assembly and automated path/audio checks, not
+              Workbench handles indexing, rough-cut assembly and path and audio checks, not
               final editorial taste. I still review disclaimers, adjust clip timing and finish the
               cut inside Kdenlive before exporting. The local server and scene-understanding scripts
               are also still evolving as I edit more build videos.

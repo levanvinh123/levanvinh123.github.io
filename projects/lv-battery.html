@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="../assets/css/site.css?v=831eabbb" />
     <link rel="stylesheet" href="../assets/css/project.css?v=6c6e5aa7" />
     <link rel="stylesheet" href="../assets/css/lv-battery.css?v=859a19af" />
-    <script src="../assets/js/site.js?v=3857e820" defer></script>
+    <script src="../assets/js/site.js?v=63e4111f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -101,10 +101,10 @@
           </p>
           <h1>Low-voltage battery pack</h1>
           <p class="project-hero__lead">
-            I'm designing a 162 Wh 3S3P replacement (~7.4× the capacity) for our Formula SAE car's
-            22 Wh Milwaukee tool pack, including the gasketed enclosure, removable mount and
+            I'm designing a 162 Wh 3S3P replacement (over 7× the capacity) for our Formula SAE
+            car's 22 Wh Milwaukee tool pack, including the gasketed enclosure, removable mount and
             two-sided 1 oz Altium fuse board. Redesigning the board cut the five-board quote from
-            $36.20 to $2.00 and lowered simulated peak temperature rise by 20%. Enclosure
+            $36 to $2 and lowered modeled peak temperature rise by 20%. Enclosure
             prototypes are printed, with pack assembly and electrical testing pending.
           </p>
           <a class="project-hero__notes" href="#project-notes">
@@ -157,7 +157,7 @@
               limited, and handling it in the car wasn't reliable enough for what we needed. The
               current 3S3P Samsung 50S design raises stored energy to about 162 Wh inside a
               gasketed enclosure with a quick-release mount and a two-sided 1 oz Altium fuse board
-              that cuts the five-board quote from $36.20 to $2.00 while lowering simulated 20 A
+              that cuts the five-board quote from $36 to $2 while lowering modeled 20 A
               peak temperature rise by 20%.
             </p>
             <figure class="figure lv-cad-view">
@@ -395,9 +395,9 @@
             <h3>Why the two-sided 1 oz board ran cooler and cost less</h3>
             <p>
               To scale the board down from 2 oz to 1 oz copper and cut cost, since JLCPCB was
-              charging nearly $40 ($36.20 before shipping) for five 2 oz boards compared to $2.00 for
+              charging ~$36 before shipping for five 2 oz boards compared to $2 for
               1 oz, I routed copper across both sides and added 97 vias so both layers carry
-              current and spread heat. That raised total copper area from 1,305 mm² to 4,368 mm²
+              current and spread heat. That raised total copper area from ~1,300 mm² to ~4,400 mm²
               (3.3×).
             </p>
             <p>
@@ -438,7 +438,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Top 1 oz copper layer</span>
-                  <span class="fig-desc">1,971 mm² (60.6% coverage) with full-copper fuse connections and cleared M2.5 screw pads.</span>
+                  <span class="fig-desc">~60% board copper coverage with full-copper fuse connections and cleared M2.5 screw pads.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -455,18 +455,17 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Bottom 1 oz copper layer</span>
-                  <span class="fig-desc">2,397 mm² (73.7% coverage) sharing current and heat through 97 vias (viewed from below, so top-side labels read backwards).</span>
+                  <span class="fig-desc">~74% board copper coverage sharing current and heat through 97 vias (viewed from below, so top-side labels read backwards).</span>
                 </figcaption>
               </figure>
             </div>
             <p>
               To check whether 1 oz copper could handle the 15 to 20 A load, I wrote a steady-state
-              finite-difference simulation in Python (NumPy and SciPy) that reads the copper, pads
-              and vias directly from the Altium file, splits each layer into 0.2 mm squares (about
-              162,000 total), and iterates coupled current and heat until temperature changes by less
-              than 0.05 °C. Both boards generate about 1.55 W at 20 A, mostly in the fuses, but the
-              two-sided copper lowers the simulated hottest spot from 33.1 °C to 26.0 °C above
-              ambient (21% less).
+              finite-difference thermal solver in Python (NumPy and SciPy) that reads the copper,
+              pads and vias directly from the Altium file on a 0.2 mm grid (~160,000 elements) and
+              iterates coupled current and heat to convergence. Both boards generate ~1.6 W at
+              20 A, mostly in the fuses, but the two-sided copper lowers the modeled hottest spot
+              from ~33 °C to 26 °C above ambient (~21% less).
             </p>
             <figure class="figure">
               <div class="figure__media figure__media--light">
@@ -482,7 +481,7 @@
               </div>
               <figcaption>
                 <span class="fig-title">Simulated temperature rise at 20 A</span>
-                <span class="fig-desc">Peak rise drops from 33.1 °C (left) to 26.0 °C (right) above ambient by spreading the 1.55 W fuse heat across both layers.</span>
+                <span class="fig-desc">Peak rise drops from ~33 °C (left) to 26 °C (right) above ambient by spreading ~1.6 W of fuse heat across both layers.</span>
               </figcaption>
             </figure>
             <p>
@@ -504,7 +503,7 @@
               holders, LV box and mounting plate with both copper layers, pads and 97 vias from the
               Altium board, plus the surrounding air volume so natural convection is solved directly. Running our 15 A, 25-minute load from 25 °C (0.45 W per cell and
               0.87 W on the board, mostly in the fuses), the simulated board hot spot reaches
-              <strong>47.3 °C</strong> and the hottest cell reaches <strong>35.5 °C</strong>, well
+              <strong>~47 °C</strong> and the hottest cell reaches <strong>~36 °C</strong>, well
               below the cells' 80 °C limit. The light PCB warms quickly (about 41 °C at 5 minutes),
               while the cells continue warming gradually.
             </p>
@@ -540,7 +539,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Cells and board after 25 min at 15 A (simulated)</span>
-                  <span class="fig-desc">Simulated peak reaches 47.3 °C on the fuse board and 35.5 °C on the hottest cell from a 25 °C ambient.</span>
+                  <span class="fig-desc">Modeled peak reaches ~47 °C on the fuse board and ~36 °C on the hottest cell from a 25 °C ambient.</span>
                 </figcaption>
               </figure>
             </div>
@@ -584,7 +583,7 @@
               <figure class="figure">
                 <div class="figure__media figure__media--light">
                   <img
-                    alt="Fuse board surface temperature contour showing the 47.3 °C hot spot around the fuse group after 25 minutes at 15 A."
+                    alt="Fuse board surface temperature contour showing the ~47 °C hot spot around the fuse group after 25 minutes at 15 A."
                     data-zoom=""
                     decoding="async"
                     height="500"
@@ -595,7 +594,7 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Board temperature contour (15 A, 25 min)</span>
-                  <span class="fig-desc">Simulated 47.3 °C peak concentrates around the upper fuse group, matching the upright convection path.</span>
+                  <span class="fig-desc">~47 °C modeled peak concentrates around the upper fuse group, matching the upright convection path.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -617,19 +616,19 @@
               </figure>
             </div>
             <p>
-              Under matched cooling and heat load (20 A, 1.55 W), the two-layer 1 oz board reaches a
-              simulated <strong>47.1 °C</strong> peak versus <strong>53.9 °C</strong> for the original
-              one-sided 2 oz board (about 20% less temperature rise, consistent with the 21% Python
+              Under matched cooling and heat load (20 A, ~1.6 W), the two-layer 1 oz board reaches a
+              modeled <strong>47 °C</strong> peak versus <strong>54 °C</strong> for the original
+              one-sided 2 oz board (about 20% less temperature rise, consistent with the Python
               estimate). To sanity-check the Ansys setup, a plain-board benchmark matched its exact
-              analytical solution within 1.7%, halving the time step changed temperatures by less than
+              analytical solution within 2%, halving the time step changed temperatures by less than
               0.3 °C, and a hand energy balance landed within ~2 °C. Because cell and fuse
-              resistances (18 mΩ and 3 mΩ) are estimates, I treat the simulated board temperature as
+              resistances (18 mΩ and 3 mΩ) are estimates, I treat the modeled board temperature as
               ±6 °C until a real board is tested at 15 A for 25 minutes.
             </p>
             <figure class="figure">
               <div class="figure__media figure__media--light">
                 <img
-                  alt="Side-by-side Ansys Icepak comparison of the original 2 oz board (53.9 °C peak) and the revised 1 oz two-sided board (47.1 °C peak)."
+                  alt="Side-by-side Ansys Icepak comparison of the original 2 oz board (~54 °C peak) and the revised 1 oz two-sided board (~47 °C peak)."
                   data-zoom=""
                   decoding="async"
                   height="280"
@@ -640,7 +639,7 @@
               </div>
               <figcaption>
                 <span class="fig-title">Original vs. revised board in Ansys (simulated)</span>
-                <span class="fig-desc">At the same 20 A, 1.55 W load and cooling, the two-layer 97-via layout lowers the simulated peak from 53.9 °C to 47.1 °C.</span>
+                <span class="fig-desc">At the same 20 A, ~1.6 W load and cooling, the two-layer 97-via layout lowers the modeled peak from ~54 °C to 47 °C.</span>
               </figcaption>
             </figure>
             <h3>Choosing thickness for different jobs</h3>
@@ -697,9 +696,9 @@
                   </tr>
                   <tr>
                     <th scope="row">Current fuse-board copper</th>
-                    <td>1 oz copper on both sides (~35 µm each), 4,368 mm² total with 97 vias</td>
+                    <td>1 oz copper on both sides (~35 µm each), ~4,400 mm² total with 97 vias</td>
                     <td>
-                      Cut the five-board JLCPCB quote from $36.20 to $2.00 while lowering simulated
+                      Cut the five-board JLCPCB quote from $36 to $2 while lowering modeled
                       20 A peak temperature rise by about 20%.
                     </td>
                   </tr>
@@ -713,7 +712,7 @@
               needed enough cross-section to carry the load with less heat and voltage drop.
             </p>
             <p>
-              The earlier 2 oz Altium stack listed 2.7559 mil of copper on the top and bottom
+              The earlier 2 oz Altium stack listed ~2.8 mil of copper on the top and bottom
               layers (about 70 µm each). The current revision uses standard 1 oz copper (~35 µm)
               shared across both sides through 97 vias. Trace width, length, pads and solder joints
               all affect the real current path, and the completed board's temperature rise still

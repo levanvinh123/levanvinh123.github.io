@@ -30,7 +30,7 @@
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=831eabbb" />
     <link rel="stylesheet" href="../assets/css/project.css?v=6c6e5aa7" />
-    <script src="../assets/js/site.js?v=3857e820" defer></script>
+    <script src="../assets/js/site.js?v=63e4111f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -95,10 +95,9 @@
             A cone calorimeter burns a small sample under controlled heat to track ignition, gases,
             and heat release. In the lab, I support physical burns, gas calibration, and duct
             hardware while rebuilding our acquisition software beyond the lab's original
-            five-thermocouple VI (moving from an early 6,019 px wire sprawl to a 1,293 px five-step
-            loop across 75 VIs) so nine sensor groups read, plot, and save to one file on a single
-            screen. It passes all 26 automated checks on simulated data, with live Type K DAQ
-            hardware tests next.
+            five-thermocouple VI. The rebuilt program puts all nine sensor groups on one screen and
+            logs them to a single CSV using built-in demo signals for development, with live Type K
+            DAQ hardware tests next.
           </p>
           <a class="project-hero__notes" href="#project-notes">
             Read the rebuild notes <span aria-hidden="true">↓</span>
@@ -119,22 +118,22 @@
             </div>
             <div>
               <dt class="label">Tools</dt>
-              <dd>LabVIEW, NI-DAQmx, CSV &amp; JSON, Python (tests), SolidWorks</dd>
+              <dd>LabVIEW, NI-DAQmx, CSV &amp; JSON, SolidWorks</dd>
             </div>
             <div>
               <dt class="label">Size</dt>
-              <dd>75 VIs (1 main + 74 subVIs), 9 sensor slots</dd>
+              <dd>75 VIs, 9 sensor slots</dd>
             </div>
             <div>
               <dt class="label">Status</dt>
-              <dd><span class="status status--live">In progress · 26/26 simulated checks</span></dd>
+              <dd><span class="status status--live">Built with demo signals, live hardware next</span></dd>
             </div>
           </dl>
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
               <li><a href="#daq">One-screen dashboard</a></li>
-              <li><a href="#architecture">Original lab VI to 1,293 px rebuild</a></li>
+              <li><a href="#architecture">Lab original to five-step rebuild</a></li>
               <li><a href="#subvis">SubVIs, clock fix &amp; CSV saving</a></li>
               <li><a href="#checks">Testing, limits &amp; next steps</a></li>
               <li><a href="#duct">Duct support &amp; sensor mounts</a></li>
@@ -177,8 +176,8 @@
                 />
               </video>
               <figcaption>
-                <span class="fig-title">41-second walkthrough (Simulated data)</span>
-                <span class="fig-desc">Runs through a 37-second simulated test (1,783 saved CSV rows): starts reading and saving together, inspects one channel, pauses CO without dropping other sensors, opens setup, and stops cleanly.</span>
+                <span class="fig-title">Panel walkthrough (Demo signals)</span>
+                <span class="fig-desc">Runs through starting acquisition and saving together, isolating one probe, pausing CO while other sensors keep logging, checking setup, and stopping cleanly.</span>
               </figcaption>
             </figure>
             <p>
@@ -277,22 +276,21 @@
             </div>
             <p>
               I worked on this program with AI tools, first GPT and then Claude. My part was setting
-              what the interface needed to do for calorimetry runs, testing every control and fault
-              case, and sending messy layouts back until both the operator screen and block diagram
-              were readable, while the AI tools wrote most of the LabVIEW code and ran the
-              automated checks.
+              what the interface needed to do for calorimetry runs and sending cluttered layouts or
+              confusing wiring back until both the operator screen and block diagram were readable,
+              while the AI tools wrote most of the LabVIEW code.
             </p>
           </section>
 
           <section id="architecture">
-            <h2>How it evolved: lab original to first draft to 1,293 px rebuild</h2>
+            <h2>How it evolved: lab original to five-step rebuild</h2>
             <p>
               Comparing the three generations shows why both features and internal wiring had to
               change. The lab's original VI (shown first below, not my own work) wired five
-              fixed Type K channels directly into a single loop and dumped waveforms to a generic
-              Express file writer. Expanding that to nine multi-rate sensors in my first draft worked
-              functionally, but forced operators down a scrolling screen and stretched the block
-              diagram into a ~6,019 px web of per-control wires that broke whenever anything moved.
+              fixed Type K channels directly into a single loop and dumped waveforms to an Express
+              file writer. Expanding that to nine multi-rate sensors in my first draft worked for
+              basic plotting, but forced operators down a scrolling window and stretched loose
+              per-control wires across screens whenever anything moved.
             </p>
             <div class="figure-grid">
               <figure class="figure">
@@ -355,7 +353,7 @@
               <figure class="figure">
                 <div class="figure__media figure__media--light">
                   <img
-                    alt="Step 2: first nine-sensor block diagram spanning 6,019 pixels wide with loose wires crossing the canvas."
+                    alt="Step 2: earlier nine-sensor block diagram with loose wires crossing the canvas."
                     data-zoom=""
                     decoding="async"
                     height="313"
@@ -367,8 +365,8 @@
                   />
                 </div>
                 <figcaption>
-                  <span class="fig-title">Step 2: 6,019 px wire sprawl</span>
-                  <span class="fig-desc">Almost every button, field, and chart carried its own loose wire across the canvas (click to zoom 2,400 px).</span>
+                  <span class="fig-title">Step 2: Loose per-control wiring</span>
+                  <span class="fig-desc">Almost every button, field, and chart carried its own loose wire across multiple screens.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
@@ -387,13 +385,13 @@
                 </div>
                 <figcaption>
                   <span class="fig-title">Step 3: Current single-screen UI (Simulated data)</span>
-                  <span class="fig-desc">All nine mini-charts, active channel table, and finished CSV status fit cleanly on one monitor.</span>
+                  <span class="fig-desc">All nine mini-charts, active channel table, and finished CSV status fit on one monitor.</span>
                 </figcaption>
               </figure>
               <figure class="figure">
                 <div class="figure__media figure__media--light">
                   <img
-                    alt="Step 3: rebuilt 1,293-pixel-wide main diagram organized around three clusters and five sequential stages."
+                    alt="Step 3: rebuilt main diagram organized around three clusters and five sequential stages."
                     data-zoom=""
                     decoding="async"
                     height="349"
@@ -405,8 +403,8 @@
                   />
                 </div>
                 <figcaption>
-                  <span class="fig-title">Step 3: 1,293 px five-step main diagram</span>
-                  <span class="fig-desc">Start, five ordered loop steps over three thick clusters, and clean shutdown on one screen.</span>
+                  <span class="fig-title">Step 3: Clustered five-step main diagram</span>
+                  <span class="fig-desc">Start, five ordered loop steps over three thick clusters, and shutdown on one screen.</span>
                 </figcaption>
               </figure>
             </div>
@@ -425,7 +423,7 @@
                     <th scope="row">Sensor coverage</th>
                     <td>5 fixed Type K inputs</td>
                     <td>9 slots (5–16 ch temps + gases/HRR)</td>
-                    <td>9 slots (simulated gases, Type K DAQ ready)</td>
+                    <td>9 slots (demo gases, Type K DAQ ready)</td>
                   </tr>
                   <tr>
                     <th scope="row">Screen layout</th>
@@ -436,20 +434,20 @@
                   <tr>
                     <th scope="row">Diagram architecture</th>
                     <td>Single direct loop + Express file write</td>
-                    <td>~6,019 px unbundled loose wires</td>
-                    <td>1,293 px 5-step loop over 3 clusters</td>
+                    <td>Unbundled loose wires across screens</td>
+                    <td>5-step loop over 3 clusters</td>
                   </tr>
                   <tr>
                     <th scope="row">Pause &amp; fault safety</th>
                     <td>Single global Stop button</td>
                     <td>Mixed error/timing checks</td>
-                    <td>Per-sensor pause, stops disk-fail runs cleanly</td>
+                    <td>Per-sensor pause, stops if CSV write fails</td>
                   </tr>
                   <tr>
-                    <th scope="row">Offline validation</th>
+                    <th scope="row">Offline bench work</th>
                     <td>Requires live hardware</td>
-                    <td>Simulation mode</td>
-                    <td>Simulation + 26 automated tests + JSON metadata</td>
+                    <td>Built-in demo waveforms</td>
+                    <td>Demo mode + metadata JSON export</td>
                   </tr>
                 </tbody>
               </table>
@@ -678,61 +676,54 @@
               </figure>
             </div>
             <p>
-              Two details solved real bugs uncovered during testing. Reading the clock
-              <em>after</em> sensors finish rather than before cured an integer underflow where a
-              timestamp slightly ahead of the loop tick wrapped into an age of
-              <code>4,294,967 seconds</code> ("from the future"). Also,
+              Two details fixed real bugs found while testing the interface. Reading the clock
+              <em>after</em> sensors finish rather than before fixed an unsigned integer wrap where a
+              timestamp slightly ahead of the loop tick rolled over to days in the future. Also,
               <code>Recording switch.vi</code> and <code>Write test file.vi</code> create a new
-              date-time filename for every test so runs cannot overwrite earlier data, and halt the
-              test immediately if disk saving fails so graphs never keep scrolling unsaved.
+              date-time filename for every test so runs cannot overwrite earlier data, and stop the
+              run right away if disk saving fails so graphs never keep scrolling unsaved.
             </p>
           </section>
 
           <section id="checks">
-            <h2>Verification, current limits, and next steps</h2>
+            <h2>Current status, limits, and next steps</h2>
             <p>
-              All 26 automated checks passed against simulated sensors. The NI-DAQmx Type K reader
-              for the NI 9213 module (USB-9162 carrier, 0 to 1,000 °C) is implemented in G but has
-              not read a real thermocouple yet, and the O₂, CO₂, CO, N₂, smoke, heat release rate,
-              and particle instruments only exist as simulated sources (the HRR waveform is
-              synthetic rather than calculated from oxygen depletion). Sensors inside the main loop
-              also poll one after another on each pass rather than hardware-synchronized on the exact
-              same instant.
+              The interface, CSV/JSON saving, and NI-DAQmx Type K reader for the NI 9213 module
+              (USB-9162 carrier, 0 to 1,000 °C) are wired in G and verified on built-in demo
+              waveforms, but have not read a live thermocouple yet. Because physical gas and
+              particle analyzer models are not finalized, O₂, CO₂, CO, N₂, smoke, heat release rate,
+              and particle slots currently play placeholder waveforms rather than real analyzer
+              protocols, and channels inside the main loop poll one after another on each pass.
             </p>
-            <div class="table-scroll" role="region" aria-label="Verified program checks and system facts" tabindex="0">
+            <div class="table-scroll" role="region" aria-label="Program architecture and hardware status" tabindex="0">
               <table class="engineering-table">
                 <thead>
                   <tr>
-                    <th scope="col">Item</th>
-                    <th scope="col">Verified value</th>
+                    <th scope="col">Part</th>
+                    <th scope="col">Current state</th>
                     <th scope="col">Notes</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">Program size</th>
+                    <th scope="row">Program layout</th>
                     <td>75 VIs (1 main + 74 subVIs)</td>
-                    <td>Refactored from 6,019 px before to 1,293 px after</td>
+                    <td>Three clusters feeding a five-step loop at 50 ms</td>
                   </tr>
                   <tr>
-                    <th scope="row">Automated suite</th>
-                    <td>26 of 26 passed</td>
-                    <td>Pause/resume, multi-run isolation, missing folders, chart/CSV timestamps (simulated)</td>
+                    <th scope="row">Type K DAQ reader</th>
+                    <td>Implemented in G, hardware test next</td>
+                    <td>NI 9213 over USB-9162, 0 to 1,000 °C</td>
                   </tr>
                   <tr>
-                    <th scope="row">SubVI parity checks</th>
-                    <td>2,896 input sets matched</td>
-                    <td>Old vs. new identical on <code>Step source</code> (2,880) and <code>Recording switch</code> (16)</td>
+                    <th scope="row">Other sensor slots</th>
+                    <td>Demo waveforms</td>
+                    <td>O₂, CO₂, CO, N₂, smoke, HRR, and particles</td>
                   </tr>
                   <tr>
-                    <th scope="row">Demo test capture</th>
-                    <td>1,783 simulated rows</td>
-                    <td>41 s demo video covering a 37 s run with CSV + metadata JSON</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Sensor coverage</th>
-                    <td>9 slots (5 to 16 ch temps)</td>
-                    <td>User intervals 0.1 to 60 s, with real Type K &amp; gas hardware integration pending</td>
+                    <th scope="row">Logging &amp; pause</th>
+                    <td>Working on demo runs</td>
+                    <td>240-point plot buffer, full CSV rows, JSON run metadata</td>
                   </tr>
                 </tbody>
               </table>

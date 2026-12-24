@@ -35,7 +35,7 @@
     />
     <link rel="stylesheet" href="assets/css/site.css?v=831eabbb" />
     <link rel="stylesheet" href="assets/css/brief.css?v=fee0063c" />
-    <script src="assets/js/site.js?v=3857e820" defer></script>
+    <script src="assets/js/site.js?v=63e4111f" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -275,7 +275,6 @@
                         alt="Revised 3D-printed low-voltage battery enclosure prototype fitted onto the vehicle frame mount with the cantilever snap-fit latch."
                       />
                     </div>
-                    <figcaption class="sq-cap">Printed pack seated in frame mount</figcaption>
                   </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame">
@@ -291,7 +290,6 @@
                         alt="Close underside view showing the slide-in battery enclosure engaged with the cantilever snap-fit latch."
                       />
                     </div>
-                    <figcaption class="sq-cap">Cantilever latch engagement under pack</figcaption>
                   </figure>
                 </div>
               </div>
@@ -304,9 +302,9 @@
                 <p>
                   Dropping from custom 2 oz copper down to standard 1 oz cut foil thickness in half
                   (~35 µm), raising trace resistance and narrowing the heat dissipation path from
-                  the nine 15 A fuses. To recover cooling and current capacity, I flooded both sides
-                  (3.3× copper area, 1,305 to 4,368 mm²) stitched with 97 thermal and current vias,
-                  cutting the five-board quote from $36.20 to $2.00.
+                  the nine 15 A fuses. I flooded both sides with ~4,400 mm² of copper
+                  (~3.3× more area) stitched by 97 thermal and current vias, bringing the five-board
+                  quote down from $36 to $2.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -325,7 +323,7 @@
                         alt="First-revision 2 oz Altium fuse board layout."
                       />
                     </div>
-                    <figcaption class="sq-cap">Before: 2 oz 1-layer ($36.20 / 5)</figcaption>
+                    <figcaption class="sq-cap">Before: 2 oz 1-layer ($36 / 5)</figcaption>
                   </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
@@ -341,23 +339,22 @@
                         alt="Revised two-sided 1 oz Altium fuse board with nine 15 A fuses and 97 vias."
                       />
                     </div>
-                    <figcaption class="sq-cap">After: 1 oz 2-layer + 97 vias ($2.00 / 5)</figcaption>
+                    <figcaption class="sq-cap">After: 1 oz 2-layer + 97 vias ($2 / 5)</figcaption>
                   </figure>
                 </div>
               </div>
             </div>
 
-            <!-- Beat 4: Expanded Ansys Icepak Simulation Suite Left / Words Right -->
+            <!-- Beat 4: Expanded Ansys Icepak Suite Left / Words Right -->
             <div class="sq-beat sq-beat--flip">
               <div class="sq-beat__copy">
-                <h3>20% lower simulated rise and full Ansys Icepak thermal verification</h3>
+                <h3>Checking pack heat inside the sealed enclosure</h3>
                 <p>
                   A waterproof enclosure traps heat with almost no internal airflow (modeled air
-                  speed under 0.06 m/s), so the light upright fuse PCB warms far faster than the
-                  heavy 21700 cells. Matched 20 A Ansys Icepak checks confirmed the 97-via two-sided
-                  layout spreads 1.55 W across both faces to cut peak board rise by 20% (53.9 to
-                  47.1 °C), while 25-minute 15 A transient runs held the board at 47.3 °C and cells
-                  at 35.5 °C.
+                  speed under 0.06 m/s), so the light upright fuse PCB warms faster than the heavy
+                  21700 cells (~47 °C on the board vs. ~36 °C on the cells at 15 A over 25 min).
+                  Sharing ~1.6 W across both copper faces through 97 vias cuts peak board rise by
+                  about 20% (from ~54 down to 47 °C at 20 A).
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -376,7 +373,7 @@
                         alt="Side-by-side Ansys Icepak comparison of before and after fuse board temperatures at 20 A."
                       />
                     </div>
-                    <figcaption class="sq-cap">20 A comparison: 53.9 °C down to 47.1 °C</figcaption>
+                    <figcaption class="sq-cap">20 A comparison: ~54 °C down to ~47 °C</figcaption>
                   </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
@@ -486,7 +483,6 @@
                       <source src="assets/video/drone-flight.mp4" type="video/mp4" />
                     </video>
                   </div>
-                  <figcaption class="sq-cap">V1 outdoor hover flight (~25 m)</figcaption>
                 </figure>
               </div>
             </div>
@@ -629,8 +625,8 @@
                   Since commercial chargers were black boxes when our team needed faster LV battery
                   turnaround, I designed a 100 W USB-C PD buck-boost charger that converts 20 V
                   either down to 2S or up to 5S (up to 7 A, ~4.5 A at 5S). Because a backwards 5S
-                  connection stresses the port to 53.9 V, I chose 80 V back-to-back FETs backed by
-                  an independent 4.30 V / 89 °C analog cutoff if code ever locks up.
+                  connection stresses the port near 54 V, I chose 80 V back-to-back FETs backed by
+                  an independent ~4.3 V / ~89 °C analog cutoff if code ever locks up.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -661,9 +657,9 @@
                   Plugging 20 V directly into empty bulk capacitors trips USB-C PD over-current, so
                   Sheet 1 boots 5 V/3.3 V logic first and slews VIN at ~1.4 A via an AOD4185
                   soft-start gate. Removing Rev 3's manual jumpers meant subtracting taps up to 21 V
-                  on Cell 5 where 1% tolerances drifted 580 mV, so moving to 0.1% 10 ppm dividers
-                  cut simulated error to 22 mV while transistor-switched CELL_SEL stops 12 V
-                  over-voltage faults.
+                  on Cell 5 where 1% tolerances drifted up to ~580 mV, so moving to 0.1% 10 ppm
+                  dividers brought calibrated error down near ~22 mV while transistor-switched
+                  CELL_SEL stops 12 V over-voltage faults.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -712,8 +708,8 @@
                   When Rev 1 hit 136 °C on its cutoff switches, checks showed planes already covered
                   83 to 94% of every layer, meaning widening copper couldn't overcome high-Rds(on)
                   P-channel losses. Cutting I²R heat at the source with N-channel FETs and an
-                  LM74502H driver dropped switch heat from 2.2 W to 0.4 W, cut 5S surge from 148 A
-                  to 19.5 A, and shortened the 7 A fuse run by 50 mm across 154 DRC-clean nets.
+                  LM74502H driver dropped switch heat from 2.2 W to 0.4 W, cut 5S surge from ~150 A
+                  to ~20 A, and shortened the 7 A fuse run by 50 mm across 154 nets cleanly.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -823,7 +819,6 @@
                       <source src="assets/video/sim-track-replay.mp4" type="video/mp4" />
                     </video>
                   </div>
-                  <figcaption class="sq-cap">Live 22-lap CR30 endurance replay</figcaption>
                 </figure>
               </div>
             </div>
@@ -858,7 +853,6 @@
                         <source src="assets/video/sim-flowmap.mp4" type="video/mp4" />
                       </video>
                     </div>
-                    <figcaption class="sq-cap">Modular solver architecture flow</figcaption>
                   </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame">
@@ -985,7 +979,6 @@
                         <source src="assets/video/lab-labview.mp4" type="video/mp4" />
                       </video>
                     </div>
-                    <figcaption class="sq-cap">Calorimeter test rig &amp; bench setup</figcaption>
                   </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame">
@@ -1058,16 +1051,16 @@
               </div>
             </div>
 
-            <!-- Beat 3: Words Left / Lab Original -> 6,019 px V1 -> 1,293 px 5-Step Architecture + SubVI Right -->
+            <!-- Beat 3: Words Left / Lab Original -> Early V1 -> Clean 5-Step Architecture + SubVI Right -->
             <div class="sq-beat">
               <div class="sq-beat__copy">
-                <h3>Collapsing a 6,019 px wire sprawl into a 1,293 px five-step loop</h3>
+                <h3>Cleaning up the wiring into five clear steps</h3>
                 <p>
-                  The lab original wired five fixed channels to an Express writer, while my first
-                  nine-sensor draft sprawled across 6,019 px of loose per-widget wires. Bundling
-                  Commands (11 buttons), Fields (13 settings), and Session state through a five-step
-                  50 ms loop compressed the main diagram to 1,293 px across 75 VIs, fixed a
-                  4,294,967 s clock wrap bug, and passed 26/26 simulated checks plus 2,896 subVI runs.
+                  The lab's old VI wired five fixed channels to an Express file writer, while my
+                  first nine-sensor draft left individual control wires tangled across screens
+                  whenever anything moved. Grouping buttons, settings, and runtime state into three
+                  clusters let everything run in a five-step 50 ms loop across subVIs, fixing an
+                  elapsed-timer wrap bug while logging cleanly to one CSV.
                 </p>
               </div>
               <div class="sq-beat__stage">
@@ -1086,7 +1079,7 @@
                         alt="Block diagram of the lab's original five-thermocouple VI (not my work)."
                       />
                     </div>
-                    <figcaption class="sq-cap">Lab original: fixed 5-TC loop</figcaption>
+                    <figcaption class="sq-cap">Lab original: 5-TC loop</figcaption>
                   </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
@@ -1099,10 +1092,10 @@
                         loading="lazy"
                         decoding="async"
                         data-zoom
-                        alt="First nine-sensor draft diagram spanning 6,019 pixels wide with loose wires."
+                        alt="First nine-sensor draft diagram stretched wide with loose wires."
                       />
                     </div>
-                    <figcaption class="sq-cap">V1 draft: 6,019 px wire sprawl</figcaption>
+                    <figcaption class="sq-cap">Early draft: loose wires</figcaption>
                   </figure>
                 </div>
                 <div class="sq-pair sq-pair--dense">
@@ -1117,10 +1110,10 @@
                         loading="lazy"
                         decoding="async"
                         data-zoom
-                        alt="After: 1,293-pixel-wide LabVIEW main diagram organized into three clusters and five loop steps."
+                        alt="After: rebuilt LabVIEW main diagram organized into three clusters and five loop steps."
                       />
                     </div>
-                    <figcaption class="sq-cap">Current: 1,293 px 5-step loop</figcaption>
+                    <figcaption class="sq-cap">Current: 5-step clustered loop</figcaption>
                   </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame sq-frame--light sq-frame--contain">
@@ -1136,7 +1129,7 @@
                         alt="Step source subVI breaking one sensor pass into Prepare sensor, Read sensor values, and Store reading."
                       />
                     </div>
-                    <figcaption class="sq-cap">Step source.vi (across 75 VIs)</figcaption>
+                    <figcaption class="sq-cap">Step source.vi: one sensor pass</figcaption>
                   </figure>
                 </div>
               </div>
@@ -1423,10 +1416,10 @@
               <div class="sq-tile__copy">
                 <h3><a href="projects/web-scraping-reader.html">Novel Scraping &amp; Offline Reader</a></h3>
                 <p>
-                  I made a few scripts to collect novel chapters for my own use, then bundled 2,664
-                  chapters (about 2.84 million words, 15.4 MB of text) into a single 15.2 MB HTML
-                  reader for my phone. It includes a chapter list, saved reading progress and
-                  display controls, plus the extraction and parsing code on the project page.
+                  I made a few scripts to collect novel chapters for my own use, then bundled ~2,660
+                  chapters (~2.8 million words) into a ~15 MB HTML reader for my phone. It includes a
+                  chapter list, saved reading progress and display controls, plus the extraction and
+                  parsing code on the project page.
                 </p>
               </div>
               <div class="sq-tile__media sq-tile__media--contain">
@@ -1474,7 +1467,6 @@
                       alt="Motorbike stripped down to its throttle bodies and wiring during a repair."
                     />
                   </div>
-                  <figcaption class="sq-cap">Throttle bodies &amp; wiring harness diagnosis</figcaption>
                 </figure>
                 <div class="sq-pair">
                   <figure class="sq-fig">
@@ -1489,7 +1481,6 @@
                         alt="Engine disassembled during the motorbike apprenticeship."
                       />
                     </div>
-                    <figcaption class="sq-cap">Engine teardown &amp; rebuild</figcaption>
                   </figure>
                   <figure class="sq-fig">
                     <div class="sq-frame sq-before__sub-frame">
@@ -1503,7 +1494,6 @@
                         alt="Scooter being repaired during the apprenticeship."
                       />
                     </div>
-                    <figcaption class="sq-cap">Scooter mechanical diagnostics</figcaption>
                   </figure>
                 </div>
               </div>
@@ -1538,7 +1528,6 @@
                     <source src="assets/video/ftc-final.mp4" type="video/mp4" />
                   </video>
                 </div>
-                <figcaption class="sq-cap">2026 FTC Vietnam Championship final</figcaption>
               </figure>
               <h3>FIRST Tech Challenge</h3>
               <p>
@@ -1559,7 +1548,6 @@
                     alt="The team’s red FTC robot on the workshop floor."
                   />
                 </div>
-                <figcaption class="sq-cap">NMA ThunderClaw competition robot</figcaption>
               </figure>
             </article>
           </div>
