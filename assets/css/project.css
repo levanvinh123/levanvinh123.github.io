@@ -390,6 +390,22 @@
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
+.print-link {
+  margin-top: 16px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.86rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.print-link:hover {
+  color: var(--accent-ink);
+}
 .toc .label {
   font-family: var(--font-display);
   font-size: 0.86rem;
@@ -1768,4 +1784,140 @@
 }
 .labview-module-thumbs .figure {
   margin: 0;
+}
+
+/* 5. Print: "Save as PDF" and Ctrl+P give a plain light document -------------- */
+@page {
+  margin: 16mm 15mm;
+}
+@media print {
+  *,
+  *::before,
+  *::after {
+    text-shadow: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  html,
+  body,
+  .project-hero--plain {
+    background: #fff !important;
+  }
+  body {
+    font-size: 10.5pt;
+  }
+  .site-header,
+  .skip-link,
+  .back,
+  .project-hero__notes,
+  .project-sidebar-toggle,
+  .toc,
+  .print-link,
+  .pager,
+  .snap-jump,
+  .to-top,
+  .section-menu,
+  .video-sound-toggle,
+  .site-footer h2,
+  .site-footer__links,
+  details:not([open]),
+  dialog {
+    display: none !important;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .project-hero--plain {
+    border: 0;
+  }
+  .project-hero--plain .project-hero__body {
+    padding: 0 0 6mm;
+  }
+  .project-hero h1 {
+    font-size: 24pt;
+    margin: 0 0 4mm;
+  }
+  .project-hero__lead {
+    max-width: none;
+    font-size: 12pt;
+  }
+  .project-layout.project-layout--toggleable {
+    display: block;
+    padding: 0;
+  }
+  .project-layout--toggleable > aside {
+    position: static;
+    display: block;
+    max-height: none;
+    margin-bottom: 8mm;
+    padding: 4mm 0;
+    border-block: 1px solid var(--line);
+  }
+  .sidebar-panel,
+  .sidebar-panel[hidden] {
+    display: block !important;
+    overflow: visible;
+  }
+  .prose {
+    max-width: none;
+  }
+  .prose p,
+  .prose li {
+    font-size: 10.5pt;
+    line-height: 1.55;
+    orphans: 3;
+    widows: 3;
+  }
+  .prose section + section {
+    margin-top: 9mm;
+  }
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  figure,
+  tr,
+  .equation-block,
+  .result,
+  .reference-note {
+    break-inside: avoid;
+  }
+  .figure img,
+  .figure video,
+  .prototype-image img,
+  .snap-media video {
+    max-height: 78mm !important;
+    object-fit: contain;
+    background: transparent;
+  }
+  .figure > img,
+  .figure > video {
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  video::cue {
+    color: transparent;
+    background: transparent;
+  }
+  .codewin,
+  .codewin__bar,
+  .engineering-table thead th,
+  .sim-key li::before {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .site-footer {
+    padding: 6mm 0 0;
+    background: none !important;
+  }
+  .contact-actions {
+    margin: 0;
+  }
+  .site-footer__mail {
+    border: 0;
+    font-size: 11pt;
+  }
 }

@@ -853,6 +853,160 @@ function initProjectSidebar() {
   render();
 }
 
+// Project pages: a thin line under the header shows how far down the page you are,
+// and a button brings you back to the top.
+function initReadingTools() {
+  if (!document.querySelector(".project-layout")) return;
+  const line = document.createElement("div");
+  line.className = "read-progress";
+  line.setAttribute("aria-hidden", "true");
+  document.querySelector(".site-header")?.append(line);
+
+  const top = document.createElement("button");
+  top.type = "button";
+  top.className = "to-top";
+  top.setAttribute("aria-label", "Back to top");
+  top.textContent = "↑";
+  top.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    document.querySelector(".wordmark")?.focus({ preventScroll: true });
+  });
+  document.body.append(top);
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const room = document.documentElement.scrollHeight - window.innerHeight;
+    line.style.transform = `scaleX(${room > 0 ? Math.min(1, window.scrollY / room) : 0})`;
+    top.classList.toggle("is-shown", window.scrollY > window.innerHeight * 1.5);
+  };
+  const queue = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+}
+
+// "Save as PDF" under the contents list: opens the browser's print window with the print layout.
+function initPrint() {
+  const panel = document.querySelector(".sidebar-panel");
+  if (!panel) return;
+  const root = document.documentElement;
+  let theme = null;
+  // paper is always the light version, also when someone presses Ctrl+P
+  window.addEventListener("beforeprint", () => {
+    theme ??= root.dataset.theme;
+    root.dataset.theme = "light";
+  });
+  window.addEventListener("afterprint", () => {
+    if (theme) root.dataset.theme = theme;
+    theme = null;
+  });
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "print-link";
+  button.textContent = "Save as PDF";
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    button.textContent = "Preparing…";
+    // pictures further down have not loaded yet; fetch them so none print blank
+    const images = [...document.querySelectorAll("main img")].filter(
+      (img) => !img.closest("details:not([open])"),
+    );
+    images.forEach((img) => (img.loading = "eager"));
+    await Promise.race([
+      Promise.allSettled(images.map((img) => img.decode())),
+      new Promise((done) => setTimeout(done, 8000)),
+    ]);
+    button.disabled = false;
+    button.textContent = "Save as PDF";
+    window.print();
+  });
+  panel.append(button);
+}
+
+// Phones and small tablets have no side index, so a small button appears while scrolling and
+// opens the same list. The laptop layout (above 900px) never shows it.
+function initSectionMenu() {
+  const source = document.querySelector(".toc ol, .rail ol");
+  if (!source) return;
+  const menu = document.createElement("nav");
+  menu.className = "section-menu";
+  menu.setAttribute("aria-label", "Sections");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "section-menu__button";
+  button.textContent = "Sections";
+  button.setAttribute("aria-expanded", "false");
+  button.setAttribute("aria-controls", "section-menu-list");
+  const list = document.createElement("ol");
+  list.className = "section-menu__list";
+  list.id = "section-menu-list";
+  list.hidden = true;
+  const links = [...source.querySelectorAll("a")].map((from) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = from.getAttribute("href");
+    link.innerHTML = from.innerHTML;
+    item.append(link);
+    list.append(item);
+    return { from, link };
+  });
+  menu.append(list, button);
+  document.body.append(menu);
+
+  let timer = 0;
+  const isOpen = () => !list.hidden;
+  const setOpen = (open) => {
+    // mark the same section as the side index does
+    links.forEach(({ from, link }) =>
+      link.setAttribute("aria-current", from.getAttribute("aria-current") || "false"),
+    );
+    list.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "Close" : "Sections";
+    if (!open) hideSoon();
+  };
+  const hideSoon = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (!isOpen() && !menu.contains(document.activeElement)) menu.classList.remove("is-shown");
+    }, 2500);
+  };
+  button.addEventListener("click", () => setOpen(!isOpen()));
+  list.addEventListener("click", (event) => {
+    if (!event.target.closest("a")) return;
+    setOpen(false);
+    document.activeElement?.blur();
+  });
+  document.addEventListener("click", (event) => {
+    if (isOpen() && !menu.contains(event.target)) setOpen(false);
+  });
+  menu.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  menu.addEventListener("focusout", hideSoon);
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (window.scrollY < window.innerHeight * 0.6) {
+        if (!isOpen()) menu.classList.remove("is-shown");
+        return;
+      }
+      menu.classList.add("is-shown");
+      hideSoon();
+    },
+    { passive: true },
+  );
+}
+
 // "On this page": mark the section being read and keep its link in view inside the sidebar.
 // Works from the links, so it follows sub-headings (h3) as well as whole sections.
 function initContents() {
@@ -1130,6 +1284,9 @@ initProjectSidebar();
 initSkillShowcase();
 initSectionSpy("[data-chapter], .sq-project, .sq-more, .sq-before", ".rail a");
 initContents();
+initReadingTools();
+initPrint();
+initSectionMenu();
 initBriefTimeline();
 initHoverVideos();
 initLightbox();
