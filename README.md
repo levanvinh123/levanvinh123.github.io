@@ -11,30 +11,47 @@ python -m http.server 8123
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home: photo hero, three featured projects, vehicle simulation, one filterable More Projects grid, apprenticeship and FTC, About and Contact |
+| `index.html` | Home: photo hero, the main projects, "More Builds & Studies", background, About and Contact |
+| `brief.html` | The short version of the same projects |
+| `projects.json` | Each project's title, short name, tools and order. The one place to change a name |
 | `projects/*.html` | One build log per project, all on the same skeleton (concise overview, full notes, facts column and pager) |
 | `assets/css/site.css` | Colours, type, header, footer, buttons, lightbox: used by every page |
 | `assets/css/home.css` | Home page only |
-| `assets/css/project.css` | Project pages only |
-| `assets/js/site.js` | Light/dark switch, hero slideshow, project-card galleries, tabs, phone menu, chapter index, video play/pause, lightbox. The site still works without it |
+| `assets/css/brief.css` | Project sections and cards on Home and Brief |
+| `assets/css/project.css` | Project pages only, including the print layout |
+| `assets/js/site.js` | Light/dark switch, sidebar and contents list, reading progress, Save as PDF, phone section list, skill pop-ups, video play/pause, lightbox. The site still reads fine without it |
 | `assets/img`, `assets/video` | Web versions of the photos and clips, made by `tools/build_media.py` |
 | `tools/build_media.py` | Resizes photos to WebP (and strips GPS metadata), re-encodes clips, makes poster frames. Builds only missing files; `--all` rebuilds everything |
-| `tools/site.py` | `new <slug> "Title"` scaffolds a project page and its card; `sync` copies the header, footer and lightbox from `index.html` into every project page and redoes the previous/next links |
+| `tools/site.py` | `new <slug> "Title"` starts a project page and its card; `sync` fills in the names from `projects.json`, copies the header, footer and lightbox from `index.html` and redoes the previous/next links |
 | `tools/project_template.html` | The empty project page that `site.py new` starts from |
 | `tools/sim_plots.py` | Redraws four results of the FSAE team's powertrain sim in the site's style (the sim itself is the team's and is not in this repo) |
 | `assets/VinhLe-Resume.pdf` | The résumé; every "Résumé" link points to it. Replace the file to update it |
 | `.github/workflows/static.yml` | Publishes the site to GitHub Pages on every push to `main` |
+
+## Changing a project's name, tools or order
+
+Edit `projects.json`, then run `python tools/site.py sync`. It fills in:
+
+- the headings, tool rows and side index on `index.html` and `brief.html`
+- the heading and browser-tab title of each project page
+- the previous/next links and the skill pop-ups
+
+These stay by hand: paragraphs, captions, photos, the facts list on a project page, and moving a
+section up or down on the homepage. Sync prints a warning when the homepage order and
+`projects.json` no longer match. Visitors never download `projects.json`.
+
+A new tool also needs its icon in `assets/icons` and a line in `TOOL_ICONS` in `tools/site.py`.
 
 ## Adding a project
 
 1. Put the original photos in the Engineering portfolio folder, add them to `PHOTOS` in
    `tools/build_media.py` (clips to `VIDEOS`) and run `python tools/build_media.py`.
 2. Run `python tools/site.py new brake-pedal "Brake pedal assembly"`. It makes
-   `projects/brake-pedal.html` from the template, adds a card under "More projects" and fixes
-   every page's previous/next links. Fill in each `TODO`.
-3. For a main project, move it up: add a full-screen `.chapter` on `index.html` (plus a line in
-   the `.rail` list) and run `python tools/site.py sync` again, since the previous/next order
-   follows the order of links on the home page. Update the "Right now" strip if it is current work.
+   `projects/brake-pedal.html` from the template, adds its line to `projects.json` and its card to
+   "More Builds & Studies", and fixes every page's previous/next links. Fill in each `TODO`.
+3. For a main project, give it its own `<article class="sq-project" id="...">` on `index.html` and
+   `brief.html`, then add `short`, `tools`, `home_section` and `brief_section` to its line in
+   `projects.json` (copy another main project) and run `python tools/site.py sync`.
 
 ## Project reading order
 
@@ -47,16 +64,9 @@ Use `.project-hero--plain` for every project introduction. Keep photos, videos a
 with their explanation in the notes, away from the header text. End with the result, takeaways
 or remaining work that fits that project, without promising another version by default.
 
-## Adding a small build
+## After changing CSS or JS
 
-Side projects is one filmstrip (`.reel` on `index.html`) that drifts slowly left and loops.
-Each `.frame` in the markup is one project: `data-group="built"`, `"cad"` or `"code"`, a
-`data-title`, a `.frame__title`, and its photos or clips as
-`<figure class="pic" data-w="…" data-h="…">` (the picture's real width and height, so site.js can
-show it whole in its own shape). A code panel is a frame holding one `.code-item`. Put a new
-frame next to the others in its group; the buttons, progress bar and looping follow by themselves.
-
-After changing any CSS or JS, run `python tools/site.py sync`: it stamps the links with a version
+Run `python tools/site.py sync`: it stamps the links with a version
 so visitors get the new file at once instead of a cached copy.
 
 ## Editing the header or footer

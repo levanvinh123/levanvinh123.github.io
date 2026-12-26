@@ -1052,13 +1052,13 @@ const SKILL_CATALOG = {
   solidworks: {
     title: "SolidWorks",
     items: [
-      { img: "assets/img/lv-battery-v8-800.webp", caption: "3S3P low-voltage battery pack enclosure, lid seal and quick-release mount.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/lv-v10-internal-800.webp", caption: "Internal cell retention, TPU bottom cushion and balance connector clearances.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/snapfit-cad-08-800.webp", caption: "Cantilever snap-fit hook geometry iterated across eight arm thickness and taper tests.", project: "Cantilever snap-fit study", href: "projects/snap-fit.html" },
-      { img: "assets/img/speaker-cad-800.webp", caption: "Modular portable speaker assembly with bayonet twist-lock housing.", project: "Modular portable speakers", href: "projects/speakers.html" },
-      { img: "assets/img/speaker-drawing-mainframe-1-800.webp", caption: "Production engineering drawing for the speaker mainframe.", project: "Modular portable speakers", href: "projects/speakers.html" },
-      { img: "assets/img/lab-setup-cad-800.webp", caption: "Duct supports, sampling-line hardware and sensor mounts for the fire lab.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/drone-v2-frame-800.webp", caption: "Quadcopter V2 PLA frame designed around salvaged motors, ESCs and flight controller.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" }
+      { img: "assets/img/lv-battery-v8-800.webp", caption: "3S3P low-voltage battery pack enclosure, lid seal and quick-release mount.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-v10-internal-800.webp", caption: "Internal cell retention, TPU bottom cushion and balance connector clearances.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/snapfit-cad-08-800.webp", caption: "Cantilever snap-fit hook geometry iterated across eight arm thickness and taper tests.", project: "Snap-Fit Joint Study", href: "projects/snap-fit.html" },
+      { img: "assets/img/speaker-cad-800.webp", caption: "Modular portable speaker assembly with bayonet twist-lock housing.", project: "Modular Portable Speakers", href: "projects/speakers.html" },
+      { img: "assets/img/speaker-drawing-mainframe-1-800.webp", caption: "Production engineering drawing for the speaker mainframe.", project: "Modular Portable Speakers", href: "projects/speakers.html" },
+      { img: "assets/img/lab-setup-cad-800.webp", caption: "Duct supports, sampling-line hardware and sensor mounts for the fire lab.", project: "Cone Calorimetry & LabVIEW Dashboard", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/drone-v2-frame-800.webp", caption: "Quadcopter V2 PLA frame designed around salvaged motors, ESCs and flight controller.", project: "Quadcopter Drone", href: "projects/drone.html" }
     ]
   },
   inventor: {
@@ -1072,94 +1072,94 @@ const SKILL_CATALOG = {
   altium: {
     title: "Altium Designer",
     items: [
-      { img: "assets/img/charger-3d-800.webp", caption: "Rev 4 100×100 mm 4-layer smart Li-ion charger PCB in Altium Designer.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
-      { img: "assets/img/charger-angle-800.webp", caption: "Rev 4 angled 3D view showing stacked 2S–5S sockets, XT60, press knob and STOP switch.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
-      { img: "assets/img/charger-top-800.webp", caption: "Rev 4 top copper layer with power pours, Kelvin current sensing and corner balancing blocks.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
-      { img: "assets/img/charger-mid1-800.webp", caption: "Rev 4 Layer 2 solid ground return plane under 400 kHz buck-boost loops.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
-      { img: "assets/img/charger-mid2-800.webp", caption: "Rev 4 Layer 3 internal power planes and guarded signal buses.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
-      { img: "assets/img/charger-bottom-800.webp", caption: "Rev 4 Layer 4 bottom copper thermal spreading and clean crossings.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
-      { img: "assets/img/charger-sch-overview-800.webp", caption: "Rev 4 hierarchical schematic overview linking USB-C PD, buck-boost, cutoff, sensing, analog backup and ESP32-S3.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
-      { img: "assets/img/charger-sch-backup-800.webp", caption: "Rev 4 Sheet 5 independent analog ~4.3 V / ~89 °C backup comparator circuit.", project: "2-5S Smart Li-ion Charger", href: "projects/battery-charger.html" },
-      { img: "assets/img/lv-fuse-v2-3d-800.webp", caption: "Revised 1 oz two-sided fuse board with nine 15 A fuses, M2.5 keepouts and 97 vias.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/lv-fuse-v2-top-800.webp", caption: "Top copper layer (~60% coverage) with full-copper fuse pad connections.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/lv-fuse-v2-bottom-800.webp", caption: "Bottom copper layer (~74% coverage) sharing current and heat through 97 vias.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/lv-fuse-schematic-800.webp", caption: "Fuse board schematic connecting cell terminals B1 to B9, balance header and POS+ output.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" }
+      { img: "assets/img/charger-3d-800.webp", caption: "Rev 4 100×100 mm 4-layer smart Li-ion charger PCB in Altium Designer.", project: "2–5S Smart Li-ion Charger (Rev 4)", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-angle-800.webp", caption: "Rev 4 angled 3D view showing stacked 2S–5S sockets, XT60, press knob and STOP switch.", project: "2–5S Smart Li-ion Charger (Rev 4)", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-top-800.webp", caption: "Rev 4 top copper layer with power pours, Kelvin current sensing and corner balancing blocks.", project: "2–5S Smart Li-ion Charger (Rev 4)", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-mid1-800.webp", caption: "Rev 4 Layer 2 solid ground return plane under 400 kHz buck-boost loops.", project: "2–5S Smart Li-ion Charger (Rev 4)", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-mid2-800.webp", caption: "Rev 4 Layer 3 internal power planes and guarded signal buses.", project: "2–5S Smart Li-ion Charger (Rev 4)", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-bottom-800.webp", caption: "Rev 4 Layer 4 bottom copper thermal spreading and clean crossings.", project: "2–5S Smart Li-ion Charger (Rev 4)", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-sch-overview-800.webp", caption: "Rev 4 hierarchical schematic overview linking USB-C PD, buck-boost, cutoff, sensing, analog backup and ESP32-S3.", project: "2–5S Smart Li-ion Charger (Rev 4)", href: "projects/battery-charger.html" },
+      { img: "assets/img/charger-sch-backup-800.webp", caption: "Rev 4 Sheet 5 independent analog ~4.3 V / ~89 °C backup comparator circuit.", project: "2–5S Smart Li-ion Charger (Rev 4)", href: "projects/battery-charger.html" },
+      { img: "assets/img/lv-fuse-v2-3d-800.webp", caption: "Revised 1 oz two-sided fuse board with nine 15 A fuses, M2.5 keepouts and 97 vias.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-fuse-v2-top-800.webp", caption: "Top copper layer (~60% coverage) with full-copper fuse pad connections.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-fuse-v2-bottom-800.webp", caption: "Bottom copper layer (~74% coverage) sharing current and heat through 97 vias.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-fuse-schematic-800.webp", caption: "Fuse board schematic connecting cell terminals B1 to B9, balance header and POS+ output.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" }
     ]
   },
   blender: {
     title: "Blender",
     items: [
-      { img: "assets/img/speaker-blender-layout-800.webp", caption: "Scene layout and camera framing for the modular speaker animation.", project: "Modular portable speakers", href: "projects/speakers.html" },
-      { img: "assets/img/speaker-blender-bayonet-rig-800.webp", caption: "Bayonet twist-lock rig animated to demonstrate two-speaker locking.", project: "Modular portable speakers", href: "projects/speakers.html" },
-      { img: "assets/img/speaker-blender-shaders-800.webp", caption: "Procedural material and shader node setup for enclosure surfaces.", project: "Modular portable speakers", href: "projects/speakers.html" },
-      { img: "assets/img/speaker-blender-rendered-800.webp", caption: "Final rendered frame from the 1080p speaker animation.", project: "Modular portable speakers", href: "projects/speakers.html" }
+      { img: "assets/img/speaker-blender-layout-800.webp", caption: "Scene layout and camera framing for the modular speaker animation.", project: "Modular Portable Speakers", href: "projects/speakers.html" },
+      { img: "assets/img/speaker-blender-bayonet-rig-800.webp", caption: "Bayonet twist-lock rig animated to demonstrate two-speaker locking.", project: "Modular Portable Speakers", href: "projects/speakers.html" },
+      { img: "assets/img/speaker-blender-shaders-800.webp", caption: "Procedural material and shader node setup for enclosure surfaces.", project: "Modular Portable Speakers", href: "projects/speakers.html" },
+      { img: "assets/img/speaker-blender-rendered-800.webp", caption: "Final rendered frame from the 1080p speaker animation.", project: "Modular Portable Speakers", href: "projects/speakers.html" }
     ]
   },
   ansys: {
     title: "Ansys",
     items: [
-      { img: "assets/img/lv-ansys-model-800.webp", caption: "Sealed hanging-pack thermal CFD model combining SolidWorks enclosure, cells, mount and two-sided Altium PCB.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/lv-ansys-cells-board-800.webp", caption: "Simulated cell (~36 °C) and fuse-board (~47 °C) temperatures after 25 min at 15 A.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/lv-ansys-slice-temp-800.webp", caption: "Midplane temperature slice showing heat rising along the upright fuse board.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/lv-ansys-slice-air-800.webp", caption: "Midplane air-speed slice (< 0.06 m/s) inside the sealed enclosure.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/lv-ansys-board-temp-800.webp", caption: "Fuse-board surface contour showing the ~47 °C simulated hot spot at 15 A.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/lv-ansys-warmup-800.webp", caption: "25-minute simulated warm-up curve for fuse board and cells at 15 A.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/lv-ansys-compare-800.webp", caption: "Original 2 oz (~54 °C) vs. revised 1 oz two-sided board (~47 °C) at 20 A in Icepak.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" }
+      { img: "assets/img/lv-ansys-model-800.webp", caption: "Sealed hanging-pack thermal CFD model combining SolidWorks enclosure, cells, mount and two-sided Altium PCB.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-ansys-cells-board-800.webp", caption: "Simulated cell (~36 °C) and fuse-board (~47 °C) temperatures after 25 min at 15 A.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-ansys-slice-temp-800.webp", caption: "Midplane temperature slice showing heat rising along the upright fuse board.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-ansys-slice-air-800.webp", caption: "Midplane air-speed slice (< 0.06 m/s) inside the sealed enclosure.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-ansys-board-temp-800.webp", caption: "Fuse-board surface contour showing the ~47 °C simulated hot spot at 15 A.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-ansys-warmup-800.webp", caption: "25-minute simulated warm-up curve for fuse board and cells at 15 A.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/lv-ansys-compare-800.webp", caption: "Original 2 oz (~54 °C) vs. revised 1 oz two-sided board (~47 °C) at 20 A in Icepak.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" }
     ]
   },
   labview: {
     title: "LabVIEW & NI DAQ",
     items: [
-      { img: "assets/img/labview-sensors-controls-800.webp", caption: "Sensors project live controls, channel overview and visible simulated-data banner.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/labview-sensors-all-graphs-800.webp", caption: "All nine source history plots updating together with probe names in legends (simulated data).", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/labview-sensors-diagram-800.webp", caption: "Full native LabVIEW G block diagram for Sensors project.vi.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/labview-modules/read-thermocouple-g/diagram.webp", caption: "Native NI-DAQmx Type K thermocouple create, multi-channel read and clear task subVI.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/labview-modules/build-elapsed-plots-g24b/diagram.webp", caption: "True XY elapsed-time plot builder using retained successful-read timestamps.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/cone-labview-800.webp", caption: "Earlier multi-channel DAQmx thermocouple front panel reading °C.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/cone-daq-800.webp", caption: "NI 9213 thermocouple module and USB-9162 carrier in the lab.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/lab-daq-wired-800.webp", caption: "Thermocouple and analyzer wiring inside the lab DAQ enclosure.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" }
+      { img: "assets/img/labview-sensors-controls-800.webp", caption: "Sensors project live controls, channel overview and visible simulated-data banner.", project: "Cone Calorimetry & LabVIEW Dashboard", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-sensors-all-graphs-800.webp", caption: "All nine source history plots updating together with probe names in legends (simulated data).", project: "Cone Calorimetry & LabVIEW Dashboard", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-sensors-diagram-800.webp", caption: "Full native LabVIEW G block diagram for Sensors project.vi.", project: "Cone Calorimetry & LabVIEW Dashboard", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-modules/read-thermocouple-g/diagram.webp", caption: "Native NI-DAQmx Type K thermocouple create, multi-channel read and clear task subVI.", project: "Cone Calorimetry & LabVIEW Dashboard", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/labview-modules/build-elapsed-plots-g24b/diagram.webp", caption: "True XY elapsed-time plot builder using retained successful-read timestamps.", project: "Cone Calorimetry & LabVIEW Dashboard", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/cone-labview-800.webp", caption: "Earlier multi-channel DAQmx thermocouple front panel reading °C.", project: "Cone Calorimetry & LabVIEW Dashboard", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/cone-daq-800.webp", caption: "NI 9213 thermocouple module and USB-9162 carrier in the lab.", project: "Cone Calorimetry & LabVIEW Dashboard", href: "projects/cone-calorimeter.html" },
+      { img: "assets/img/lab-daq-wired-800.webp", caption: "Thermocouple and analyzer wiring inside the lab DAQ enclosure.", project: "Cone Calorimetry & LabVIEW Dashboard", href: "projects/cone-calorimeter.html" }
     ]
   },
   python: {
     title: "Python",
     items: [
-      { img: "assets/img/sim-code-solver-800.webp", caption: "Rebuilt Python lap and powertrain solver running 22 laps in about 2.2 s (~5.5× faster).", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" },
-      { img: "assets/img/sim-track-800.webp", caption: "Track replay and lap telemetry generated from the Python simulation.", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" },
-      { img: "assets/img/lv-fuse-v2-heatmap-800.webp", caption: "Steady-state finite-difference thermal and current solver in NumPy/SciPy.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/workbench-home-800.webp", caption: "Local Python video-editing pipeline with Kdenlive export and scene indexing.", project: "Workbench video pipeline", href: "projects/workbench.html" },
-      { img: "assets/img/novel-reader-preview-800.webp", caption: "Python scraper packaging ~2,660 chapters into a standalone offline reader.", project: "Novel scraping & offline reader", href: "projects/web-scraping-reader.html" }
+      { img: "assets/img/sim-code-solver-800.webp", caption: "Rebuilt Python lap and powertrain solver running 22 laps in about 2.2 s (~5.5× faster).", project: "Vehicle Simulation Revamp", href: "projects/vehicle-simulation.html" },
+      { img: "assets/img/sim-track-800.webp", caption: "Track replay and lap telemetry generated from the Python simulation.", project: "Vehicle Simulation Revamp", href: "projects/vehicle-simulation.html" },
+      { img: "assets/img/lv-fuse-v2-heatmap-800.webp", caption: "Steady-state finite-difference thermal and current solver in NumPy/SciPy.", project: "Low-Voltage Battery Pack", href: "projects/lv-battery.html" },
+      { img: "assets/img/workbench-home-800.webp", caption: "Local Python video-editing pipeline with Kdenlive export and scene indexing.", project: "Workbench", href: "projects/workbench.html" },
+      { img: "assets/img/novel-reader-preview-800.webp", caption: "Python scraper packaging ~2,660 chapters into a standalone offline reader.", project: "Novel Scraping & Offline Reader", href: "projects/web-scraping-reader.html" }
     ]
   },
   "cpp-arduino": {
     title: "C++ / Arduino",
     items: [
-      { img: "assets/img/ir-capture-800.webp", caption: "Arduino sketch capturing raw IR pulse timings from a fan remote.", project: "IR fan remote", href: "projects/ir-fan-remote.html" },
-      { img: "assets/img/ir-raw-timings-800.webp", caption: "Captured microsecond timing array replayed through an IR emitter.", project: "IR fan remote", href: "projects/ir-fan-remote.html" },
-      { img: "assets/img/drone-radio-check-800.webp", hi: "assets/img/drone-radio-check-800.webp", caption: "Arduino joystick and RC link test for the quadcopter controller.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" }
+      { img: "assets/img/ir-capture-800.webp", caption: "Arduino sketch capturing raw IR pulse timings from a fan remote.", project: "IR Fan Remote", href: "projects/ir-fan-remote.html" },
+      { img: "assets/img/ir-raw-timings-800.webp", caption: "Captured microsecond timing array replayed through an IR emitter.", project: "IR Fan Remote", href: "projects/ir-fan-remote.html" },
+      { img: "assets/img/drone-radio-check-800.webp", hi: "assets/img/drone-radio-check-800.webp", caption: "Arduino joystick and RC link test for the quadcopter controller.", project: "Quadcopter Drone", href: "projects/drone.html" }
     ]
   },
   html: {
     title: "HTML",
     items: [
-      { img: "assets/img/sim-ui-overview-800.webp", caption: "Local FSAE simulation comparison web app.", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" },
-      { img: "assets/img/workbench-home-800.webp", caption: "Local Workbench web interface for video pipeline stages.", project: "Workbench video pipeline", href: "projects/workbench.html" },
-      { img: "assets/img/novel-reader-preview-800.webp", caption: "Single-file offline HTML reader with saved chapter and theme settings.", project: "Novel scraping & offline reader", href: "projects/web-scraping-reader.html" }
+      { img: "assets/img/sim-ui-overview-800.webp", caption: "Local FSAE simulation comparison web app.", project: "Vehicle Simulation Revamp", href: "projects/vehicle-simulation.html" },
+      { img: "assets/img/workbench-home-800.webp", caption: "Local Workbench web interface for video pipeline stages.", project: "Workbench", href: "projects/workbench.html" },
+      { img: "assets/img/novel-reader-preview-800.webp", caption: "Single-file offline HTML reader with saved chapter and theme settings.", project: "Novel Scraping & Offline Reader", href: "projects/web-scraping-reader.html" }
     ]
   },
   css: {
     title: "CSS",
     items: [
-      { img: "assets/img/sim-ui-overview-800.webp", caption: "Styled dark-mode simulation comparison web interface.", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" },
-      { img: "assets/img/workbench-home-800.webp", caption: "Styled Workbench pipeline UI.", project: "Workbench video pipeline", href: "projects/workbench.html" },
-      { img: "assets/img/novel-reader-preview-800.webp", caption: "Responsive typography and reading themes in the offline reader.", project: "Novel scraping & offline reader", href: "projects/web-scraping-reader.html" }
+      { img: "assets/img/sim-ui-overview-800.webp", caption: "Styled dark-mode simulation comparison web interface.", project: "Vehicle Simulation Revamp", href: "projects/vehicle-simulation.html" },
+      { img: "assets/img/workbench-home-800.webp", caption: "Styled Workbench pipeline UI.", project: "Workbench", href: "projects/workbench.html" },
+      { img: "assets/img/novel-reader-preview-800.webp", caption: "Responsive typography and reading themes in the offline reader.", project: "Novel Scraping & Offline Reader", href: "projects/web-scraping-reader.html" }
     ]
   },
   javascript: {
     title: "JavaScript",
     items: [
-      { img: "assets/img/sim-ui-overview-800.webp", caption: "Interactive FSAE simulation charts, lap replay and scenario controls.", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" },
-      { img: "assets/img/workbench-home-800.webp", caption: "Interactive job controls and scene search in the Workbench web UI.", project: "Workbench video pipeline", href: "projects/workbench.html" },
-      { img: "assets/img/novel-reader-preview-800.webp", caption: "Client-side chapter navigation and localStorage state in the offline reader.", project: "Novel scraping & offline reader", href: "projects/web-scraping-reader.html" }
+      { img: "assets/img/sim-ui-overview-800.webp", caption: "Interactive FSAE simulation charts, lap replay and scenario controls.", project: "Vehicle Simulation Revamp", href: "projects/vehicle-simulation.html" },
+      { img: "assets/img/workbench-home-800.webp", caption: "Interactive job controls and scene search in the Workbench web UI.", project: "Workbench", href: "projects/workbench.html" },
+      { img: "assets/img/novel-reader-preview-800.webp", caption: "Client-side chapter navigation and localStorage state in the offline reader.", project: "Novel Scraping & Offline Reader", href: "projects/web-scraping-reader.html" }
     ]
   }
 };

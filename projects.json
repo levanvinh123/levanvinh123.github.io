@@ -1,0 +1,73 @@
+{
+  "how_to": "Change a name here, then run: python tools/site.py sync. The order here is the order of the side index and the previous/next links.",
+  "projects": [
+    {
+      "page": "lv-battery",
+      "title": "Low-Voltage Battery Pack",
+      "short": "LV battery",
+      "tools": ["SolidWorks", "Altium Designer", "Ansys Icepak", "Python"],
+      "home_section": "lv-battery",
+      "brief_section": "pf-lv"
+    },
+    {
+      "page": "snap-fit",
+      "title": "Snap-Fit Joint Study"
+    },
+    {
+      "page": "drone",
+      "title": "Quadcopter Drone",
+      "short": "Quadcopter",
+      "tools": ["C++ / Arduino", "SolidWorks"],
+      "home_section": "drone",
+      "brief_section": "pf-drone"
+    },
+    {
+      "page": "battery-charger",
+      "title": "2–5S Smart Li-ion Charger (Rev 4)",
+      "short": "Battery charger",
+      "tools": ["Altium Designer", "Python"],
+      "home_section": "charger",
+      "brief_section": "pf-charger"
+    },
+    {
+      "page": "vehicle-simulation",
+      "title": "Vehicle Simulation Revamp",
+      "short": "Vehicle simulation",
+      "tools": ["Python", "HTML", "CSS", "JavaScript"],
+      "home_section": "simulation",
+      "brief_section": "pf-sim"
+    },
+    {
+      "page": "cone-calorimeter",
+      "title": "Cone Calorimetry & LabVIEW Dashboard",
+      "short": "Lab research",
+      "tools": ["NI LabVIEW", "SolidWorks"],
+      "home_section": "cone",
+      "brief_section": "pf-lab"
+    },
+    {
+      "page": "test-plates",
+      "title": "Compression Test Plates"
+    },
+    {
+      "page": "ir-fan-remote",
+      "title": "IR Fan Remote"
+    },
+    {
+      "page": "speakers",
+      "title": "Modular Portable Speakers"
+    },
+    {
+      "page": "workbench",
+      "title": "Workbench"
+    },
+    {
+      "page": "web-scraping-reader",
+      "title": "Novel Scraping & Offline Reader"
+    }
+  ],
+  "other_sections": [
+    { "short": "More builds", "home_section": "projects", "brief_section": "pf-more" },
+    { "short": "Before ISU", "home_section": "background", "brief_section": "pf-before" }
+  ]
+}
