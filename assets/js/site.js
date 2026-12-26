@@ -34,7 +34,7 @@ function initThemeToggle() {
     document.querySelectorAll("img[data-light-src]").forEach((img) => {
       img.src = isDark ? img.dataset.darkSrc : img.dataset.lightSrc;
     });
-    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#06080f" : "#ffffff");
+    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0d1118" : "#ffffff");
   };
   syncTheme();
   button.addEventListener("click", () => {

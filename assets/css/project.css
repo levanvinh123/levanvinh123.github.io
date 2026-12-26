@@ -4,7 +4,7 @@
    ========================================================================== */
 
 :root {
-  --fig-radius: 4px;
+  --fig-radius: var(--radius);
   --fig-border: rgb(9 11 16 / 0.14);
   --fig-shadow: 0 8px 20px -16px rgb(9 15 30 / 0.22);
   --fig-note: rgb(9 11 16 / 0.72);
@@ -353,38 +353,32 @@
 .facts {
   margin: 0;
   display: grid;
-  gap: 20px;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  overflow: visible;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 16px;
 }
 .facts > div {
-  padding: 0;
-  border: 0;
-}
-.facts > div:last-child {
-  border: 0;
+  display: contents;
 }
 .facts dt.label {
-  font-family: var(--font-display);
   font-size: 0.86rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  color: var(--accent-ink);
-}
-.facts dd {
-  margin: 4px 0 0;
-  font-size: 1.02rem;
   font-weight: 500;
   line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 .facts .status {
   white-space: normal;
   align-items: flex-start;
+  font-size: inherit;
 }
 .facts .status::before {
   flex: none;
@@ -392,7 +386,9 @@
 }
 
 .toc {
-  margin-top: 38px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
 }
 .toc .label {
   font-family: var(--font-display);
@@ -407,25 +403,28 @@
   margin: 10px 0 0;
   padding: 0;
   display: grid;
-  gap: 3px;
 }
 .toc a {
   display: flex;
   align-items: center;
-  min-height: 36px;
-  padding: 4px 0;
+  min-height: 32px;
+  padding: 4px 0 4px 14px;
+  border-left: 2px solid var(--line);
   color: var(--ink-2);
-  font-size: 0.96rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
   text-decoration: none;
-  border: 0;
-  border-radius: 0;
-  transition: color 0.15s;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
 }
-.toc a:hover,
+.toc a:hover {
+  color: var(--accent-ink);
+}
 .toc a[aria-current="true"] {
+  border-left-color: var(--accent);
   color: var(--accent-ink);
   font-weight: 600;
-  background: none;
 }
 
 @media (max-width: 900px) {
@@ -435,17 +434,8 @@
   .project-layout > aside {
     position: static;
   }
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 28px;
-  }
   .toc {
     display: none;
-  }
-}
-@media (max-width: 540px) {
-  .facts {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -795,6 +785,12 @@
   padding: 0;
 }
 
+/* white schematics and plots sit a little quieter on the dark page; the enlarged view is untouched */
+:root[data-theme="dark"] :is(.figure__media--light, .figure--contain img),
+:root[data-theme="dark"] .figure img:is([src*="-drawing-"], [src*="fusible-calc"]) {
+  filter: brightness(0.9);
+}
+
 /* a short "result" call-out: the number the test produced */
 .result {
   display: grid;
@@ -895,7 +891,7 @@
   padding: 18px 22px;
   margin: 0 0 36px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--paper-2) 85%, transparent);
 }
 .prose .project-brief p {
@@ -930,7 +926,7 @@
   margin: 20px 0;
   padding: 16px 20px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--paper-2);
 }
 .motor-test-facts div {
@@ -958,7 +954,7 @@
   padding: 18px 20px;
   margin: 24px 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--paper-2) 60%, transparent);
 }
 .prose .equation {
@@ -972,7 +968,7 @@
   margin: 28px 0;
   padding: 16px 20px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--accent) 6%, var(--paper-2));
   font-family: var(--font-sans);
   font-size: 0.96rem;
@@ -1048,10 +1044,10 @@
   border: 0;
 }
 .engineering-table thead th:first-child {
-  border-radius: 8px 0 0 8px;
+  border-radius: var(--radius) 0 0 var(--radius);
 }
 .engineering-table thead th:last-child {
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
 }
 .engineering-table tbody th[scope="row"] {
   padding: 13px 16px;
@@ -1172,7 +1168,7 @@
 .snap-cad-details {
   margin-top: 22px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 14px 18px;
 }
 .snap-cad-details summary {
@@ -1228,7 +1224,7 @@
 }
 .snap-jump a {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 5px 10px;
   font-size: 0.9rem;
   text-decoration: none;
@@ -1406,7 +1402,7 @@
   margin: 24px 0;
   padding: 18px 20px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--paper-2) 60%, transparent);
 }
 .formula-reference .snap-equations {
@@ -1655,7 +1651,7 @@
   grid-template-columns: minmax(58px, auto) 1fr;
   gap: 10px;
   padding: 4px 6px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   transition: background-color 0.15s;
 }
 .prose .eq-key > div:hover {

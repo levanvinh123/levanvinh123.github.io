@@ -3,7 +3,7 @@
   margin: 24px 0;
   padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--paper-2);
   overflow-x: auto;
   font: 0.9rem/1.65 var(--font-mono, monospace);

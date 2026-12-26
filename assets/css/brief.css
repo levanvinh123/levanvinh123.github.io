@@ -7,7 +7,7 @@
    ========================================================================== */
 
 :root {
-  --sq-radius: 4px;
+  --sq-radius: var(--radius);
   --sq-frame-border: rgb(9 11 16 / 0.14);
   --sq-frame-shadow: 0 8px 20px -16px rgb(9 15 30 / 0.22);
   --sq-ink-body: rgb(9 11 16 / 0.88);
@@ -466,6 +466,11 @@
 .sq-frame--light {
   background: #ffffff;
   padding: 0;
+}
+
+/* white schematics and plots sit a little quieter on the dark page; the enlarged view is untouched */
+:root[data-theme="dark"] .sq-frame--light {
+  filter: brightness(0.9);
 }
 
 .sq-frame--cad {
