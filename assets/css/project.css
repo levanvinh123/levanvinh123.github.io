@@ -29,17 +29,6 @@
   isolation: isolate;
   overflow: hidden;
 }
-.project-hero__media {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-.project-hero__media img,
-.project-hero__media video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 .project-hero::before {
   content: "";
   position: absolute;
@@ -83,98 +72,7 @@
   color: var(--on-night);
 }
 
-/* light variant for CAD renders on a pale background */
-.project-hero--light {
-  background: var(--paper-2);
-  color: var(--ink);
-}
-.project-hero--light::before {
-  display: none;
-}
-.project-hero--light .project-hero__media {
-  left: auto;
-  width: 50%;
-}
-.project-hero--light .project-hero__media img {
-  object-fit: contain;
-  object-position: center;
-  padding: 88px var(--gutter) 32px 0;
-}
-.project-hero--light .project-hero__body > * {
-  max-width: 46%;
-}
-.project-hero--light h1 {
-  font-size: clamp(2.4rem, 1.2rem + 3.4vw, 4.25rem);
-}
-.project-hero--light .back {
-  color: var(--muted);
-}
-.project-hero--light .back:hover {
-  color: var(--ink);
-}
-.project-hero--light .project-hero__lead {
-  color: var(--ink-2);
-}
-.project-hero--light .status {
-  color: var(--ink);
-}
-@media (max-width: 900px) {
-  .project-hero--light {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .project-hero--light .project-hero__media {
-    position: relative;
-    height: 44svh;
-    width: auto;
-  }
-  .project-hero--light .project-hero__body > * {
-    max-width: none;
-  }
-  .project-hero--light .project-hero__media img {
-    padding: 72px var(--gutter) 0;
-    object-position: center;
-  }
-  .project-hero--light .project-hero__body {
-    padding-top: 24px;
-  }
-}
-
 /* A compact overview comes first; the full notes remain in normal document flow. */
-.project-overview {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 52px;
-  max-width: 76ch;
-  margin: 30px 0 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  overflow: visible;
-}
-.project-overview > div {
-  padding: 0;
-}
-.project-overview > div + div {
-  border-left: 0;
-}
-.project-overview dt {
-  margin-bottom: 6px;
-  color: var(--accent-ink);
-  font-family: var(--font-display);
-  font-size: 0.94rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-transform: none;
-}
-.project-overview dd {
-  margin: 0;
-  color: var(--on-night);
-  font-family: var(--font-reading);
-  font-size: 1.06rem;
-  line-height: 1.64;
-}
 .project-hero__notes {
   display: inline-flex;
   align-items: center;
@@ -191,50 +89,6 @@
 }
 #project-notes {
   scroll-margin-top: 76px;
-}
-.project-hero .specs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px 48px;
-  max-width: 72ch;
-  margin: 28px 0 30px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  backdrop-filter: none;
-  box-shadow: none;
-  overflow: visible;
-}
-.project-hero .specs > div {
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-}
-.project-hero .specs > div + div {
-  padding-left: 0;
-  border-left: 0;
-}
-.project-hero .specs dt {
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0;
-  text-transform: none;
-  color: #7dd3fc;
-}
-.project-hero .specs dd {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.24rem, 1.1rem + 0.45vw, 1.46rem);
-  font-weight: 700;
-  line-height: 1.24;
-  letter-spacing: -0.025em;
-  font-variant-numeric: tabular-nums;
-  color: #f6f3ec;
 }
 .project-hero .button {
   background: rgb(255 255 255 / 0.06);
@@ -288,50 +142,7 @@
 .project-hero--plain .project-hero__body {
   padding: 40px 0 32px;
 }
-.project-hero--plain .project-overview,
-.project-hero--light .project-overview {
-  border-top-color: var(--line);
-  background: none;
-}
-.project-hero--plain .project-overview dt,
-.project-hero--light .project-overview dt {
-  color: var(--accent-ink);
-}
-.project-hero--plain .project-overview dd,
-.project-hero--light .project-overview dd {
-  color: var(--ink);
-}
-@media (max-width: 900px) {
-  .project-hero--light .project-hero__body {
-    order: 1;
-    padding-top: 28px;
-  }
-  .project-hero--light .project-hero__media {
-    order: 2;
-    height: clamp(200px, 34svh, 360px);
-  }
-  .project-hero--light .project-hero__media img {
-    padding: 0 var(--gutter) 24px;
-  }
-}
 @media (max-width: 640px) {
-  .project-overview {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .project-hero .specs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 20px;
-  }
-  .project-hero .specs > div,
-  .project-hero .specs > div + div {
-    padding: 0;
-    border-left: 0;
-  }
-  .project-hero .specs > div:nth-child(3) {
-    grid-column: 1 / -1;
-    border-top: 0;
-  }
   .project-hero__lead {
     font-size: 1.1rem;
   }
@@ -680,118 +491,6 @@
   margin-top: 0;
 }
 /* design iterations: picture, what I did, what was still wrong */
-.iterations {
-  list-style: none;
-  padding: 0;
-  margin: 28px 0;
-  display: grid;
-  gap: 14px;
-  counter-reset: none;
-}
-.prose .iterations {
-  padding-left: 0;
-}
-.iter {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  gap: 18px;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-}
-.prose .iter + .iter {
-  margin-top: 0;
-}
-.iter img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: var(--radius);
-  background: var(--paper-2);
-}
-.iter__text {
-  display: grid;
-  gap: 6px;
-  align-content: start;
-}
-.iter__tag {
-  color: var(--accent-ink, var(--accent));
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.iter h3 {
-  font-size: 1.15rem;
-  color: var(--ink);
-}
-.iter__next {
-  padding-left: 12px;
-  border-left: 2px solid var(--accent);
-}
-.iter__next span {
-  display: block;
-  font-size: 0.72rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-@media (max-width: 640px) {
-  .iter {
-    grid-template-columns: 1fr;
-  }
-  .iter img {
-    aspect-ratio: 16 / 10;
-  }
-}
-.figure--quad {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-.figure--trio {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  align-items: stretch;
-}
-.figure--quad img {
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-.figure--trio img {
-  height: 100%;
-  max-height: 380px;
-  object-fit: contain;
-  background: #ffffff;
-  border: 1px solid var(--fig-border);
-  box-shadow: var(--fig-shadow);
-  padding: 0;
-}
-.figure--trio img:nth-of-type(2) {
-  background: #090c12;
-}
-.figure--trio img:last-of-type {
-  grid-column: 1 / -1;
-  max-height: 440px;
-}
-.figure--quad figcaption,
-.figure--trio figcaption {
-  grid-column: 1 / -1;
-  margin-top: 4px;
-}
-@media (max-width: 640px) {
-  .figure--quad {
-    grid-template-columns: 1fr 1fr;
-  }
-  .figure--trio {
-    grid-template-columns: 1fr 1fr;
-  }
-  .figure--trio img:last-of-type {
-    grid-column: 1 / -1;
-  }
-}
 .figure--contain img {
   object-fit: contain;
   max-height: 560px;
@@ -900,69 +599,6 @@
 /* keep subtle hover border treatment on framed media rather than popping images out */
 .facts a:hover {
   color: var(--accent-ink);
-}
-
-/* A quick account of ownership and evidence before the full design story. */
-.project-brief {
-  padding: 18px 22px;
-  margin: 0 0 36px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--paper-2) 85%, transparent);
-}
-.prose .project-brief p {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  gap: 14px;
-  margin: 0;
-  font-family: var(--font-reading);
-  font-size: 1.04rem;
-  line-height: 1.5;
-}
-.prose .project-brief p + p {
-  margin-top: 12px;
-}
-.project-brief strong {
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-@media (max-width: 600px) {
-  .prose .project-brief p {
-    grid-template-columns: 1fr;
-    gap: 3px;
-  }
-  .project-brief {
-    padding: 16px;
-  }
-}
-
-.motor-test-facts {
-  margin: 20px 0;
-  padding: 16px 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper-2);
-}
-.motor-test-facts div {
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  gap: 12px;
-  padding: 6px 0;
-}
-.motor-test-facts dt {
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-.motor-test-facts dd {
-  margin: 0;
-}
-@media (max-width: 600px) {
-  .motor-test-facts div {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
 }
 
 /* Engineering notes retain reading type; equations are not code. */
@@ -1090,13 +726,6 @@
 }
 
 /* Read-only CAD references alongside the printed parts. */
-.prototype-comparison {
-  margin-top: 32px;
-}
-.prototype-comparison h3 {
-  margin: 0 0 14px;
-  font-size: 1.2rem;
-}
 .prototype-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1121,13 +750,6 @@
   transition:
     transform 0.18s var(--ease),
     border-color 0.18s var(--ease);
-}
-.prototype-image--cad img {
-  object-position: 85% 50%;
-  background: #d2d2d2;
-}
-.prototype-note {
-  font-size: 0.94rem;
 }
 .prototype-pair--three .prototype-image:last-child {
   grid-column: 1 / -1;
@@ -1195,40 +817,6 @@
 .snap-cad-details .figure {
   margin-bottom: 6px;
 }
-.snap-metrics {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 36px;
-  margin: 20px 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  overflow: visible;
-}
-.snap-metrics > div {
-  padding: 0;
-  border: 0;
-}
-.snap-metrics dt {
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  color: var(--accent-ink);
-}
-.snap-metrics dd {
-  margin: 4px 0 0;
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-.snap-source {
-  overflow-wrap: anywhere;
-}
 .snap-playback-note {
   font-size: 0.94rem;
 }
@@ -1246,14 +834,8 @@
   text-decoration: none;
 }
 @media (max-width: 600px) {
-  .snap-media--pair,
-  .snap-metrics {
+  .snap-media--pair {
     grid-template-columns: 1fr;
-  }
-  .snap-comparison-table th,
-  .snap-comparison-table td {
-    padding: 10px 6px;
-    font-size: 0.9rem;
   }
 }
 
@@ -1293,14 +875,6 @@
 }
 .snap-fraction > span:first-child {
   border-bottom: 1px solid currentColor;
-}
-.snap-equation-gap {
-  width: 24px;
-}
-@media (max-width: 450px) {
-  .snap-equation-gap {
-    width: 4px;
-  }
 }
 
 .snap-equations > p {
@@ -1460,18 +1034,6 @@
   aspect-ratio: 4/3;
   object-fit: contain;
 }
-.lv-design-story .prototype-image--native img {
-  background: transparent;
-}
-
-.lv-design-story .lv-story-pair {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-}
-@media (max-width: 650px) {
-  .lv-design-story .lv-story-pair {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* Vehicle simulation page: charts, code windows, screenshots ------------------- */
 /* Chart colours (CSS variables, so the inline SVG charts follow the theme). */
@@ -1599,11 +1161,6 @@
 .prose .equation sub,
 .prose .equation sup {
   font-size: 0.62em;
-}
-.prose .eq-where {
-  margin-top: 10px;
-  font-size: 0.95rem;
-  color: var(--muted);
 }
 .prose h3 {
   font-size: var(--step-1);

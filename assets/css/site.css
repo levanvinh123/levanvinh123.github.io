@@ -451,26 +451,6 @@ a:hover {
   color: var(--ink);
 }
 
-.arrow-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.arrow-link span {
-  color: var(--accent);
-  transition: transform 0.25s var(--ease);
-}
-.arrow-link:hover span {
-  transform: translateX(5px);
-}
-.arrow-link:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-}
-
 .status {
   display: inline-flex;
   align-items: center;
@@ -489,20 +469,6 @@ a:hover {
 .status--live::before {
   background: var(--accent);
   box-shadow: 0 0 8px var(--accent);
-}
-
-/* any card that can be hovered: lifts a little and picks up an orange edge */
-.glow {
-  transition:
-    transform 0.25s var(--ease),
-    box-shadow 0.3s var(--ease),
-    border-color 0.25s;
-}
-.glow:hover,
-.glow:focus-within {
-  transform: translateY(-2px);
-  box-shadow: var(--glow);
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 [data-zoom] {
@@ -686,12 +652,10 @@ h4 {
 }
 .mono,
 .label,
-.tag,
 .status {
   font-family: var(--font-sans);
   letter-spacing: 0;
 }
-.index-num,
 .prose h2 .mono,
 .rail .mono {
   font-family: var(--font-sans);
@@ -799,8 +763,7 @@ h4 {
       0 0 10px color-mix(in srgb, var(--accent) 55%, transparent),
       0 0 22px color-mix(in srgb, var(--accent) 25%, transparent);
   }
-  .site-header :is(a, button):hover,
-  .chapter--cad .chapter__title:hover {
+  .site-header :is(a, button):hover {
     text-shadow:
       0 0 10px color-mix(in srgb, var(--accent) 55%, transparent),
       0 0 22px color-mix(in srgb, var(--accent) 25%, transparent);

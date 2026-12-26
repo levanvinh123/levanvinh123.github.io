@@ -55,10 +55,9 @@ A new tool also needs its icon in `assets/icons` and a line in `TOOL_ICONS` in `
 
 ## Project reading order
 
-Start each project with a short introduction and `.project-overview`: your contribution and the
-result or current status. The `.project-hero__notes` link jumps to `#project-notes`, where the
-full narrative stays visible as the reader scrolls. No click is required to reveal the notes. On phones, the facts/sidebar starts closed unless the
-visitor has already saved a preference. The sidebar button keeps those details available.
+Start each project with a short introduction: your contribution and the result or current status. The `.project-hero__notes` link jumps to `#project-notes`, where the
+full narrative stays visible as the reader scrolls. No click is required to reveal the notes. On phones, the facts/sidebar starts closed unless
+the visitor has already saved a preference. The sidebar button keeps those details available.
 
 Use `.project-hero--plain` for every project introduction. Keep photos, videos and screenshots
 with their explanation in the notes, away from the header text. End with the result, takeaways

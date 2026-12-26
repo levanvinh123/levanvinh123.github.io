@@ -17,19 +17,3 @@
   color: var(--muted);
   font-size: 0.9rem;
 }
-.code-subnote {
-  grid-column: 1 / -1;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-.code-subnote h4 {
-  margin: 0 0 8px;
-  font-size: 1.1rem;
-}
-.code-subnote p {
-  margin: 0;
-}
-.notes-hero-image {
-  max-height: 460px;
-  object-fit: contain;
-}
