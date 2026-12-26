@@ -920,66 +920,6 @@ const SKILL_CATALOG = {
       { img: "assets/img/lab-daq-wired-800.webp", caption: "Thermocouple and analyzer wiring inside the lab DAQ enclosure.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" }
     ]
   },
-  "test-fixtures": {
-    title: "Test Fixtures",
-    items: [
-      { img: "assets/img/instron-plates-800.webp", caption: "0.5 in aluminum compression plates used in the 18 kN FSAE basket test.", project: "Compression test plates", href: "projects/test-plates.html" },
-      { img: "assets/img/lab-setup-cad-800.webp", caption: "Custom duct supports and sensor mounts for cone calorimeter testing.", project: "Cone calorimeter and lab hardware", href: "projects/cone-calorimeter.html" },
-      { img: "assets/img/drone-motor-bench-800.webp", hi: "assets/img/drone-motor-bench-800.webp", caption: "Clamp-held motor bench test for thrust and audio checks.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" },
-      { img: "assets/img/snapfit-eight-tests-800.webp", caption: "Eight printed cantilever snap-fit test pieces compared for fit and flex.", project: "Cantilever snap-fit study", href: "projects/snap-fit.html" }
-    ]
-  },
-  "pid-tuning": {
-    title: "PID Tuning",
-    items: [
-      { img: "assets/img/drone-v1-800.webp", caption: "V1 quadcopter tuned to stable manual flight.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" },
-      { img: "assets/img/drone-orientation-800.webp", hi: "assets/img/drone-orientation-800.webp", caption: "Flight controller orientation and response verification on the bench.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" }
-    ]
-  },
-  "data-plotting": {
-    title: "Data Processing & Plotting",
-    items: [
-      { img: "assets/img/lv-fuse-v2-heatmap-800.webp", caption: "20 A steady-state temperature rise map comparing original 2 oz vs revised 1 oz fuse board.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/sim-energy-800.webp", caption: "FSAE endurance energy and battery sizing plot from CR30 log validation.", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" },
-      { img: "assets/img/sim-motor-800.webp", caption: "Motor and powertrain curve output compared against 2026 competition data.", project: "Vehicle simulation revamp", href: "projects/vehicle-simulation.html" }
-    ]
-  },
-  machining: {
-    title: "Metal & Wood Machining",
-    items: [
-      { img: "assets/img/shop-mill-800.webp", caption: "Manual milling practice part from machine shop training.", project: "Machine shop training", href: "#more-projects" },
-      { img: "assets/img/shop-turned-part-800.webp", caption: "Lathe-turned aluminum shaft and stepped features.", project: "Machine shop training", href: "#more-projects" },
-      { img: "assets/img/instron-plates-800.webp", caption: "Bandsaw-cut, drilled and tapped 0.5 in aluminum compression plates.", project: "Compression test plates", href: "projects/test-plates.html" }
-    ]
-  },
-  welding: {
-    title: "Welding",
-    items: [
-      { img: "assets/img/shop-welding-800.webp", caption: "Shop welding practice on steel coupons.", project: "Machine shop training", href: "#more-projects" },
-      { img: "assets/img/shop-welds-800.webp", caption: "Finished practice weld beads from shop training.", project: "Machine shop training", href: "#more-projects" }
-    ]
-  },
-  "sheet-metal": {
-    title: "Sheet Metal",
-    items: [
-      { img: "assets/img/shop-sheet-parts-800.webp", caption: "Cut and bent sheet-metal brackets from shop training.", project: "Machine shop training", href: "#more-projects" }
-    ]
-  },
-  "3d-printing": {
-    title: "3D Printing",
-    items: [
-      { img: "assets/img/lv-prototype-mounted-800.webp", caption: "Printed LV battery enclosure and quick-release mount prototype.", project: "Low-voltage battery pack", href: "projects/lv-battery.html" },
-      { img: "assets/img/snapfit-eight-tests-800.webp", caption: "Eight PLA cantilever snap-fit variants printed and tested.", project: "Cantilever snap-fit study", href: "projects/snap-fit.html" },
-      { img: "assets/img/drone-v2-frame-800.webp", caption: "Printed PLA frame for Quadcopter V2.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" }
-    ]
-  },
-  soldering: {
-    title: "Soldering",
-    items: [
-      { img: "assets/img/drone-wire-extensions-800.webp", hi: "assets/img/drone-wire-extensions-800.webp", caption: "Soldered ESC and power wire extensions on the quadcopter build.", project: "Quadcopter drone V1 -> V2", href: "projects/drone.html" },
-      { img: "assets/img/ir-build-800.webp", caption: "Soldered Arduino Nano, joystick and IR LED prototype.", project: "IR fan remote", href: "projects/ir-fan-remote.html" }
-    ]
-  },
   python: {
     title: "Python",
     items: [
