@@ -24,9 +24,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="../assets/css/site.css?v=5317a488" />
+    <link rel="stylesheet" href="../assets/css/site.css?v=bbdf449d" />
     <link rel="stylesheet" href="../assets/css/project.css?v=f52dae87" />
-    <script src="../assets/js/site.js?v=4597de70" defer></script>
+    <script src="../assets/js/site.js?v=2f9cae39" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -98,7 +98,7 @@
           <p class="project-hero__lead">
             I rebuilt our FSAE lap and powertrain model into a local web tool for comparing setup
             changes over a 22-lap endurance, checked directly against team data. A full race runs
-            in about 10 seconds and battery-voltage error is 0.4 to 2.3%, while motor energy and
+            in about 2.2 seconds and battery-voltage error is 0.4 to 2.3%, while motor energy and
             acceleration still need work.
           </p>
           <a class="project-hero__notes" href="#project-notes">
@@ -157,7 +157,7 @@
             <p>
               This is what the sim looks like when you open it. I wanted anyone on the team to be able
               to use it without reading code, so it runs as a small website on the laptop. You pick how
-              the car is driven, press Run, and about 10 seconds later every chart shows the full
+              the car is driven, press Run, and about 2.2 seconds later every chart shows the full
               22-lap race. The last run stays on the charts as grey dashed lines, so a change is easy
               to compare.
             </p>
@@ -3715,7 +3715,7 @@ L 215.357148 149.398305
                   <tr><th>Item</th><th>Old sim</th><th>New sim</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Runs</td><td>crashed at start-up</td><td>about 10 s for a full race</td></tr>
+                  <tr><td>Runs</td><td>crashed at start-up</td><td>about 2.2 s for a full 22-lap race</td></tr>
                   <tr><td>Driver</td><td>steering and PID controller</td><td>QSS limit plus measured grip use</td></tr>
                   <tr><td>Grip</td><td>fixed g, no downforce</td><td>μ × (weight + downforce), friction ellipse</td></tr>
                   <tr><td>80 kW limit</td><td>at the wheels</td><td>at the pack, as the rules say</td></tr>

@@ -104,7 +104,7 @@ function initNav() {
     }
   });
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 800 && nav.classList.contains("is-open")) setOpen(false);
+    if (window.innerWidth > 900 && nav.classList.contains("is-open")) setOpen(false);
   });
 }
 
@@ -929,17 +929,18 @@ function initPrint() {
   panel.append(button);
 }
 
-// Phones and small tablets have no side index, so a small button appears while scrolling and
-// opens the same list. The laptop layout (above 900px) never shows it.
+// Phones and tablets have no side index, so a "Sections" button beside Menu opens the same list.
+// The laptop layout never shows it.
 function initSectionMenu() {
   const source = document.querySelector(".toc ol, .rail ol");
-  if (!source) return;
+  const menuButton = document.querySelector(".nav-toggle");
+  if (!source || !menuButton) return;
   const menu = document.createElement("nav");
   menu.className = "section-menu";
   menu.setAttribute("aria-label", "Sections");
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "section-menu__button";
+  button.className = "icon-button section-menu__button";
   button.textContent = "Sections";
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", "section-menu-list");
@@ -956,32 +957,24 @@ function initSectionMenu() {
     list.append(item);
     return { from, link };
   });
-  menu.append(list, button);
-  document.body.append(menu);
+  menu.append(button, list);
+  menuButton.before(menu);
 
-  let timer = 0;
   const isOpen = () => !list.hidden;
   const setOpen = (open) => {
     // mark the same section as the side index does
     links.forEach(({ from, link }) =>
       link.setAttribute("aria-current", from.getAttribute("aria-current") || "false"),
     );
+    // only one of the two lists is open at a time; this click must come before ours opens,
+    // because any click outside an open section list closes it
+    if (open && menuButton.getAttribute("aria-expanded") === "true") menuButton.click();
     list.hidden = !open;
     button.setAttribute("aria-expanded", String(open));
-    button.textContent = open ? "Close" : "Sections";
-    if (!open) hideSoon();
-  };
-  const hideSoon = () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      if (!isOpen() && !menu.contains(document.activeElement)) menu.classList.remove("is-shown");
-    }, 2500);
   };
   button.addEventListener("click", () => setOpen(!isOpen()));
   list.addEventListener("click", (event) => {
-    if (!event.target.closest("a")) return;
-    setOpen(false);
-    document.activeElement?.blur();
+    if (event.target.closest("a")) setOpen(false);
   });
   document.addEventListener("click", (event) => {
     if (isOpen() && !menu.contains(event.target)) setOpen(false);
@@ -992,19 +985,25 @@ function initSectionMenu() {
       button.focus();
     }
   });
-  menu.addEventListener("focusout", hideSoon);
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (window.scrollY < window.innerHeight * 0.6) {
-        if (!isOpen()) menu.classList.remove("is-shown");
-        return;
-      }
-      menu.classList.add("is-shown");
-      hideSoon();
-    },
-    { passive: true },
-  );
+}
+
+// First visit on a phone: a short note under the top bar says what Menu holds. It shows once.
+function initMenuHint() {
+  const tools = document.querySelector(".header-tools");
+  if (!tools || !window.matchMedia("(max-width: 900px)").matches) return;
+  try {
+    if (localStorage.getItem("menu-hint-seen")) return;
+    localStorage.setItem("menu-hint-seen", "1");
+  } catch {
+    return; // without storage it would come back on every page
+  }
+  const hint = document.createElement("p");
+  hint.className = "menu-hint";
+  hint.textContent = "Tap Menu for Brief Portfolio, About and Resume";
+  tools.append(hint);
+  const close = () => hint.remove();
+  setTimeout(close, 7000);
+  document.addEventListener("click", close, { once: true });
 }
 
 // "On this page": mark the section being read and keep its link in view inside the sidebar.
@@ -1287,6 +1286,7 @@ initContents();
 initReadingTools();
 initPrint();
 initSectionMenu();
+initMenuHint();
 initBriefTimeline();
 initHoverVideos();
 initLightbox();
