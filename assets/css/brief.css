@@ -212,6 +212,10 @@
   object-fit: contain;
 }
 
+:root:not([data-theme="dark"]) .sq-tool img:is([src*="altium"], [src*="labview"]) {
+  filter: brightness(0.42) saturate(1.6);
+}
+
 :root[data-theme="dark"] .sq-tool img[src*="altium"],
 :root[data-theme="dark"] .sq-tool img[src*="labview"] {
   filter: brightness(1.7);
@@ -521,21 +525,23 @@
 .sq-deck {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 24px 16px;
+  gap: 12px 16px;
   align-items: stretch;
 }
 
 .sq-deck--code {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 24px;
-  margin-top: 34px;
+  gap: 12px 24px;
+  margin-top: 24px;
 }
 
+/* text, picture and footer share rows with the neighbouring tiles, so pictures always line up */
 .sq-tile {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  margin-bottom: 14px;
   padding: 0;
   border-radius: 0;
   border: 0;
@@ -545,6 +551,7 @@
 
 .sq-tile__copy {
   display: grid;
+  align-content: start;
   gap: 6px;
 }
 
@@ -572,7 +579,6 @@
 
 .sq-tile__media {
   position: relative;
-  margin-top: auto;
   border-radius: var(--sq-radius);
   overflow: hidden;
   background: #090c12;

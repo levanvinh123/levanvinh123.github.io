@@ -1347,9 +1347,6 @@
   margin-top: 6px;
 }
 @media (min-width: 1800px) {
-  #projects .wrap {
-    width: min(1480px, 100% - 2 * var(--gutter));
-  }
   .builds__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -1590,11 +1587,11 @@
   object-fit: contain;
   flex: none;
 }
-.tool-label img[src*="altium"] {
+:root[data-theme="dark"] .tool-label img:is([src*="altium"], [src*="labview"]) {
   filter: brightness(1.7);
 }
-.tool-label img[src*="labview"] {
-  filter: brightness(1.7);
+:root:not([data-theme="dark"]) .tool-label img:is([src*="altium"], [src*="labview"]) {
+  filter: brightness(0.42) saturate(1.6);
 }
 
 /* Distinct reading text, compact notes and properly spaced engineering values. */

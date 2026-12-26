@@ -816,16 +816,22 @@ function initProjectSidebar() {
   const layout = document.querySelector(".project-layout");
   const sidebar = layout?.querySelector(":scope > aside");
   if (!sidebar) return;
-  sidebar.id = "project-sidebar";
   layout.classList.add("project-layout--toggleable");
-  const tools = document.createElement("div");
-  tools.className = "wrap project-tools";
+
+  // The button gets its own row above the scrolling panel, so it never sits on top of text.
+  const panel = document.createElement("div");
+  panel.className = "sidebar-panel";
+  panel.id = "project-sidebar";
+  panel.append(...sidebar.childNodes);
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.className = "project-sidebar-toggle";
-  toggle.setAttribute("aria-controls", sidebar.id);
-  tools.append(toggle);
-  layout.before(tools);
+  toggle.setAttribute("aria-controls", panel.id);
+  toggle.innerHTML =
+    '<span class="project-sidebar-toggle__arrow" aria-hidden="true"></span><span class="project-sidebar-toggle__text"></span>';
+  const text = toggle.querySelector(".project-sidebar-toggle__text");
+  sidebar.append(toggle, panel);
+
   let collapsed = window.matchMedia("(max-width: 900px)").matches;
   try {
     const saved = localStorage.getItem("project-sidebar-hidden");
@@ -833,10 +839,9 @@ function initProjectSidebar() {
   } catch {}
   function render() {
     layout.classList.toggle("is-sidebar-hidden", collapsed);
-    sidebar.inert = collapsed;
-    sidebar.setAttribute("aria-hidden", String(collapsed));
+    panel.hidden = collapsed;
     toggle.setAttribute("aria-expanded", String(!collapsed));
-    toggle.textContent = collapsed ? "Show sidebar →" : "← Hide sidebar";
+    text.textContent = collapsed ? "Show sidebar" : "Hide sidebar";
   }
   toggle.addEventListener("click", () => {
     collapsed = !collapsed;
@@ -846,6 +851,47 @@ function initProjectSidebar() {
     } catch {}
   });
   render();
+}
+
+// "On this page": mark the section being read and keep its link in view inside the sidebar.
+// Works from the links, so it follows sub-headings (h3) as well as whole sections.
+function initContents() {
+  const entries = [...document.querySelectorAll(".toc a[href^='#']")]
+    .map((link) => ({ link, target: document.getElementById(link.hash.slice(1)) }))
+    .filter((entry) => entry.target);
+  if (!entries.length) return;
+  const panel = document.querySelector(".sidebar-panel");
+  let current = null;
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.4;
+    const passed = entries.filter(({ target }) => target.getBoundingClientRect().top <= line);
+    const atEnd =
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    const next = atEnd ? entries.at(-1) : passed.at(-1) || entries[0];
+    if (next === current) return;
+    current = next;
+    entries.forEach(({ link }) => link.setAttribute("aria-current", String(link === next.link)));
+    if (!panel || panel.hidden || panel.scrollHeight <= panel.clientHeight) return;
+    const box = panel.getBoundingClientRect();
+    const row = next.link.getBoundingClientRect();
+    if (row.top < box.top + 8 || row.bottom > box.bottom - 40) {
+      panel.scrollTo({
+        top: panel.scrollTop + row.top - box.top - box.height / 2,
+        behavior: reduceMotion ? "auto" : "smooth",
+      });
+    }
+  };
+  const queue = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
 }
 
 const SKILL_CATALOG = {
@@ -864,9 +910,9 @@ const SKILL_CATALOG = {
   inventor: {
     title: "Autodesk Inventor",
     items: [
-      { img: "assets/img/ftc-robot-800.webp", caption: "FTC robot and intake manufacturing CAD work.", project: "Before Iowa State (FTC)", href: "#before-isu" },
-      { img: "assets/img/cad-dispenser-800.webp", caption: "Mechanism assembly modeled in Autodesk Inventor.", project: "More projects", href: "#more-projects" },
-      { img: "assets/img/cam-fixture-800.webp", caption: "Cam fixture assembly modeled in Autodesk Inventor.", project: "More projects", href: "#more-projects" }
+      { img: "assets/img/ftc-robot-800.webp", caption: "FTC robot and intake manufacturing CAD work.", project: "Before Iowa State (FTC)", href: "#background" },
+      { img: "assets/img/cad-dispenser-800.webp", caption: "Mechanism assembly modeled in Autodesk Inventor.", project: "More projects", href: "#projects" },
+      { img: "assets/img/cam-fixture-800.webp", caption: "Cam fixture assembly modeled in Autodesk Inventor.", project: "More projects", href: "#projects" }
     ]
   },
   altium: {
@@ -1083,7 +1129,7 @@ initVideoSoundToggles();
 initProjectSidebar();
 initSkillShowcase();
 initSectionSpy("[data-chapter], .sq-project, .sq-more, .sq-before", ".rail a");
-initSectionSpy(".prose section[id]", ".toc a");
+initContents();
 initBriefTimeline();
 initHoverVideos();
 initLightbox();

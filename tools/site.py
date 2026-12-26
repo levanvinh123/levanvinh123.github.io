@@ -1,7 +1,7 @@
 """Small helpers that keep the site's repeated parts in step, so adding a project is quick.
 
     python tools/site.py new <slug> "<Title>"   make projects/<slug>.html from the template,
-                                                add its card to "More projects", then sync
+                                                add its card to "More Builds & Studies", then sync
     python tools/site.py sync                   copy the header, footer and lightbox from
                                                 index.html into every project page, and redo
                                                 every page's previous/next links, and stamp
@@ -43,7 +43,7 @@ def write(path: Path, text: str) -> None:
 
 def for_project_page(block: str) -> str:
     """Rewrite a block of index.html for a page one folder down."""
-    block = block.replace(" site-header--over-hero", "")
+    block = block.replace(" site-header--over-hero", "").replace(' aria-current="page"', "")
     block = block.replace('href="./"', 'href="../index.html"')
     block = block.replace('href="index.html"', 'href="../index.html"')
     block = block.replace('href="brief.html"', 'href="../brief.html"')
@@ -53,7 +53,7 @@ def for_project_page(block: str) -> str:
 
 def for_root_subpage(block: str) -> str:
     """Rewrite a block of index.html for a sibling page at the repo root (e.g. brief.html)."""
-    block = block.replace(" site-header--over-hero", "")
+    block = block.replace(" site-header--over-hero", "").replace(' aria-current="page"', "")
     block = block.replace('href="#', 'href="index.html#')
     return block
 
@@ -158,31 +158,33 @@ def new(slug: str, title: str) -> None:
     path = PROJECTS / f"{slug}.html"
     if path.exists():
         sys.exit(f"projects/{slug}.html already exists")
-    write(path, read(TEMPLATE).replace("{{TITLE}}", title).replace("{{SLUG}}", slug))
-
+    # check everything first, so a problem never leaves a half-made page behind
     index = read(INDEX)
     if CARDS_END not in index:
         sys.exit(f"index.html has no '{CARDS_END}' marker")
-    card = f"""<article class="build-card glow" data-group="built" data-build-card>
-            <div class="build-card__stage">
-              <figure class="build-slide" data-cap="TODO: short context">
-                <img src="assets/img/{slug}-800.webp" loading="lazy"
-                     decoding="async" data-zoom alt="TODO: what the photo shows">
-              </figure>
-            </div>
-            <div class="build-card__body"><div class="build-card__head">
-              <h3>
-                <a class="build-card__detail" href="projects/{slug}.html">{title}
-                  <span class="build-card__open">View Project
-                    <span aria-hidden="true">↗</span>
-                  </span>
-                </a>
-              </h3>
-              <p class="build-card__cap">TODO: short context</p>
-            </div></div>
-          </article>
 
-          """
+    card = f"""<article class="sq-tile">
+              <div class="sq-tile__copy">
+                <h3><a href="projects/{slug}.html">{title}</a></h3>
+                <p>TODO: short context</p>
+              </div>
+              <div class="sq-tile__media">
+                <img
+                  src="assets/img/{slug}-800.webp"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoom
+                  alt="TODO: what the photo shows"
+                />
+              </div>
+              <div class="sq-tile__foot">
+                <span class="sq-tile__tag">TODO: tools</span>
+                <a class="sq-tile__arrow" href="projects/{slug}.html" aria-label="View {title}">→</a>
+              </div>
+            </article>
+
+            """
+    write(path, read(TEMPLATE).replace("{{TITLE}}", title).replace("{{SLUG}}", slug))
     write(INDEX, index.replace(CARDS_END, card + CARDS_END, 1))
     print(f"made     projects/{slug}.html and its card on index.html")
     sync()
