@@ -481,8 +481,15 @@ function initMediaGalleries() {
       head.append(count);
     }
     if (slides.length < 2) return;
-    const stage = card.querySelector(".build-card__stage, .sq-tile__media") || card;
-    const cap = card.querySelector(".build-card__cap, .sq-tile__copy p");
+    const stage = card.querySelector(".build-card__stage, .sq-tile__media, .wall-card__media") || card;
+    const cap = card.querySelector(".build-card__cap, .sq-tile__copy p, .wall-card__cap");
+    let counter = null;
+    if (stage.classList.contains("wall-card__media")) {
+      counter = document.createElement("span");
+      counter.className = "wall-card__counter mono";
+      counter.setAttribute("aria-hidden", "true");
+      stage.append(counter);
+    }
     let index = 0,
       visible = false,
       hovered = false;
@@ -572,6 +579,9 @@ function initMediaGalleries() {
         });
       }
       initialized = true;
+      if (counter) {
+        counter.textContent = `${index + 1} / ${slides.length}`;
+      }
       if (cap && incoming.dataset.cap) {
         cap.textContent = incoming.dataset.cap;
         stage.title = incoming.dataset.cap;

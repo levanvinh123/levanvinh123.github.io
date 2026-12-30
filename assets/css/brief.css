@@ -838,3 +838,118 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Brief Portfolio: Concise 1-Project-Per-Row Multi-Facet Visual Strips
+   ========================================================================== */
+.brief-list {
+  display: grid;
+  gap: clamp(24px, 3.2vw, 38px);
+}
+
+.sq-project.brief-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.58fr);
+  gap: clamp(20px, 2.8vw, 36px);
+  align-items: center;
+  padding: clamp(20px, 2.6vw, 30px);
+  border: 1px solid var(--sq-frame-border);
+  border-radius: var(--sq-radius);
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  box-shadow: var(--sq-frame-shadow);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.sq-project.brief-row:first-child {
+  padding-top: clamp(20px, 2.6vw, 30px);
+}
+
+.brief-row__info {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+.brief-row__head {
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+  text-align: left;
+  padding: 0;
+  border: 0;
+}
+
+.brief-row__head .sq-project__sub {
+  justify-content: flex-start;
+  font-size: 0.88rem;
+}
+
+.brief-row__head .sq-project__title {
+  font-size: clamp(1.42rem, 1.18rem + 0.8vw, 1.88rem);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+}
+
+.brief-row__focus {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  letter-spacing: 0.01em;
+  color: var(--accent-ink);
+}
+
+.brief-row__head .sq-tools {
+  justify-content: flex-start;
+  margin: 4px 0 0;
+  gap: 6px 14px;
+}
+
+.brief-row__head .sq-tool {
+  font-size: 0.88rem;
+}
+
+.brief-row__summary {
+  margin: 0;
+  color: var(--sq-ink-body);
+  font-size: 0.96rem;
+  line-height: 1.62;
+}
+
+.brief-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 4px;
+}
+
+.brief-row__mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  min-width: 0;
+}
+
+.brief-row__mosaic .sq-frame {
+  height: auto;
+  max-height: none;
+  aspect-ratio: 16 / 10;
+}
+
+.brief-row__mosaic .sq-cap {
+  font-size: 0.78rem;
+}
+
+@media (max-width: 960px) {
+  .sq-project.brief-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 540px) {
+  .brief-row__mosaic {
+    grid-template-columns: 1fr;
+  }
+}
