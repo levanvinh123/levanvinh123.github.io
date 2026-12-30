@@ -31,8 +31,8 @@
       rel="stylesheet"
     />
     <link href="../assets/css/site.css?v=25c83073" rel="stylesheet" />
-    <link href="../assets/css/project.css?v=f52dae87" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=442a3c96"></script>
+    <link href="../assets/css/project.css?v=f595f8ee" rel="stylesheet" />
+    <script defer="" src="../assets/js/site.js?v=c18750ee"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=ab38cd39" />
   </head>
   <body>
@@ -42,8 +42,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../brief.html">Brief Portfolio</a>
-            <a href="../index.html">Main Portfolio</a>
+            <a href="../index.html">Portfolio</a>
             <a href="../index.html#about">About</a>
             <a
               class="button"
@@ -185,6 +184,7 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
+              <li><a href="#summary">Summary</a></li>
               <li><a href="#idea">Starting with capture and replay</a></li>
               <li><a href="#inputs">Checking the joystick</a></li>
               <li><a href="#capture">Receiving and recording</a></li>
@@ -195,6 +195,19 @@
           </nav>
         </aside>
         <article class="prose" id="project-notes" aria-label="Detailed project notes">
+          <section class="tldr" id="summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Summary</h2>
+            <p>
+              Using spare IR receiver, IR LED and joystick modules from an Arduino starter kit, I
+              captured the raw infrared pulse timings of my wall fan's remote and replayed them from
+              an Arduino Nano. Adding state flags kept one stick push from firing repeated toggle
+              commands, and the handheld breadboard prototype controlled the fan across roughly
+              6&nbsp;m, with tighter aiming required than the factory remote because of the narrow
+              LED beam.
+            </p>
+            <p class="tldr__cue">Scroll down for joystick input checks, timing capture and live demo clips ↓</p>
+          </section>
+
           <section id="idea">
             <h2>A fan remote from the modules I already had</h2>
             <p>

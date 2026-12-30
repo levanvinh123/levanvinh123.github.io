@@ -26,8 +26,8 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=25c83073" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=f52dae87" />
-    <script src="../assets/js/site.js?v=442a3c96" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=f595f8ee" />
+    <script src="../assets/js/site.js?v=c18750ee" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -37,8 +37,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../brief.html">Brief Portfolio</a>
-            <a href="../index.html">Main Portfolio</a>
+            <a href="../index.html">Portfolio</a>
             <a href="../index.html#about">About</a>
             <a
               class="button"
@@ -198,6 +197,7 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
+              <li><a href="#summary">Summary</a></li>
               <li><a href="#site">The sim website</a></li>
               <li><a href="#decide">Using it to make decisions</a></li>
               <li><a href="#validation-summary">Validation at a glance</a></li>
@@ -216,6 +216,26 @@
         </aside>
 
         <article class="prose" id="project-notes" aria-label="Detailed project notes">
+          <section class="tldr" id="summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Summary</h2>
+            <p>
+              Our FSAE team's old lap simulator crashed on startup, enforced the 80&nbsp;kW rules
+              cap at the wheels instead of the battery, and relied on a sensitive driver controller
+              that shifted lap times whenever tuned. I rebuilt it into a modular Python solver and
+              local web tool so teammates can compare setup changes without touching code, tracing
+              all 72 vehicle inputs to drawings or logs and replacing the 8&nbsp;ms driver loop
+              with a deterministic 0.5&nbsp;m quasi-steady-state solver that runs 22 laps in about
+              2.2&nbsp;s.
+            </p>
+            <p>
+              Checked against held-out CR30 track logs, modeled pack voltage stays within 0.4 to
+              2.3%, accurate enough for battery sizing and DC-DC failure checks. Motor energy (up to
+              ~23% off) and launch acceleration (~25% fast) remain open limits until we log true
+              wheel speed and torque on track.
+            </p>
+            <p class="tldr__cue">Scroll down for the web tool, physics modules and track validation charts ↓</p>
+          </section>
+
           <section id="site">
             <h2><span class="mono">01</span>The sim website</h2>
             <p>

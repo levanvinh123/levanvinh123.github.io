@@ -101,7 +101,7 @@ def audit_page(page, name: str, theme: str, viewport: tuple[int, int], captures:
                     if (!m) return 255;
                     return 0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3];
                 };
-                document.querySelectorAll('.sq-beat__copy h3, .sq-beat__copy p, .sq-tile__copy p, .sq-hero__lead, .sq-before__col p:not(.sq-before__meta), .wall-card__summary, .brief-row__summary, .figure figcaption, .fig-desc').forEach(el => {
+                document.querySelectorAll('.sq-beat__copy h3, .sq-beat__copy p, .sq-tile__copy p, .sq-hero__lead, .sq-before__col p:not(.sq-before__meta), .wall-card__summary, .tldr p, .figure figcaption, .fig-desc').forEach(el => {
                     const col = getComputedStyle(el).color;
                     const lum = luma(col);
                     if (lum < 155) {
@@ -165,32 +165,6 @@ def main() -> None:
             browser = p.chromium.launch()
             ctx = browser.new_context()
 
-            page = ctx.new_page()
-            page.goto(f"http://127.0.0.1:{port}/brief.html")
-            reports.append(
-                audit_page(
-                    page,
-                    "brief",
-                    "dark",
-                    (1440, 900),
-                    [
-                        ("top", None),
-                        ("drone", "#pf-drone"),
-                        ("charger", "#pf-charger"),
-                        ("sim", "#pf-sim"),
-                        ("lab", "#pf-lab"),
-                        ("more_builds", "#pf-more"),
-                        ("before_isu", "#pf-before"),
-                        ("before_ftc", "#pf-before .sq-before__robot-frame"),
-                        ("footer", "__FOOTER__"),
-                    ],
-                    out_dir,
-                )
-            )
-            reports.append(audit_page(page, "brief", "dark", (1280, 800), [("top", None), ("charger", "#pf-charger")], out_dir))
-            reports.append(audit_page(page, "brief", "light", (1440, 900), [("top", None), ("charger", "#pf-charger"), ("before_isu", "#pf-before")], out_dir))
-            reports.append(audit_page(page, "brief", "dark", (390, 844), [("top", None), ("charger", "#pf-charger"), ("more_builds", "#pf-more"), ("before_isu", "#pf-before")], out_dir))
-
             page_idx = ctx.new_page()
             page_idx.goto(f"http://127.0.0.1:{port}/index.html")
             reports.append(
@@ -203,8 +177,8 @@ def main() -> None:
                     out_dir,
                 )
             )
-            reports.append(audit_page(page_idx, "index", "light", (1440, 900), [("wall_row1", "#lv-battery"), ("about", "#about")], out_dir))
-            reports.append(audit_page(page_idx, "index", "dark", (390, 844), [("top", None), ("wall_row1", "#lv-battery"), ("before_isu", "#background")], out_dir))
+            reports.append(audit_page(page_idx, "index", "light", (1440, 900), [("top", None), ("wall_row1", "#lv-battery"), ("wall_row2", "#charger"), ("about", "#about")], out_dir))
+            reports.append(audit_page(page_idx, "index", "dark", (390, 844), [("top", None), ("wall_row1", "#lv-battery"), ("wall_row2", "#charger"), ("before_isu", "#background")], out_dir))
 
             page_lv = ctx.new_page()
             page_lv.goto(f"http://127.0.0.1:{port}/projects/lv-battery.html")
@@ -214,10 +188,15 @@ def main() -> None:
                     "lv",
                     "dark",
                     (1440, 900),
-                    [("problem", "#problem"), ("thermal", "#designs .figure-grid")],
+                    [("top", None), ("tldr", "#summary"), ("thermal", "#designs .figure-grid")],
                     out_dir,
                 )
             )
+            reports.append(audit_page(page_lv, "lv", "light", (1440, 900), [("tldr", "#summary")], out_dir))
+
+            page_chg = ctx.new_page()
+            page_chg.goto(f"http://127.0.0.1:{port}/projects/battery-charger.html")
+            reports.append(audit_page(page_chg, "charger", "dark", (1440, 900), [("tldr", "#summary")], out_dir))
 
             page_cone = ctx.new_page()
             page_cone.goto(f"http://127.0.0.1:{port}/projects/cone-calorimeter.html")
@@ -227,12 +206,12 @@ def main() -> None:
                     "cone",
                     "dark",
                     (1440, 900),
-                    [("top", None), ("daq_grid", "#daq .figure-grid"), ("arch", "#architecture"), ("subvis", "#subvis"), ("checks", "#checks")],
+                    [("top", None), ("tldr", "#summary"), ("arch", "#architecture")],
                     out_dir,
                 )
             )
-            reports.append(audit_page(page_cone, "cone", "light", (1440, 900), [("top", None), ("arch", "#architecture")], out_dir))
-            reports.append(audit_page(page_cone, "cone", "dark", (390, 844), [("top", None), ("arch", "#architecture")], out_dir))
+            reports.append(audit_page(page_cone, "cone", "light", (1440, 900), [("top", None), ("tldr", "#summary")], out_dir))
+            reports.append(audit_page(page_cone, "cone", "dark", (390, 844), [("top", None), ("tldr", "#summary")], out_dir))
             browser.close()
     finally:
         httpd.shutdown()

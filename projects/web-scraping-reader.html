@@ -31,8 +31,8 @@
       rel="stylesheet"
     />
     <link href="../assets/css/site.css?v=25c83073" rel="stylesheet" />
-    <link href="../assets/css/project.css?v=f52dae87" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=442a3c96"></script>
+    <link href="../assets/css/project.css?v=f595f8ee" rel="stylesheet" />
+    <script defer="" src="../assets/js/site.js?v=c18750ee"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=ab38cd39" />
   </head>
   <body>
@@ -42,8 +42,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../brief.html">Brief Portfolio</a>
-            <a href="../index.html">Main Portfolio</a>
+            <a href="../index.html">Portfolio</a>
             <a href="../index.html#about">About</a>
             <a
               class="button"
@@ -188,6 +187,7 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
+              <li><a href="#summary">Summary</a></li>
               <li><a href="#purpose">A reader for my own use</a></li>
               <li><a href="#collect">Extracting chapter text</a></li>
               <li><a href="#chapters">Turning text into chapters</a></li>
@@ -196,6 +196,19 @@
           </nav>
         </aside>
         <article class="prose" id="project-notes" aria-label="Detailed project notes">
+          <section class="tldr" id="summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Summary</h2>
+            <p>
+              To read web novels offline on my phone without an app or server, I wrote Python
+              scrapers with Playwright, Requests and BeautifulSoup to pull chapter text, split it
+              cleanly on heading delimiters and package ~2,660 chapters (~2.8 million words) into a
+              single ~15&nbsp;MB self-contained HTML reader with a searchable sidebar, saved
+              progress and typography controls. A sample-text demo runs live on this site without
+              hosting third-party book content.
+            </p>
+            <p class="tldr__cue">Scroll down for the offline reader interface, interactive demo and Python code ↓</p>
+          </section>
+
           <section id="purpose">
             <h2>An offline reader for my phone</h2>
             <p>

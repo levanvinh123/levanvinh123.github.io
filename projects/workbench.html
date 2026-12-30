@@ -31,8 +31,8 @@
       rel="stylesheet"
     />
     <link href="../assets/css/site.css?v=25c83073" rel="stylesheet" />
-    <link href="../assets/css/project.css?v=f52dae87" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=442a3c96"></script>
+    <link href="../assets/css/project.css?v=f595f8ee" rel="stylesheet" />
+    <script defer="" src="../assets/js/site.js?v=c18750ee"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=ab38cd39" />
   </head>
   <body>
@@ -42,8 +42,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../brief.html">Brief Portfolio</a>
-            <a href="../index.html">Main Portfolio</a>
+            <a href="../index.html">Portfolio</a>
             <a href="../index.html#about">About</a>
             <a
               class="button"
@@ -189,6 +188,7 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
+              <li><a href="#summary">Summary</a></li>
               <li><a href="#output">Demonstrated edit output &amp; graphics</a></li>
               <li><a href="#why">Pipeline from source clips to Kdenlive</a></li>
               <li><a href="#vision">Local vision indexing and retrieval</a></li>
@@ -198,6 +198,19 @@
           </nav>
         </aside>
         <article class="prose" id="project-notes" aria-label="Detailed project notes">
+          <section class="tldr" id="summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Summary</h2>
+            <p>
+              Sorting dozens of raw build clips by hand was eating into project time, so I built a
+              local TypeScript and Python editing workspace that indexes footage on my laptop with
+              Qwen3-VL-2B-Instruct and OpenCLIP, matches scenes to my voiceover and writes an
+              editable Kdenlive XML timeline that I finish manually. I used it to organize 83 raw
+              clips (395 scenes) and 149 music tracks while putting together my quadcopter build
+              video.
+            </p>
+            <p class="tldr__cue">Scroll down for the edited highlight excerpt, signal graphic and pipeline details ↓</p>
+          </section>
+
           <section id="output">
             <h2>Demonstrated edit output and generated graphics</h2>
             <p>

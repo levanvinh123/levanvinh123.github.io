@@ -1009,7 +1009,7 @@ function initMenuHint() {
   }
   const hint = document.createElement("p");
   hint.className = "menu-hint";
-  hint.textContent = "Tap Menu for Brief Portfolio, About and Resume";
+  hint.textContent = "Tap Menu for Portfolio, About and Resume";
   tools.append(hint);
   const close = () => hint.remove();
   setTimeout(close, 7000);

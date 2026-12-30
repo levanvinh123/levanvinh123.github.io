@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="assets/css/home.css?v=751d20a8" />
     <link rel="stylesheet" href="assets/css/brief.css?v=d1e3889a" />
     <link rel="stylesheet" href="assets/css/project-notes.css?v=ab38cd39" />
-    <script src="assets/js/site.js?v=442a3c96" defer></script>
+    <script src="assets/js/site.js?v=c18750ee" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -48,8 +48,7 @@
         <a class="wordmark" href="index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="brief.html">Brief Portfolio</a>
-            <a href="index.html" aria-current="page">Main Portfolio</a>
+            <a href="index.html" aria-current="page">Portfolio</a>
             <a href="#about">About</a>
             <a
               class="button"
@@ -207,22 +206,10 @@
             loading="lazy"
           />
           <img
-            src="assets/img/mechanic-repair-1600.webp"
+            src="assets/img/hero-mechanic-collage-1600.webp"
             srcset="
-              assets/img/mechanic-repair-800.webp   800w,
-              assets/img/mechanic-repair-1600.webp 1600w
-            "
-            sizes="100vw"
-            width="1600"
-            height="1200"
-            alt=""
-            loading="lazy"
-          />
-          <img
-            src="assets/img/snapfit-eight-tests-1600.webp"
-            srcset="
-              assets/img/snapfit-eight-tests-800.webp   800w,
-              assets/img/snapfit-eight-tests-1600.webp 1600w
+              assets/img/hero-mechanic-collage-800.webp   800w,
+              assets/img/hero-mechanic-collage-1600.webp 1600w
             "
             sizes="100vw"
             width="1600"
@@ -291,30 +278,30 @@
                     alt="Eight printed PLA cantilever snap-fit test variants labeled Tests 1 through 8."
                   />
                 </figure>
-                <figure class="build-slide build-slide--light" data-cap="Revised 1 oz two-sided fuse PCB ($36 down to $2)" hidden>
+                <figure class="build-slide build-slide--light" data-cap="Altium fuse PCB: 3D, top copper, schematic and thermal map" hidden>
                   <img
-                    src="assets/img/lv-fuse-v2-3d-800.webp"
-                    srcset="assets/img/lv-fuse-v2-3d-800.webp 800w, assets/img/lv-fuse-v2-3d-1600.webp 1600w"
-                    sizes="(max-width: 680px) 100vw, 48vw"
-                    width="475"
-                    height="948"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Revised two-sided 1 oz Altium fuse board with nine 15 A fuses and 97 vias."
-                  />
-                </figure>
-                <figure class="build-slide build-slide--light" data-cap="Ansys Icepak 15 A thermal model inside the sealed case" hidden>
-                  <img
-                    src="assets/img/lv-ansys-cells-board-800.webp"
-                    srcset="assets/img/lv-ansys-cells-board-800.webp 800w, assets/img/lv-ansys-cells-board-1600.webp 1600w"
+                    src="assets/img/lv-fuse-composite-800.webp"
+                    srcset="assets/img/lv-fuse-composite-800.webp 800w, assets/img/lv-fuse-composite-1600.webp 1600w"
                     sizes="(max-width: 680px) 100vw, 48vw"
                     width="800"
                     height="500"
                     loading="lazy"
                     decoding="async"
                     data-zoom
-                    alt="Ansys Icepak simulated thermal contour of the nine cells and fuse board inside the sealed hanging pack after 25 minutes at 15 A."
+                    alt="Composite view of the revised 1 oz Altium fuse board: 3D layout, top copper pour, nine-fuse schematic and calculated thermal map."
+                  />
+                </figure>
+                <figure class="build-slide build-slide--light" data-cap="Ansys Icepak CFD: cells, slice, 20 A compare and warm-up" hidden>
+                  <img
+                    src="assets/img/lv-cfd-composite-800.webp"
+                    srcset="assets/img/lv-cfd-composite-800.webp 800w, assets/img/lv-cfd-composite-1600.webp 1600w"
+                    sizes="(max-width: 680px) 100vw, 48vw"
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="Four-panel Ansys Icepak CFD summary showing cells and fuse board temperatures, enclosure cross-section, 20 A revision comparison and warm-up curves."
                   />
                 </figure>
               </div>
@@ -452,61 +439,35 @@
             <!-- 3. 2–5S SMART LI-ION CHARGER (REV 4) -->
             <article class="sq-project wall-card" id="charger" data-build-card>
               <div class="wall-card__media">
-                <figure class="build-slide build-slide--light" data-cap="Rev 4 100×100 mm 4-layer 3D PCB">
+                <figure class="build-slide" data-cap="Rev 4 PCB: 3D top, angled view, Layer 1 and Layer 4 copper">
                   <img
-                    src="assets/img/charger-3d-800.webp"
-                    srcset="assets/img/charger-3d-800.webp 800w, assets/img/charger-3d-1600.webp 1600w"
+                    src="assets/img/charger-pcb-composite-800.webp"
+                    srcset="assets/img/charger-pcb-composite-800.webp 800w, assets/img/charger-pcb-composite-1600.webp 1600w"
                     sizes="(max-width: 680px) 100vw, 32vw"
                     width="800"
-                    height="764"
+                    height="500"
                     loading="lazy"
                     decoding="async"
                     data-zoom
-                    alt="Top-down 3D render of the Rev 4 100×100 mm 4-layer smart Li-ion charger PCB in Altium Designer."
+                    alt="Four-panel composite of the Rev 4 100x100 mm 4-layer smart Li-ion charger PCB: top 3D render, angled 3D view, Layer 1 top copper and Layer 4 bottom copper."
                   />
                 </figure>
-                <figure class="build-slide build-slide--light" data-cap="Top-level system block schematic" hidden>
+                <figure class="build-slide build-slide--light" data-cap="Rev 4 schematics: overview, USB-C PD, power stage and backup" hidden>
                   <img
-                    src="assets/img/charger-sch-overview-800.webp"
-                    srcset="assets/img/charger-sch-overview-800.webp 800w, assets/img/charger-sch-overview-1600.webp 1600w"
+                    src="assets/img/charger-sch-composite-800.webp"
+                    srcset="assets/img/charger-sch-composite-800.webp 800w, assets/img/charger-sch-composite-1600.webp 1600w"
                     sizes="(max-width: 680px) 100vw, 32vw"
                     width="800"
-                    height="567"
+                    height="500"
                     loading="lazy"
                     decoding="async"
                     data-zoom
-                    alt="Rev 4 top-level schematic overview showing how USB-C PD, buck-boost, cutoff, sensing, analog backup and ESP32-S3 connect."
-                  />
-                </figure>
-                <figure class="build-slide build-slide--contain" data-cap="Layer 1 power pours and Kelvin sense routing" hidden>
-                  <img
-                    src="assets/img/charger-top-800.webp"
-                    srcset="assets/img/charger-top-800.webp 800w, assets/img/charger-top-1600.webp 1600w"
-                    sizes="(max-width: 680px) 100vw, 32vw"
-                    width="800"
-                    height="799"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Layer 1 top copper of the 100×100 mm Rev 4 smart charger PCB with power copper pours, Kelvin sense routing and five balancing stages."
-                  />
-                </figure>
-                <figure class="build-slide build-slide--light" data-cap="USB-C 100 W PD and soft-start schematic" hidden>
-                  <img
-                    src="assets/img/charger-sch-usb-800.webp"
-                    srcset="assets/img/charger-sch-usb-800.webp 800w, assets/img/charger-sch-usb-1600.webp 1600w"
-                    sizes="(max-width: 680px) 100vw, 32vw"
-                    width="800"
-                    height="567"
-                    loading="lazy"
-                    decoding="async"
-                    data-zoom
-                    alt="Schematic sheet 1 showing USB4105 connector, 8 A fuse, CH224A 20 V PD negotiator, AOD4185 soft-start gate switch, and 5 V / 3.3 V supplies."
+                    alt="Four-panel schematic composite for the Rev 4 smart charger showing top-level block diagram, USB-C 100 W PD input, buck-boost power stage and analog safety backup."
                   />
                 </figure>
               </div>
               <div class="wall-card__body">
-                <p class="wall-card__cap">Rev 4 100×100 mm 4-layer 3D PCB</p>
+                <p class="wall-card__cap">Rev 4 PCB: 3D top, angled view, Layer 1 and Layer 4 copper</p>
                 <header class="wall-card__head">
                   <p class="sq-project__sub">Personal Project</p>
                   <h2 class="sq-project__title">

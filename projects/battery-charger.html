@@ -29,8 +29,8 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=25c83073" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=f52dae87" />
-    <script src="../assets/js/site.js?v=442a3c96" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=f595f8ee" />
+    <script src="../assets/js/site.js?v=c18750ee" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -40,8 +40,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../brief.html">Brief Portfolio</a>
-            <a href="../index.html">Main Portfolio</a>
+            <a href="../index.html">Portfolio</a>
             <a href="../index.html#about">About</a>
             <a
               class="button"
@@ -190,6 +189,7 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
+              <li><a href="#summary">Summary</a></li>
               <li><a href="#why">Rev 1 to Rev 4</a></li>
               <li><a href="#counting">Plug-and-charge cell counting</a></li>
               <li><a href="#backup">Analog hardware backup</a></li>
@@ -201,6 +201,26 @@
         </aside>
 
         <article class="prose" id="project-notes" aria-label="Detailed project notes">
+          <section class="tldr" id="summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Summary</h2>
+            <p>
+              After working on our FSAE battery pack, I designed a 100&nbsp;W, 7&nbsp;A smart
+              charger for 2S to 5S lithium-ion packs from scratch. Powering it through a 20&nbsp;V
+              USB-C PD adapter keeps mains voltage off the board while letting one port handle both
+              charging and ESP32-S3 flashing. Across four revisions, I replaced hot cutoff switches
+              with low-loss back-to-back N-channel FETs (cutting calculated switch heat from
+              2.2&nbsp;W to 0.4&nbsp;W), removed manual cell-count jumpers by reading every balance
+              tap through 0.1% dividers into 16-bit ADCs, and added an independent analog cutoff at
+              ~4.3&nbsp;V per cell or ~89&nbsp;°C if firmware ever freezes.
+            </p>
+            <p>
+              The four-layer 100×100&nbsp;mm Altium layout isolates high-current buck-boost loops
+              over a solid Layer 2 ground plane with Kelvin current sensing. Schematics and board
+              layout are complete for Rev 4, with peer review, fabrication and bench bring-up next.
+            </p>
+            <p class="tldr__cue">Scroll down for full schematics, protection architecture and PCB layers ↓</p>
+          </section>
+
           <section id="why">
             <h2>How the design reached Rev 4</h2>
             <p>

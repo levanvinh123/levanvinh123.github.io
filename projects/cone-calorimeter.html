@@ -30,8 +30,8 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=25c83073" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=f52dae87" />
-    <script src="../assets/js/site.js?v=442a3c96" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=f595f8ee" />
+    <script src="../assets/js/site.js?v=c18750ee" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -41,8 +41,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../brief.html">Brief Portfolio</a>
-            <a href="../index.html">Main Portfolio</a>
+            <a href="../index.html">Portfolio</a>
             <a href="../index.html#about">About</a>
             <a
               class="button"
@@ -195,6 +194,7 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
+              <li><a href="#summary">Summary</a></li>
               <li><a href="#daq">One-screen dashboard</a></li>
               <li><a href="#architecture">Lab original to five-step rebuild</a></li>
               <li><a href="#subvis">SubVIs, clock fix &amp; CSV saving</a></li>
@@ -208,6 +208,27 @@
         </aside>
 
         <article class="prose" id="project-notes" aria-label="Detailed project notes">
+          <section class="tldr" id="summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Summary</h2>
+            <p>
+              In ISU's Lab for Advanced Protective Technology, I support cone calorimetry burns on
+              protective fabrics and lithium-ion cells by calibrating gas and impactor racks,
+              modeling aluminum extrusion duct mounts in SolidWorks and wiring Type K thermocouples
+              into the NI 9213 shelf. The lab's original LabVIEW VI only read five thermocouples
+              while gas and smoke analyzers lived in separate vendor windows, and my first
+              nine-sensor draft sprawled across screens with tangled per-widget wires.
+            </p>
+            <p>
+              I rebuilt it into one screen where <code>Start test</code> starts logging and
+              recording together and faulty channels can pause without stopping the run. Bundling
+              commands, settings and session state into three clusters organized the loop into five
+              clean steps across 75 modular VIs, fixing an elapsed-timer wrap bug and saving
+              unified CSV rows with JSON metadata. It is verified on built-in demo signals, with
+              live NI 9213 runs and gas analyzer drivers next.
+            </p>
+            <p class="tldr__cue">Scroll down for the LabVIEW rebuild, subVIs, duct CAD and lab calibration work ↓</p>
+          </section>
+
           <section id="daq">
             <h2>Bringing nine sensors onto one screen</h2>
             <p>

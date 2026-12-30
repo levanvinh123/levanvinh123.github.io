@@ -31,8 +31,8 @@
       rel="stylesheet"
     />
     <link href="../assets/css/site.css?v=25c83073" rel="stylesheet" />
-    <link href="../assets/css/project.css?v=f52dae87" rel="stylesheet" />
-    <script defer="" src="../assets/js/site.js?v=442a3c96"></script>
+    <link href="../assets/css/project.css?v=f595f8ee" rel="stylesheet" />
+    <script defer="" src="../assets/js/site.js?v=c18750ee"></script>
     <link rel="stylesheet" href="../assets/css/project-notes.css?v=ab38cd39" />
   </head>
   <body>
@@ -42,8 +42,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../brief.html">Brief Portfolio</a>
-            <a href="../index.html">Main Portfolio</a>
+            <a href="../index.html">Portfolio</a>
             <a href="../index.html#about">About</a>
             <a
               class="button"
@@ -196,6 +195,7 @@
           <nav aria-label="On this page" class="toc">
             <p class="label">On this page</p>
             <ol>
+              <li><a href="#summary">Summary</a></li>
               <li><a href="#flight">Flight result and tuning</a></li>
               <li><a href="#parts">Parts and frame constraints</a></li>
               <li><a href="#motor-test">Independent motor checks</a></li>
@@ -207,6 +207,25 @@
           </nav>
         </aside>
         <article class="prose" id="project-notes" aria-label="Detailed project notes">
+          <section class="tldr" id="summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Summary</h2>
+            <p>
+              I started with salvaged brushless motors, Afro SLIM 20&nbsp;A ESCs and incomplete
+              fiberglass plates rather than a matched kit, checking motor throttle curves with an
+              Arduino sketch and testing the IMU and RC link separately before assembling V1.
+              Because 10-inch propellers overlapped on the stock span, I extended the arms with
+              carbon fiber, lengthened the motor leads, switched to 9-inch props and added an
+              HC-05 Bluetooth bridge so I could tune PID gains outdoors without plugging in USB.
+            </p>
+            <p>
+              V1 reached steady manual hover up to about 25&nbsp;m, but self-leveling stayed
+              unreliable because the two-screw arm joints flexed and fed vibration into the gyro.
+              Rather than chasing software gains, I designed and printed a rigid one-piece PLA V2
+              frame with cleaner bay routing, ready for assembly and flight testing next.
+            </p>
+            <p class="tldr__cue">Scroll down for flight clips, bench checks and V2 CAD details ↓</p>
+          </section>
+
           <section id="flight">
             <h2>Flight result and wireless PID tuning</h2>
             <p>

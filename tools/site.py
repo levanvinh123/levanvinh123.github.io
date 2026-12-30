@@ -11,7 +11,7 @@
 
 Two sources of truth:
 - projects.json holds each project's title, short name, tools and order. Sync writes them into the
-  homepage, brief.html, the side indexes, the project page titles, the previous/next links and the
+  homepage, the side index, the project page titles, the previous/next links and the
   skill pop-ups. It never touches paragraphs, captions or a project page's own facts list.
 - index.html holds the header, footer and lightbox.
 
@@ -218,7 +218,6 @@ def stamp() -> None:
     root = INDEX.parent
     pages = [
         INDEX,
-        root / "brief.html",
         root / "tools" / "project_template.html",
         *sorted(PROJECTS.glob("*.html")),
     ]
@@ -257,15 +256,7 @@ def sync() -> None:
         links = pager(projects[i - 1], projects[(i + 1) % len(projects)])
         save_if_changed(path, PAGER.sub(lambda _m: links, page, count=1))
 
-    if BRIEF.exists():
-        root_shared = {name: for_root_subpage(rx.search(index).group(0)) for name, rx in BLOCKS.items()}
-        root_shared["header"] = root_shared["header"].replace(
-            '<a href="brief.html">', '<a href="brief.html" aria-current="page">'
-        )
-        page = name_overview(read(BRIEF), names, "brief_section")
-        for name, rx in BLOCKS.items():
-            page = rx.sub(lambda _m, n=name: root_shared[n], page, count=1)
-        save_if_changed(BRIEF, page)
+    # brief.html is a redirect stub to index.html and is left untouched by sync.
 
     listed = [p["page"] for p in projects]
     on_home = project_order(index)

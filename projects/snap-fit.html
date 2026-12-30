@@ -30,8 +30,8 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=25c83073" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=f52dae87" />
-    <script src="../assets/js/site.js?v=442a3c96" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=f595f8ee" />
+    <script src="../assets/js/site.js?v=c18750ee" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -41,8 +41,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../brief.html">Brief Portfolio</a>
-            <a href="../index.html">Main Portfolio</a>
+            <a href="../index.html">Portfolio</a>
             <a href="../index.html#about">About</a>
             <a
               class="button"
@@ -194,6 +193,7 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">On this page</p>
             <ol>
+              <li><a href="#summary">Summary</a></li>
               <li><a href="#question">Why eight versions</a></li>
               <li><a href="#principles">The beam relationship</a></li>
               <li><a href="#early-tests">Tests 1–4</a></li>
@@ -208,6 +208,21 @@
           </nav>
         </aside>
         <article class="prose snap-study" id="project-notes" aria-label="Detailed project notes">
+          <section class="tldr" id="summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Summary</h2>
+            <p>
+              Before committing to a quick-release latch for the Formula SAE LV battery mount, I
+              printed and hand-tested eight PLA cantilever snap-fit variants in three weekdays,
+              pairing each iteration with simple cantilever beam scaling. Early prototypes locked up
+              from zero clearance and cracked the thin root plate, so I thickened the root support,
+              tuned pull-to-release hook angles and compared uniform vs. tapered arms, landing on a
+              tapered arm (4.5&nbsp;mm root to 2.5&nbsp;mm tip) that puts material where bending
+              stress peaks. Engagement and break modes are documented, with measured pull-force
+              testing planned next.
+            </p>
+            <p class="tldr__cue">Scroll down for the beam scaling math and all eight test clips ↓</p>
+          </section>
+
           <section id="question">
             <h2>Why I made eight versions</h2>
             <p>

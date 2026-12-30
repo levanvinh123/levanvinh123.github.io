@@ -270,6 +270,47 @@
 .prose {
   max-width: 68ch;
 }
+.tldr {
+  padding: clamp(20px, 2.8vw, 28px);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  scroll-margin-top: 84px;
+}
+.tldr h2 {
+  font-size: clamp(1.18rem, 1.05rem + 0.55vw, 1.42rem);
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.tldr p {
+  color: var(--ink-2);
+  font-size: 0.98rem;
+  line-height: 1.62;
+}
+.tldr p + p {
+  margin-top: 12px;
+}
+.tldr__cue {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+:root[data-theme="dark"] .tldr {
+  background: rgb(255 255 255 / 0.025);
+  border-color: rgb(248 250 252 / 0.11);
+  border-left-color: var(--accent);
+}
+:root[data-theme="dark"] .tldr p {
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .tldr__cue {
+  color: #94a3b8;
+  border-top-color: rgb(248 250 252 / 0.08);
+}
 .prose section + section {
   margin-top: clamp(52px, 7vw, 80px);
   padding-top: 0;

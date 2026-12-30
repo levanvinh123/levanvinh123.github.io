@@ -30,9 +30,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=25c83073" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=f52dae87" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=f595f8ee" />
     <link rel="stylesheet" href="../assets/css/lv-battery.css?v=d856b704" />
-    <script src="../assets/js/site.js?v=442a3c96" defer></script>
+    <script src="../assets/js/site.js?v=c18750ee" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -42,8 +42,7 @@
         <a class="wordmark" href="../index.html">Vinh Le</a>
         <div class="header-tools">
           <nav class="nav" id="nav" aria-label="Main">
-            <a href="../brief.html">Brief Portfolio</a>
-            <a href="../index.html">Main Portfolio</a>
+            <a href="../index.html">Portfolio</a>
             <a href="../index.html#about">About</a>
             <a
               class="button"
@@ -204,6 +203,7 @@
           <nav class="toc" aria-label="On this page">
             <p class="label">Design development</p>
             <ol>
+              <li><a href="#summary">Summary</a></li>
               <li><a href="#problem">Initial requirements</a></li>
               <li><a href="#stages">How the pack changed</a></li>
               <li><a href="#designs">Connections and first prototype</a></li>
@@ -215,6 +215,29 @@
         </aside>
 
         <article class="prose lv-design-story" id="project-notes" aria-label="Detailed project notes">
+          <section class="tldr" id="summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Summary</h2>
+            <p>
+              Our Formula SAE car used to run its low-voltage electronics off a 22&nbsp;Wh tool
+              battery, leaving almost no backup if the DC-DC converter dropped out. I sized the
+              replacement as a 3S3P pack (~162&nbsp;Wh) because 3S2P fell short of our 50&nbsp;Wh
+              reserve target, and wrapped it in a gasketed enclosure designed for the competition
+              rain test. For fast serviceability, the case slides onto a frame mount and locks with
+              a printed cantilever snap-fit shaped from eight printed test variants (tapered from
+              4.5&nbsp;mm at the root to 2.5&nbsp;mm at the tip).
+            </p>
+            <p>
+              On the electrical side, each cell gets its own 15&nbsp;A fuse. My first single-sided
+              2&nbsp;oz PCB quoted at $36 for five boards, so I switched to standard 1&nbsp;oz
+              copper flooded on both sides and stitched with 97 vias. That cut five-board cost from
+              $36 to $2 while lowering modeled 20&nbsp;A heat rise by about 20% in Ansys Icepak
+              (~54 down to ~47&nbsp;°C), with the sealed 15&nbsp;A case staying around ~47&nbsp;°C
+              on the board and ~36&nbsp;°C on the cells. The enclosure and mount are printed, with
+              full pack assembly and load testing next.
+            </p>
+            <p class="tldr__cue">Scroll down for full CAD revisions, PCB layout and thermal analysis ↓</p>
+          </section>
+
           <section id="problem">
             <h2>Replacing the 22 Wh Milwaukee pack</h2>
             <p>
