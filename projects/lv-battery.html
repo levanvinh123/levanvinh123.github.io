@@ -30,9 +30,9 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=25c83073" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=f595f8ee" />
+    <link rel="stylesheet" href="../assets/css/project.css?v=2d40b783" />
     <link rel="stylesheet" href="../assets/css/lv-battery.css?v=d856b704" />
-    <script src="../assets/js/site.js?v=c18750ee" defer></script>
+    <script src="../assets/js/site.js?v=b62285b9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -210,6 +210,7 @@
               <li><a href="#enclosure">Enclosure refinement</a></li>
               <li><a href="#connector-mounts">Connectors and cell retention</a></li>
               <li><a href="#prototypes">LV box and removable mount</a></li>
+              <li><a href="#snap-fit-study">Snap-fit study (expandable)</a></li>
             </ol>
           </nav>
         </aside>
@@ -235,7 +236,6 @@
               on the board and ~36&nbsp;°C on the cells. The enclosure and mount are printed, with
               full pack assembly and load testing next.
             </p>
-            <p class="tldr__cue">Scroll down for full CAD revisions, PCB layout and thermal analysis ↓</p>
           </section>
 
           <section id="problem">
@@ -1111,8 +1111,8 @@
               </figure>
             </div>
             <p>
-              I worked through the removable hook geometry in the
-              <a href="snap-fit.html">cantilever snap-fit study</a>, looking at how the mount holds
+              I worked through the removable hook geometry in the expandable
+              <a href="#snap-fit-study">cantilever snap-fit study</a> below, looking at how the mount holds
               and releases the pack. The enclosure and mounting prototypes are printed. Pack
               assembly, electrical validation and the final handling checks are still pending.
             </p>
@@ -1152,6 +1152,735 @@
                 </figcaption>
               </figure>
             </div>
+            <details class="snap-accordion" id="snap-fit-study">
+              <summary>
+                <span>Cantilever Snap-Fit Joint Study (8 printed tests &amp; beam scaling)</span>
+                <span class="snap-accordion__toggle">
+                  <span class="snap-accordion__open-label">Expand study +</span>
+                  <span class="snap-accordion__close-label">Hide study −</span>
+                </span>
+              </summary>
+              <div class="snap-accordion__body snap-study">
+    <section id="snap-question">
+                <h3>Why I made eight versions</h3>
+                <p>
+                  I wanted to learn quickly before choosing a snap-fit for the LV battery mount, so I
+                  printed and tested eight versions over three weekdays between classes. The schedule
+                  was tight, and I made some mistakes in the fit and the support geometry.
+                </p>
+                <p>
+                  I intentionally made the hook heads large so the cantilever arms would have to bend
+                  farther to get past the mating plate. That made the movement easier to see while I
+                  worked out a shape that would hold the plates together and still release with a firm
+                  pull. The arm joins the supporting plate at its root, and the hook head catches behind
+                  the mating edge through its undercut. The middle locating feature keeps the two plates
+                  aligned.
+                </p>
+                <h4>All eight iterations at a glance</h4>
+                <p>
+                  Tests 4 to 7 keep the same overall shape, so the main differences come from the arm
+                  thickness and taper. Test 5 is the exception, because it also had a clearance mistake.
+                </p>
+                <div class="table-scroll" role="region" aria-label="Summary of eight snap-fit tests" tabindex="0">
+                  <table class="engineering-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Test</th>
+                        <th scope="col">What changed</th>
+                        <th scope="col">Observed</th>
+                        <th scope="col">Next decision</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-01">Test 1</a></th>
+                        <td>Initial pair with zero clearance</td>
+                        <td>Locked tight and broke on separation</td>
+                        <td>Add mating clearance before testing hooks</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-02">Test 2</a></th>
+                        <td>2.5 mm arms, 6 mm width, thin root plate</td>
+                        <td>Supporting plate cracked around roots</td>
+                        <td>Thicken root support and revise hook shape</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-03">Test 3</a></th>
+                        <td>2.5 mm arms, pull-to-release hook faces</td>
+                        <td>Held plates and released on firm pull</td>
+                        <td>Smooth transitions and tune hook angle</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-04">Test 4</a></th>
+                        <td>2.5 mm arms, smoothed transitions and angle</td>
+                        <td>Consistent engagement and release</td>
+                        <td>Use profile as baseline to vary arm thickness</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-05">Test 5</a></th>
+                        <td>3.5 mm arms (locating-feature clearance error)</td>
+                        <td>Center interference masked arm bending force</td>
+                        <td>Fix center clearance before comparing thickness</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-06">Test 6</a></th>
+                        <td>2.5 mm arms with corrected clearance</td>
+                        <td>Clean engagement, visible arm flex</td>
+                        <td>Test tapered arm to strengthen root</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-07">Test 7</a></th>
+                        <td>Tapered 4.5 mm root to 2.5 mm tip</td>
+                        <td>Spreads bending along arm without stiff tip</td>
+                        <td>Compare against constant 4.5 mm reference</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-08">Test 8</a></th>
+                        <td>Constant 4.5 mm arms</td>
+                        <td>Much stiffer feel and louder snap-back</td>
+                        <td>Measure release/break loads with a force scale</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h4>Dimensions of each version</h4>
+                <div class="table-scroll" role="region" aria-label="Dimensions of the eight snap-fit tests in millimeters" tabindex="0">
+                  <table class="engineering-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Test</th>
+                        <th scope="col">Arm thickness (mm)</th>
+                        <th scope="col">Width (mm)</th>
+                        <th scope="col">Overall size (mm)</th>
+                        <th scope="col">Straight arm (mm)</th>
+                        <th scope="col">Hook overhang (mm)</th>
+                        <th scope="col">Center opening (mm)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-01">Test 1</a></th>
+                        <td>Not recorded</td>
+                        <td>Not recorded</td>
+                        <td>60 × 50</td>
+                        <td>Not recorded</td>
+                        <td>Not recorded</td>
+                        <td>Not recorded</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-02">Test 2</a></th>
+                        <td>2.5</td>
+                        <td>6</td>
+                        <td>60 × 50</td>
+                        <td>35</td>
+                        <td>10</td>
+                        <td>Not recorded</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-03">Test 3</a></th>
+                        <td>2.5</td>
+                        <td>5</td>
+                        <td>60 × 55</td>
+                        <td>35</td>
+                        <td>10</td>
+                        <td>Not recorded</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-04">Test 4</a></th>
+                        <td>2.5</td>
+                        <td>5</td>
+                        <td>60 × 55</td>
+                        <td>35</td>
+                        <td>11</td>
+                        <td>30 × 15</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-05">Test 5</a></th>
+                        <td>3.5</td>
+                        <td>5</td>
+                        <td>60 × 55</td>
+                        <td>35</td>
+                        <td>11</td>
+                        <td>30 × 15</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-06">Test 6</a></th>
+                        <td>2.5</td>
+                        <td>5</td>
+                        <td>60 × 55</td>
+                        <td>35</td>
+                        <td>11</td>
+                        <td>30 × 15</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-07">Test 7</a></th>
+                        <td>4.5 to 2.5</td>
+                        <td>5</td>
+                        <td>60 × 55</td>
+                        <td>35</td>
+                        <td>11</td>
+                        <td>30 × 15</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#snap-test-08">Test 8</a></th>
+                        <td>4.5</td>
+                        <td>5</td>
+                        <td>60 × 55</td>
+                        <td>Not recorded</td>
+                        <td>Not recorded</td>
+                        <td>Not recorded</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section id="snap-principles">
+                <h3>The cantilever beam relationship</h3>
+                <p>
+                  I used Euler-Bernoulli cantilever beam theory to understand why a small thickness
+                  change could make the same hook feel quite different. For a uniform arm with a rigid
+                  support, the small-deflection approximation is
+                </p>
+                <div class="formula-reference">
+                  <div class="snap-equations">
+                    <p>
+                      <span class="snap-expression"
+                        >ε ≈ <span class="snap-fraction"><span>3tδ</span><span>2L²</span></span></span
+                      ><span class="snap-expression"
+                        ><span>F<sub>bend</sub></span> ≈
+                        <span class="snap-fraction"><span>Ebt³δ</span><span>4L³</span></span></span
+                      >
+                    </p>
+                  </div>
+                  <ul class="formula-symbols" aria-label="Symbols and units">
+                    <li><strong>t</strong>: arm thickness in the bending direction (mm)</li>
+                    <li><strong>b</strong>: arm width, perpendicular to bending (mm)</li>
+                    <li>
+                      <strong>L</strong>: effective bending length from the root to the load point (mm)
+                    </li>
+                    <li><strong>δ</strong>: sideways deflection needed to clear the catch (mm)</li>
+                    <li><strong>E</strong>: elastic modulus (N/mm², equivalent to MPa)</li>
+                    <li>
+                      <strong>ε</strong>: nominal maximum root strain (dimensionless, multiply by 100
+                      for %)
+                    </li>
+                    <li>
+                      <strong>F<sub>bend</sub></strong
+                      >: transverse bending force on one arm (N)
+                    </li>
+                  </ul>
+                </div>
+                <p>
+                  At the same deflection, force grows with t³ while nominal root strain grows with t. I
+                  use those ratios below to compare Tests 5–8. The model assumes a uniform arm, small
+                  elastic deflections and a rigid support. The oversized hooks, root shape and printed
+                  layers still need checking against physical measurements.
+                </p>
+                <p class="reference-note">
+                  Reference: Paul R. Bonenberger,
+                  <a href="https://doi.org/10.3139/9783446412910"
+                    ><cite>The First Snap-Fit Handbook</cite></a
+                  >, 2nd ed., §6.9, pp. 202–203, Eq. 6.18 and Eqs. 6.22–6.24 (rigid support, Q = 1). The
+                  taper correction comes from §6.10, pp. 209–210, Eqs. 6.39–6.40.
+                </p>
+                <p class="snap-playback-note">
+                  The video nearest the center of the screen plays with sound, one at a time. Use the
+                  player controls to mute or unmute it. If your browser blocks automatic sound, unmute
+                  the first video to enable it for the following clips. Off-screen clips pause, and
+                  reduced-motion or data-saving preferences keep playback manual.
+                </p>
+              </section>
+              <section id="snap-early-tests">
+                <h3>Tests 1–4: getting the hook to work</h3>
+                <article class="snap-test" id="snap-test-01">
+                  <h4>Test 1: No clearance</h4>
+                  <p>
+                    I didn't leave any clearance between the parts, so the first pair locked together
+                    and broke when I tried to separate it. I had to fix the fit before I could learn
+                    much about the hook.
+                  </p>
+                  <div class="snap-media">
+                    <figure>
+                      <video
+                        muted
+                        loop
+                        aria-label="Test 1: manual fit and release demonstration"
+                        controls=""
+                        data-poster="../assets/video/snapfit-test-01-poster.webp"
+                        data-has-audio=""
+                        data-study-video=""
+                        height="720"
+                        playsinline=""
+                        preload="none"
+                        width="1280"
+                      >
+                        <source src="../assets/video/snapfit-test-01.mp4" type="video/mp4" />
+                      </video>
+                      <figcaption>Fit and release</figcaption>
+                    </figure>
+                  </div>
+                  <details class="snap-cad-details">
+                    <summary>CAD model</summary>
+                    <figure class="figure">
+                      <img
+                        alt="Mesh geometry reference for the Test 1 hook coupon."
+                        data-zoom=""
+                        decoding="async"
+                        height="1200"
+                        loading="lazy"
+                        sizes="(max-width:900px) 100vw, 60vw"
+                        src="../assets/img/snapfit-cad-01-800.webp"
+                        srcset="
+                          ../assets/img/snapfit-cad-01-800.webp   800w,
+                          ../assets/img/snapfit-cad-01-1600.webp 1600w
+                        "
+                        width="1600"
+                      />
+                      <figcaption>Mesh reference.</figcaption>
+                    </figure>
+                  </details>
+                </article>
+                <article class="snap-test" id="snap-test-02">
+                  <h4>Test 2: The support broke</h4>
+                  <p>
+                    The supporting plate around the hook roots was too small and brittle, and it snapped
+                    during testing. The tight fit also meant I was loading a weak support while trying
+                    to separate the parts.
+                  </p>
+                  <div class="snap-media">
+                    <figure>
+                      <video
+                        muted
+                        loop
+                        aria-label="Test 2: manual fit and release demonstration"
+                        controls=""
+                        data-poster="../assets/video/snapfit-test-02-poster.webp"
+                        data-has-audio=""
+                        data-study-video=""
+                        height="720"
+                        playsinline=""
+                        preload="none"
+                        width="1280"
+                      >
+                        <source src="../assets/video/snapfit-test-02.mp4" type="video/mp4" />
+                      </video>
+                      <figcaption>Fit and release</figcaption>
+                    </figure>
+                  </div>
+                  <details class="snap-cad-details">
+                    <summary>CAD model</summary>
+                    <figure class="figure">
+                      <img
+                        alt="SolidWorks geometry reference for the Test 2 hook coupon."
+                        data-zoom=""
+                        decoding="async"
+                        height="1200"
+                        loading="lazy"
+                        sizes="(max-width:900px) 100vw, 60vw"
+                        src="../assets/img/snapfit-cad-02-800.webp"
+                        srcset="
+                          ../assets/img/snapfit-cad-02-800.webp   800w,
+                          ../assets/img/snapfit-cad-02-1600.webp 1600w
+                        "
+                        width="1600"
+                      />
+                      <figcaption>CAD reference for this test.</figcaption>
+                    </figure>
+                  </details>
+                </article>
+                <article class="snap-test" id="snap-test-03">
+                  <h4>Test 3: A hook that releases with a pull</h4>
+                  <p>
+                    This was the first version that held the plates together and still released with a
+                    firm pull. I chose a pull-to-release shape because it is easy to print and doesn't
+                    need a separate release tab. The 2.5 mm arms and revised hook faces gave me a useful
+                    shape to build on.
+                  </p>
+                  <div class="snap-media">
+                    <figure>
+                      <video
+                        muted
+                        loop
+                        aria-label="Test 3: manual fit and release demonstration"
+                        controls=""
+                        data-poster="../assets/video/snapfit-test-03-poster.webp"
+                        data-has-audio=""
+                        data-study-video=""
+                        height="720"
+                        playsinline=""
+                        preload="none"
+                        width="1280"
+                      >
+                        <source src="../assets/video/snapfit-test-03.mp4" type="video/mp4" />
+                      </video>
+                      <figcaption>Fit and release</figcaption>
+                    </figure>
+                  </div>
+                  <details class="snap-cad-details">
+                    <summary>CAD model</summary>
+                    <figure class="figure">
+                      <img
+                        alt="SolidWorks geometry reference for the Test 3 hook coupon."
+                        data-zoom=""
+                        decoding="async"
+                        height="1200"
+                        loading="lazy"
+                        sizes="(max-width:900px) 100vw, 60vw"
+                        src="../assets/img/snapfit-cad-03-800.webp"
+                        srcset="
+                          ../assets/img/snapfit-cad-03-800.webp   800w,
+                          ../assets/img/snapfit-cad-03-1600.webp 1600w
+                        "
+                        width="1600"
+                      />
+                      <figcaption>CAD reference for this test.</figcaption>
+                    </figure>
+                  </details>
+                </article>
+                <article class="snap-test" id="snap-test-04">
+                  <h4>Test 4: Smoothing the shape</h4>
+                  <p>
+                    I smoothed the transitions and changed the hook angle, keeping the same
+                    pull-to-release idea. I wanted the hooks to engage and release consistently first,
+                    so that later tests would only compare the arms.
+                  </p>
+                  <div class="snap-media">
+                    <figure>
+                      <video
+                        muted
+                        loop
+                        aria-label="Test 4: manual fit and release demonstration"
+                        controls=""
+                        data-poster="../assets/video/snapfit-test-04-poster.webp"
+                        data-has-audio=""
+                        data-study-video=""
+                        height="720"
+                        playsinline=""
+                        preload="none"
+                        width="1280"
+                      >
+                        <source src="../assets/video/snapfit-test-04.mp4" type="video/mp4" />
+                      </video>
+                      <figcaption>Fit and release</figcaption>
+                    </figure>
+                  </div>
+                  <details class="snap-cad-details">
+                    <summary>CAD model</summary>
+                    <figure class="figure">
+                      <img
+                        alt="SolidWorks geometry reference for the Test 4 hook coupon."
+                        data-zoom=""
+                        decoding="async"
+                        height="1200"
+                        loading="lazy"
+                        sizes="(max-width:900px) 100vw, 60vw"
+                        src="../assets/img/snapfit-cad-04-800.webp"
+                        srcset="
+                          ../assets/img/snapfit-cad-04-800.webp   800w,
+                          ../assets/img/snapfit-cad-04-1600.webp 1600w
+                        "
+                        width="1600"
+                      />
+                      <figcaption>CAD reference for this test.</figcaption>
+                    </figure>
+                  </details>
+                </article>
+              </section>
+              <section id="snap-thickness-tests">
+                <h3>Tests 5–8: thickness and taper</h3>
+                <article class="snap-test" id="snap-test-05">
+                  <h4>Test 5: 3.5 mm arms, with a fit mistake</h4>
+                  <p>
+                    I moved to 3.5 mm arms, but I made another clearance mistake around the middle
+                    locating feature. That interference added to the effort needed to separate the
+                    plates, alongside the force needed to bend the hooks.
+                  </p>
+                  <div class="snap-media snap-media--pair">
+                    <figure>
+                      <video
+                        muted
+                        loop
+                        aria-label="Test 5: manual fit and release demonstration"
+                        controls=""
+                        data-poster="../assets/video/snapfit-test-05-poster.webp"
+                        data-has-audio=""
+                        data-study-video=""
+                        height="720"
+                        playsinline=""
+                        preload="none"
+                        width="1280"
+                      >
+                        <source src="../assets/video/snapfit-test-05.mp4" type="video/mp4" />
+                      </video>
+                      <figcaption>Main sequence · original parts 1 and 2 joined</figcaption>
+                    </figure>
+                    <figure>
+                      <video
+                        muted
+                        loop
+                        aria-label="Test 5: side-view flexure"
+                        controls=""
+                        data-poster="../assets/video/snapfit-test-05-side-poster.webp"
+                        data-has-audio=""
+                        data-study-video=""
+                        height="720"
+                        playsinline=""
+                        preload="none"
+                        width="1280"
+                      >
+                        <source src="../assets/video/snapfit-test-05-side.mp4" type="video/mp4" />
+                      </video>
+                      <figcaption>Side-view flexure</figcaption>
+                    </figure>
+                  </div>
+                  <p>
+                    For an otherwise identical arm at the same deflection, the beam equation predicts
+                    (3.5/2.5)³ ≈ 2.7× the bending force and 3.5/2.5 = 1.4× the nominal
+                    strain of a 2.5 mm arm. That is a useful expectation for the thickness change,
+                    although the interference here prevents a clean comparison by hand.
+                  </p>
+                  <details class="snap-cad-details">
+                    <summary>CAD model</summary>
+                    <figure class="figure">
+                      <img
+                        alt="SolidWorks geometry reference for the Test 5 hook coupon."
+                        data-zoom=""
+                        decoding="async"
+                        height="1200"
+                        loading="lazy"
+                        sizes="(max-width:900px) 100vw, 60vw"
+                        src="../assets/img/snapfit-cad-05-800.webp"
+                        srcset="
+                          ../assets/img/snapfit-cad-05-800.webp   800w,
+                          ../assets/img/snapfit-cad-05-1600.webp 1600w
+                        "
+                        width="1600"
+                      />
+                      <figcaption>CAD reference for this test.</figcaption>
+                    </figure>
+                  </details>
+                </article>
+                <article class="snap-test" id="snap-test-06">
+                  <h4>Test 6: Thinner 2.5 mm arms</h4>
+                  <p>
+                    I went back to 2.5 mm arms and fixed the center clearance, so this test shows the
+                    bending without the extra resistance from Test 5. I also recorded the arms flexing
+                    from the side.
+                  </p>
+                  <div class="snap-media snap-media--pair">
+                    <figure>
+                      <video
+                        muted
+                        loop
+                        aria-label="Test 6: manual fit and release demonstration"
+                        controls=""
+                        data-poster="../assets/video/snapfit-test-06-poster.webp"
+                        data-has-audio=""
+                        data-study-video=""
+                        height="720"
+                        playsinline=""
+                        preload="none"
+                        width="1280"
+                      >
+                        <source src="../assets/video/snapfit-test-06.mp4" type="video/mp4" />
+                      </video>
+                      <figcaption>Fit and release</figcaption>
+                    </figure>
+                    <figure>
+                      <video
+                        muted
+                        loop
+                        aria-label="Test 6: side-view flexure"
+                        controls=""
+                        data-poster="../assets/video/snapfit-test-06-side-poster.webp"
+                        data-has-audio=""
+                        data-study-video=""
+                        height="720"
+                        playsinline=""
+                        preload="none"
+                        width="1280"
+                      >
+                        <source src="../assets/video/snapfit-test-06-side.mp4" type="video/mp4" />
+                      </video>
+                      <figcaption>Side-view flexure</figcaption>
+                    </figure>
+                  </div>
+                  <p>
+                    With the same material, width, effective length and deflection, reducing the
+                    thickness from 3.5 mm to 2.5 mm predicts about 36% of the bending force and 71% of
+                    the nominal root strain. A thinner arm should therefore bend more easily and reach a
+                    lower strain for the same movement. Whether the assembled joint holds firmly enough
+                    still depends on the catch geometry and fit.
+                  </p>
+                  <details class="snap-cad-details">
+                    <summary>CAD model</summary>
+                    <figure class="figure">
+                      <img
+                        alt="SolidWorks geometry reference for the Test 6 hook coupon."
+                        data-zoom=""
+                        decoding="async"
+                        height="1200"
+                        loading="lazy"
+                        sizes="(max-width:900px) 100vw, 60vw"
+                        src="../assets/img/snapfit-cad-06-800.webp"
+                        srcset="
+                          ../assets/img/snapfit-cad-06-800.webp   800w,
+                          ../assets/img/snapfit-cad-06-1600.webp 1600w
+                        "
+                        width="1600"
+                      />
+                      <figcaption>CAD reference for this test.</figcaption>
+                    </figure>
+                  </details>
+                </article>
+                <article class="snap-test" id="snap-test-07">
+                  <h4>Test 7: Tapering from 4.5 to 2.5 mm</h4>
+                  <p>
+                    I tried a 4.5 mm root that tapers to 2.5 mm toward the hook. The idea was to keep
+                    more material where the bending moment is highest and let the thinner section
+                    farther out flex more easily.
+                  </p>
+                  <div class="snap-media">
+                    <figure>
+                      <video
+                        muted
+                        loop
+                        aria-label="Test 7: manual fit and release demonstration"
+                        controls=""
+                        data-poster="../assets/video/snapfit-test-07-poster.webp"
+                        data-has-audio=""
+                        data-study-video=""
+                        height="720"
+                        playsinline=""
+                        preload="none"
+                        width="1280"
+                      >
+                        <source src="../assets/video/snapfit-test-07.mp4" type="video/mp4" />
+                      </video>
+                      <figcaption>Fit and release</figcaption>
+                    </figure>
+                  </div>
+                  <p>
+                    This arm cannot be treated as a constant 4.5 mm beam. The handbook's thickness-taper
+                    model uses ε ≈ 1.5tᵣδ/(L²QK), where Q accounts for supporting-wall flexibility and K
+                    accounts for the thickness taper (both dimensionless). K is selected using the
+                    tip-to-root thickness ratio. Here that ratio is 2.5/4.5 ≈ 0.56. The taper is
+                    intended to spread bending more evenly along the arm. I still need the actual
+                    deflection and support behavior before calculating a strain value for this print.
+                  </p>
+                  <details class="snap-cad-details">
+                    <summary>CAD model</summary>
+                    <figure class="figure">
+                      <img
+                        alt="SolidWorks geometry reference for the Test 7 hook coupon."
+                        data-zoom=""
+                        decoding="async"
+                        height="1200"
+                        loading="lazy"
+                        sizes="(max-width:900px) 100vw, 60vw"
+                        src="../assets/img/snapfit-cad-07-800.webp"
+                        srcset="
+                          ../assets/img/snapfit-cad-07-800.webp   800w,
+                          ../assets/img/snapfit-cad-07-1600.webp 1600w
+                        "
+                        width="1600"
+                      />
+                      <figcaption>CAD reference for this test.</figcaption>
+                    </figure>
+                  </details>
+                </article>
+                <article class="snap-test" id="snap-test-08">
+                  <h4>Test 8: Constant 4.5 mm arms</h4>
+                  <p>
+                    I kept the arm at 4.5 mm throughout for a comparison with the tapered version. This
+                    gives me a thick, constant-section reference alongside the 2.5 mm, 3.5 mm and
+                    tapered arms.
+                  </p>
+                  <div class="snap-media">
+                    <figure>
+                      <video
+                        muted
+                        loop
+                        aria-label="Test 8: manual fit and release demonstration"
+                        controls=""
+                        data-poster="../assets/video/snapfit-test-08-poster.webp"
+                        data-has-audio=""
+                        data-study-video=""
+                        height="720"
+                        playsinline=""
+                        preload="none"
+                        width="1280"
+                      >
+                        <source src="../assets/video/snapfit-test-08.mp4" type="video/mp4" />
+                      </video>
+                      <figcaption>Fit and release</figcaption>
+                    </figure>
+                  </div>
+                  <p>
+                    Relative to an otherwise identical 2.5 mm arm, the same-deflection model predicts
+                    (4.5/2.5)³ ≈ 5.8× the bending force and 1.8× the nominal strain. The
+                    thicker arm stores more elastic energy at that deflection, which helps explain a
+                    stronger snap-back, but the sound also depends on contact, damping and the
+                    surrounding plates. I can't use how loud it clicks to assign a retention force or
+                    breaking load.
+                  </p>
+                  <details class="snap-cad-details">
+                    <summary>CAD model</summary>
+                    <figure class="figure">
+                      <img
+                        alt="Mesh geometry reference for the Test 8 hook coupon."
+                        data-zoom=""
+                        decoding="async"
+                        height="1200"
+                        loading="lazy"
+                        sizes="(max-width:900px) 100vw, 60vw"
+                        src="../assets/img/snapfit-cad-08-800.webp"
+                        srcset="
+                          ../assets/img/snapfit-cad-08-800.webp   800w,
+                          ../assets/img/snapfit-cad-08-1600.webp 1600w
+                        "
+                        width="1600"
+                      />
+                      <figcaption>Mesh reference.</figcaption>
+                    </figure>
+                  </details>
+                </article>
+              </section>
+              <section id="snap-measurement">
+                <h3>Takeaways from the eight tests</h3>
+                <p>
+                  The pull-to-release shape in Tests 3–4 gives me a starting point for the mount. The
+                  earlier failures showed why the locating feature needs clearance and the hook root
+                  needs enough supporting material. Tapering lets the section change with the bending
+                  moment, but I haven't measured enough to call any of these the best design yet.
+                </p>
+                <p>
+                  I could see and feel differences in flexing and snap-back, but I haven't measured
+                  release force or the load that breaks the joint. Checking the printed clearances,
+                  pulling in a consistent direction with a scale and recording repeated cycles would
+                  give me a better comparison. A separate sideways deflection test would let me compare
+                  the beam equation more directly, since pulling the plates apart also includes friction
+                  and the hook angle.
+                </p>
+                <h4>Would a bigger copy behave the same?</h4>
+                <p>
+                  If every length scales by s, including the required deflection, ideal beam theory
+                  gives the same strain and stress, while bending force scales by s² and stiffness by s.
+                  A fully doubled hook would therefore need about four times the force for its doubled
+                  movement. For the same idealized material, the strength expressed as stress stays the
+                  same, while the load needed to reach that stress scales with area (s²). If the
+                  movement stays fixed while the arm gets bigger, strain and stress fall instead. The
+                  comparison depends on what is actually being scaled.
+                </p>
+                <p>
+                  A printed copy also depends on the wall thickness, infill layout, layer bonding and
+                  print orientation. Keeping the same wall count and infill percentage doesn't make the
+                  internal structure an exact scaled copy. I would therefore test the final-size print
+                  before assigning it a breaking load based on these coupons.
+                </p>
+              </section>
+              </div>
+            </details>
           </section>
         </article>
       </div>

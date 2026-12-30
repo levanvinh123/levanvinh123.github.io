@@ -44,17 +44,37 @@ function initThemeToggle() {
   });
 }
 
-// Hero photos crossfade every few seconds (first photo only with reduced motion).
+// Hero slides (images & video) crossfade every few seconds (first slide only with reduced motion).
 function initHeroSlides() {
-  const slides = [...document.querySelectorAll(".hero__slides img")];
+  const slides = [...document.querySelectorAll(".hero__slides > img, .hero__slides > video")];
   if (slides.length < 2 || reduceMotion) return;
   let current = 0;
+
+  const activate = (el) => {
+    if (el.tagName === "VIDEO") {
+      el.muted = true;
+      el.defaultMuted = true;
+      el.playsInline = true;
+      el.currentTime = 0;
+      el.play().catch(() => {});
+    } else {
+      el.loading = "eager";
+    }
+    el.classList.add("is-on");
+  };
+
+  const deactivate = (el) => {
+    el.classList.remove("is-on");
+    if (el.tagName === "VIDEO") {
+      el.pause();
+    }
+  };
+
   setInterval(() => {
     if (document.hidden) return;
-    slides[current].classList.remove("is-on");
+    deactivate(slides[current]);
     current = (current + 1) % slides.length;
-    slides[current].loading = "eager";
-    slides[current].classList.add("is-on");
+    activate(slides[current]);
   }, 5000);
 }
 
@@ -111,7 +131,7 @@ function initNav() {
 // Videos play muted while on screen (including mobile/phone), respecting reduced motion.
 function initAutoplayVideos() {
   const videos = [...document.querySelectorAll("video")].filter(
-    (v) => !v.closest(".lightbox") && v.dataset.galleryManaged !== "1",
+    (v) => !v.closest(".lightbox") && !v.closest(".hero__slides") && v.dataset.galleryManaged !== "1",
   );
   if (!videos.length) return;
   const connection = navigator.connection;
@@ -269,14 +289,73 @@ function initSectionSpy(sectionSelector, linkSelector) {
 
   const band = nav?.closest(".featured-band");
   if (nav && band) {
-    const syncRailVisibility = () => {
+    let hideTimer = null;
+    let railHovered = false;
+    const ol = nav.querySelector("ol");
+
+    const syncRailOverlap = () => {
+      if (!ol || window.innerWidth <= 900) {
+        nav.classList.remove("rail--auto", "is-scrolling");
+        return;
+      }
+      const wrap = document.querySelector(".sq-projects .wrap, main .wrap");
+      const railW = ol.offsetWidth || 180;
+      const rightPad = Math.min(14, Math.max(10, window.innerWidth * 0.01));
+      const railLeft = window.innerWidth - rightPad - railW;
+      const wrapRight = wrap ? wrap.getBoundingClientRect().right : window.innerWidth - 220;
+      const overlaps = wrapRight > railLeft - 12;
+      nav.classList.toggle("rail--auto", overlaps);
+      if (!overlaps) {
+        clearTimeout(hideTimer);
+        nav.classList.remove("is-scrolling");
+      }
+    };
+
+    const revealOnScroll = () => {
       const box = band.getBoundingClientRect();
       nav.classList.toggle("is-past", box.bottom < 360);
+      if (!nav.classList.contains("rail--auto")) return;
+      nav.classList.add("is-scrolling");
+      clearTimeout(hideTimer);
+      if (!railHovered) {
+        hideTimer = setTimeout(() => {
+          nav.classList.remove("is-scrolling");
+        }, 2500);
+      }
     };
-    syncRailVisibility();
-    window.addEventListener("scroll", syncRailVisibility, { passive: true });
-    window.addEventListener("resize", syncRailVisibility);
+
+    nav.addEventListener("pointerenter", () => {
+      railHovered = true;
+      clearTimeout(hideTimer);
+    });
+    nav.addEventListener("pointerleave", () => {
+      railHovered = false;
+      if (nav.classList.contains("rail--auto") && nav.classList.contains("is-scrolling")) {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          nav.classList.remove("is-scrolling");
+        }, 2500);
+      }
+    });
+
+    syncRailOverlap();
+    window.addEventListener("scroll", revealOnScroll, { passive: true });
+    window.addEventListener("resize", syncRailOverlap);
   }
+}
+
+// Open any collapsible <details> targeted directly by a URL hash (e.g. #snap-fit-study).
+function initHashDetails() {
+  const openTarget = () => {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const details = target.tagName === "DETAILS" ? target : target.closest("details");
+    if (details) details.open = true;
+  };
+  openTarget();
+  window.addEventListener("hashchange", openTarget);
 }
 
 // Brief Portfolio: active timeline beat markers on scroll.
@@ -1299,4 +1378,5 @@ initSectionMenu();
 initMenuHint();
 initBriefTimeline();
 initHoverVideos();
+initHashDetails();
 initLightbox();

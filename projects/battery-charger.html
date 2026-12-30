@@ -29,8 +29,8 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/site.css?v=25c83073" />
-    <link rel="stylesheet" href="../assets/css/project.css?v=f595f8ee" />
-    <script src="../assets/js/site.js?v=c18750ee" defer></script>
+    <link rel="stylesheet" href="../assets/css/project.css?v=2d40b783" />
+    <script src="../assets/js/site.js?v=b62285b9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -158,7 +158,7 @@
             faster battery turnaround during Formula SAE testing, and I also want to understand how
             lithium packs are charged and protected. Rev 4 finds the cell count without a jumper and
             has a separate analog cutoff that doesn't depend on code. The layout passes Altium's
-            rule checks and is ready for review and bench testing.
+            rule checks, and I'm currently ordering the PCB ahead of bench bring-up.
           </p>
           <a class="project-hero__notes" href="#project-notes">
             Read the design notes <span aria-hidden="true">↓</span>
@@ -183,7 +183,7 @@
             </div>
             <div>
               <dt class="label">Status</dt>
-              <dd><span class="status status--live">Rev 4 layout complete</span></dd>
+              <dd><span class="status status--live">Currently ordering the PCB</span></dd>
             </div>
           </dl>
           <nav class="toc" aria-label="On this page">
@@ -216,9 +216,9 @@
             <p>
               The four-layer 100×100&nbsp;mm Altium layout isolates high-current buck-boost loops
               over a solid Layer 2 ground plane with Kelvin current sensing. Schematics and board
-              layout are complete for Rev 4, with peer review, fabrication and bench bring-up next.
+              layout are complete for Rev 4, and I'm currently ordering the PCB ahead of bench
+              bring-up.
             </p>
-            <p class="tldr__cue">Scroll down for full schematics, protection architecture and PCB layers ↓</p>
           </section>
 
           <section id="why">
@@ -847,7 +847,7 @@
             </p>
             <p>
               The converter noise, board heating, plug-in spikes, USB-C negotiation and ESP32
-              firmware all still have to be tested on a real board. After an experienced review, I
+              firmware all still have to be tested on a real board. Once the ordered PCBs arrive, I
               plan to check the 20 V input alone, then test each cell's cutoff voltage on a bench
               supply and calibrate the measurements with a multimeter. Next comes a heat test into a
               dummy load, with and without the fan. Only after that will I charge a real pack,

@@ -79,11 +79,13 @@ def audit_page(page, name: str, theme: str, viewport: tuple[int, int], captures:
                 }
             });
 
-            // Check rail overlap against main wrap containers on desktop
+            // Check rail overlap against main wrap containers on desktop (ignore auto-hidden rail)
             const rail = document.querySelector('.rail');
             const railOverlaps = [];
-            if (rail && getComputedStyle(rail).display !== 'none') {
-                const rr = rail.querySelector('ol')?.getBoundingClientRect() || rail.getBoundingClientRect();
+            const railOl = rail?.querySelector('ol');
+            const railVisible = rail && getComputedStyle(rail).display !== 'none' && railOl && getComputedStyle(railOl).visibility !== 'hidden' && parseFloat(getComputedStyle(railOl).opacity) > 0.1;
+            if (railVisible) {
+                const rr = railOl.getBoundingClientRect();
                 document.querySelectorAll('.sq-project, .sq-more .wrap, .chapter__content, .cad-frame, .sim__body').forEach(el => {
                     const er = el.getBoundingClientRect();
                     if (rr.width > 0 && er.right > rr.left + 4) {
@@ -177,6 +179,7 @@ def main() -> None:
                     out_dir,
                 )
             )
+            reports.append(audit_page(page_idx, "index", "dark", (1280, 800), [("wall_row1", "#lv-battery")], out_dir))
             reports.append(audit_page(page_idx, "index", "light", (1440, 900), [("top", None), ("wall_row1", "#lv-battery"), ("wall_row2", "#charger"), ("about", "#about")], out_dir))
             reports.append(audit_page(page_idx, "index", "dark", (390, 844), [("top", None), ("wall_row1", "#lv-battery"), ("wall_row2", "#charger"), ("before_isu", "#background")], out_dir))
 
@@ -188,7 +191,7 @@ def main() -> None:
                     "lv",
                     "dark",
                     (1440, 900),
-                    [("top", None), ("tldr", "#summary"), ("thermal", "#designs .figure-grid")],
+                    [("top", None), ("tldr", "#summary"), ("snap_accordion", "#snap-fit-study")],
                     out_dir,
                 )
             )

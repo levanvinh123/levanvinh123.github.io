@@ -35,10 +35,10 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link rel="stylesheet" href="assets/css/site.css?v=25c83073" />
-    <link rel="stylesheet" href="assets/css/home.css?v=751d20a8" />
+    <link rel="stylesheet" href="assets/css/home.css?v=376e0361" />
     <link rel="stylesheet" href="assets/css/brief.css?v=d1e3889a" />
     <link rel="stylesheet" href="assets/css/project-notes.css?v=ab38cd39" />
-    <script src="assets/js/site.js?v=c18750ee" defer></script>
+    <script src="assets/js/site.js?v=b62285b9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -197,8 +197,42 @@
             fetchpriority="high"
           />
           <img
-            src="assets/img/lab-cone-1600.webp"
-            srcset="assets/img/lab-cone-800.webp 800w, assets/img/lab-cone-1600.webp 1600w"
+            src="assets/img/hero-lv-collage-1600.webp"
+            srcset="assets/img/hero-lv-collage-800.webp 800w, assets/img/hero-lv-collage-1600.webp 1600w"
+            sizes="100vw"
+            width="1600"
+            height="1200"
+            alt=""
+            loading="lazy"
+          />
+          <video
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="assets/video/drone-flight-poster.webp"
+            style="object-position: 50% 24%"
+          >
+            <source src="assets/video/drone-flight.mp4" type="video/mp4" />
+          </video>
+          <img
+            src="assets/img/hero-charger-collage-1600.webp"
+            srcset="
+              assets/img/hero-charger-collage-800.webp   800w,
+              assets/img/hero-charger-collage-1600.webp 1600w
+            "
+            sizes="100vw"
+            width="1600"
+            height="1200"
+            alt=""
+            loading="lazy"
+          />
+          <img
+            src="assets/img/hero-research-collage-1600.webp"
+            srcset="
+              assets/img/hero-research-collage-800.webp   800w,
+              assets/img/hero-research-collage-1600.webp 1600w
+            "
             sizes="100vw"
             width="1600"
             height="1200"
@@ -346,7 +380,7 @@
                   <a class="wall-card__link" href="projects/lv-battery.html"
                     >Full build notes <span aria-hidden="true">→</span></a
                   >
-                  <a class="wall-card__sublink" href="projects/snap-fit.html"
+                  <a class="wall-card__sublink" href="projects/lv-battery.html#snap-fit-study"
                     >Snap-fit study <span aria-hidden="true">→</span></a
                   >
                 </div>
@@ -363,6 +397,7 @@
                     preload="metadata"
                     data-zoom
                     poster="assets/video/drone-flight-poster.webp"
+                    style="object-position: 50% 24%"
                     aria-label="Quadcopter V1 hovering outdoors above campus buildings."
                   >
                     <source src="assets/video/drone-flight.mp4" type="video/mp4" />
@@ -439,7 +474,7 @@
             <!-- 3. 2–5S SMART LI-ION CHARGER (REV 4) -->
             <article class="sq-project wall-card" id="charger" data-build-card>
               <div class="wall-card__media">
-                <figure class="build-slide" data-cap="Rev 4 PCB: 3D top, angled view, Layer 1 and Layer 4 copper">
+                <figure class="build-slide" data-cap="Rev 4 PCB & schematics: 3D, copper layers and diagrams">
                   <img
                     src="assets/img/charger-pcb-composite-800.webp"
                     srcset="assets/img/charger-pcb-composite-800.webp 800w, assets/img/charger-pcb-composite-1600.webp 1600w"
@@ -449,7 +484,7 @@
                     loading="lazy"
                     decoding="async"
                     data-zoom
-                    alt="Four-panel composite of the Rev 4 100x100 mm 4-layer smart Li-ion charger PCB: top 3D render, angled 3D view, Layer 1 top copper and Layer 4 bottom copper."
+                    alt="Composite of the Rev 4 100x100 mm 4-layer smart Li-ion charger: 3D top, angled 3D, Layer 1 top copper, Layer 4 bottom copper, system overview and power stage schematic."
                   />
                 </figure>
                 <figure class="build-slide build-slide--light" data-cap="Rev 4 schematics: overview, USB-C PD, power stage and backup" hidden>
@@ -467,7 +502,7 @@
                 </figure>
               </div>
               <div class="wall-card__body">
-                <p class="wall-card__cap">Rev 4 PCB: 3D top, angled view, Layer 1 and Layer 4 copper</p>
+                <p class="wall-card__cap">Rev 4 PCB &amp; schematics: 3D, copper layers and diagrams</p>
                 <header class="wall-card__head">
                   <p class="sq-project__sub">Personal Project</p>
                   <h2 class="sq-project__title">
@@ -485,7 +520,8 @@
                 <p class="wall-card__summary">
                   100&nbsp;W USB-C smart charger for 2S to 5S packs with jumper-free cell counting
                   and an independent ~4.3&nbsp;V analog safety cutoff. Upgrading the cutoff switches
-                  cut calculated loss from 2.2&nbsp;W to 0.4&nbsp;W ahead of first-board review.
+                  cut calculated loss from 2.2&nbsp;W to 0.4&nbsp;W, and I'm currently ordering the
+                  PCB.
                 </p>
                 <div class="wall-card__foot">
                   <a class="wall-card__link" href="projects/battery-charger.html"
@@ -597,7 +633,20 @@
             <!-- 5. CONE CALORIMETRY & LABVIEW DASHBOARD -->
             <article class="sq-project wall-card" id="cone" data-build-card>
               <div class="wall-card__media">
-                <figure class="build-slide build-slide--light" data-cap="Single-screen 9-sensor LabVIEW UI (simulated)">
+                <figure class="build-slide build-slide--light" data-cap="Cone calorimeter rig, 9-sensor LabVIEW UI and block diagram">
+                  <img
+                    src="assets/img/cone-lab-composite-800.webp"
+                    srcset="assets/img/cone-lab-composite-800.webp 800w, assets/img/cone-lab-composite-1600.webp 1600w"
+                    sizes="(max-width: 680px) 100vw, 32vw"
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                    data-zoom
+                    alt="Composite showing the cone calorimeter frame and bench alongside the single-screen nine-sensor LabVIEW dashboard and five-step block diagram."
+                  />
+                </figure>
+                <figure class="build-slide build-slide--light" data-cap="Single-screen 9-sensor LabVIEW UI (simulated)" hidden>
                   <img
                     src="assets/img/labview-v2/program/02-running-800.webp"
                     srcset="assets/img/labview-v2/program/02-running-800.webp 800w, assets/img/labview-v2/program/02-running-1600.webp 1460w"
@@ -650,7 +699,7 @@
                 </figure>
               </div>
               <div class="wall-card__body">
-                <p class="wall-card__cap">Single-screen 9-sensor LabVIEW UI (simulated)</p>
+                <p class="wall-card__cap">Cone calorimeter rig, 9-sensor LabVIEW UI and block diagram</p>
                 <header class="wall-card__head">
                   <p class="sq-project__sub">ISU Lab for Advanced Protective Technology</p>
                   <h2 class="sq-project__title">
